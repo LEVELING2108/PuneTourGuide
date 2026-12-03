@@ -1,14 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { usersApi } from '../../api/auth';
 import { Themed } from '../../components/Themed';
 import { useAccountRequired } from '../../features/account';
-import { shrinkPhoto } from '../../lib/image';
+import { photoForCropping, shrinkPhoto } from '../../lib/image';
 import { initials } from '../../lib/text';
 import { chipColors, usePalette } from '../../lib/palette';
 import { useAuthStore, useUser } from '../../stores/auth';
 import EditProfileView from '../../views/classic/EditProfile.view';
 import DeccanEditProfileView from '../../views/deccan/DeccanEditProfile.view';
+
+// Loaded only when a photo is chosen, so the crop library stays out of the rest of the app
+const PhotoCropper = lazy(() => import('./PhotoCropper'));
 
 const TASTES = ['Heritage', 'Treks', 'Temples', 'Food', 'Museums', 'Nature'] as const;
 
@@ -21,6 +24,7 @@ export default function EditProfileScreen() {
   const [photoOpen, setPhotoOpen] = useState(false);
   const [busy, setBusy] = useState<'save' | 'photo' | null>(null);
   const [status, setStatus] = useState<{ text: string; ok: boolean } | null>(null);
+  const [cropSrc, setCropSrc] = useState<string | null>(null);
   const camera = useRef<HTMLInputElement>(null);
   const gallery = useRef<HTMLInputElement>(null);
 
@@ -34,18 +38,35 @@ export default function EditProfileScreen() {
     }
   }, [user]);
 
-  const upload = async (file: File | undefined) => {
-    if (!file) return;
+  const send = async (photo: Blob) => {
     setBusy('photo');
     setStatus(null);
     try {
-      setUser(await usersApi.uploadAvatar(await shrinkPhoto(file)));
+      setUser(await usersApi.uploadAvatar(photo));
       setStatus({ text: 'Photo updated', ok: true });
     } catch (err) {
       setStatus({ text: err instanceof Error ? err.message : 'Could not upload the photo', ok: false });
     } finally {
       setBusy(null);
     }
+  };
+
+  // A chosen photo opens "Adjust photo" first; formats the browser can't show (some HEIC) go up as before
+  const pick = async (file: File | undefined) => {
+    if (!file) return;
+    setStatus(null);
+    try {
+      const src = await photoForCropping(file);
+      if (src) setCropSrc(src);
+      else await send(await shrinkPhoto(file));
+    } catch (err) {
+      setStatus({ text: err instanceof Error ? err.message : 'Could not read this photo', ok: false });
+    }
+  };
+
+  const closeCrop = () => {
+    if (cropSrc) URL.revokeObjectURL(cropSrc);
+    setCropSrc(null);
   };
 
   const hasPhoto = !!user?.avatarUrl;
@@ -57,7 +78,7 @@ export default function EditProfileScreen() {
       {...(capture ? { capture: 'user' as const } : {})}
       hidden
       onChange={(e) => {
-        void upload(e.target.files?.[0]);
+        void pick(e.target.files?.[0]);
         e.target.value = '';
       }}
     />
@@ -128,5 +149,21 @@ export default function EditProfileScreen() {
       }
     },
   };
-  return <Themed classic={EditProfileView} deccan={DeccanEditProfileView} v={v} />;
+  return (
+    <>
+      <Themed classic={EditProfileView} deccan={DeccanEditProfileView} v={v} />
+      {cropSrc && (
+        <Suspense fallback={null}>
+          <PhotoCropper
+            src={cropSrc}
+            onCancel={closeCrop}
+            onDone={(photo) => {
+              closeCrop();
+              void send(photo);
+            }}
+          />
+        </Suspense>
+      )}
+    </>
+  );
 }
