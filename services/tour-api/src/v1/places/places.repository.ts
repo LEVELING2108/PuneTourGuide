@@ -75,10 +75,13 @@ export const placesRepo = {
     const km = q.near
       ? Prisma.sql`ST_Distance(p.location::geography, ST_SetSRID(ST_MakePoint(${q.near.lng}, ${q.near.lat}), 4326)::geography) / 1000`
       : Prisma.sql`NULL::float`;
-    // Nearest-first with the GIST index when we know where the user is; otherwise curated + popular first
+    // Nearest-first with the GIST index when we know where the user is; otherwise your newest saves
+    // first on the saved list, and curated + popular first everywhere else
     const order = q.near
       ? Prisma.sql`ORDER BY p.location <-> ST_SetSRID(ST_MakePoint(${q.near.lng}, ${q.near.lat}), 4326)`
-      : Prisma.sql`ORDER BY p.curated DESC, p.popularity DESC, p.id`;
+      : q.saved && userId
+        ? Prisma.sql`ORDER BY (SELECT s."createdAt" FROM "UserSavedPlace" s WHERE s."placeId" = p.id AND s."userId" = ${userId}) DESC, p.id`
+        : Prisma.sql`ORDER BY p.curated DESC, p.popularity DESC, p.id`;
     return prisma.$queryRaw<PlaceRow[]>`
       SELECT ${COLUMNS}, ${km} AS km
       FROM "Place" p

@@ -79,6 +79,23 @@ describe('places', () => {
     expect((await api().get(`/api/v1/places/${place.id}`).set(auth(u.token))).body.data.isSaved).toBe(false);
   });
 
+  it('lists saved places newest first, or nearest first with a location', async () => {
+    const [wada, sinhagad] = await Promise.all([
+      prisma.place.findFirstOrThrow({ where: { name: 'Shaniwar Wada' } }),
+      prisma.place.findFirstOrThrow({ where: { name: 'Sinhagad Fort' } }),
+    ]);
+    const u = await signUp();
+    await api().put(`/api/v1/places/${wada.id}/save`).set(auth(u.token));
+    await api().put(`/api/v1/places/${sinhagad.id}/save`).set(auth(u.token));
+    // Saved a second apart, so the order does not depend on timing
+    await prisma.userSavedPlace.updateMany({ where: { userId: u.user.id, placeId: wada.id }, data: { createdAt: new Date(Date.now() - 1000) } });
+
+    const ids = (res: { body: { data: { id: number }[] } }) => res.body.data.map((p) => p.id);
+    expect(ids(await api().get('/api/v1/places').query({ saved: 'true' }).set(auth(u.token)))).toEqual([sinhagad.id, wada.id]);
+    // From Kasba Peth, Shaniwar Wada is nearer than Sinhagad
+    expect(ids(await api().get('/api/v1/places').query({ saved: 'true', near: '18.5196,73.8553' }).set(auth(u.token)))).toEqual([wada.id, sinhagad.id]);
+  });
+
   it('404s for an unknown place', async () => {
     const res = await api().get('/api/v1/places/999999');
     expect(res.status).toBe(404);

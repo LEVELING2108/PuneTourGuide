@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
+import { useSeen } from '../lib/useSeen';
 
 export type NearbyCard = {
   key: number | string;
@@ -55,28 +56,6 @@ const css = `
 `;
 
 const heading = { margin: 0, fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 400, lineHeight: 1.1 } as const;
-
-/**
- * True once the element has been on screen. Every Google photo is a paid call and can't be kept,
- * and a browser's own lazy loading fetches a whole sideways row at once, so cards wait until seen.
- */
-function useSeen<T extends Element>(enabled: boolean) {
-  const ref = useRef<T>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!enabled || seen || !el) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setSeen(true);
-      return;
-    }
-    // The row's own scroll box clips cards to its right, so only the ones in view count
-    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setSeen(true), { rootMargin: '200px 0px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [enabled, seen]);
-  return [ref, seen] as const;
-}
 
 function Card({ c }: { c: NearbyCard }) {
   const [photoFailed, setPhotoFailed] = useState(false);

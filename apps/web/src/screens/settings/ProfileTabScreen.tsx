@@ -67,6 +67,8 @@ export default function ProfileTabScreen() {
     stamps,
     nextText: stamps.length ? 'Next stamp' : 'First stamp',
     visitedHref: s.loggedIn ? '/profile/visited' : '/login?next=%2Fprofile%2Fvisited',
+    savedText: s.savedText,
+    savedHref: s.savedHref,
   };
   return <DeccanProfileView v={v} />;
 }

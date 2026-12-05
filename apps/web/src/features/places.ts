@@ -20,7 +20,7 @@ export const CHIP_FILTERS: Record<string, Pick<PlaceQuery, 'category' | 'kind'>>
   Hills: { kind: 'Hill' },
 };
 
-const CATEGORY_LABEL: Record<string, string> = {
+export const CATEGORY_LABEL: Record<string, string> = {
   Heritage: 'Heritage',
   Temple: 'Temple',
   Fort: 'Fort',
@@ -188,6 +188,11 @@ export function useToggleSave() {
     mutationFn: (p: { id: number; isSaved: boolean }) => (p.isSaved ? placesApi.unsave(p.id) : placesApi.save(p.id)),
     onMutate: (p) => patchPlaceCaches(qc, p.id, { isSaved: !p.isSaved }),
     onError: (_e, p) => patchPlaceCaches(qc, p.id, { isSaved: p.isSaved }),
+    // The Saved places list and the "N saved" count reload next time they are shown
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: ['stats'] });
+      void qc.invalidateQueries({ queryKey: ['places'], predicate: (q) => !!(q.queryKey[1] as PlaceQuery | undefined)?.saved });
+    },
   });
 }
 

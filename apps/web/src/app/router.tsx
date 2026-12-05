@@ -29,6 +29,7 @@ const PlaceScreen = lazy(() => import('../screens/place/PlaceScreen'));
 const ProfileTabScreen = lazy(() => import('../screens/settings/ProfileTabScreen'));
 const SettingsScreen = lazy(() => import('../screens/settings/SettingsScreen'));
 const VisitedScreen = lazy(() => import('../screens/settings/VisitedScreen'));
+const SavedScreen = lazy(() => import('../screens/settings/SavedScreen'));
 const TripScreen = lazy(() => import('../screens/trip/TripScreen'));
 const SpotScreen = lazy(() => import('../screens/place/SpotScreen'));
 const EditProfileScreen = lazy(() => import('../screens/settings/EditProfileScreen'));
@@ -93,6 +94,7 @@ export const router = createBrowserRouter([
       { path: '/track/:sessionId', element: <TrackScreen /> },
       { path: '/profile', element: <ProfileTabScreen /> },
       { path: '/profile/visited', element: <VisitedScreen /> },
+      { path: '/profile/saved', element: <SavedScreen /> },
       { path: '/spot/:googleId', element: <SpotScreen /> },
       { path: '/settings', element: <SettingsScreen /> },
       { path: '/settings/profile', element: <EditProfileScreen /> },
