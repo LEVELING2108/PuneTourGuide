@@ -41,5 +41,8 @@
     "reload": "Reload",
     "home": "Go to Home",
     "call": "Emergency? Call 112"
+  },
+  "saved": {
+    "deccanKicker": "माझी ठिकाणे"
   }
 }

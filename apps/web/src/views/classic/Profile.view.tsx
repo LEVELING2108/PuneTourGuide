@@ -73,6 +73,18 @@ export default function ProfileView({ v }: ViewProps) {
               <path d="M9 6l6 6-6 6" />
             </svg>
           </Link>
+          <Link to={v.savedHref} className="rise d2 row" style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 16px", marginTop: "-10px", borderRadius: "20px", background: "var(--surface)", border: "1px solid var(--line)", textDecoration: "none", color: "var(--ink)" }}>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 3h12v18l-6-4-6 4z" />
+            </svg>
+            <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
+              <div style={{ fontSize: "15px", fontWeight: "600" }}>Saved places</div>
+              <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>{v.savedText}</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </Link>
           <div className="rise d3" style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: "4px" }}>
               <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "24px", fontWeight: "400" }}>Safety profile</h2>
