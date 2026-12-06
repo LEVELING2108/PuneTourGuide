@@ -3,9 +3,11 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { itineraryApi } from '../../api/itinerary';
 import { miscApi, type PlaceQuery } from '../../api/places';
+import { useConfirm } from '../../components/Confirm';
 import { useDayPicker } from '../../components/DayPicker';
 import { Themed } from '../../components/Themed';
 import { nearParam, useCurrentPosition } from '../../features/location';
+import { useRouteOffer } from '../../features/routePacks';
 import { CHIP_FILTERS, placeRow, usePlaces, useRequireLogin, useRoutes, useTogglePlan } from '../../features/places';
 import { chipColors, usePalette } from '../../lib/palette';
 import { useDebounced } from '../../lib/useDebounced';
@@ -62,6 +64,8 @@ export default function ExploreScreen() {
   const routes = useRoutes();
   const togglePlan = useTogglePlan();
   const picker = useDayPicker();
+  const confirm = useConfirm();
+  const offerPacks = useRouteOffer();
   const toast = useFlash(2700);
   const [slide, setSlide] = useState(0);
 
@@ -133,6 +137,8 @@ export default function ExploreScreen() {
           await itineraryApi.fromRoute(r.id, dayId);
           await qc.invalidateQueries({ queryKey: ['itinerary'] });
           await qc.invalidateQueries({ queryKey: ['places'] });
+          // Fort trips: get the offline map now, while there is signal
+          await offerPacks(r, confirm.ask).catch(() => undefined);
           navigate('/plan');
         } catch (err) {
           toast.flash((err as Error).message);
@@ -168,6 +174,7 @@ export default function ExploreScreen() {
     <>
       <Themed classic={ExploreView} deccan={DeccanExploreView} v={v} />
       {picker.sheet}
+      {confirm.sheet}
     </>
   );
 }

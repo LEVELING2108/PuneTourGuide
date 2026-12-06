@@ -35,7 +35,9 @@ export type RouteTicket = {
   stopCount: number;
   maxHospitalKm: number;
   weakSignal: boolean;
-  stops: { placeId: number; name: string; nameMr: string | null; time: string | null }[];
+  /** Offline pack ids covering the route's stops */
+  packs: string[];
+  stops: { placeId: number; name: string; nameMr: string | null; time: string | null; weakSignal: boolean }[];
 };
 
 export type TickResult = { stop: Stop; stampCollected: boolean; xpAwarded: number; totalXp?: number };

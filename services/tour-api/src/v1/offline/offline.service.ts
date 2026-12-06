@@ -18,6 +18,12 @@ export const PACKS: PackDef[] = [
   { id: 'lohagad', name: 'Lohagad Fort', nameMr: 'लोहगड', bbox: { south: 18.69, west: 73.455, north: 18.728, east: 73.5 }, minZoom: 12, maxZoom: 16 },
 ];
 
+/** Ids of the packs whose box holds any of these points (a route's offline map). */
+export const packIdsAt = (points: { lat: number | null; lng: number | null }[]) =>
+  PACKS.filter((p) =>
+    points.some((pt) => pt.lat !== null && pt.lng !== null && pt.lat >= p.bbox.south && pt.lat <= p.bbox.north && pt.lng >= p.bbox.west && pt.lng <= p.bbox.east)
+  ).map((p) => p.id);
+
 /** India's emergency numbers, always in every pack. */
 export const EMERGENCY_NUMBERS = [
   { number: '112', label: 'All emergencies' },

@@ -1,5 +1,6 @@
 import { conflict, notFound } from '../../lib/errors';
 import { optimiseOrder, pathCost } from '../routing/optimize';
+import { packIdsAt } from '../offline/offline.service';
 import { routingService } from '../routing/routing.service';
 import { itineraryRepo, type DayWithStops, type StopWithPlace } from './itinerary.repository';
 import { addDays, dayLabel, formatTime, parseTime, puneToday, roundUp15, weekday } from './time';
@@ -204,7 +205,9 @@ export const itineraryService = {
       stopCount: r.stops.length,
       maxHospitalKm: Math.max(0, ...r.stops.map((s) => s.place.nearestHospitalKm ?? 0)),
       weakSignal: r.stops.some((s) => s.place.weakSignal),
-      stops: r.stops.map((s) => ({ placeId: s.place.id, name: s.place.name, nameMr: s.place.name_mr, time: s.time })),
+      // Offline packs covering the route's stops, so loading a fort trip can offer its map
+      packs: packIdsAt(r.stops.map((s) => ({ lat: s.place.latitude, lng: s.place.longitude }))),
+      stops: r.stops.map((s) => ({ placeId: s.place.id, name: s.place.name, nameMr: s.place.name_mr, time: s.time, weakSignal: s.place.weakSignal })),
     }));
   },
 

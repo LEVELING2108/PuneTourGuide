@@ -1,14 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Sheet } from './Sheet';
 
-type Ask = { title: string; detail?: string; confirm: string };
+/** `cancel` renames the Cancel button; `note` is a small line above the buttons. */
+type Ask = { title: string; detail?: string; confirm: string; cancel?: string; note?: ReactNode };
 
 /** Yes / Cancel bottom sheet. */
-export function ConfirmSheet({ title, detail, confirm, onAnswer }: Ask & { onAnswer: (yes: boolean) => void }) {
+export function ConfirmSheet({ title, detail, confirm, cancel, note, onAnswer }: Ask & { onAnswer: (yes: boolean) => void }) {
   const yes = useRef<HTMLButtonElement>(null);
   useEffect(() => yes.current?.focus(), []);
   return (
-    <Sheet title={title} detail={detail} onClose={() => onAnswer(false)}>
+    <Sheet title={title} detail={detail} cancel={cancel} onClose={() => onAnswer(false)}>
+      {note && <div style={{ fontSize: '12.5px', color: 'var(--muted)', display: 'flex', gap: '8px', alignItems: 'center' }}>{note}</div>}
       <button
         ref={yes}
         className="sheet-option"
@@ -32,6 +34,6 @@ export function useConfirm() {
     },
     [req]
   );
-  const sheet = req ? <ConfirmSheet title={req.title} detail={req.detail} confirm={req.confirm} onAnswer={onAnswer} /> : null;
+  const sheet = req ? <ConfirmSheet title={req.title} detail={req.detail} confirm={req.confirm} cancel={req.cancel} note={req.note} onAnswer={onAnswer} /> : null;
   return { ask, sheet };
 }

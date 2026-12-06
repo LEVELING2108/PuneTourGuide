@@ -78,7 +78,11 @@ describe('itinerary + routes', () => {
     const routes = await api().get('/api/v1/routes');
     expect(routes.status).toBe(200);
     const peth = routes.body.data.find((r: { slug: string }) => r.slug === 'peth-walk');
-    expect(peth).toMatchObject({ title: 'Old Pune peth walk', mode: 'On foot', stopCount: 5 });
+    expect(peth).toMatchObject({ title: 'Old Pune peth walk', mode: 'On foot', stopCount: 5, weakSignal: false, packs: ['old-pune', 'shivajinagar'] });
+    // The fort trip names the offline packs for both forts, and which stops have weak signal
+    const forts = routes.body.data.find((r: { slug: string }) => r.slug === 'fort-day');
+    expect(forts).toMatchObject({ weakSignal: true, packs: ['sinhagad', 'rajgad'] });
+    expect(forts.stops.every((s: { weakSignal: boolean }) => s.weakSignal)).toBe(true);
 
     const u = await signUp();
     const res = await api().post(`/api/v1/itinerary/from-route/${peth.id}`).set(auth(u.token)).send({});
