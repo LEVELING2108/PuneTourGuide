@@ -44,5 +44,86 @@
   },
   "saved": {
     "deccanKicker": "माझी ठिकाणे"
+  },
+  "nav": {
+    "main": "મુખ્ય",
+    "home": "હોમ",
+    "explore": "શોધો",
+    "map": "નકશો",
+    "plan": "યોજના",
+    "profile": "પ્રોફાઇલ",
+    "sos": "ઇમરજન્સી SOS",
+    "language": "ભાષા"
+  },
+  "home": {
+    "headline": "આજે ક્યાં જઈએ?",
+    "greeting": "નમસ્તે, {{name}}",
+    "traveller": "મુસાફર",
+    "searchLabel": "શોધો",
+    "searchPlaceholder": "કિલ્લા, મંદિરો, ખાવાનું, હોસ્પિટલ",
+    "startKicker": "આયોજન શરૂ કરો",
+    "startName": "તમારો દિવસ ગોઠવો",
+    "startMeta1": "શોધો માંથી સ્થળો ઉમેરો",
+    "startMeta2": "અથવા કોઈ રૂટ પસંદ કરો",
+    "nextKicker": "આગળનો સ્ટોપ, {{time}}",
+    "hospital": "હોસ્પિટલ {{km}}",
+    "doneKicker": "દિવસ પૂરો",
+    "doneName": "બધા સ્ટોપ જોઈ લીધા",
+    "doneXp": "આજે +{{xp}} XP",
+    "planTomorrow": "કાલનું આયોજન કરો",
+    "offlinePack": "ઑફલાઇન પૅક",
+    "stamps": "{{total}} માંથી {{collected}} સ્ટેમ્પ",
+    "xpTo": "{{level}} સુધી {{xp}} XP",
+    "topLevel": "સૌથી ઊંચું સ્તર મેળવ્યું",
+    "notSetUp": "સુરક્ષા સેટ નથી",
+    "setUp": "સેટ કરો",
+    "steps_one": "{{count}} પગલું બાકી",
+    "steps_other": "{{count}} પગલાં બાકી",
+    "setupText": "{{steps}} · લોકેશન અને હલાવીને SOS",
+    "safetyReady": "સુરક્ષા તૈયાર",
+    "collections": "સંગ્રહ",
+    "seeAll": "બધું જુઓ",
+    "collectCity": "શહેર એકઠું કરો",
+    "cat": {
+      "forts": "કિલ્લા",
+      "temples": "મંદિરો",
+      "heritage": "વારસો",
+      "food": "ખાવાનું"
+    },
+    "places_one": "{{count}} સ્થળ",
+    "places_other": "{{count}} સ્થળો",
+    "stopOf": "{{total}} માંથી સ્ટોપ {{n}}"
+  },
+  "units": {
+    "min": "{{n}} મિનિટ",
+    "hr": "{{n}} કલાક"
+  },
+  "safety": {
+    "contacts_one": "{{count}} સંપર્ક",
+    "contacts_other": "{{count}} સંપર્ક",
+    "addContact": "સંપર્ક ઉમેરો"
+  },
+  "levels": {
+    "Newcomer": "નવો મુસાફર",
+    "Wanderer": "પ્રવાસી",
+    "Explorer": "શોધક",
+    "Trailblazer": "અગ્રદૂત",
+    "Pathfinder": "માર્ગદર્શક",
+    "Shiledar": "શિલેદાર",
+    "Puneri Legend": "પુણેરી દિગ્ગજ"
+  },
+  "language": {
+    "beta": "Beta",
+    "more": "બધી 22 ભારતીય ભાષાઓ",
+    "fewer": "ઓછું બતાવો",
+    "comingSoon": "ટૂંક સમયમાં: આ ભાષાઓ હજી તૈયાર નથી, તેથી તેમના માટે ઍપ અંગ્રેજીમાં રહેશે.",
+    "moreSoon": "{{name}} ટૂંક સમયમાં"
+  },
+  "deccan": {
+    "homeHeadline": "चला, फिरूया!",
+    "forts": "गड-किल्ले",
+    "temples": "मंदिरे",
+    "heritage": "वारसा",
+    "food": "खाऊगल्ली"
   }
 }

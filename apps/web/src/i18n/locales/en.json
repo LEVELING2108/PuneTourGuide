@@ -44,5 +44,86 @@
   },
   "saved": {
     "deccanKicker": "माझी ठिकाणे"
+  },
+  "nav": {
+    "main": "Main",
+    "home": "Home",
+    "explore": "Explore",
+    "map": "Map",
+    "plan": "Plan",
+    "profile": "Profile",
+    "sos": "Emergency SOS",
+    "language": "Language"
+  },
+  "home": {
+    "headline": "Where to today?",
+    "greeting": "नमस्कार, {{name}}",
+    "traveller": "traveller",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Forts, temples, food, hospitals",
+    "startKicker": "Start planning",
+    "startName": "Plan your day",
+    "startMeta1": "Add places from Explore",
+    "startMeta2": "or load a route",
+    "nextKicker": "Next stop, {{time}}",
+    "hospital": "Hospital {{km}}",
+    "doneKicker": "Day complete",
+    "doneName": "Every stop visited",
+    "doneXp": "+{{xp}} XP today",
+    "planTomorrow": "Plan tomorrow",
+    "offlinePack": "Offline pack",
+    "stamps": "{{collected}} of {{total}} stamps",
+    "xpTo": "{{xp}} XP to {{level}}",
+    "topLevel": "Top level reached",
+    "notSetUp": "Safety not set up",
+    "setUp": "Set up",
+    "steps_one": "{{count}} step left",
+    "steps_other": "{{count}} steps left",
+    "setupText": "{{steps}} · location and shake to SOS",
+    "safetyReady": "Safety ready",
+    "collections": "Collections",
+    "seeAll": "See all",
+    "collectCity": "Collect the city",
+    "cat": {
+      "forts": "Forts",
+      "temples": "Temples",
+      "heritage": "Heritage",
+      "food": "Food"
+    },
+    "places_one": "{{count}} place",
+    "places_other": "{{count}} places",
+    "stopOf": "Stop {{n}} of {{total}}"
+  },
+  "units": {
+    "min": "{{n}} min",
+    "hr": "{{n}} hr"
+  },
+  "safety": {
+    "contacts_one": "{{count}} contact",
+    "contacts_other": "{{count}} contacts",
+    "addContact": "add a contact"
+  },
+  "levels": {
+    "Newcomer": "Newcomer",
+    "Wanderer": "Wanderer",
+    "Explorer": "Explorer",
+    "Trailblazer": "Trailblazer",
+    "Pathfinder": "Pathfinder",
+    "Shiledar": "Shiledar",
+    "Puneri Legend": "Puneri Legend"
+  },
+  "language": {
+    "beta": "Beta",
+    "more": "All 22 Indian languages",
+    "fewer": "Show fewer",
+    "comingSoon": "Coming soon: these languages aren't ready yet, so the app stays in English for them.",
+    "moreSoon": "{{name}} is coming soon"
+  },
+  "deccan": {
+    "homeHeadline": "चला, फिरूया!",
+    "forts": "गड-किल्ले",
+    "temples": "मंदिरे",
+    "heritage": "वारसा",
+    "food": "खाऊगल्ली"
   }
 }

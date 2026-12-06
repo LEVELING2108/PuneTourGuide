@@ -83,10 +83,11 @@ export default function DeccanLanguageView({ v }: ViewProps) {
           )}
           {v.expanded && (
             <>
+              <div style={{ fontSize: "12.5px", color: "var(--muted)", padding: "4px 0 0" }}>{v.moreNote}</div>
               <div className="swap" style={{ display: "flex", flexWrap: "wrap", gap: "6px", padding: "4px 0 8px" }}>
                 {((v.allLangs ?? []) as any[]).map((a: any, aIndex: number) => (
                   <Fragment key={a?.key ?? aIndex}>
-                    <button className="tap" onClick={a.pick} aria-pressed={a.pressed} style={{ height: "34px", padding: "0 12px", borderRadius: "17px", border: `1px solid ${a.bd}`, background: a.bg, color: a.fg, fontFamily: "var(--font-body)", fontSize: "12.5px", fontWeight: "600", cursor: "pointer" }}>{a.label}</button>
+                    <button className="tap" onClick={a.pick} disabled={a.disabled} aria-pressed={a.pressed} style={{ height: "34px", padding: "0 12px", borderRadius: "17px", border: `1px solid ${a.bd}`, background: a.bg, color: a.fg, fontFamily: "var(--font-body)", fontSize: "12.5px", fontWeight: "600", cursor: a.disabled ? "default" : "pointer", opacity: a.disabled ? 0.5 : 1 }}>{a.label}</button>
                   </Fragment>
                 ))}
               </div>
