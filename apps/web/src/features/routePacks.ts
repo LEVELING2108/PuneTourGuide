@@ -35,7 +35,7 @@ function weakLine(r: RouteTicket) {
 type Ask = (a: { title: string; detail?: string; confirm: string; cancel?: string; note?: ReactNode }) => Promise<boolean>;
 
 /**
- * After a route is loaded into the plan: if it goes where signal is weak, get its offline map.
+ * After a route is loaded into the plan: if it goes where signal is weak, get its offline help (no map tiles: hospitals, police, places and 112).
  * On Wi-Fi with Auto-download on it just starts; otherwise it asks first (mobile data costs money,
  * and iPhones and desktops don't say which connection they're on). City walks never ask.
  */
@@ -54,8 +54,8 @@ export function useRouteOffer() {
     const yes =
       (auto && onWifi()) ||
       (await ask({
-        title: 'Save the offline map for this trip?',
-        detail: `${todo.map(short).join(' + ')} · ${mb(todo.reduce((n, p) => n + packBytes(p), 0))}. Works with no signal: map, hospitals, police and 112.`,
+        title: 'Save offline help for this trip?',
+        detail: `${todo.map(short).join(' + ')} · ${mb(todo.reduce((n, p) => n + packBytes(p), 0))}. With no signal you still get the nearest hospitals and police, your stops, and 112.`,
         note: [MAP_ICON, createElement('span', { key: 't' }, weakLine(r))],
         confirm: 'Download now',
         cancel: 'Not now',
@@ -95,7 +95,7 @@ export function useDayPacks(day: PlanDay | undefined): DayPacks | null {
   const pct = Math.round((100 * packs.reduce((n, p) => n + (progress[p.id] ?? (have.has(p.id) ? 1 : 0)), 0)) / packs.length);
   const state = busy ? 'busy' : missing.length ? 'later' : 'done';
   return {
-    title: `Offline map · ${packs.map(short).join(', ')}`,
+    title: `Offline help · ${packs.map(short).join(', ')}`,
     sub:
       state === 'busy'
         ? `Downloading · ${pct}%`

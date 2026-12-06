@@ -165,12 +165,12 @@ export default function PlanScreen() {
     },
     // Trip mode (TECH_DESIGN §9.14): Start Day N → /trip
     showStart: start.show,
-    // Offline map for days with weak-signal stops, just above Start Day
+    // Offline help for days with weak-signal stops, just above Start Day
     dayPacks,
     saveDayPacks: async () => {
       if (!dayPacks) return;
       const failed = await dayPacks.save();
-      if (failed) toast.flash("Couldn't save the offline map. Try again on a better connection.");
+      if (failed) toast.flash("Couldn't save offline help. Try again on a better connection.");
     },
     startLabel: start.label,
     startMeta: start.meta,

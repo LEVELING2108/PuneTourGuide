@@ -1,6 +1,6 @@
 import type { DayPacks } from '../features/routePacks';
 
-/** Plan line: the offline map for a day with weak-signal stops (downloading, saved, or Save). */
+/** Plan line: offline help for a day with weak-signal stops (downloading, saved, or Save). */
 export function DayPacksLine({ packs, radius, onSave }: { packs: DayPacks; radius: string; onSave: () => void }) {
   return (
     <div
@@ -15,7 +15,7 @@ export function DayPacksLine({ packs, radius, onSave }: { packs: DayPacks; radiu
         <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)' }}>{packs.title}</div>
         <div style={{ fontSize: '12.5px', color: 'var(--muted)' }}>{packs.sub}</div>
         {packs.state === 'busy' && (
-          <div role="progressbar" aria-label="Offline map download" aria-valuemin={0} aria-valuemax={100} aria-valuenow={packs.pct} style={{ height: '4px', borderRadius: '2px', background: 'var(--line)', overflow: 'hidden', marginTop: '6px' }}>
+          <div role="progressbar" aria-label="Offline help download" aria-valuemin={0} aria-valuemax={100} aria-valuenow={packs.pct} style={{ height: '4px', borderRadius: '2px', background: 'var(--line)', overflow: 'hidden', marginTop: '6px' }}>
             <div style={{ width: `${packs.pct}%`, height: '4px', background: 'var(--gold)', transition: 'width .3s' }} />
           </div>
         )}
@@ -29,7 +29,7 @@ export function DayPacksLine({ packs, radius, onSave }: { packs: DayPacks; radiu
         <button
           className="tap"
           onClick={onSave}
-          aria-label="Save the offline map on this phone"
+          aria-label="Save offline help on this phone"
           style={{ minHeight: '44px', padding: '0 16px', borderRadius: '22px', border: '1px solid var(--primary)', background: 'transparent', color: 'var(--primary)', fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, flexShrink: 0, cursor: 'pointer' }}
         >
           Save

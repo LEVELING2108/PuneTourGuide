@@ -54,14 +54,14 @@ beforeEach(() => {
 });
 afterEach(() => setConnection(undefined));
 
-describe('loading a route offers its offline map', () => {
+describe('loading a route offers its offline help', () => {
   it('asks first on an unknown connection, with both forts and their size', async () => {
     const ask = vi.fn(async () => true);
     const { result } = renderHook(() => useRouteOffer(), { wrapper });
     await act(() => result.current(route({}), ask));
     expect(ask).toHaveBeenCalledWith(expect.objectContaining({
-      title: 'Save the offline map for this trip?',
-      detail: 'Sinhagad + Rajgad · 5.3 MB. Works with no signal: map, hospitals, police and 112.',
+      title: 'Save offline help for this trip?',
+      detail: 'Sinhagad + Rajgad · 5.3 MB. With no signal you still get the nearest hospitals and police, your stops, and 112.',
       confirm: 'Download now',
       cancel: 'Not now',
     }));
@@ -119,7 +119,7 @@ describe('Plan line', () => {
   it('says not saved with the size, then downloading, then saved', async () => {
     const { result } = renderHook(() => useDayPacks(FORT_DAY), { wrapper });
     await waitFor(() => expect(result.current).not.toBeNull());
-    expect(result.current).toMatchObject({ title: 'Offline map · Sinhagad, Rajgad', state: 'later', sub: 'Not saved yet · 5.3 MB' });
+    expect(result.current).toMatchObject({ title: 'Offline help · Sinhagad, Rajgad', state: 'later', sub: 'Not saved yet · 5.3 MB' });
 
     act(() => useOffline.setState({ saved: [{ id: 'sinhagad' }] as never, progress: { rajgad: 0.4 } }));
     expect(result.current).toMatchObject({ state: 'busy', sub: 'Downloading · 70%', pct: 70 });
@@ -144,9 +144,9 @@ describe('Plan line', () => {
 
   it('renders each state, with a Save button only when not saved', () => {
     const onSave = vi.fn();
-    const base = { title: 'Offline map · Sinhagad, Rajgad', pct: 40, save: async () => 0 };
+    const base = { title: 'Offline help · Sinhagad, Rajgad', pct: 40, save: async () => 0 };
     const { rerender } = render(<DayPacksLine packs={{ ...base, state: 'later', sub: 'Not saved yet · 5.3 MB' }} radius="18px" onSave={onSave} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Save the offline map on this phone' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save offline help on this phone' }));
     expect(onSave).toHaveBeenCalled();
     rerender(<DayPacksLine packs={{ ...base, state: 'busy', sub: 'Downloading · 40%' }} radius="18px" onSave={onSave} />);
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '40');
