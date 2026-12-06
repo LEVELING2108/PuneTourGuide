@@ -1,6 +1,7 @@
 // Generated from design-reference/deccan/DeccanPlan.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
 import { Fragment } from 'react';
+import { DayPacksLine } from '../../components/DayPacksLine';
 import type { ViewProps } from '../types';
 
 const css = `
@@ -115,6 +116,7 @@ export default function DeccanPlanView({ v }: ViewProps) {
           )}
           {v.showStart && (
             <>
+              {v.dayPacks && <DayPacksLine packs={v.dayPacks} radius="6px" onSave={v.saveDayPacks} />}
               <button className="rise d4 tap" onClick={v.startDay} aria-busy={v.startBusy} style={{ height: "60px", borderRadius: "18px", border: "none", background: "var(--primary)", color: "var(--surface)", fontFamily: "var(--font-body)", display: "flex", alignItems: "center", gap: "12px", padding: "0 20px 0 22px", cursor: "pointer", boxShadow: "0 16px 30px -18px var(--primary)", borderBottom: "3px solid var(--gold)" }}>
                 <span style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "2px" }}>
                   <span style={{ fontSize: "16px", fontWeight: "600" }}>{v.startLabel}</span>

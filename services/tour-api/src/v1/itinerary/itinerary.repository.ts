@@ -55,7 +55,7 @@ export const itineraryRepo = {
   routes: () =>
     prisma.route.findMany({
       orderBy: { sort: 'asc' },
-      include: { stops: { orderBy: { order: 'asc' }, include: { place: { select: { id: true, name: true, name_mr: true, nearestHospitalKm: true, weakSignal: true } } } } },
+      include: { stops: { orderBy: { order: 'asc' }, include: { place: { select: { id: true, name: true, name_mr: true, nearestHospitalKm: true, weakSignal: true, latitude: true, longitude: true } } } } },
     }),
 
   /**

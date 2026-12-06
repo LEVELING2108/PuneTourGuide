@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Themed } from '../../components/Themed';
-import { mb, offlineApi, tilesAllowed, useOffline, type PackSummary, type SavedPack } from '../../features/offline';
+import { mb, offlineApi, packBytes, tilesAllowed, useOffline, type PackSummary, type SavedPack } from '../../features/offline';
 import { toggleColors, usePalette } from '../../lib/palette';
 import { useIsLoggedIn } from '../../stores/auth';
 import { useSettingsStore } from '../../stores/settings';
@@ -54,7 +54,7 @@ export default function OfflineScreen() {
   const tones = TONES[theme];
   const summaries = new Map((packsQ.data ?? []).map((s) => [s.id, s]));
   const withTiles = tilesAllowed();
-  const sizeOf = (s: PackSummary) => (withTiles ? s.tileBytes : 0) + s.dataBytes;
+  const sizeOf = packBytes;
 
   const shown = [...saved.filter((x) => !pending[x.id]), ...Object.values(pending)].sort((a, b) => b.savedAt - a.savedAt);
   const savedRows = shown.map((x) => {

@@ -47,6 +47,14 @@ export function useProfileSummary() {
     statsText: stats
       ? [`${stats.placesVisited} ${stats.placesVisited === 1 ? 'place' : 'places'}`, `${forts} ${forts === 1 ? 'fort' : 'forts'}`, `${stats.savedPlaces} saved`].join(' · ')
       : 'Tick places in your plan to collect stamps',
+    savedText: stats
+      ? stats.savedPlaces
+        ? `${stats.savedPlaces} saved · places you bookmarked`
+        : 'None yet · tap the bookmark on a place'
+      : loggedIn
+        ? 'Loading…'
+        : 'Log in to keep places for later',
+    savedHref: loggedIn ? '/profile/saved' : '/login?next=%2Fprofile%2Fsaved',
     contactsText: contacts.length ? namesText(contacts.map((c) => c.name)) : loggedIn ? 'Add someone to alert in an SOS' : 'Log in to add contacts',
     contactsCount: contacts.length,
     offlineText: saved.length ? `${saved.length} saved · ${namesText(saved.map((p) => p.name.replace(/ (Fort|peths)$/, '')))}` : 'None saved yet',
