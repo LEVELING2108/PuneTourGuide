@@ -2,6 +2,7 @@
 import { Link } from 'react-router';
 import { CollectionArt, DayRoute, StatusCard } from '../../screens/home/HomeParts';
 import { HomeSky } from '../../screens/home/HomeSky';
+import { useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 
 const css = `
@@ -27,6 +28,7 @@ const css = `
 `;
 
 export default function MainView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-classic-Main" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-classic-Main" precedence="screens">{css}</style>
@@ -35,16 +37,16 @@ export default function MainView({ v }: ViewProps) {
           <div className="rise d1" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
               <div style={{ fontFamily: "var(--font-accent)", fontSize: "14px", color: "var(--muted)" }}>{v.greeting}</div>
-              <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "40px", fontWeight: "400", lineHeight: "44px" }}>Where to today?</h1>
+              <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "40px", fontWeight: "400", lineHeight: "44px" }}>{t('home.headline')}</h1>
             </div>
-            <Link to="/settings/language" className="tap" aria-label="Language" style={{ width: "44px", height: "44px", boxSizing: "border-box", borderRadius: "22px", border: "1px solid var(--line)", background: "var(--surface)", fontFamily: "'Mukta', sans-serif", fontSize: "15px", color: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>अ</Link>
+            <Link to="/settings/language" className="tap" aria-label={t('nav.language')} style={{ width: "44px", height: "44px", boxSizing: "border-box", borderRadius: "22px", border: "1px solid var(--line)", background: "var(--surface)", fontFamily: "'Mukta', sans-serif", fontSize: "15px", color: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>अ</Link>
           </div>
           <label className="rise d2" style={{ display: "flex", alignItems: "center", gap: "12px", height: "44px", padding: "0 16px", borderRadius: "12px", background: "var(--surface)", border: "1px solid var(--line)" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-3.5-3.5" />
             </svg>
-            <input type="search" enterKeyHint="search" aria-label="Search" placeholder="Forts, temples, food, hospitals" value={v.q} onChange={v.onQuery} onKeyDown={v.onSearch} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "16px", background: "transparent", color: "var(--ink)" }} />
+            <input type="search" enterKeyHint="search" aria-label={t('home.searchLabel')} placeholder={t('home.searchPlaceholder')} value={v.q} onChange={v.onQuery} onKeyDown={v.onSearch} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "16px", background: "transparent", color: "var(--ink)" }} />
           </label>
           <Link to={v.nextHref} className="rise d3 lift" style={{ position: "relative", height: "188px", borderRadius: "16px", overflow: "hidden", background: "var(--primary)", color: "white", textDecoration: "none", display: "block", flexShrink: "0" }}>
             <HomeSky sky={v.sky} />
@@ -69,70 +71,70 @@ export default function MainView({ v }: ViewProps) {
                   </svg>
                 </div>
                 <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <div style={{ fontSize: "14.5px", fontWeight: "600" }}>Safety not set up</div>
+                  <div style={{ fontSize: "14.5px", fontWeight: "600" }}>{t('home.notSetUp')}</div>
                   <div style={{ fontSize: "12.5px", color: "#8A4A12" }}>{v.setupText}</div>
                 </div>
-                <span style={{ height: "32px", padding: "0 12px", borderRadius: "16px", background: "#8A4A12", color: "#FDF0E1", display: "flex", alignItems: "center", fontSize: "12.5px", fontWeight: "600" }}>Set up</span>
+                <span style={{ height: "32px", padding: "0 12px", borderRadius: "16px", background: "#8A4A12", color: "#FDF0E1", display: "flex", alignItems: "center", fontSize: "12.5px", fontWeight: "600" }}>{t('home.setUp')}</span>
               </Link>
             </>
           )}
           <StatusCard status={v.status} />
           <div className="rise d5" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-              <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "24px", lineHeight: "28px", fontWeight: "400" }}>Collections</h2>
-              <Link to="/explore" style={{ padding: "8px 0", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>See all</Link>
+              <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "24px", lineHeight: "28px", fontWeight: "400" }}>{t('home.collections')}</h2>
+              <Link to="/explore" style={{ padding: "8px 0", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>{t('home.seeAll')}</Link>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "8px" }}>
               <Link to="/explore" onClick={v.collections?.[0]?.open} className="lift" style={{ position: "relative", height: "76px", borderRadius: "16px", background: "var(--surface)", border: "1px solid var(--line)", padding: "10px 14px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between", textDecoration: "none", overflow: "hidden" }}>
                 <CollectionArt kind="fort" />
-                <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "26px" }}>Forts</div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "26px" }}>{t('home.cat.forts')}</div>
                 <div style={{ fontSize: "12px", color: "var(--muted)" }}>{v.collections?.[0]?.countText}</div>
               </Link>
               <Link to="/explore" onClick={v.collections?.[1]?.open} className="lift" style={{ position: "relative", height: "76px", borderRadius: "16px", background: "var(--surface)", border: "1px solid var(--line)", padding: "10px 14px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between", textDecoration: "none", overflow: "hidden" }}>
                 <CollectionArt kind="temple" />
-                <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "26px" }}>Temples</div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "26px" }}>{t('home.cat.temples')}</div>
                 <div style={{ fontSize: "12px", color: "var(--muted)" }}>{v.collections?.[1]?.countText}</div>
               </Link>
               <Link to="/explore" onClick={v.collections?.[2]?.open} className="lift" style={{ position: "relative", height: "76px", borderRadius: "16px", background: "var(--surface)", border: "1px solid var(--line)", padding: "10px 14px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between", textDecoration: "none", overflow: "hidden" }}>
                 <CollectionArt kind="wada" />
-                <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "26px" }}>Heritage</div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "26px" }}>{t('home.cat.heritage')}</div>
                 <div style={{ fontSize: "12px", color: "var(--muted)" }}>{v.collections?.[2]?.countText}</div>
               </Link>
               <Link to="/explore" onClick={v.collections?.[3]?.open} className="lift" style={{ position: "relative", height: "76px", borderRadius: "16px", background: "var(--surface)", border: "1px solid var(--line)", padding: "10px 14px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between", textDecoration: "none", overflow: "hidden" }}>
                 <CollectionArt kind="food" />
-                <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "26px" }}>Food</div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "26px" }}>{t('home.cat.food')}</div>
                 <div style={{ fontSize: "12px", color: "var(--muted)" }}>{v.collections?.[3]?.countText}</div>
               </Link>
             </div>
           </div>
         </div>
       </div>
-      <Link to="/sos" className="tap sos" aria-label="Emergency SOS" style={{ position: "absolute", right: "24px", bottom: "calc(var(--sab) + 100px)", width: "60px", height: "60px", borderRadius: "30px", background: "#C8321C", color: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textDecoration: "none", boxShadow: "0 14px 30px -12px rgba(200,50,28,0.75)" }}>SOS</Link>
-      <nav className="rise d6" aria-label="Main" style={{ position: "absolute", left: "16px", right: "16px", bottom: "calc(var(--sab) + 20px)", height: "64px", borderRadius: "32px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", boxSizing: "border-box", boxShadow: "0 20px 40px -18px rgba(17,22,20,0.6)" }}>
+      <Link to="/sos" className="tap sos" aria-label={t('nav.sos')} style={{ position: "absolute", right: "24px", bottom: "calc(var(--sab) + 100px)", width: "60px", height: "60px", borderRadius: "30px", background: "#C8321C", color: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textDecoration: "none", boxShadow: "0 14px 30px -12px rgba(200,50,28,0.75)" }}>SOS</Link>
+      <nav className="rise d6" aria-label={t('nav.main')} style={{ position: "absolute", left: "16px", right: "16px", bottom: "calc(var(--sab) + 20px)", height: "64px", borderRadius: "32px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", boxSizing: "border-box", boxShadow: "0 20px 40px -18px rgba(17,22,20,0.6)" }}>
         <Link to="/" className="tap" style={{ height: "48px", padding: "0 18px", borderRadius: "24px", background: "var(--bg)", color: "var(--ink)", display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", fontWeight: "600", textDecoration: "none" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
           </svg>
-          Home
+          {t('nav.home')}
         </Link>
-        <Link to="/explore" className="tap navi" aria-label="Explore" style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#A3ADA9", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Link to="/explore" className="tap navi" aria-label={t('nav.explore')} style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#A3ADA9", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="9" />
             <path d="M15.5 8.5l-2 5-5 2 2-5z" />
           </svg>
         </Link>
-        <Link to="/map" className="tap navi" aria-label="Map" style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#A3ADA9", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Link to="/map" className="tap navi" aria-label={t('nav.map')} style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#A3ADA9", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
           </svg>
         </Link>
-        <Link to="/plan" className="tap navi" aria-label="Plan" style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#A3ADA9", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Link to="/plan" className="tap navi" aria-label={t('nav.plan')} style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#A3ADA9", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="5" width="18" height="16" rx="2" />
             <path d="M3 10h18M8 3v4M16 3v4" />
           </svg>
         </Link>
-        <Link to="/profile" className="tap navi" aria-label="Profile" style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#A3ADA9", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Link to="/profile" className="tap navi" aria-label={t('nav.profile')} style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#A3ADA9", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="8" r="4" />
             <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />

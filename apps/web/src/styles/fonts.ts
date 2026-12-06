@@ -2,7 +2,8 @@
  * Fonts are served with the app (not from Google Fonts): they work offline, never block the
  * first paint on a third-party server, and visitors' IPs are not sent to Google.
  * Only the subsets the app uses: Latin, plus Devanagari for Marathi and Hindi.
- * Gujarati falls back to the phone's own font, as it did before.
+ * Gujarati uses Mukta Vaani (Mukta's Gujarati sibling). Browsers fetch a script's file only when
+ * the page shows that script, so English readers never download the Indian-script fonts.
  */
 // Classic
 import '@fontsource/instrument-serif/latin-400.css';
@@ -25,3 +26,8 @@ import '@fontsource/mukta/devanagari-400.css';
 import '@fontsource/mukta/devanagari-500.css';
 import '@fontsource/mukta/devanagari-600.css';
 import '@fontsource/mukta/devanagari-700.css';
+// Gujarati
+import '@fontsource/mukta-vaani/gujarati-400.css';
+import '@fontsource/mukta-vaani/gujarati-500.css';
+import '@fontsource/mukta-vaani/gujarati-600.css';
+import '@fontsource/mukta-vaani/gujarati-700.css';

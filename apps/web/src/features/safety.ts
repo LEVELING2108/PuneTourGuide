@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { usePermissionStore } from '../stores/permissions';
 import { useIsLoggedIn } from '../stores/auth';
 import { cachedContacts, useContacts } from './contacts';
@@ -7,6 +8,7 @@ import { cachedContacts, useContacts } from './contacts';
  * Offline packs join it in Phase 6.
  */
 export function useSafetySummary() {
+  const { t } = useTranslation();
   const { location, motion } = usePermissionStore();
   const loggedIn = useIsLoggedIn();
   const contactsQ = useContacts();
@@ -15,7 +17,7 @@ export function useSafetySummary() {
   const parts = [location ? 'Location on' : null, motion ? 'shake to SOS' : null, contacts].filter(Boolean);
   return {
     summary: parts.join(' · '),
-    short: n ? `${n} ${n === 1 ? 'contact' : 'contacts'}` : 'add a contact',
+    short: n ? t('safety.contacts', { count: n }) : t('safety.addContact'),
     contacts: n,
   };
 }

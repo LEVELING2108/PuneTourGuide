@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 const css = `
@@ -19,6 +20,7 @@ export type RouteDots = { done: boolean[]; current: number } | null;
 
 /** The day's stops as a route line: gold up to where you are. */
 export function DayRoute({ route }: { route: RouteDots }) {
+  const { t } = useTranslation();
   if (!route) return null;
   const { done, current } = route;
   return (
@@ -40,7 +42,7 @@ export function DayRoute({ route }: { route: RouteDots }) {
           ))}
         </div>
       )}
-      <span style={{ marginLeft: 'auto', fontVariantNumeric: 'tabular-nums' }}>{`Stop ${current + 1} of ${done.length}`}</span>
+      <span style={{ marginLeft: 'auto', fontVariantNumeric: 'tabular-nums' }}>{t('home.stopOf', { n: current + 1, total: done.length })}</span>
     </div>
   );
 }
@@ -52,6 +54,7 @@ export type HomeStatus = {
 
 /** Safety (once it is set up) and, when logged in, stamps and XP. "Not set up" keeps its own amber card. */
 export function StatusCard({ status }: { status: HomeStatus }) {
+  const { t } = useTranslation();
   if (!status.safety && !status.progress) return null;
   return (
     <div className="home-duo">
@@ -63,7 +66,7 @@ export function StatusCard({ status }: { status: HomeStatus }) {
             <path d="M9 12l2 2 4-4" />
           </svg>
           <div style={{ minWidth: 0 }}>
-            <b>Safety ready</b>
+            <b>{t('home.safetyReady')}</b>
             <span>{status.safety.detail}</span>
           </div>
         </Link>

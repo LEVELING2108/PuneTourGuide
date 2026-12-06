@@ -1,14 +1,16 @@
 import { usersApi, type MePatch } from '../api/auth';
-import i18n, { PRIMARY_LANGUAGES } from '../i18n';
+import i18n, { loadLanguage, uiLanguage } from '../i18n';
 import { useAuthStore } from '../stores/auth';
 import { useSettingsStore } from '../stores/settings';
 import { useThemeStore, type ThemeName } from '../stores/theme';
 
 /** <html lang> follows the chosen language (screen readers, fonts); UI strings fall back to English. */
-export function applyLanguage(lang: string) {
+export async function applyLanguage(lang: string) {
   document.documentElement.lang = lang;
-  const ui = (PRIMARY_LANGUAGES as readonly string[]).includes(lang) ? lang : 'en';
-  if (i18n.language !== ui) void i18n.changeLanguage(ui);
+  const ui = uiLanguage(lang);
+  await loadLanguage(ui).catch(() => undefined);
+  // Still the chosen one (a quick second change wins)
+  if (i18n.language !== ui && uiLanguage(useSettingsStore.getState().language) === ui) await i18n.changeLanguage(ui);
 }
 
 /**
@@ -42,8 +44,8 @@ export async function savePrefs(patch: MePatch) {
 
 /** Keep <html lang> and i18n in step with the stored setting (also after rehydration). */
 export function startLanguageSync() {
-  applyLanguage(useSettingsStore.getState().language);
   useSettingsStore.subscribe((s, prev) => {
-    if (s.language !== prev.language) applyLanguage(s.language);
+    if (s.language !== prev.language) void applyLanguage(s.language);
   });
+  return applyLanguage(useSettingsStore.getState().language);
 }

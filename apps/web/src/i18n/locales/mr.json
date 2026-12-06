@@ -44,5 +44,86 @@
   },
   "saved": {
     "deccanKicker": "माझी ठिकाणे"
+  },
+  "nav": {
+    "main": "मुख्य",
+    "home": "होम",
+    "explore": "शोधा",
+    "map": "नकाशा",
+    "plan": "योजना",
+    "profile": "प्रोफाइल",
+    "sos": "आपत्कालीन SOS",
+    "language": "भाषा"
+  },
+  "home": {
+    "headline": "आज कुठे जायचं?",
+    "greeting": "नमस्कार, {{name}}",
+    "traveller": "प्रवासी",
+    "searchLabel": "शोधा",
+    "searchPlaceholder": "किल्ले, मंदिरे, खाद्य, रुग्णालये",
+    "startKicker": "नियोजन सुरू करा",
+    "startName": "तुमचा दिवस आखा",
+    "startMeta1": "शोधा मधून ठिकाणे जोडा",
+    "startMeta2": "किंवा एखादा मार्ग निवडा",
+    "nextKicker": "पुढचा थांबा, {{time}}",
+    "hospital": "रुग्णालय {{km}}",
+    "doneKicker": "दिवस पूर्ण",
+    "doneName": "सगळे थांबे पाहून झाले",
+    "doneXp": "आज +{{xp}} XP",
+    "planTomorrow": "उद्याचं नियोजन करा",
+    "offlinePack": "ऑफलाइन पॅक",
+    "stamps": "{{total}} पैकी {{collected}} शिक्के",
+    "xpTo": "{{level}} साठी {{xp}} XP बाकी",
+    "topLevel": "सर्वोच्च स्तर गाठला",
+    "notSetUp": "सुरक्षा सेट केलेली नाही",
+    "setUp": "सेट करा",
+    "steps_one": "{{count}} पायरी बाकी",
+    "steps_other": "{{count}} पायऱ्या बाकी",
+    "setupText": "{{steps}} · लोकेशन आणि हलवून SOS",
+    "safetyReady": "सुरक्षा तयार",
+    "collections": "संग्रह",
+    "seeAll": "सर्व पाहा",
+    "collectCity": "शहर गोळा करा",
+    "cat": {
+      "forts": "किल्ले",
+      "temples": "मंदिरे",
+      "heritage": "वारसा",
+      "food": "खाद्य"
+    },
+    "places_one": "{{count}} ठिकाण",
+    "places_other": "{{count}} ठिकाणे",
+    "stopOf": "{{total}} पैकी थांबा {{n}}"
+  },
+  "units": {
+    "min": "{{n}} मि.",
+    "hr": "{{n}} तास"
+  },
+  "safety": {
+    "contacts_one": "{{count}} संपर्क",
+    "contacts_other": "{{count}} संपर्क",
+    "addContact": "संपर्क जोडा"
+  },
+  "levels": {
+    "Newcomer": "नवखा",
+    "Wanderer": "भटक्या",
+    "Explorer": "शोधक",
+    "Trailblazer": "वाटाड्या",
+    "Pathfinder": "मार्गदर्शक",
+    "Shiledar": "शिलेदार",
+    "Puneri Legend": "पुणेरी दिग्गज"
+  },
+  "language": {
+    "beta": "Beta",
+    "more": "सर्व 22 भारतीय भाषा",
+    "fewer": "कमी दाखवा",
+    "comingSoon": "लवकरच: या भाषा अजून तयार नाहीत, त्यामुळे त्यांच्यासाठी ॲप इंग्रजीत राहील.",
+    "moreSoon": "{{name}} लवकरच"
+  },
+  "deccan": {
+    "homeHeadline": "चला, फिरूया!",
+    "forts": "गड-किल्ले",
+    "temples": "मंदिरे",
+    "heritage": "वारसा",
+    "food": "खाऊगल्ली"
   }
 }

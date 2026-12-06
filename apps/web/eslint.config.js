@@ -2,6 +2,7 @@ import js from '@eslint/js';
 import globals from 'globals';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
+import i18next from 'eslint-plugin-i18next';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
@@ -16,6 +17,28 @@ export default tseslint.config(
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', caughtErrors: 'none' }],
       '@typescript-eslint/no-explicit-any': 'off',
+    },
+  },
+  // Translated screens: on-screen text and labels come from the i18n files, never typed in.
+  // Add each screen here as it is translated (TECH_DESIGN #4).
+  {
+    files: [
+      'src/views/classic/Main.view.tsx',
+      'src/views/deccan/DeccanHome.view.tsx',
+      'src/screens/home/HomeParts.tsx',
+      'src/screens/sos/SosScreen.tsx',
+    ],
+    plugins: { i18next },
+    rules: {
+      'i18next/no-literal-string': [
+        'error',
+        {
+          mode: 'jsx-only',
+          'jsx-attributes': { include: ['aria-label', 'placeholder', 'title', 'alt'] },
+          // Same in every language
+          words: { exclude: ['SOS', '[0-9 .,:+%·-]+', 'अ'] },
+        },
+      ],
     },
   }
 );
