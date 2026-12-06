@@ -137,7 +137,7 @@ export default function ExploreScreen() {
           await itineraryApi.fromRoute(r.id, dayId);
           await qc.invalidateQueries({ queryKey: ['itinerary'] });
           await qc.invalidateQueries({ queryKey: ['places'] });
-          // Fort trips: get the offline map now, while there is signal
+          // Fort trips: get offline help now, while there is signal
           await offerPacks(r, confirm.ask).catch(() => undefined);
           navigate('/plan');
         } catch (err) {
