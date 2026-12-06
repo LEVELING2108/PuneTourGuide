@@ -9,7 +9,7 @@ const router = Router();
 router.get(
   '/',
   handle(async (_req, res) => {
-    const key = 'tour:routes:v1';
+    const key = 'tour:routes:v2';
     let routes = await getCachedData<Awaited<ReturnType<typeof itineraryService.routes>>>(key);
     if (!routes) {
       routes = await itineraryService.routes();

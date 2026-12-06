@@ -190,8 +190,11 @@ export async function offlineHelpNear(at: LatLng, maxKm = 20) {
 
 export const mb = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(bytes < 10 * 1024 * 1024 ? 1 : 0)} MB`);
 
+/** What a pack costs to download here: data, plus map tiles where the tile provider allows saving them. */
+export const packBytes = (s: Pick<PackSummary, 'tileBytes' | 'dataBytes'>) => (tilesAllowed() ? s.tileBytes : 0) + s.dataBytes;
+
 type NetInfo = { type?: string; saveData?: boolean };
-const onWifi = () => {
+export const onWifi = () => {
   const c = (navigator as unknown as { connection?: NetInfo }).connection;
   return !!c && c.type === 'wifi' && !c.saveData;
 };
