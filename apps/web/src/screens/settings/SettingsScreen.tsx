@@ -6,6 +6,7 @@ import { useProfileSummary } from '../../features/profile';
 import { toggleColors, usePalette } from '../../lib/palette';
 import { useQuery } from '@tanstack/react-query';
 import { medicalApi } from '../../api/medical';
+import { useAuthStore } from '../../stores/auth';
 import { useSettingsStore } from '../../stores/settings';
 import ProfileView from '../../views/classic/Profile.view';
 import DeccanSettingsView from '../../views/deccan/DeccanSettings.view';
@@ -19,6 +20,8 @@ export default function SettingsScreen() {
   const medicalQ = useQuery({ queryKey: ['medical'], queryFn: medicalApi.get, enabled: s.loggedIn, staleTime: 10 * 60_000 });
   const shake = toggleColors(p, shakeToSos);
   const notify = toggleColors(p, tripReminders);
+  // Reminders go by email: accounts without one (phone sign-ups) are told how to get them
+  const noEmail = useAuthStore((st) => !!st.user && !st.user.email);
 
   useEffect(() => {
     if (!offline.loaded) void offline.load();
@@ -62,6 +65,9 @@ export default function SettingsScreen() {
     notifyPressed: notify.pressed,
     notifyTrack: notify.track,
     notifyKnob: notify.knob,
+    notifyNote: noEmail ? 'Add an email to your account to get these' : 'An email at 8 AM on days with stops in your plan',
+    notifyAddEmail: noEmail,
+    addEmailHref: '/settings/profile',
     toggleNotify: () => void savePrefs({ tripReminders: !tripReminders }).catch(() => undefined),
   };
   return <Themed classic={ProfileView} deccan={DeccanSettingsView} v={v} />;

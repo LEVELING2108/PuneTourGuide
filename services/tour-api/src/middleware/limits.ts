@@ -65,6 +65,9 @@ export const visitLimit = make('visit', 60 * 60_000, 60, (req, res) => `u:${res.
 /** Landing-page waitlist sign-ups per IP: stops scripted floods; a shared carrier IP still fits a crowd. */
 export const waitlistLimit = make('waitlist', 60 * 60_000, 20);
 
+/** "Stop trip reminders" links from emails (no login): stops guessing at tokens. */
+export const unsubscribeLimit = make('unsubscribe', 15 * 60_000, 30);
+
 /** Avatar uploads are CPU work (image re-encode). */
 export const avatarLimit = make('avatar', 60 * 60_000, 20);
 
