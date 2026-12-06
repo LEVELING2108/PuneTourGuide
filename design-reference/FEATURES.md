@@ -139,7 +139,7 @@ Medical info is sensitive: store encrypted at rest, only return it to the owner,
 | ✅ Offline packs: download / delete / undo / auto-download | Service worker caches map tiles for a bbox + places + hospitals + numbers; store size in IndexedDB | **NEW** `GET /api/offline-pack/:areaId` (JSON bundle) |
 | ✅ Language | i18next (move existing translations.js to i18next; reuse RoadSoS 22 locales) | `PATCH /api/users/me {language}` |
 | ✅ App theme | `setTheme()`, persist locally + to profile | `PATCH /api/users/me {theme}` |
-| ✅ Shake to SOS / Trip reminders toggles | | `PATCH /api/users/me` (reminders → web push later) |
+| ✅ Shake to SOS / Trip reminders toggles | | `PATCH /api/users/me`; reminders: 8 AM email on dated plan days with stops (BullMQ schedule), stop link `GET/POST /api/v1/notify/unsubscribe` |
 | ✅ Sign out | Clear JWT; keep contacts/medical/offline packs cached on device | — |
 | ✅ Delete my account (link in the sign-out sheet; no mockup) | Type DELETE → erase account, contacts, medical, plans, photo, sessions, SOS records; clear the device contact copy (DPDP Act, Play Store) | `DELETE /users/me` |
 | ✅ Terms / Privacy links (Sign up, Almost there) | Open `/terms` and `/privacy` (no mockup; theme tokens only) | — |

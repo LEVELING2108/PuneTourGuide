@@ -2,7 +2,8 @@ import axios from 'axios';
 import { env } from '../config/env';
 import { logger } from '../lib/logger';
 
-export type Email = { to: string; subject: string; text: string; html: string };
+/** `headers`: extra mail headers, e.g. List-Unsubscribe on reminder emails. */
+export type Email = { to: string; subject: string; text: string; html: string; headers?: Record<string, string> };
 
 /** user@example.com → u•••@example.com (logs never hold full addresses). */
 export const maskEmail = (e: string) => e.replace(/^(.)[^@]*(@.*)$/, '$1•••$2');
@@ -20,7 +21,7 @@ export async function sendEmail(mail: Email): Promise<void> {
   }
   await axios.post(
     'https://api.resend.com/emails',
-    { from: env.EMAIL_FROM, to: [mail.to], subject: mail.subject, text: mail.text, html: mail.html },
+    { from: env.EMAIL_FROM, to: [mail.to], subject: mail.subject, text: mail.text, html: mail.html, ...(mail.headers ? { headers: mail.headers } : {}) },
     { headers: { Authorization: `Bearer ${env.EMAIL_API_KEY}` }, timeout: 10_000 }
   );
 }

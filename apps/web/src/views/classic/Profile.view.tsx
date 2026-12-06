@@ -173,8 +173,19 @@ export default function ProfileView({ v }: ViewProps) {
                 <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" />
                 <path d="M10 21h4" />
               </svg>
-              <div style={{ flex: "1", fontSize: "14.5px", fontWeight: "600" }}>Trip reminders</div>
-              <button onClick={v.toggleNotify} aria-label="Trip reminders" aria-pressed={v.notifyPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
+              <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "2px" }}>
+                <div style={{ fontSize: "14.5px", fontWeight: "600" }}>Trip reminders</div>
+                <div id="trip-reminders-note" style={{ fontSize: "12.5px", color: "var(--muted)" }}>
+                  {v.notifyNote}
+                  {v.notifyAddEmail && (
+                    <>
+                      {" · "}
+                      <Link to={v.addEmailHref} style={{ color: "var(--primary)", fontWeight: "600" }}>Add email</Link>
+                    </>
+                  )}
+                </div>
+              </div>
+              <button onClick={v.toggleNotify} aria-describedby="trip-reminders-note" aria-label="Trip reminders" aria-pressed={v.notifyPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
                 <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.notifyTrack }} />
                 <span className="knob" style={{ position: "absolute", top: "4px", left: v.notifyKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
               </button>

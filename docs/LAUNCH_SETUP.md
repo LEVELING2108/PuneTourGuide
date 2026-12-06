@@ -138,6 +138,7 @@ Postgres + PostGIS runs on the same server in Docker (no separate database servi
 | Mobile sign-in (OTP) | Users, one-time codes (hashed) | Resend wait, codes per hour, rate limits | **SMS provider** (OTP template); Twilio for “Call me” |
 | Sign in with Google | Users | Rate limits | **Google Identity Services** (OAuth client ID) |
 | Forgot / reset password | Users, reset links (hashed) | Rate limits | **Email provider** (Resend) |
+| Trip reminders (8 AM email) | Users, plan days | 8 AM schedule (BullMQ), sent-once marks, rate limits | **Email provider** (Resend) |
 | Explore, filters, place detail | Places (PostGIS distance), saved places | Places cache, rate limits | — |
 | Home weather | — | Weather cache | **Open-Meteo** |
 | Explore address search | — | Geocode cache, 1 request/s slot | **Nominatim** (OSM geocoder) |
@@ -467,6 +468,14 @@ One server with Docker serves the app and API from one domain and keeps SOS work
   - `https://DOMAIN/track/<an old id>` and `https://DOMAIN/privacy` move to `app.DOMAIN`; a new trip share or SOS text links to `app.DOMAIN/track/…`; a password-reset email links to `app.DOMAIN/reset`.
   - Landing waitlist form: "You're on the list".
 - **Tell testers:** open the app once online, install it again from the prompt, sign in again, then remove the old icon.
+
+### ☐ 25. Trip reminders (8 AM email)
+**Needed by:** the *Trip reminders* toggle in Settings. **How it works:** every day at 8:00 Pune time the app's background worker (inside the API, or `npm run worker` with `RUN_WORKERS=false` on the API) emails each person with the toggle on, an email address, and a plan day dated today that still has stops to do: the stops, nearest hospitals, a weak-signal note for forts, 112, and a **Stop trip reminders** link (also one-click in Gmail / Outlook). The schedule lives in Redis, so however many instances run it sends once; each day is marked sent in Redis, so a restart or retry never sends twice. Nothing to set up beyond the email provider in step 16 (`EMAIL_API_KEY`, `EMAIL_FROM`); without a key the emails only appear in the log.
+- **Limits:** Resend's free plan allows 100 emails a day and 3,000 a month. Past that, upgrade the plan before turning reminders on for many people.
+- **Verify:**
+  1. Turn on *Trip reminders* in Settings (an account with an email) and add a stop to Day 1.
+  2. Next morning after 8:00: the email arrives, subject "Today: …". Server log: `docker compose --env-file .env.production --env-file .env.release logs app --since 2h | grep "trip reminders"` shows `sent: 1`.
+  3. Tap *Stop trip reminders* in the email, then the button: the page says "Trip reminders are off", and the toggle in Settings is off.
 
 ## 4. Settings not used yet
 `CLOUDINARY_URL` (avatars are stored in Postgres instead) can stay empty. `WEATHER_API_KEY` and `GEMINI_API_KEY` belonged to the pre-2.0 API and are no longer read; remove them from `.env.production` if they are there.
