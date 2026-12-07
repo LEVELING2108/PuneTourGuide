@@ -40,10 +40,10 @@ export default function DeccanExploreView({ v }: ViewProps) {
       <div data-scroll="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", paddingBottom: "calc(var(--sab) + 112px)" }}>
         <div style={{ padding: "calc(var(--sb) + 12px) 22px 0", display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="rise d1" style={{ display: "flex", flexDirection: "column", gap: "0" }}>
-            <div style={{ fontFamily: "var(--font-accent)", fontSize: "20px", color: "#A4462B", lineHeight: "1.2" }}>शोधा</div>
+            <div style={{ fontFamily: "var(--font-accent)", fontSize: "20px", color: "#A4462B", lineHeight: "1.2" }}>{t('deccan.explore')}</div>
             <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "40px", fontWeight: "400", lineHeight: "1" }}>
-              Explore{" "}
-              <span style={{ fontStyle: "italic", color: "var(--primary)" }}>Pune</span>
+              {t('explore.deccanTitle')}{" "}
+              <span style={{ fontStyle: "italic", color: "var(--primary)" }}>{t('explore.deccanCity')}</span>
             </h1>
           </div>
           <div className="rise d2" style={{ display: "flex", gap: "10px" }}>
@@ -52,9 +52,9 @@ export default function DeccanExploreView({ v }: ViewProps) {
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20l-3.5-3.5" />
               </svg>
-              <input type="search" enterKeyHint="search" aria-label="Search places" placeholder="Forts, wadas, misal spots" value={v.q} onChange={v.onQuery} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15.5px", background: "transparent", color: "var(--ink)" }} />
+              <input type="search" enterKeyHint="search" aria-label={t('explore.search')} placeholder={t('explore.deccanSearch')} value={v.q} onChange={v.onQuery} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15.5px", background: "transparent", color: "var(--ink)" }} />
             </label>
-            <Link to="/explore/filters" className="tap" aria-label="Filters" style={{ width: "50px", height: "50px", flexShrink: "0", borderRadius: "25px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Link to="/explore/filters" className="tap" aria-label={t('explore.filters')} style={{ width: "50px", height: "50px", flexShrink: "0", borderRadius: "25px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" strokeWidth="1.6" strokeLinecap="round">
                 <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
                 <circle cx="16" cy="7" r="2" />
@@ -72,7 +72,7 @@ export default function DeccanExploreView({ v }: ViewProps) {
           <div className="rise d4 slide" style={{ display: "flex", gap: "12px", margin: "0 -22px", padding: "0 22px", scrollPaddingInline: "22px" }}>
             <Link to="/plan" className="lift" onClick={v.routes?.[0]?.load} style={{ flex: "0 0 300px", height: "118px", display: "flex", textDecoration: "none", color: "var(--surface)", borderRadius: "18px", overflow: "hidden", position: "relative" }}>
               <div style={{ flex: "1", background: "var(--primary)", padding: "14px 16px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#F2C9DC" }}>YATRA · ON FOOT</div>
+                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#F2C9DC" }}>{t('explore.yatraOnFoot')}</div>
                 <div>
                   <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "1.05" }}>{v.routes?.[0]?.deccanTitle}</div>
                   <div style={{ fontSize: "12.5px", color: "#F2D5E3" }}>{v.routes?.[0]?.deccanSummary}</div>
@@ -81,14 +81,14 @@ export default function DeccanExploreView({ v }: ViewProps) {
               <div style={{ width: "0", borderLeft: "2px dashed var(--bg)", opacity: "0.7" }} />
               <div style={{ width: "72px", background: "var(--primary-strong)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: "26px", lineHeight: "1" }}>5</div>
-                <div style={{ fontSize: "11px", color: "#F2C9DC", letterSpacing: "0.1em" }}>STOPS</div>
+                <div style={{ fontSize: "11px", color: "#F2C9DC", letterSpacing: "0.1em" }}>{t('explore.stopsLabel')}</div>
               </div>
               <span style={{ position: "absolute", left: "218px", top: "-9px", width: "18px", height: "18px", borderRadius: "9px", background: "var(--bg)" }} />
               <span style={{ position: "absolute", left: "218px", bottom: "-9px", width: "18px", height: "18px", borderRadius: "9px", background: "var(--bg)" }} />
             </Link>
             <Link to="/plan" className="lift" onClick={v.routes?.[1]?.load} style={{ flex: "0 0 300px", height: "118px", display: "flex", textDecoration: "none", color: "var(--surface)", borderRadius: "18px", overflow: "hidden", position: "relative" }}>
               <div style={{ flex: "1", background: "#0E5B5E", padding: "14px 16px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#B9DAD6" }}>YATRA · SAHYADRI</div>
+                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#B9DAD6" }}>{t('explore.yatraSahyadri')}</div>
                 <div>
                   <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "1.05" }}>{v.routes?.[1]?.deccanTitle}</div>
                   <div style={{ fontSize: "12.5px", color: "#D4E8E5" }}>{v.routes?.[1]?.deccanSummary}</div>
@@ -97,7 +97,7 @@ export default function DeccanExploreView({ v }: ViewProps) {
               <div style={{ width: "0", borderLeft: "2px dashed var(--bg)", opacity: "0.7" }} />
               <div style={{ width: "72px", background: "#073638", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: "26px", lineHeight: "1" }}>2</div>
-                <div style={{ fontSize: "11px", color: "#B9DAD6", letterSpacing: "0.1em" }}>DAYS</div>
+                <div style={{ fontSize: "11px", color: "#B9DAD6", letterSpacing: "0.1em" }}>{t('explore.daysLabel')}</div>
               </div>
               <span style={{ position: "absolute", left: "218px", top: "-9px", width: "18px", height: "18px", borderRadius: "9px", background: "var(--bg)" }} />
               <span style={{ position: "absolute", left: "218px", bottom: "-9px", width: "18px", height: "18px", borderRadius: "9px", background: "var(--bg)" }} />

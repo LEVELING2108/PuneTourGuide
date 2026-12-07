@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { googlePhotoUrl } from '../../api/google';
+import { dateLocale } from '../../i18n';
 import { useConfirm } from '../../components/Confirm';
 import { photoCredit, ratingText, useSpot, useVisitSpot } from '../../features/googlePlaces';
 import { useRequireLogin } from '../../features/places';
@@ -17,15 +19,13 @@ const css = `
 @media (prefers-reduced-motion:reduce){.spot .rise,.spot .toast{animation:none}}
 `;
 
-const UNAVAILABLE: Record<string, string> = {
-  'daily-limit': 'Google Maps details are paused for today. Try again tomorrow.',
-  'not-configured': 'Google Maps details aren’t set up yet.',
-};
+const UNAVAILABLE: Record<string, string> = { 'daily-limit': 'spot.paused', 'not-configured': 'spot.notSetUp' };
 
 /** A Google side quest: live photo, rating, hours and address (nothing is stored), plus +XP for going. */
 export default function SpotScreen() {
   const { googleId = '' } = useParams();
   const theme = useTheme();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const q = useSpot(googleId || null);
   const visit = useVisitSpot();
@@ -37,8 +37,8 @@ export default function SpotScreen() {
   const s = q.data?.available ? q.data : null;
   const photos = (s?.photos ?? []).filter((p) => !failed.includes(p.name));
   const hero = photos[0] ?? null;
-  const status = s?.openNow === true ? 'Open now' : s?.openNow === false ? 'Closed now' : null;
-  const visitedOn = s?.visitedAt ? new Date(s.visitedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
+  const status = s?.openNow === true ? t('common.openNow') : s?.openNow === false ? t('common.closedNow') : null;
+  const visitedOn = s?.visitedAt ? new Date(s.visitedAt).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', year: 'numeric' }) : null;
   const directions =
     s?.lat != null && s?.lng != null
       ? `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}&destination_place_id=${encodeURIComponent(s.googleId)}`
@@ -46,10 +46,10 @@ export default function SpotScreen() {
 
   const markVisited = async () => {
     if (!s || visit.isPending || !requireLogin()) return;
-    const yes = await confirm.ask({ title: `Did you go to ${s.name}?`, detail: `Side quest done: +${s.xp} XP, once.`, confirm: 'Yes, I went' });
+    const yes = await confirm.ask({ title: t('spot.didYouGo', { name: s.name }), detail: t('spot.questDetail', { xp: s.xp }), confirm: t('spot.yesWent') });
     if (!yes) return;
     visit.mutate(s.googleId, {
-      onSuccess: (r) => toast.flash(r.firstVisit ? `Side quest done · +${r.xpAwarded} XP` : 'Already done'),
+      onSuccess: (r) => toast.flash(r.firstVisit ? t('spot.questDoneToast', { xp: r.xpAwarded }) : t('spot.alreadyDone')),
       onError: (err) => toast.flash(err.message),
     });
   };
@@ -61,7 +61,7 @@ export default function SpotScreen() {
     }
   };
 
-  const message = !q.isLoading && !s ? (q.isError ? 'Couldn’t load this place. Check your connection and try again.' : (UNAVAILABLE[q.data && !q.data.available ? q.data.reason : ''] ?? 'Google Maps details aren’t available right now.')) : null;
+  const message = !q.isLoading && !s ? t(q.isError ? 'spot.loadFail' : (UNAVAILABLE[q.data && !q.data.available ? q.data.reason : ''] ?? 'spot.unavailable')) : null;
 
   return (
     <div className={`scr scr-${theme}-Spot spot`} style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: 'var(--bg)', fontFamily: 'var(--font-body)', color: 'var(--ink)' }}>
@@ -71,7 +71,7 @@ export default function SpotScreen() {
           {!hero && s && (
             <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '12.5px', color: 'rgba(255,255,255,0.75)' }}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
-              Photo not available right now
+              {t('place.noPhoto')}
             </div>
           )}
           {hero && (
@@ -80,7 +80,7 @@ export default function SpotScreen() {
               <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 35%)' }} />
             </>
           )}
-          <Link to="/explore" onClick={back} className="tap" aria-label="Back" style={{ position: 'absolute', top: 'calc(var(--sb) + 12px)', left: '20px', width: '44px', height: '44px', borderRadius: '22px', background: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Link to="/explore" onClick={back} className="tap" aria-label={t('common.back')} style={{ position: 'absolute', top: 'calc(var(--sb) + 12px)', left: '20px', width: '44px', height: '44px', borderRadius: '22px', background: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15 5l-7 7 7 7" />
             </svg>
@@ -94,17 +94,17 @@ export default function SpotScreen() {
         </div>
 
         <div style={{ position: 'relative', marginTop: '-28px', background: 'var(--bg)', borderRadius: '28px 28px 0 0', padding: '26px 24px 40px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
-          {q.isLoading && <div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>Loading…</div>}
+          {q.isLoading && <div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>{t('common.loading')}</div>}
           {message && (
             <div role="alert" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '24px' }}>Side quest</div>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: '24px' }}>{t('spot.sideQuest')}</div>
               <div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>{message}</div>
             </div>
           )}
           {s && (
             <>
               <div className="rise" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <div style={{ fontSize: '11.5px', fontWeight: 600, letterSpacing: '0.16em', color: 'var(--muted)' }}>{`SIDE QUEST${s.type ? ` · ${s.type.toUpperCase()}` : ''}`}</div>
+                <div style={{ fontSize: '11.5px', fontWeight: 600, letterSpacing: '0.16em', color: 'var(--muted)' }}>{`${t('spot.kicker')}${s.type ? ` · ${s.type.toUpperCase()}` : ''}`}</div>
                 <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '36px', fontWeight: 400, lineHeight: 1 }}>{s.name}</h1>
                 {(s.rating !== null || status) && (
                   <div style={{ fontSize: '13.5px', fontWeight: 600 }}>
@@ -121,7 +121,7 @@ export default function SpotScreen() {
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>
                   </span>
                   <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                    <span style={{ fontSize: '12px', color: 'var(--muted)' }}>Side quest done</span>
+                    <span style={{ fontSize: '12px', color: 'var(--muted)' }}>{t('spot.questDone')}</span>
                     <span style={{ fontSize: '14.5px', fontWeight: 600 }}>{visitedOn}</span>
                   </span>
                 </div>
@@ -131,15 +131,15 @@ export default function SpotScreen() {
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
                   </span>
                   <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                    <span style={{ fontSize: '12px', color: 'var(--muted)' }}>Been here?</span>
-                    <span style={{ fontSize: '14.5px', fontWeight: 600, color: 'var(--primary)' }}>{visit.isPending ? 'Saving…' : `Mark side quest done · +${s.xp} XP`}</span>
+                    <span style={{ fontSize: '12px', color: 'var(--muted)' }}>{t('place.beenHere')}</span>
+                    <span style={{ fontSize: '14.5px', fontWeight: 600, color: 'var(--primary)' }}>{visit.isPending ? t('common.saving') : t('spot.markQuest', { xp: s.xp })}</span>
                   </span>
                 </button>
               )}
 
               {s.hours.length > 0 && (
                 <div className="rise" style={{ display: 'flex', flexDirection: 'column', gap: '6px', borderTop: '1px solid var(--line)', paddingTop: '16px' }}>
-                  <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.14em', color: 'var(--muted)' }}>HOURS</div>
+                  <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.14em', color: 'var(--muted)' }}>{t('spot.hours')}</div>
                   {s.hours.map((h) => (
                     <div key={h} style={{ fontSize: '13px' }}>{h}</div>
                   ))}
@@ -160,16 +160,16 @@ export default function SpotScreen() {
               <div className="rise" style={{ display: 'flex', gap: '10px' }}>
                 {directions && (
                   <a href={directions} target="_blank" rel="noreferrer" className="tap" style={{ flex: 1, height: '56px', borderRadius: '28px', border: '1px solid var(--line)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '15px', fontWeight: 600, color: 'var(--ink)', textDecoration: 'none' }}>
-                    Directions
+                    {t('common.directions')}
                   </a>
                 )}
                 {s.mapsUri && (
                   <a href={s.mapsUri} target="_blank" rel="noreferrer" className="tap" style={{ flex: 1.4, height: '56px', borderRadius: '28px', background: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: 600, color: 'var(--bg)', textDecoration: 'none' }}>
-                    Open in Google Maps
+                    {t('place.openInGoogle')}
                   </a>
                 )}
               </div>
-              <div style={{ fontSize: '11.5px', color: 'var(--muted)', textAlign: 'center' }}>Details, ratings and photos: Google Maps</div>
+              <div style={{ fontSize: '11.5px', color: 'var(--muted)', textAlign: 'center' }}>{t('spot.attribution')}</div>
             </>
           )}
         </div>

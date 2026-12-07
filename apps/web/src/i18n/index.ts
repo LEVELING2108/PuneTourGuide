@@ -33,4 +33,17 @@ i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false },
 });
 
+/** Locale for dates and numbers in the chosen language, e.g. "mr-IN". */
+export const dateLocale = () => `${uiLanguage(i18n.language)}-IN`;
+
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+/** The server's English weekday ("Monday" or "Mon") in the chosen language, long or short to match. */
+export function weekdayText(name: string) {
+  const i = WEEKDAYS.indexOf(name.slice(0, 3));
+  if (i < 0 || uiLanguage(i18n.language) === 'en') return name;
+  // 1 Jan 2024 was a Monday
+  const style = name.length > 3 ? 'long' : 'short';
+  return new Intl.DateTimeFormat(dateLocale(), { weekday: style, timeZone: 'UTC' }).format(Date.UTC(2024, 0, 1 + i));
+}
+
 export default i18n;

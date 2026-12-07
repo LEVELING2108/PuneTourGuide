@@ -5,6 +5,7 @@ import { placesApi, type PlaceQuery, type PlaceSummary } from '../api/places';
 import { useAuthStore, useIsLoggedIn } from '../stores/auth';
 import { usersApi } from '../api/auth';
 import type { ThemeName } from '../stores/theme';
+import i18n, { weekdayText } from '../i18n';
 
 /** Chip label → API filter, per theme (Deccan chips use Wadas / Food lanes / Hills). */
 export const CHIP_FILTERS: Record<string, Pick<PlaceQuery, 'category' | 'kind'>> = {
@@ -20,28 +21,19 @@ export const CHIP_FILTERS: Record<string, Pick<PlaceQuery, 'category' | 'kind'>>
   Hills: { kind: 'Hill' },
 };
 
-export const CATEGORY_LABEL: Record<string, string> = {
-  Heritage: 'Heritage',
-  Temple: 'Temple',
-  Fort: 'Fort',
-  Museum: 'Museum',
-  Nature: 'Nature',
-  Food: 'Food',
-};
+const CATEGORIES = ['Heritage', 'Temple', 'Fort', 'Museum', 'Nature', 'Food'];
+const KINDS = ['Wada', 'Hill', 'Food lane', 'Cave temple', 'Lake', 'Garden'];
 
-const MARATHI_KIND: Record<string, string> = {
-  Wada: 'वाडा',
-  Hill: 'टेकडी',
-  'Food lane': 'खाऊ',
-  'Cave temple': 'लेणी',
-  Lake: 'तलाव',
-  Garden: 'बाग',
-  Heritage: 'वारसा',
-  Temple: 'मंदिर',
-  Fort: 'गड',
-  Museum: 'संग्रहालय',
-  Nature: 'निसर्ग',
-  Food: 'खाऊ',
+/** "Fort", "Wada"… in the chosen language (unknown ones as the server sent them). */
+export const kindText = (k: string) => ([...CATEGORIES, ...KINDS].includes(k) ? i18n.t(`cat.${k}`) : k);
+
+/** The label a list row shows: the kind (Wada, Hill…) unless it is plain Heritage, else the category. */
+export const placeLabel = (p: Pick<PlaceSummary, 'kind' | 'category'>) => kindText(p.kind && p.category !== 'Heritage' ? p.kind : p.category);
+
+/** Deccan's Marathi tag on a row: a decoration, the same in every language. */
+const marathiKind = (p: Pick<PlaceSummary, 'kind' | 'category'>) => {
+  for (const k of [p.kind, p.category]) if (k && i18n.exists(`deccan.kind.${k}`)) return i18n.t(`deccan.kind.${k}`);
+  return '';
 };
 
 const CLASSIC_TONE: Record<string, string> = {
@@ -76,26 +68,26 @@ export const shortKmText = (km: number) => (km < 1 ? `${Math.max(50, Math.round(
  * (×1.3 for streets, 4.8 km/h), else driving (×1.4, 22 km/h city average).
  */
 export function travelText(km: number) {
-  if (km <= 1.5) return `~${Math.max(1, Math.round(((km * 1.3) / 4.8) * 60))} min walk`;
-  return `~${Math.max(1, Math.round(((km * 1.4) / 22) * 60))} min drive`;
+  if (km <= 1.5) return i18n.t('common.walk', { n: Math.max(1, Math.round(((km * 1.3) / 4.8) * 60)) });
+  return i18n.t('common.drive', { n: Math.max(1, Math.round(((km * 1.4) / 22) * 60)) });
 }
 
 /** List-row text and colours for a place, matching the Explore mockups. */
 export function placeRow(p: PlaceSummary, theme: ThemeName) {
   const dist = kmText(p.km);
-  const label = p.kind && p.category !== 'Heritage' ? p.kind : CATEGORY_LABEL[p.category] ?? p.category;
+  const label = placeLabel(p);
   const classicMeta = [label, p.area, dist].filter(Boolean).join(' · ');
   const deccanMeta = [p.area, dist].filter(Boolean).join(' · ');
   const help = p.weakSignal
-    ? 'Weak signal · save offline first'
+    ? i18n.t('common.weakSaveOffline')
     : p.hospital?.km !== null && p.hospital?.km !== undefined
-      ? `Hospital ${kmText(p.hospital.km)}`
-      : 'Help nearby on the map';
+      ? i18n.t('common.hospitalKm', { km: kmText(p.hospital.km) })
+      : i18n.t('common.helpOnMap');
   return {
     meta: theme === 'deccan' ? deccanMeta : classicMeta,
     help,
     warn: p.weakSignal,
-    mr: MARATHI_KIND[p.kind ?? ''] ?? MARATHI_KIND[p.category] ?? '',
+    mr: marathiKind(p),
     tone: (theme === 'deccan' ? DECCAN_TONE : CLASSIC_TONE)[p.category] ?? '#26303B',
     href: `/place/${p.id}`,
   };
@@ -155,7 +147,7 @@ export function useTogglePlan() {
         return { added: false as const, stopId: null, dayText: null };
       }
       const r = await itineraryApi.addStop(p.id, p.dayId);
-      return { added: true as const, stopId: r.stop.id, dayText: `Day ${r.day.day} · ${r.day.weekday}` };
+      return { added: true as const, stopId: r.stop.id, dayText: i18n.t('common.day', { n: r.day.day, weekday: weekdayText(r.day.weekday) }) };
     },
     onMutate: (p) => patchPlaceCaches(qc, p.id, { planStopId: p.planStopId ? null : -1 }),
     onSuccess: (r, p) => patchPlaceCaches(qc, p.id, { planStopId: r.stopId }),
