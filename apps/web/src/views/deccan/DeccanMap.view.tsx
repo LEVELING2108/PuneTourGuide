@@ -58,14 +58,14 @@ export default function DeccanMapView({ v }: ViewProps) {
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-3.5-3.5" />
             </svg>
-            <input type="search" enterKeyHint="search" aria-label="Search this area" placeholder="Search this area" value={v.q} onChange={v.onQuery} onKeyDown={v.onSearch} style={{ border: "none", outline: "none", flex: "1", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent" }} />
+            <input type="search" enterKeyHint="search" aria-label={t('map.search')} placeholder={t('map.search')} value={v.q} onChange={v.onQuery} onKeyDown={v.onSearch} style={{ border: "none", outline: "none", flex: "1", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent" }} />
           </label>
           <div style={{ display: "flex", gap: "8px" }}>
-            <button className="tap" onClick={v.pickPlaces} aria-pressed={v.placesPressed} style={{ height: "38px", padding: "0 16px", borderRadius: "19px", border: `1px solid ${v.placesBd}`, background: v.placesBg, color: v.placesFg, fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", cursor: "pointer" }}>Places</button>
-            <button className="tap" onClick={v.pickRoute} aria-pressed={v.routePressed} style={{ height: "38px", padding: "0 16px", borderRadius: "19px", border: `1px solid ${v.routeBd}`, background: v.routeBg, color: v.routeFg, fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", cursor: "pointer" }}>My route</button>
+            <button className="tap" onClick={v.pickPlaces} aria-pressed={v.placesPressed} style={{ height: "38px", padding: "0 16px", borderRadius: "19px", border: `1px solid ${v.placesBd}`, background: v.placesBg, color: v.placesFg, fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", cursor: "pointer" }}>{t('map.places')}</button>
+            <button className="tap" onClick={v.pickRoute} aria-pressed={v.routePressed} style={{ height: "38px", padding: "0 16px", borderRadius: "19px", border: `1px solid ${v.routeBd}`, background: v.routeBg, color: v.routeFg, fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", cursor: "pointer" }}>{t('map.myRoute')}</button>
             <button className="tap" onClick={v.toggleHelp} aria-pressed={v.helpPressed} style={{ height: "38px", padding: "0 16px", borderRadius: "19px", border: `1px solid ${v.helpBd}`, background: v.helpBg, color: v.helpFg, fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" }}>
               <span style={{ width: "7px", height: "7px", borderRadius: "4px", background: "#E0563F" }} />
-              Help nearby
+              {t('common.helpNearby')}
             </button>
           </div>
         </div>
@@ -77,8 +77,8 @@ export default function DeccanMapView({ v }: ViewProps) {
             <div className="swap" style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: "6px" }}>
                 <div style={{ display: "flex", flexDirection: "column" }}>
-                  <div style={{ fontFamily: "var(--font-accent)", fontSize: "16px", lineHeight: "1.25", color: "#A4462B" }}>जवळची ठिकाणं</div>
-                  <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "28px", fontWeight: "400" }}>Places near you</h2>
+                  <div style={{ fontFamily: "var(--font-accent)", fontSize: "16px", lineHeight: "1.25", color: "#A4462B" }}>{t('deccan.mapPlaces')}</div>
+                  <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "28px", fontWeight: "400" }}>{t('map.placesNear')}</h2>
                 </div>
                 <div style={{ fontSize: "12px", color: "var(--muted)" }}>{v.placesCount}</div>
               </div>
@@ -96,7 +96,7 @@ export default function DeccanMapView({ v }: ViewProps) {
                   </svg>
                 </Link>
               ))}
-              {v.noPlaces && <div style={{ fontSize: "13px", color: "var(--muted)", lineHeight: "1.4" }}>No places within 5 km. Move the map or search an area.</div>}
+              {v.noPlaces && <div style={{ fontSize: "13px", color: "var(--muted)", lineHeight: "1.4" }}>{t('map.noPlaces')}</div>}
             </div>
           </>
         )}
@@ -105,27 +105,27 @@ export default function DeccanMapView({ v }: ViewProps) {
             <div className="swap" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: "0" }}>
                 <div style={{ display: "flex", flexDirection: "column" }}>
-                  <div style={{ fontFamily: "var(--font-accent)", fontSize: "16px", lineHeight: "1.25", color: "#A4462B" }}>आजचा मार्ग</div>
-                  <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "28px", fontWeight: "400" }}>Today's route</h2>
+                  <div style={{ fontFamily: "var(--font-accent)", fontSize: "16px", lineHeight: "1.25", color: "#A4462B" }}>{t('deccan.mapRoute')}</div>
+                  <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "28px", fontWeight: "400" }}>{t('map.todaysRoute')}</h2>
                 </div>
                 <div style={{ fontSize: "12px", color: "var(--muted)" }}>{v.routeCount}</div>
               </div>
               {v.routeNeedsLogin && (
                 <>
-                  <div style={{ fontSize: "13px", color: "var(--muted)", lineHeight: "1.4" }}>Log in to see your plan on the map.</div>
-                  <Link to={v.loginHref} className="cta" style={{ flex: "1", height: "52px", borderRadius: "26px", background: "var(--primary)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Log in</Link>
+                  <div style={{ fontSize: "13px", color: "var(--muted)", lineHeight: "1.4" }}>{t('map.loginToSee')}</div>
+                  <Link to={v.loginHref} className="cta" style={{ flex: "1", height: "52px", borderRadius: "26px", background: "var(--primary)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{t('map.logIn')}</Link>
                 </>
               )}
               {v.routeEmpty && (
                 <>
-                  <div style={{ fontSize: "13px", color: "var(--muted)", lineHeight: "1.4" }}>Nothing planned yet. Add places from Explore, or load a curated route.</div>
-                  <Link to="/explore" className="cta" style={{ flex: "1", height: "52px", borderRadius: "26px", background: "var(--primary)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Open Explore</Link>
+                  <div style={{ fontSize: "13px", color: "var(--muted)", lineHeight: "1.4" }}>{t('map.nothingPlanned')}</div>
+                  <Link to="/explore" className="cta" style={{ flex: "1", height: "52px", borderRadius: "26px", background: "var(--primary)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{t('plan.openExplore')}</Link>
                 </>
               )}
               {v.routeDone && (
                 <>
-                  <div style={{ fontSize: "13px", color: "var(--muted)", lineHeight: "1.4" }}>Every stop on today's route is visited.</div>
-                  <Link to="/plan" className="cta" style={{ flex: "1", height: "52px", borderRadius: "26px", background: "var(--primary)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Open your plan</Link>
+                  <div style={{ fontSize: "13px", color: "var(--muted)", lineHeight: "1.4" }}>{t('map.allVisited')}</div>
+                  <Link to="/plan" className="cta" style={{ flex: "1", height: "52px", borderRadius: "26px", background: "var(--primary)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{t('map.openPlan')}</Link>
                 </>
               )}
               {v.routeReady && (
@@ -149,12 +149,12 @@ export default function DeccanMapView({ v }: ViewProps) {
                       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M3 11l18-8-8 18-2-8z" />
                       </svg>
-                      Start directions
+                      {t('map.startDirections')}
                     </Link>
                     {v.liveSharing && (
                       <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "var(--primary)", fontWeight: "600" }}>
                         <span style={{ width: "7px", height: "7px", borderRadius: "4px", background: "#2FA58A" }} />
-                        Live sharing
+                        {t('map.liveSharing')}
                       </div>
                     )}
                   </div>
@@ -168,10 +168,10 @@ export default function DeccanMapView({ v }: ViewProps) {
             <div className="swap" style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: "6px" }}>
                 <div style={{ display: "flex", flexDirection: "column" }}>
-                  <div style={{ fontFamily: "var(--font-accent)", fontSize: "16px", lineHeight: "1.25", color: "#A4462B" }}>जवळची मदत</div>
-                  <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "28px", fontWeight: "400" }}>Help near you</h2>
+                  <div style={{ fontFamily: "var(--font-accent)", fontSize: "16px", lineHeight: "1.25", color: "#A4462B" }}>{t('deccan.mapHelp')}</div>
+                  <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "28px", fontWeight: "400" }}>{t('map.helpNear')}</h2>
                 </div>
-                <div style={{ fontSize: "12px", color: "var(--muted)" }}>Trauma care first</div>
+                <div style={{ fontSize: "12px", color: "var(--muted)" }}>{t('map.traumaFirst')}</div>
               </div>
               {((v.helpRows ?? []) as any[]).map((r: any) => (
                 <div key={r.key} className="row" style={{ display: "flex", alignItems: "center", gap: "14px", padding: "10px 8px", margin: "0 -8px", borderRadius: "16px", borderBottom: r.last ? "none" : "1px solid #EADFCC" }}>
@@ -195,15 +195,15 @@ export default function DeccanMapView({ v }: ViewProps) {
                   )}
                 </div>
               ))}
-              {v.helpLoading && <div role="status" style={{ fontSize: "13px", color: "var(--muted)", lineHeight: "1.4", minHeight: "192px" }}>Finding hospitals and police near you…</div>}
+              {v.helpLoading && <div role="status" style={{ fontSize: "13px", color: "var(--muted)", lineHeight: "1.4", minHeight: "192px" }}>{t('map.findingHelp')}</div>}
               {v.helpError && !v.helpLoading && (
                 <div className="row" style={{ display: "flex", alignItems: "center", gap: "14px", padding: "10px 8px", margin: "0 -8px", borderRadius: "16px" }}>
                   <div style={{ width: "8px", height: "8px", borderRadius: "4px", background: "#C8321C", flexShrink: "0" }} />
                   <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <div style={{ fontSize: "15px", fontWeight: "600" }}>Couldn't load help nearby</div>
-                    <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>In an emergency, call 112</div>
+                    <div style={{ fontSize: "15px", fontWeight: "600" }}>{t('map.helpError')}</div>
+                    <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>{t('map.call112Text')}</div>
                   </div>
-                  <a className="tap" href="tel:112" aria-label="Call 112" style={{ width: "44px", height: "44px", borderRadius: "22px", border: "1px solid #D8C6A6", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}>
+                  <a className="tap" href="tel:112" aria-label={t('map.call112')} style={{ width: "44px", height: "44px", borderRadius: "22px", border: "1px solid #D8C6A6", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}>
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
                       </svg>

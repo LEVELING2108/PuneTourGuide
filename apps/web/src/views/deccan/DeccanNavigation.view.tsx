@@ -1,5 +1,6 @@
 // Generated from design-reference/deccan/DeccanNavigation.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { Fragment } from 'react';
 import type { ViewProps } from '../types';
 
@@ -23,6 +24,7 @@ const css = `
 `;
 
 export default function DeccanNavigationView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-deccan-DeccanNavigation" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "#EDE3D0", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-deccan-DeccanNavigation" precedence="screens">{css}</style>
@@ -59,7 +61,7 @@ export default function DeccanNavigationView({ v }: ViewProps) {
           </div>
         </div>
         {v.hasThen && <div className="down" style={{ position: "absolute", top: "calc(var(--sb) + 108px)", left: "30px", padding: "8px 14px", borderRadius: "0 0 16px 16px", background: "#3A302A", color: "#E3D6C4", fontSize: "12.5px" }}>{v.thenText}</div>}
-        <button className="tap" onClick={v.recenter} aria-label="Re-centre map" style={{ pointerEvents: "auto", position: "absolute", right: "20px", top: "calc(var(--sb) + 426px)", width: "48px", height: "48px", borderRadius: "24px", border: "none", background: "var(--surface)", boxShadow: "0 10px 24px -12px rgba(35,28,23,0.5)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+        <button className="tap" onClick={v.recenter} aria-label={t('directions.recentre')} style={{ pointerEvents: "auto", position: "absolute", right: "20px", top: "calc(var(--sb) + 426px)", width: "48px", height: "48px", borderRadius: "24px", border: "none", background: "var(--surface)", boxShadow: "0 10px 24px -12px rgba(35,28,23,0.5)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="3" />
             <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
@@ -87,12 +89,12 @@ export default function DeccanNavigationView({ v }: ViewProps) {
         </div>
         {v.googleHref && (
           <a href={v.googleHref} target="_blank" rel="noreferrer" style={{ alignSelf: "center", display: "flex", alignItems: "center", gap: "6px", padding: "8px 12px", color: "var(--muted)", fontSize: "13px", textDecoration: "none" }}>
-            Open in Google Maps · voice and live traffic
+            {t('directions.openGoogle')}
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
           </a>
         )}
         <div style={{ display: "flex", gap: "10px" }}>
-          <Link to="/sos" className="tap sos" aria-label="Emergency SOS" style={{ position: "relative", width: "56px", height: "56px", borderRadius: "28px", background: "#C8321C", color: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12.5px", fontWeight: "700", letterSpacing: "0.08em", textDecoration: "none", flexShrink: "0" }}>SOS</Link>
+          <Link to="/sos" className="tap sos" aria-label={t('directions.emergencySos')} style={{ position: "relative", width: "56px", height: "56px", borderRadius: "28px", background: "#C8321C", color: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12.5px", fontWeight: "700", letterSpacing: "0.08em", textDecoration: "none", flexShrink: "0" }}>SOS</Link>
           <Link to={v.endHref} className="tap" style={{ flex: "1", height: "56px", borderRadius: "28px", background: "var(--ink)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{v.endLabel}</Link>
         </div>
       </div>

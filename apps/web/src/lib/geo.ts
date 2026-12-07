@@ -1,3 +1,4 @@
+import i18n from '../i18n';
 export type LatLng = { lat: number; lng: number };
 export type Pair = [number, number];
 
@@ -56,10 +57,10 @@ export function distText(m: number): string {
 /** "8 min", "1 hr 5 min" */
 export function durText(s: number): string {
   const min = Math.max(1, Math.round(s / 60));
-  if (min < 60) return `${min} min`;
+  if (min < 60) return i18n.t('units.min', { n: min });
   const h = Math.floor(min / 60);
   const r = min % 60;
-  return r ? `${h} hr ${r} min` : `${h} hr`;
+  return r ? `${i18n.t('units.hr', { n: h })} ${i18n.t('units.min', { n: r })}` : i18n.t('units.hr', { n: h });
 }
 
 /** Clock time in Pune, e.g. "11:22". */
