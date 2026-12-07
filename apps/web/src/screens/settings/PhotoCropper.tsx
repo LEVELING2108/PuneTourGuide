@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Cropper, { type Area } from 'react-easy-crop';
 import { cropPhoto } from '../../lib/image';
 
@@ -25,6 +26,7 @@ type Props = { src: string; onDone: (photo: Blob) => void; onCancel: () => void 
 /** "Adjust photo": move, zoom and turn the photo inside the round frame, then send only that square. */
 export default function PhotoCropper({ src, onDone, onCancel }: Props) {
   const [crop, setCrop] = useState({ x: 0, y: 0 });
+  const { t } = useTranslation();
   const [zoom, setZoom] = useState(1);
   const [rotation, setRotation] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -54,9 +56,9 @@ export default function PhotoCropper({ src, onDone, onCancel }: Props) {
     <div className="photo-crop" role="dialog" aria-modal="true" aria-labelledby="photo-crop-title">
       <style href="photo-crop" precedence="components">{css}</style>
       <header>
-        <button className="btn" onClick={onCancel}>Cancel</button>
-        <h2 id="photo-crop-title">Adjust photo</h2>
-        <button className="btn main" onClick={use} disabled={busy}>{busy ? 'Saving…' : 'Use photo'}</button>
+        <button className="btn" onClick={onCancel}>{t('common.cancel')}</button>
+        <h2 id="photo-crop-title">{t('cropper.title')}</h2>
+        <button className="btn main" onClick={use} disabled={busy}>{t(busy ? 'common.saving' : 'cropper.use')}</button>
       </header>
       <div className="area">
         <Cropper
@@ -73,23 +75,23 @@ export default function PhotoCropper({ src, onDone, onCancel }: Props) {
           onCropChange={setCrop}
           onZoomChange={setZoom}
           onCropComplete={(_, pixels) => (area.current = pixels)}
-          mediaProps={{ alt: 'Your photo' }}
-          cropperProps={{ 'aria-label': 'Photo inside the round frame. Drag or use the arrow keys to move it.' } as never}
+          mediaProps={{ alt: t('cropper.alt') }}
+          cropperProps={{ 'aria-label': t('cropper.frame') } as never}
           keyboardStep={8}
         />
       </div>
       <footer>
         <div className="row">
-          <button className="btn icon" onClick={() => setZoom((z) => Math.max(1, z - 0.2))} aria-label="Zoom out">−</button>
-          <input type="range" min={1} max={4} step={0.01} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} aria-label="Zoom" />
-          <button className="btn icon" onClick={() => setZoom((z) => Math.min(4, z + 0.2))} aria-label="Zoom in">+</button>
-          <button className="btn icon" onClick={() => setRotation((r) => (r + 90) % 360)} aria-label="Turn photo">
+          <button className="btn icon" onClick={() => setZoom((z) => Math.max(1, z - 0.2))} aria-label={t('cropper.zoomOut')}>−</button>
+          <input type="range" min={1} max={4} step={0.01} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} aria-label={t('cropper.zoom')} />
+          <button className="btn icon" onClick={() => setZoom((z) => Math.min(4, z + 0.2))} aria-label={t('cropper.zoomIn')}>+</button>
+          <button className="btn icon" onClick={() => setRotation((r) => (r + 90) % 360)} aria-label={t('cropper.turn')}>
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" />
             </svg>
           </button>
         </div>
-        <p>Drag to move, pinch or slide to zoom</p>
+        <p>{t('cropper.hint')}</p>
       </footer>
     </div>
   );

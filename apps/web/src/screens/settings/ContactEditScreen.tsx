@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { Themed } from '../../components/Themed';
 import { useAccountRequired } from '../../features/account';
@@ -21,6 +22,7 @@ const relationOf = (r: string) => ((RELATIONS as readonly string[]).includes(r) 
 /** Add or edit an emergency contact (ContactAdd is this screen in "add" mode). */
 export default function ContactEditScreen({ mode }: Props) {
   const p = usePalette();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();
   const add = mode === 'add';
@@ -50,17 +52,17 @@ export default function ContactEditScreen({ mode }: Props) {
   const valid = s.name.trim().length > 0 && /^[6-9]\d{9}$/.test(s.phone);
 
   const v = {
-    rels: RELATIONS.map((label) => ({ label, key: label, ...chipColors(p, label === s.rel), pick: () => setS({ ...s, rel: label }) })),
+    rels: RELATIONS.map((label) => ({ label: t(`relation.${label}`), key: label, ...chipColors(p, label === s.rel), pick: () => setS({ ...s, rel: label }) })),
     isAdd: add,
     canPick: add && canPickContacts(),
-    title: add ? 'Add contact' : 'Edit contact',
-    ctaLabel: save.isPending ? 'Saving…' : add ? 'Add contact' : 'Save changes',
+    title: t(add ? 'contactEdit.addTitle' : 'contactEdit.editTitle'),
+    ctaLabel: t(save.isPending ? 'common.saving' : add ? 'contactEdit.addTitle' : 'common.saveChanges'),
     saving: save.isPending,
     saveOpacity: valid ? 1 : 0.55,
     saveDisabled: !valid,
     showAvatar: !add || s.picked,
     initial: (s.name || '?').charAt(0).toUpperCase(),
-    pickLabel: s.picked ? 'Picked from contacts · change' : 'Pick from phone contacts',
+    pickLabel: t(s.picked ? 'contactEdit.picked' : 'contactEdit.pick'),
     pickContact: async () => {
       const c = await pickPhoneContact();
       if (c) setS({ ...s, picked: true, name: c.name || s.name, phone: localDigits(c.phone) });
@@ -74,14 +76,14 @@ export default function ContactEditScreen({ mode }: Props) {
     primaryKnob: primary.knob,
     togglePrimary: () => {
       // Exactly one primary: switch it on here to move it; it cannot be switched off.
-      if (existing?.isPrimary || first) return setError('Make another contact primary instead');
+      if (existing?.isPrimary || first) return setError(t('contactEdit.otherPrimary'));
       setS({ ...s, primary: !s.primary });
     },
     error,
     save: () => {
       setError('');
-      if (!s.name.trim()) return setError('Enter a name');
-      if (!/^[6-9]\d{9}$/.test(s.phone)) return setError('Enter a 10-digit mobile number');
+      if (!s.name.trim()) return setError(t('contactEdit.enterName'));
+      if (!/^[6-9]\d{9}$/.test(s.phone)) return setError(t('contactEdit.enterMobile'));
       save.mutate(
         { id: existing?.id, body: { name: s.name.trim(), relation: s.rel, phone: `+91${s.phone}`, isPrimary: primaryOn } },
         { onSuccess: () => navigate('/settings/contacts'), onError: (err) => setError(err.message) }
