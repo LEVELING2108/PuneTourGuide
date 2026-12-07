@@ -1,3 +1,4 @@
+import i18n from '../../i18n';
 import { ApiError } from '../../api/client';
 import type { Palette } from '../../lib/palette';
 
@@ -47,4 +48,4 @@ export const RELATIONS = ['Parent', 'Partner', 'Sibling', 'Friend', 'Other'] as 
 
 /** A message a person can act on, for any error from the API or the network. */
 export const errorText = (err: unknown) =>
-  err instanceof ApiError ? (err.isOffline ? 'You are offline. Connect and try again.' : err.message) : 'Something went wrong. Try again.';
+  err instanceof ApiError ? (err.isOffline ? i18n.t('auth.offline') : err.message) : i18n.t('auth.genericError');

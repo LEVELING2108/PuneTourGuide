@@ -1,10 +1,10 @@
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { authApi } from '../../api/auth';
 import { DeccanOnly } from '../../components/Themed';
 import { errorText, passwordScore } from './shared';
 
-const LABELS = ['', 'Too weak', 'Okay', 'Strong', 'Excellent'];
 
 /**
  * Opened from the emailed link (/reset?token=…). Not in the mockups; built from the same tokens
@@ -12,6 +12,7 @@ const LABELS = ['', 'Too weak', 'Okay', 'Strong', 'Excellent'];
  */
 export default function ResetPasswordScreen() {
   const [params] = useSearchParams();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const token = params.get('token') ?? '';
   const [pw, setPw] = useState('');
@@ -25,9 +26,9 @@ export default function ResetPasswordScreen() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (busy) return;
-    if (pw.length < 8) return setError('Use at least 8 characters.');
-    if (score < 2) return setError('Choose a stronger password: mix letters with numbers or symbols.');
-    if (pw !== again) return setError('The two passwords do not match.');
+    if (pw.length < 8) return setError(t('reset.min8'));
+    if (score < 2) return setError(t('auth.stronger'));
+    if (pw !== again) return setError(t('reset.noMatch'));
     setBusy(true);
     setError('');
     try {
@@ -50,44 +51,44 @@ export default function ResetPasswordScreen() {
         <div aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 6, background: 'var(--gold)' }} />
       </DeccanOnly>
       <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 40, fontWeight: 400, lineHeight: 1 }}>
-        {done ? 'Password changed' : 'New '}
-        {!done && <span style={{ fontStyle: 'italic', color: 'var(--primary)' }}>password</span>}
+        {done ? t('reset.changed') : `${t('reset.title1')} `}
+        {!done && <span style={{ fontStyle: 'italic', color: 'var(--primary)' }}>{t('reset.title2')}</span>}
       </h1>
       {done ? (
         <>
-          <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: 'var(--muted)' }}>For your safety you have been signed out everywhere. Log in with your new password.</p>
+          <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: 'var(--muted)' }}>{t('reset.signedOut')}</p>
           <button style={cta} onClick={() => navigate('/login', { replace: true })}>
-            Log in
+            {t('auth.logIn')}
           </button>
         </>
       ) : !token ? (
         <>
-          <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: 'var(--muted)' }}>This link is incomplete. Ask for a new one.</p>
+          <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: 'var(--muted)' }}>{t('reset.incomplete')}</p>
           <Link to="/forgot" style={cta}>
-            Send a new link
+            {t('reset.newLink')}
           </Link>
         </>
       ) : (
         <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <span style={label}>NEW PASSWORD</span>
-            <input type={show ? 'text' : 'password'} autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="At least 8 characters" style={field} aria-label="New password" />
+            <span style={label}>{t('reset.newPwLabel')}</span>
+            <input type={show ? 'text' : 'password'} autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder={t('signUp.pwHint')} style={field} aria-label={t('reset.newPw')} />
           </label>
-          {pw && <div style={{ fontSize: 12.5, color: score <= 1 ? '#A3281A' : 'var(--muted)' }}>{LABELS[score]}</div>}
+          {pw && <div style={{ fontSize: 12.5, color: score <= 1 ? '#A3281A' : 'var(--muted)' }}>{score ? t(`auth.strength${score}`) : ''}</div>}
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <span style={label}>TYPE IT AGAIN</span>
-            <input type={show ? 'text' : 'password'} autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} style={field} aria-label="Type the new password again" />
+            <span style={label}>{t('reset.againLabel')}</span>
+            <input type={show ? 'text' : 'password'} autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} style={field} aria-label={t('reset.againAria')} />
           </label>
           <label style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13.5 }}>
-            <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} /> Show passwords
+            <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} /> {t('reset.show')}
           </label>
           {error && (
             <div role="alert" style={{ fontSize: 13, color: '#A3281A' }}>
-              {error} {/expired|used/.test(error) && <Link to="/forgot">Send a new link</Link>}
+              {error} {/expired|used/.test(error) && <Link to="/forgot">{t('reset.newLink')}</Link>}
             </div>
           )}
           <button type="submit" style={{ ...cta, opacity: busy ? 0.7 : 1 }} disabled={busy}>
-            {busy ? 'Saving…' : 'Save new password'}
+            {t(busy ? 'common.saving' : 'reset.save')}
           </button>
         </form>
       )}

@@ -1,5 +1,6 @@
 // Generated from design-reference/deccan/DeccanForgotPassword.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 
 const css = `
@@ -30,6 +31,7 @@ const css = `
 `;
 
 export default function DeccanForgotPasswordView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-deccan-DeccanForgotPassword" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--primary)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-deccan-DeccanForgotPassword" precedence="screens">{css}</style>
@@ -49,21 +51,21 @@ export default function DeccanForgotPasswordView({ v }: ViewProps) {
           <path d="M0 96 V66 H30 V54 a14 14 0 0 1 28 0 V66 H110 V58 H118 V52 H126 V58 H134 V52 H142 V58 H150 V66 H170 V44 a22 22 0 0 1 44 0 V66 H260 V56 a12 12 0 0 1 24 0 V66 H330 V50 a16 16 0 0 1 32 0 V66 H390 V96 Z" fill="#4E0F30" />
         </svg>
         <div style={{ position: "absolute", top: "calc(var(--sb) + 12px)", left: "24px", right: "24px", display: "flex", flexDirection: "column", gap: "24px", color: "var(--bg)" }}>
-          <Link to="/login" className="rise d1 tap" aria-label="Back to log in" style={{ width: "40px", height: "40px", borderRadius: "20px", border: "1px solid rgba(255,251,243,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Link to="/login" className="rise d1 tap" aria-label={t('auth.backToLogin')} style={{ width: "40px", height: "40px", borderRadius: "20px", border: "1px solid rgba(255,251,243,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 5l-7 7 7 7" />
             </svg>
           </Link>
           <div className="rise d2" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ fontFamily: "var(--font-accent)", fontSize: "19px", lineHeight: "1.25", color: "#E2B95B" }}>पासवर्ड विसरलात?</div>
+              <div style={{ fontFamily: "var(--font-accent)", fontSize: "19px", lineHeight: "1.25", color: "#E2B95B" }}>{t('deccan.forgot')}</div>
               <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "46px", fontWeight: "400", lineHeight: "0.95" }}>
-                Reset your
+                {t('forgot.title1')}
                 <br />
-                <span style={{ fontStyle: "italic", color: "#F2C9DC" }}>password</span>
+                <span style={{ fontStyle: "italic", color: "#F2C9DC" }}>{t('forgot.title2')}</span>
               </h1>
             </div>
-            <div style={{ fontSize: "14px", color: "#F2D5E3" }}>It happens. We'll email you a link to set a new one.</div>
+            <div style={{ fontSize: "14px", color: "#F2D5E3" }}>{t('forgot.intro')}</div>
           </div>
         </div>
       </div>
@@ -72,16 +74,16 @@ export default function DeccanForgotPasswordView({ v }: ViewProps) {
           <>
             <div className="swap" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>EMAIL</span>
+                <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('auth.emailLabel')}</span>
                 <span className="field" style={{ height: "50px", borderRadius: "14px", border: "1px solid #DCCDB6", background: "var(--surface)", display: "flex", alignItems: "center", padding: "0 16px" }}>
-                  <input type="email" placeholder="you@example.com" autoComplete="email" aria-label="Email" value={v.email} onChange={v.onEmail} onKeyDown={v.onEnter} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent", color: "var(--ink)" }} />
+                  <input type="email" placeholder="you@example.com" autoComplete="email" aria-label={t('auth.emailTab')} value={v.email} onChange={v.onEmail} onKeyDown={v.onEnter} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent", color: "var(--ink)" }} />
                 </span>
               </label>
               {v.error && <div role="alert" style={{ fontSize: "13px", color: "#A3281A", lineHeight: "1.4" }}>{v.error}</div>}
-              <button className="cta" onClick={v.send} disabled={v.busy} style={{ height: "56px", borderRadius: "28px", border: "none", background: "var(--primary)", color: "var(--bg)", fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>Send reset link</button>
+              <button className="cta" onClick={v.send} disabled={v.busy} style={{ height: "56px", borderRadius: "28px", border: "none", background: "var(--primary)", color: "var(--bg)", fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>{t('forgot.send')}</button>
               <div style={{ fontSize: "13px", lineHeight: "1.45", color: "var(--muted)", textAlign: "center" }}>
-                Signed up with your mobile?{" "}
-                <Link to="/login" style={{ fontWeight: "600", textDecoration: "none" }}>Log in with a code instead</Link>
+                {t('forgot.mobileQ')}{" "}
+                <Link to="/login" style={{ fontWeight: "600", textDecoration: "none" }}>{t('forgot.codeInstead')}</Link>
               </div>
             </div>
           </>
@@ -96,16 +98,16 @@ export default function DeccanForgotPasswordView({ v }: ViewProps) {
                 </svg>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                <div style={{ fontFamily: "var(--font-display)", fontSize: "28px" }}>Check your inbox</div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: "28px" }}>{t('forgot.checkInbox')}</div>
                 <div style={{ fontSize: "14px", lineHeight: "1.5", color: "var(--muted)" }}>
-                  If there's an account for that email, a reset link is on its way. It works for 30 minutes.
+                  {t('forgot.onItsWay')}
                 </div>
               </div>
-              <a className="cta" href="mailto:" style={{ width: "100%", height: "56px", borderRadius: "28px", background: "var(--primary)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Open email app</a>
+              <a className="cta" href="mailto:" style={{ width: "100%", height: "56px", borderRadius: "28px", background: "var(--primary)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{t('forgot.openEmail')}</a>
               <div style={{ display: "flex", gap: "18px", fontSize: "13.5px" }}>
-                {v.devLink && <a href={v.devLink} style={{ fontSize: "12.5px" }}>Development: open the reset link</a>}
-              <button className="tap" onClick={v.again} style={{ border: "none", background: "transparent", padding: "0", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", color: "var(--primary)", cursor: "pointer" }}>Send again</button>
-                <Link to="/login" style={{ fontWeight: "600", textDecoration: "none" }}>Back to log in</Link>
+                {v.devLink && <a href={v.devLink} style={{ fontSize: "12.5px" }}>{t('forgot.devLink')}</a>}
+              <button className="tap" onClick={v.again} style={{ border: "none", background: "transparent", padding: "0", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", color: "var(--primary)", cursor: "pointer" }}>{t('forgot.sendAgain')}</button>
+                <Link to="/login" style={{ fontWeight: "600", textDecoration: "none" }}>{t('auth.backToLogin')}</Link>
               </div>
             </div>
           </>

@@ -1,6 +1,7 @@
 // Generated from design-reference/deccan/DeccanSignUp.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
 import { Fragment } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 import { GoogleButton } from '../../components/GoogleButton';
 import { GoogleG } from '../../components/GoogleG';
@@ -37,7 +38,11 @@ const css = `
 @media (prefers-reduced-motion:reduce){.scr-deccan-DeccanSignUp *,.scr-deccan-DeccanSignUp *::after{animation:none!important;transition:none!important}}
 `;
 
+/** India dialling code shown before the number field. */
+const DIAL = 'IN +91';
+
 export default function DeccanSignUpView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-deccan-DeccanSignUp" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--primary)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-deccan-DeccanSignUp" precedence="screens">{css}</style>
@@ -58,7 +63,7 @@ export default function DeccanSignUpView({ v }: ViewProps) {
         </svg>
         <div style={{ position: "absolute", top: "calc(var(--sb) + 12px)", left: "24px", right: "24px", display: "flex", flexDirection: "column", gap: "20px", color: "var(--bg)" }}>
           <div className="rise d1" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <Link to="/login" className="tap" aria-label="Back to log in" style={{ width: "40px", height: "40px", borderRadius: "20px", border: "1px solid rgba(255,251,243,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Link to="/login" className="tap" aria-label={t('auth.backToLogin')} style={{ width: "40px", height: "40px", borderRadius: "20px", border: "1px solid rgba(255,251,243,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M15 5l-7 7 7 7" />
               </svg>
@@ -67,10 +72,10 @@ export default function DeccanSignUpView({ v }: ViewProps) {
             <span style={{ width: "40px" }} />
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontFamily: "var(--font-accent)", fontSize: "19px", lineHeight: "1.25", color: "#E2B95B" }}>नवीन खाते</div>
+            <div style={{ fontFamily: "var(--font-accent)", fontSize: "19px", lineHeight: "1.25", color: "#E2B95B" }}>{t('deccan.newAccount')}</div>
             <h1 className="rise d2" style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "42px", fontWeight: "400", lineHeight: "0.95" }}>
-              Create your{" "}
-              <span style={{ fontStyle: "italic", color: "#F2C9DC" }}>account</span>
+              {t('signUp.title1')}{" "}
+              <span style={{ fontStyle: "italic", color: "#F2C9DC" }}>{t('signUp.title2')}</span>
             </h1>
           </div>
         </div>
@@ -79,35 +84,35 @@ export default function DeccanSignUpView({ v }: ViewProps) {
         <GoogleButton context="signup" className="rise d3" onToken={v.googleToken} onUnavailable={v.googleUnavailable}>
           <Link to="/first-contact" className="tap gbtn" style={{ height: "54px", boxSizing: "border-box", flexShrink: "0", borderRadius: "27px", border: "1px solid #D8C6A6", background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", gap: "12px", fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: "600", color: "var(--ink)", textDecoration: "none" }}>
             <GoogleG />
-            {" "}Sign up with Google
+            {" "}{t('auth.googleSignUp')}
           </Link>
         </GoogleButton>
         {v.phoneLogin && (
-          <div className="rise d4" role="tablist" aria-label="Sign up with" style={{ position: "relative", height: "44px", flexShrink: "0", borderRadius: "22px", background: "#E7DAC4", padding: "4px", boxSizing: "border-box", display: "flex" }}>
+          <div className="rise d4" role="tablist" aria-label={t('signUp.with')} style={{ position: "relative", height: "44px", flexShrink: "0", borderRadius: "22px", background: "#E7DAC4", padding: "4px", boxSizing: "border-box", display: "flex" }}>
             <div className="seg" style={{ position: "absolute", top: "4px", left: "4px", width: "calc(50% - 4px)", height: "36px", borderRadius: "18px", background: "var(--surface)", boxShadow: "0 2px 8px -2px rgba(35,28,23,0.2)", transform: `translateX(${v.segX})` }} />
-            <button className="segtxt" role="tab" aria-selected={v.emailSel} onClick={v.pickEmail} style={{ position: "relative", flex: "1", border: "none", background: "transparent", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", color: v.emailColor, cursor: "pointer" }}>Email</button>
-            <button className="segtxt" role="tab" aria-selected={v.phoneSel} onClick={v.pickPhone} style={{ position: "relative", flex: "1", border: "none", background: "transparent", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", color: v.phoneColor, cursor: "pointer" }}>Mobile number</button>
+            <button className="segtxt" role="tab" aria-selected={v.emailSel} onClick={v.pickEmail} style={{ position: "relative", flex: "1", border: "none", background: "transparent", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", color: v.emailColor, cursor: "pointer" }}>{t('auth.emailTab')}</button>
+            <button className="segtxt" role="tab" aria-selected={v.phoneSel} onClick={v.pickPhone} style={{ position: "relative", flex: "1", border: "none", background: "transparent", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", color: v.phoneColor, cursor: "pointer" }}>{t('auth.mobileTab')}</button>
           </div>
         )}
         <label className="rise d4" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-          <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>NAME</span>
+          <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('signUp.nameLabel')}</span>
           <span className="field" style={{ height: "48px", borderRadius: "14px", border: "1px solid #DCCDB6", background: "var(--surface)", display: "flex", alignItems: "center", padding: "0 16px" }}>
-            <input placeholder="Your name" autoComplete="name" aria-label="Your name" maxLength={60} value={v.name} onChange={v.onName} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent", color: "var(--ink)" }} />
+            <input placeholder={t('auth.yourName')} autoComplete="name" aria-label={t('auth.yourName')} maxLength={60} value={v.name} onChange={v.onName} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent", color: "var(--ink)" }} />
           </span>
         </label>
         {v.isEmail && (
           <>
             <div className="swap" style={{ display: "flex", flexDirection: "column", gap: "11px" }}>
               <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>EMAIL</span>
+                <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('auth.emailLabel')}</span>
                 <span className="field" style={{ height: "48px", borderRadius: "14px", border: "1px solid #DCCDB6", background: "var(--surface)", display: "flex", alignItems: "center", padding: "0 16px" }}>
-                  <input type="email" placeholder="you@example.com" autoComplete="email" aria-label="Email" value={v.email} onChange={v.onEmail} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent", color: "var(--ink)" }} />
+                  <input type="email" placeholder="you@example.com" autoComplete="email" aria-label={t('auth.emailTab')} value={v.email} onChange={v.onEmail} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent", color: "var(--ink)" }} />
                 </span>
               </label>
               <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>PASSWORD</span>
+                <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('auth.passwordLabel')}</span>
                 <span className="field" style={{ height: "48px", borderRadius: "14px", border: "1px solid #DCCDB6", background: "var(--surface)", display: "flex", alignItems: "center", padding: "0 16px" }}>
-                  <input type="password" placeholder="At least 8 characters" autoComplete="new-password" aria-label="Password" value={v.pw} onChange={v.onPw} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent", color: "var(--ink)" }} />
+                  <input type="password" placeholder={t('signUp.pwHint')} autoComplete="new-password" aria-label={t('signUp.password')} value={v.pw} onChange={v.onPw} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent", color: "var(--ink)" }} />
                 </span>
               </label>
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -127,19 +132,19 @@ export default function DeccanSignUpView({ v }: ViewProps) {
           <>
             <div className="swap" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
               <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>MOBILE NUMBER</span>
+                <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('auth.mobileLabel')}</span>
                 <span className="field" style={{ height: "48px", borderRadius: "14px", border: "1px solid #DCCDB6", background: "var(--surface)", display: "flex", alignItems: "center", gap: "12px", padding: "0 16px 0 5px" }}>
                   <span style={{ height: "38px", padding: "0 10px", borderRadius: "10px", background: "#EFE4D2", display: "flex", alignItems: "center", gap: "6px", fontSize: "14.5px", fontWeight: "600", color: "var(--ink)" }}>
-                    IN +91{" "}
+                    {DIAL}{" "}
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M6 9l6 6 6-6" />
                     </svg>
                   </span>
-                  <input type="tel" inputMode="numeric" autoComplete="tel-national" aria-label="Mobile number" placeholder="98XXX XXXXX" value={v.phone} onChange={v.onPhone} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "16px", letterSpacing: "0.04em", background: "transparent", color: "var(--ink)" }} />
+                  <input type="tel" inputMode="numeric" autoComplete="tel-national" aria-label={t('auth.mobileTab')} placeholder="98XXX XXXXX" value={v.phone} onChange={v.onPhone} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "16px", letterSpacing: "0.04em", background: "transparent", color: "var(--ink)" }} />
                 </span>
               </label>
               <div style={{ fontSize: "12.5px", lineHeight: "1.45", color: "var(--muted)" }}>
-                No password needed. We'll text you a 6-digit code to confirm it's you.
+                {t('signUp.phoneNote')}
               </div>
             </div>
           </>
@@ -153,17 +158,14 @@ export default function DeccanSignUpView({ v }: ViewProps) {
           </span>
           </button>
           <span id="agree-text" onClick={v.agreeTextClick} style={{ fontSize: "13px", lineHeight: "1.45", color: "var(--muted)", cursor: "pointer" }}>
-            I agree to the{" "}
-            <Link to="/terms" style={{ color: "var(--primary)", fontWeight: "600", textDecoration: "none" }}>Terms</Link>
-            {" "}and{" "}
-            <Link to="/privacy" style={{ color: "var(--primary)", fontWeight: "600", textDecoration: "none" }}>Privacy Policy</Link>
+            <Trans i18nKey="auth.agree" components={{ terms: <Link to="/terms" style={{ color: "var(--primary)", fontWeight: "600", textDecoration: "none" }} />, privacy: <Link to="/privacy" style={{ color: "var(--primary)", fontWeight: "600", textDecoration: "none" }} /> }} />
           </span>
         </div>
         {v.error && <div role="alert" style={{ fontSize: "13px", color: "#A3281A", lineHeight: "1.4" }}>{v.error}</div>}
         <Link className="rise d5 cta" to={v.ctaHref} onClick={v.submit} aria-disabled={v.ctaDisabled} style={{ height: "56px", flexShrink: "0", borderRadius: "28px", background: v.ctaBg, color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{v.ctaLabel}</Link>
         <div className="rise d6" style={{ marginTop: "auto", textAlign: "center", fontSize: "13.5px", color: "var(--muted)" }}>
-          Already have an account?{" "}
-          <Link to="/login" style={{ fontWeight: "600", textDecoration: "none" }}>Log in</Link>
+          {t('signUp.haveAccount')}{" "}
+          <Link to="/login" style={{ fontWeight: "600", textDecoration: "none" }}>{t('auth.logIn')}</Link>
         </div>
       </div>
     </div>
