@@ -1,6 +1,7 @@
 // Generated from design-reference/classic/Permissions.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
 import { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 
 const css = `
@@ -26,18 +27,19 @@ const css = `
 `;
 
 export default function PermissionsView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-classic-Permissions" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-classic-Permissions" precedence="screens">{css}</style>
       <div data-scroll="" data-flex="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", padding: "calc(var(--sb) + 20px) 24px 32px", display: "flex", flexDirection: "column", gap: "22px" }}>
         <div className="rise d1" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-          <div style={{ fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.16em", color: "var(--muted)" }}>BEFORE YOU START</div>
+          <div style={{ fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.16em", color: "var(--muted)" }}>{t('perm.before')}</div>
           <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "44px", fontWeight: "400", lineHeight: "0.98" }}>
-            Turn on{" "}
-            <span style={{ fontStyle: "italic", color: "var(--primary)" }}>safety</span>
+            {t('perm.t1')}{" "}
+            <span style={{ fontStyle: "italic", color: "var(--primary)" }}>{t('perm.t2')}</span>
           </h1>
           <p style={{ margin: "0", fontSize: "14.5px", lineHeight: "1.5", color: "#4A5451" }}>
-            Two permissions make SOS work instantly, even before you have an account. Your phone will ask you to confirm each.
+            {t('perm.intro')}
           </p>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -76,12 +78,12 @@ export default function PermissionsView({ v }: ViewProps) {
                 </div>
                 {p.pending && (
                   <>
-                    <button className="tap" onClick={p.allow} style={{ height: "36px", padding: "0 14px", borderRadius: "18px", border: "none", background: "var(--ink)", color: "var(--bg)", fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: "600", cursor: "pointer", flexShrink: "0" }}>Allow</button>
+                    <button className="tap" onClick={p.allow} style={{ height: "36px", padding: "0 14px", borderRadius: "18px", border: "none", background: "var(--ink)", color: "var(--bg)", fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: "600", cursor: "pointer", flexShrink: "0" }}>{t('perm.allow')}</button>
                   </>
                 )}
                 {p.granted && (
                   <>
-                    <span className="ok" role="img" aria-label="Allowed" style={{ width: "36px", height: "36px", borderRadius: "18px", background: "var(--primary)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}>
+                    <span className="ok" role="img" aria-label={t('perm.allowed')} style={{ width: "36px", height: "36px", borderRadius: "18px", background: "var(--primary)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M5 12l5 5 9-10" />
                       </svg>
@@ -98,17 +100,17 @@ export default function PermissionsView({ v }: ViewProps) {
             <path d="M8 11V7a4 4 0 0 1 8 0v4" />
           </svg>
           <span>
-            Your location is only shared when you start an SOS or turn on trip sharing. You can change these any time in Profile.
+            {t('perm.note')}
           </span>
         </div>
         <div className="rise d6" style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
           <Link to="/signup" onClick={v.done} className="cta" style={{ width: "100%", height: "56px", borderRadius: "28px", background: "var(--primary)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{v.ctaLabel}</Link>
           <div style={{ display: "flex", gap: "18px", fontSize: "13.5px" }}>
-            <Link to="/signup" onClick={v.done} style={{ color: "var(--muted)", textDecoration: "none" }}>Not now</Link>
+            <Link to="/signup" onClick={v.done} style={{ color: "var(--muted)", textDecoration: "none" }}>{t('perm.notNow')}</Link>
             <span style={{ color: "#C3CAC6" }}>·</span>
             <span style={{ color: "var(--muted)" }}>
-              Have an account?{" "}
-              <Link to="/login" onClick={v.done} style={{ fontWeight: "600", textDecoration: "none" }}>Log in</Link>
+              {t('perm.haveAccount')}{" "}
+              <Link to="/login" onClick={v.done} style={{ fontWeight: "600", textDecoration: "none" }}>{t('auth.logIn')}</Link>
             </span>
           </div>
         </div>
