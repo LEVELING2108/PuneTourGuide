@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import i18n from '../../i18n';
+import { useTranslation } from 'react-i18next';
+import i18n, { weekdayText } from '../../i18n';
 import type { Stop } from '../../api/itinerary';
 import { useConfirm } from '../../components/Confirm';
 import { Themed } from '../../components/Themed';
@@ -26,13 +27,14 @@ import DeccanPlanView from '../../views/deccan/DeccanPlan.view';
 function helpLine(s: Stop) {
   const h = s.place.hospital;
   const near = h ? [h.name, kmText(h.km)].filter(Boolean).join(' · ') : null;
-  if (s.place.weakSignal) return near ? `Weak signal · ${near}` : 'Weak signal · check help on the map first';
-  return near ?? 'Help nearby on the map';
+  if (s.place.weakSignal) return near ? i18n.t('plan.weakNear', { near }) : i18n.t('plan.weakCheck');
+  return near ?? i18n.t('common.helpOnMap');
 }
 
 export default function PlanScreen() {
   const theme = useTheme();
   const p = usePalette();
+  const { t } = useTranslation();
   const deccan = theme === 'deccan';
   const navigate = useNavigate();
   const loggedIn = useIsLoggedIn();
@@ -65,34 +67,34 @@ export default function PlanScreen() {
 
   const stops = list.map((s, i) => {
     const d = s.done;
-    const [t, ampm] = s.time.split(' ');
+    const [clock, ampm] = s.time.split(' ');
     return {
       key: s.id,
       name: s.place.name,
       href: s.place.id ? `/place/${s.place.id}` : undefined,
       xp: deccan ? String(s.place.xp) : `+${s.place.xp} XP`,
-      time: deccan ? t : s.time,
+      time: deccan ? clock : s.time,
       ampm,
       no: String(i + 1).padStart(2, '0'),
       help: helpLine(s),
       tone: placeTone(s.place.category, theme),
       done: d,
       pressed: d ? 'true' : 'false',
-      tickLabel: d ? `Mark ${s.place.name} not visited` : `Mark ${s.place.name} visited`,
+      tickLabel: t(d ? 'plan.markNotVisited' : 'plan.markVisited', { name: s.place.name }),
       helpColor: s.place.weakSignal ? '#8A4A12' : p.muted,
       ring: d ? p.primary : p.stopRingOff,
       fill: d ? p.primary : p.surface,
       tick: d ? p.surface : p.stopRingOff,
       opacity: d ? 0.62 : 1,
       line: i === list.length - 1 ? 'none' : 'block',
-      moveLabel: otherDay ? `Move to Day ${otherDay.day}` : '',
-      moveAria: otherDay ? `Move ${s.place.name} to Day ${otherDay.day}` : '',
+      moveLabel: otherDay ? t('plan.moveTo', { n: otherDay.day }) : '',
+      moveAria: otherDay ? t('plan.moveAria', { name: s.place.name, n: otherDay.day }) : '',
       move: () => {
         if (!otherDay) return;
         move.mutate(
           { stopId: s.id, dayId: otherDay.id },
           {
-            onSuccess: () => toast.flash(`${s.place.name} moved to Day ${otherDay.day} · ${otherDay.weekday}`),
+            onSuccess: () => toast.flash(t('plan.moved', { name: s.place.name, day: t('common.day', { n: otherDay.day, weekday: weekdayText(otherDay.weekday) }) })),
             onError: (err) => toast.flash(err.message),
           }
         );
@@ -102,7 +104,7 @@ export default function PlanScreen() {
           { stopId: s.id, done: !d },
           {
             onSuccess: (r) => {
-              if (r.stampCollected) toast.flash(`Stamp collected · +${r.xpAwarded} XP`);
+              if (r.stampCollected) toast.flash(t('place.stampToast', { xp: r.xpAwarded }));
             },
             onError: (err) => toast.flash(err.message),
           }
@@ -110,7 +112,7 @@ export default function PlanScreen() {
     };
   });
 
-  const tab = (i: number) => days[i]?.label ?? `Day ${i + 1}`;
+  const tab = (i: number) => t('common.day', { n: days[i]?.day ?? i + 1, weekday: weekdayText((days[i]?.weekday ?? '').slice(0, 3)) }).replace(/ · $/, '');
   const trackOn = deccan ? '#C59A3A' : '#2FA58A';
   const trackOff = deccan ? '#4A3F37' : '#3A423F';
 
@@ -118,13 +120,13 @@ export default function PlanScreen() {
     stops,
     empty: !!day && list.length === 0,
     loading: plan.isLoading,
-    emptyTitle: deccan ? 'No stops on this day' : 'Nothing planned yet',
-    emptyText: 'Add places from Explore, or load a curated route.',
-    dayName: day?.weekday ?? '',
+    emptyTitle: t(deccan ? 'plan.emptyDeccan' : 'common.nothingPlanned'),
+    emptyText: t('plan.emptyText'),
+    dayName: day ? weekdayText(day.weekday) : '',
     day1Label: tab(0),
     day2Label: tab(1),
-    countText: list.length ? `${list.length} ${list.length === 1 ? 'stop' : 'stops'} · ${left} left` : '',
-    xpLabel: `${earned} XP EARNED`,
+    countText: list.length ? t('plan.left', { stops: t('common.stops', { count: list.length }), n: left }) : '',
+    xpLabel: t('plan.xpEarned', { n: earned }),
     xp: `+${earned}`,
     segX: idx === 0 ? '0%' : '100%',
     day1Color: idx === 0 ? p.onInk : p.muted,
@@ -143,25 +145,25 @@ export default function PlanScreen() {
     knob: share.on ? '24px' : '4px',
     shareText: share.busy
       ? share.on
-        ? 'Stopping…'
-        : 'Starting…'
+        ? t('plan.stopping')
+        : t('plan.starting')
       : share.on
         ? share.status === 'reconnecting'
-          ? 'Reconnecting · your last location stays visible'
+          ? t('plan.reconnecting')
           : share.texted
-            ? `${namesText(share.sharedWith)} can follow your route`
-            : 'Anyone with your link can follow your route'
-        : 'Off · nobody can see your location',
+            ? t('plan.namesFollow', { names: namesText(share.sharedWith) })
+            : t('plan.linkFollow')
+        : t('trip.off'),
     toggleShare: () => {
       share
         .toggle()
         .then((r) => {
-          const note = !r.on ? 'Stopped sharing your location' : r.texted ? `Live trip shared with ${namesText(r.sharedWith ?? [])}` : r.handed === 'copied' ? 'Link copied · paste it in WhatsApp or a text' : null;
+          const note = !r.on ? t('trip.stoppedSharing') : r.texted ? t('plan.sharedWith', { names: namesText(r.sharedWith ?? []) }) : r.handed === 'copied' ? t('trip.linkCopied') : null;
           if (note) toast.flash(note);
         })
         .catch((err) => {
           if (isNoContacts(err)) navigate('/settings/contacts/new');
-          else toast.flash(err instanceof Error ? err.message : 'Could not start sharing');
+          else toast.flash(err instanceof Error ? err.message : t('trip.couldNotShare'));
         });
     },
     // Trip mode (TECH_DESIGN §9.14): Start Day N → /trip
@@ -171,7 +173,7 @@ export default function PlanScreen() {
     saveDayPacks: async () => {
       if (!dayPacks) return;
       const failed = await dayPacks.save();
-      if (failed) toast.flash(i18n.t('packs.saveFailed'));
+      if (failed) toast.flash(t('packs.saveFailed'));
     },
     startLabel: start.label,
     startMeta: start.meta,
@@ -180,7 +182,7 @@ export default function PlanScreen() {
       if (!day || starting) return;
       if (runningHere) return navigate('/trip');
       if (run && run.dayId !== day.id) {
-        const yes = await ask({ title: `End Day ${run.dayNumber} and start Day ${day.day}?`, detail: `Day ${run.dayNumber} is still under way.`, confirm: `Start Day ${day.day}` });
+        const yes = await ask({ title: t('plan.endAndStart', { a: run.dayNumber, b: day.day }), detail: t('plan.underWay', { n: run.dayNumber }), confirm: t('plan.startN', { n: day.day }) });
         if (!yes) return;
       }
       setStarting(true);
@@ -192,30 +194,28 @@ export default function PlanScreen() {
         const texts = serverSms();
         if ((names.length || !texts) && !useLiveStore.getState().trip) {
           const yes = await ask({
-            title: texts ? `Share your live trip with ${namesText(names)}?` : 'Share your live trip?',
-            detail: texts
-              ? 'They get a link to follow you on a map until you end the day. You can stop any time.'
-              : 'Send a link with WhatsApp, SMS or any app. They can follow you on a map until you end the day. You can stop any time.',
-            confirm: 'Share live trip',
+            title: texts ? t('plan.shareWithTitle', { names: namesText(names) }) : t('plan.shareTitle'),
+            detail: t(texts ? 'plan.shareTextDetail' : 'plan.sharePhoneDetail'),
+            confirm: t('plan.shareLive'),
           });
           if (yes) {
             await share
               .toggle()
               .then((r) => {
                 useTripStore.getState().set({ shareSession: r.on ? useLiveStore.getState().trip?.sessionId ?? null : null });
-                if (r.handed === 'copied') notice = 'Link copied · paste it in WhatsApp or a text';
+                if (r.handed === 'copied') notice = t('trip.linkCopied');
               })
-              .catch(() => (notice = "Live sharing didn't start. Tap Share below to try again."));
+              .catch(() => (notice = t('plan.shareDidntStart')));
           }
         }
         navigate('/trip', { state: notice ? { notice } : null });
       } catch (err) {
-        toast.flash(err instanceof Error ? err.message : 'Could not start the day');
+        toast.flash(err instanceof Error ? err.message : t('trip.couldNotStartDay'));
       } finally {
         setStarting(false);
       }
     },
-    optLabel: optimise.isPending ? 'Optimising…' : 'Optimise',
+    optLabel: t(optimise.isPending ? 'plan.optimising' : 'plan.optimise'),
     optBusy: optimise.isPending ? 'true' : 'false',
     showToast: toast.show,
     toastKey: toast.key,
@@ -226,8 +226,8 @@ export default function PlanScreen() {
         onSuccess: (r) =>
           toast.flash(
             r.minutesSaved > 0
-              ? `Reordered · saves about ${r.minutesSaved} min of travel${r.estimated ? ' (estimate)' : ''}`
-              : 'Already the best order for today'
+              ? t(r.estimated ? 'plan.reorderedEst' : 'plan.reordered', { n: r.minutesSaved })
+              : t('plan.bestOrder')
           ),
         onError: (err) => toast.flash(err.message),
       });

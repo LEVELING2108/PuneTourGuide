@@ -2,6 +2,7 @@
  * Trip mode rules (TECH_DESIGN §9.14), kept free of React so they can be tested on their own.
  */
 import type { DayRun, PlanDay, Stop, StopPlace } from '../api/itinerary';
+import i18n from '../i18n';
 
 export type LatLng = { lat: number; lng: number };
 
@@ -13,8 +14,8 @@ export function startButton(day: PlanDay | undefined, run: DayRun | null) {
   return {
     show: true,
     running,
-    label: `${running ? 'Continue' : 'Start'} Day ${day.day}`,
-    meta: running ? `${progress(day.stops, run.skipped).done} of ${n} visited` : `${n} ${n === 1 ? 'place' : 'places'}`,
+    label: i18n.t(running ? 'plan.continueN' : 'plan.startN', { n: day.day }),
+    meta: running ? i18n.t('plan.visitedOf', { done: progress(day.stops, run.skipped).done, total: n }) : i18n.t('plan.places', { count: n }),
   };
 }
 
@@ -132,7 +133,7 @@ export function closedNote(place: Pick<StopPlace, 'opensAt' | 'closesAt'>, nowMi
   const { opensAt, closesAt } = place;
   if (opensAt == null || closesAt == null) return null;
   if (nowMin >= opensAt && nowMin < closesAt) return null;
-  return nowMin < opensAt ? `Usually closed now · opens ${clock(opensAt)}` : `Usually closed now · closed at ${clock(closesAt)}`;
+  return nowMin < opensAt ? i18n.t('trip.closedOpens', { time: clock(opensAt) }) : i18n.t('trip.closedAt', { time: clock(closesAt) });
 }
 
 /** Rough travel time for the next-stop card (walking under 1.5 km, else by road in city traffic). */
@@ -140,5 +141,5 @@ export function travelGuess(m: number) {
   const walk = m < 1500;
   const min = Math.max(1, Math.round(walk ? m / 75 : m / 300 + 5));
   const dist = m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`;
-  return `${dist} · about ${min} min ${walk ? 'walk' : 'by road'}`;
+  return i18n.t(walk ? 'trip.travelWalk' : 'trip.travelRoad', { dist, min });
 }

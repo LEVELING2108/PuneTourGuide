@@ -40,7 +40,7 @@ export default function PlanView({ v }: ViewProps) {
         <div style={{ padding: "calc(var(--sb) + 16px) 24px 0", display: "flex", flexDirection: "column", gap: "20px" }}>
           <div className="rise d1" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-              <div style={{ fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.16em", color: "var(--muted)" }}>{"YOUR PLAN · "}{v.xpLabel}</div>
+              <div style={{ fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.16em", color: "var(--muted)" }}>{`${t('plan.yourPlan')} · `}{v.xpLabel}</div>
               <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "44px", fontWeight: "400", lineHeight: "0.98" }}>{v.dayName}</h1>
             </div>
             <button className="tap" onClick={v.optimise} aria-busy={v.optBusy} style={{ height: "44px", padding: "0 16px", borderRadius: "22px", border: "1px solid #E1E4E0", background: "var(--surface)", fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: "600", color: "var(--ink)", display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" }}>
@@ -92,7 +92,7 @@ export default function PlanView({ v }: ViewProps) {
               <div className="rise d3" style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "1.05" }}>{v.emptyTitle}</div>
                 <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>{v.emptyText}</div>
-                <Link to="/explore" style={{ marginTop: "6px", fontSize: "13px", fontWeight: "600", textDecoration: "none" }}>Open Explore</Link>
+                <Link to="/explore" style={{ marginTop: "6px", fontSize: "13px", fontWeight: "600", textDecoration: "none" }}>{t('plan.openExplore')}</Link>
               </div>
             </>
           )}
@@ -112,10 +112,10 @@ export default function PlanView({ v }: ViewProps) {
           )}
           <div className="rise d4" style={{ background: "var(--ink)", color: "var(--bg)", borderRadius: "22px", padding: "16px 18px", display: "flex", alignItems: "center", gap: "14px" }}>
             <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "3px" }}>
-              <div style={{ fontSize: "14.5px", fontWeight: "600" }}>Share live trip</div>
+              <div style={{ fontSize: "14.5px", fontWeight: "600" }}>{t('plan.shareLive')}</div>
               <div style={{ fontSize: "12.5px", color: "#A3ADA9" }}>{v.shareText}</div>
             </div>
-            <button onClick={v.toggleShare} aria-label="Share live trip" aria-pressed={v.sharing} style={{ position: "relative", width: "52px", height: "32px", borderRadius: "16px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
+            <button onClick={v.toggleShare} aria-label={t('plan.shareLive')} aria-pressed={v.sharing} style={{ position: "relative", width: "52px", height: "32px", borderRadius: "16px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
               <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.trackBg }} />
               <span className="knob" style={{ position: "absolute", top: "4px", left: v.knobLeft, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
             </button>

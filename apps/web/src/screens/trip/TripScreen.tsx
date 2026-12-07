@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import i18n from '../../i18n';
 import { sosApi } from '../../api/sos';
 import type { Stop } from '../../api/itinerary';
 import { ArrivalSheet } from '../../components/TripArrival';
@@ -16,6 +18,7 @@ import { shareTrackLink } from '../../features/phoneSms';
 import { useStartDay, useTripActions, useTripRun, useTripStore } from '../../features/tripMode';
 import { isNoContacts, useTripShare } from '../../features/trip';
 import { googleDirectionsUrl } from '../../lib/googleMaps';
+import { durText } from '../../lib/geo';
 import { useFlash } from '../../lib/useFlash';
 import { useTheme } from '../../stores/theme';
 
@@ -79,22 +82,24 @@ function Note({ tone, children }: { tone: 'warn' | 'info'; children: ReactNode }
   );
 }
 
-const statusText = { sent: 'Sent', failed: "Couldn't text", queued: 'Sending…' } as const;
+const statusKey = { sent: 'trip.statusSent', failed: 'trip.statusFailed', queued: 'trip.statusQueued' } as const;
+const QUEUED = 'queued' as const;
 const statusColor = { sent: '#2FA58A', failed: 'var(--sos)', queued: 'var(--muted)' } as const;
 
 /** What to say after sharing started: who got texts, or what the phone's share menu did. */
 const sharedNote = (r: { texted?: boolean; sharedWith?: string[]; handed?: 'shared' | 'copied' | 'cancelled' }) =>
   r.texted
-    ? `Sending your live link to ${namesText(r.sharedWith ?? [])}…`
+    ? i18n.t('trip.sendingTo', { names: namesText(r.sharedWith ?? []) })
     : r.handed === 'copied'
-      ? 'Link copied · paste it in WhatsApp or a text'
+      ? i18n.t('trip.linkCopied')
       : r.handed === 'cancelled'
-        ? 'Sharing is on · tap Share link to send it'
+        ? i18n.t('trip.sharingOnTap')
         : null;
 
 /** Trip mode (TECH_DESIGN §9.14): the day's next stop, arrival, progress, live share and the day's summary. Both themes. */
 export default function TripScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const loggedIn = useAccountRequired();
   const navigate = useNavigate();
   const plan = usePlan(loggedIn);
@@ -140,21 +145,23 @@ export default function TripScreen() {
   const visit = async (stop: Stop) => {
     watch.dismiss();
     const r = await actions.visit(stop.id);
-    toast.flash(r.synced ? (r.stamp ? `${stop.place.name} visited · stamp collected, +${r.xp} XP` : `${stop.place.name} visited`) : `${stop.place.name} visited · saved, will sync when you're online`);
+    const name = stop.place.name;
+    toast.flash(r.synced ? (r.stamp ? t('trip.visitedStamp', { name, xp: r.xp }) : t('trip.visitedPlain', { name })) : t('trip.visitedOffline', { name }));
   };
 
   const skip = async (stop: Stop, undo = false) => {
     const r = await actions.skip(stop.id, !undo);
-    toast.flash(undo ? `${stop.place.name} is back on today's list` : r.synced ? `Skipped ${stop.place.name}` : `Skipped ${stop.place.name} · will sync when you're online`);
+    const name = stop.place.name;
+    toast.flash(t(undo ? 'trip.backOnList' : r.synced ? 'trip.skippedName' : 'trip.skippedOffline', { name }));
   };
 
   const endDay = async (reason: 'user' | 'complete') => {
     if (reason === 'user') {
       const left = prog.left;
       const yes = await ask({
-        title: 'End the day?',
-        detail: `${left ? `${left} ${left === 1 ? 'place is' : 'places are'} still to visit. ` : ''}${shareSession && liveTrip?.sessionId === shareSession ? 'Live sharing stops too.' : ''}`.trim() || undefined,
-        confirm: 'End day',
+        title: t('trip.endTitle'),
+        detail: [left ? t('trip.leftToVisit', { count: left }) : '', shareSession && liveTrip?.sessionId === shareSession ? t('trip.liveStops') : ''].filter(Boolean).join(' ') || undefined,
+        confirm: t('trip.endDay'),
       });
       if (!yes) return;
     }
@@ -171,18 +178,18 @@ export default function TripScreen() {
       .toggle()
       .then((r) => {
         useTripStore.getState().set({ shareSession: r.on ? useLiveStore.getState().trip?.sessionId ?? null : null });
-        const note = r.on ? sharedNote(r) : 'Stopped sharing your location';
+        const note = r.on ? sharedNote(r) : t('trip.stoppedSharing');
         if (note) toast.flash(note);
       })
       .catch((err) => {
         if (isNoContacts(err)) navigate('/settings/contacts/new');
-        else toast.flash(err instanceof Error ? err.message : 'Could not start sharing');
+        else toast.flash(err instanceof Error ? err.message : t('trip.couldNotShare'));
       });
 
   const sendYourself = async () => {
     if (!liveTrip) return;
     const r = await shareTrackLink(liveTrip.sessionId);
-    if (r === 'copied') toast.flash('Link copied · paste it in WhatsApp or a text');
+    if (r === 'copied') toast.flash(t('trip.linkCopied'));
   };
 
   const shell = (children: ReactNode) => (
@@ -214,7 +221,7 @@ export default function TripScreen() {
 
   const header = (title: string, sub: string) => (
     <div className="rise" style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-      <Link to="/plan" aria-label="Back to plan" style={{ width: '44px', height: '44px', flexShrink: 0, borderRadius: '22px', border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <Link to="/plan" aria-label={t('trip.back')} style={{ width: '44px', height: '44px', flexShrink: 0, borderRadius: '22px', border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <Icon d={ICON.back} />
       </Link>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0 }}>
@@ -224,7 +231,7 @@ export default function TripScreen() {
     </div>
   );
 
-  if (!loggedIn) return shell(<div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>Loading your trip…</div>);
+  if (!loggedIn) return shell(<div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>{t('trip.loading')}</div>);
   if (!run && !finished && !loading) return <Navigate to="/plan" replace />;
 
   // ── Day finished: summary ───────────────────────────────────────
@@ -232,7 +239,7 @@ export default function TripScreen() {
     const s = finished.summary;
     const days = plan.data ?? [];
     const following = days.find((d) => d.day === finished.dayNumber + 1 && d.stops.some((x) => !x.done));
-    const hours = s.minutes >= 60 ? `${Math.floor(s.minutes / 60)} h ${s.minutes % 60} min` : `${s.minutes} min`;
+    const hours = durText(s.minutes * 60);
     const stat = (value: string, label: string) => (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
         <span style={{ fontFamily: 'var(--font-display)', fontSize: '34px', lineHeight: 1 }}>{value}</span>
@@ -241,14 +248,14 @@ export default function TripScreen() {
     );
     return shell(
       <>
-        {header(`Day ${finished.dayNumber} done`, finished.endReason === 'auto' ? 'ENDED AUTOMATICALLY' : 'TRIP SUMMARY')}
+        {header(t('trip.dayDone', { n: finished.dayNumber }), t(finished.endReason === 'auto' ? 'trip.endedAuto' : 'trip.summary'))}
         <div className="rise" style={{ background: 'var(--ink)', color: 'var(--bg)', borderRadius: '24px', padding: '22px 20px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '18px' }}>
-          {stat(String(s.placesVisited), s.placesVisited === 1 ? 'place visited' : 'places visited')}
-          {stat(`+${s.xpEarned}`, 'XP earned')}
-          {stat(s.km ? `${s.km}` : '–', 'km between places')}
-          {stat(hours, 'out exploring')}
+          {stat(String(s.placesVisited), t('trip.placesVisited', { count: s.placesVisited }))}
+          {stat(`+${s.xpEarned}`, t('trip.xpEarned'))}
+          {stat(s.km ? `${s.km}` : '–', t('trip.kmBetween'))}
+          {stat(hours, t('trip.outExploring'))}
         </div>
-        {finished.endReason === 'auto' && <Note tone="info">This trip ended by itself after the day was over.</Note>}
+        {finished.endReason === 'auto' && <Note tone="info">{t('trip.endedAutoNote')}</Note>}
         {following ? (
           <button
             className="rise tap"
@@ -258,24 +265,24 @@ export default function TripScreen() {
               try {
                 await startDay(following);
               } catch (err) {
-                toast.flash(err instanceof Error ? err.message : 'Could not start the day');
+                toast.flash(err instanceof Error ? err.message : t('trip.couldNotStartDay'));
               } finally {
                 setBusy(false);
               }
             }}
             style={primaryBtn}
           >
-            {`Start Day ${following.day} · ${following.stops.length} ${following.stops.length === 1 ? 'place' : 'places'}`}
+            {`${t('plan.startN', { n: following.day })} · ${t('plan.places', { count: following.stops.length })}`}
           </button>
         ) : null}
         <Link to="/plan" className="rise tap" onClick={() => useTripStore.getState().set({ finished: null })} style={outlineBtn}>
-          Back to plan
+          {t('trip.back')}
         </Link>
       </>
     );
   }
 
-  if (!run) return shell(<div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>Loading your trip…</div>);
+  if (!run) return shell(<div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>{t('trip.loading')}</div>);
 
   // ── Trip under way ──────────────────────────────────────────────
   const here = watch.here ?? (lastPosition().known ? lastPosition() : null);
@@ -288,11 +295,11 @@ export default function TripScreen() {
 
   return shell(
     <>
-      {header(next ? `Stop ${stopNumber(stops, next)} of ${stops.length}` : 'All done', `DAY ${run.dayNumber} · ON YOUR WAY`)}
+      {header(next ? t('trip.stopOf', { n: stopNumber(stops, next), total: stops.length }) : t('trip.allDone'), t('trip.onYourWay', { n: run.dayNumber }))}
 
       <div className="rise" style={{ background: 'var(--ink)', color: 'var(--bg)', borderRadius: '22px', padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', fontSize: '13px' }}>
-          <span>{`${prog.done} of ${prog.total} visited${prog.skipped ? ` · ${prog.skipped} skipped` : ''}`}</span>
+          <span>{[t('plan.visitedOf', { done: prog.done, total: prog.total }), prog.skipped ? t('trip.skippedN', { n: prog.skipped }) : ''].filter(Boolean).join(' · ')}</span>
           <span style={{ fontWeight: 600, color: 'var(--gold)' }}>{`+${xpToday} XP`}</span>
         </div>
         <div style={{ height: '6px', borderRadius: '3px', background: 'color-mix(in srgb, var(--bg) 18%, transparent)', overflow: 'hidden' }}>
@@ -300,12 +307,12 @@ export default function TripScreen() {
         </div>
       </div>
 
-      {queued > 0 && <Note tone="info">Saved on your phone · will sync when you're back online.</Note>}
+      {queued > 0 && <Note tone="info">{t('trip.queuedNote')}</Note>}
       {idle && (
         <Note tone="warn">
-          Still on your trip? You haven't moved in a while.{' '}
+          {t('trip.idle')}{' '}
           <button onClick={() => void endDay('user')} style={{ ...textBtn, height: 'auto', color: '#6E3A0E', textDecoration: 'underline', padding: 0 }}>
-            End day
+            {t('trip.endDay')}
           </button>
         </Note>
       )}
@@ -315,7 +322,7 @@ export default function TripScreen() {
           <div style={{ height: '8px', background: placeTone(next.place.category, theme) }} />
           <div style={{ padding: '4px 18px 18px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <div style={kicker}>NEXT STOP</div>
+              <div style={kicker}>{t('trip.nextStop')}</div>
               {next.place.id ? (
                 <Link to={`/place/${next.place.id}`} style={{ fontFamily: 'var(--font-display)', fontSize: '28px', lineHeight: 1.05, color: 'var(--ink)', textDecoration: 'none' }}>
                   {next.place.name}
@@ -324,16 +331,16 @@ export default function TripScreen() {
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: '28px', lineHeight: 1.05 }}>{next.place.name}</div>
               )}
               <div style={{ fontSize: '13px', color: 'var(--muted)' }}>
-                {[next.place.area, away != null ? travelGuess(away) : next.place.lat == null ? 'No map location for this stop' : 'Finding your location…'].filter(Boolean).join(' · ')}
+                {[next.place.area, away != null ? travelGuess(away) : next.place.lat == null ? t('trip.noMapLocation') : t('trip.findingLocation')].filter(Boolean).join(' · ')}
               </div>
             </div>
             {closed && <Note tone="warn">{closed}</Note>}
-            {next.place.weakSignal && <Note tone="warn">Weak signal there. The app keeps working; ticks sync later. Check help nearby before you go.</Note>}
+            {next.place.weakSignal && <Note tone="warn">{t('trip.weakNote')}</Note>}
             {next.place.lat != null && next.place.lng != null && (
               <div style={{ display: 'flex', gap: '10px' }}>
                 <Link to={`/directions/${next.id}?trip=1`} className="tap" style={{ ...primaryBtn, flex: 1 }}>
                   <Icon d={ICON.nav} />
-                  Directions
+                  {t('common.directions')}
                 </Link>
                 <a href={googleDirectionsUrl({ lat: next.place.lat, lng: next.place.lng }, away != null && away < 1500 ? 'walk' : 'auto')} target="_blank" rel="noreferrer" className="tap" style={{ ...outlineBtn, flex: 1 }}>
                   Google Maps
@@ -343,22 +350,22 @@ export default function TripScreen() {
             )}
             <button className="tap" onClick={() => void visit(next)} style={outlineBtn}>
               <Icon d={ICON.check} />
-              {`I'm here · mark visited +${next.place.xp} XP`}
+              {t('trip.imHere', { xp: next.place.xp })}
             </button>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '12px', color: 'var(--muted)' }}>We'll ask when you arrive, while the app is open.</span>
+              <span style={{ fontSize: '12px', color: 'var(--muted)' }}>{t('trip.askOnArrival')}</span>
               <button onClick={() => void skip(next)} style={textBtn}>
-                Skip
+                {t('trip.skip')}
               </button>
             </div>
           </div>
         </div>
       ) : (
         <div className="rise" style={card}>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '28px', lineHeight: 1.05 }}>That's the day!</div>
-          <div style={{ fontSize: '13px', color: 'var(--muted)' }}>{`You visited ${prog.done} of ${prog.total} places${prog.skipped ? ` and skipped ${prog.skipped}` : ''}.`}</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: '28px', lineHeight: 1.05 }}>{t('trip.thatsTheDay')}</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)' }}>{t(prog.skipped ? 'trip.youVisitedSkipped' : 'trip.youVisited', { done: prog.done, total: prog.total, skipped: prog.skipped })}</div>
           <button className="tap" disabled={busy} onClick={() => void endDay('complete')} style={primaryBtn}>
-            {busy ? 'Finishing…' : 'Finish day'}
+            {t(busy ? 'trip.finishing' : 'trip.finishDay')}
           </button>
         </div>
       )}
@@ -366,34 +373,34 @@ export default function TripScreen() {
       <div className="rise" style={{ background: 'var(--ink)', color: 'var(--bg)', borderRadius: '22px', padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '3px' }}>
-            <div style={{ fontSize: '14.5px', fontWeight: 600 }}>Live trip</div>
-            <div style={{ fontSize: '12.5px', opacity: 0.7 }}>{liveTrip ? (liveTrip.texted ? 'Your contacts can follow you on a map' : 'Anyone with your link can follow you on a map') : 'Off · nobody can see your location'}</div>
+            <div style={{ fontSize: '14.5px', fontWeight: 600 }}>{t('trip.liveTrip')}</div>
+            <div style={{ fontSize: '12.5px', opacity: 0.7 }}>{t(liveTrip ? (liveTrip.texted ? 'trip.contactsFollow' : 'trip.linkFollow') : 'trip.off')}</div>
           </div>
           <button onClick={toggleShare} disabled={share.busy} aria-pressed={liveTrip ? 'true' : 'false'} style={{ height: '36px', padding: '0 14px', borderRadius: '18px', border: '1px solid color-mix(in srgb, var(--bg) 30%, transparent)', background: 'transparent', color: 'var(--bg)', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
-            {share.busy ? '…' : liveTrip ? 'Stop' : 'Share'}
+            {share.busy ? '…' : t(liveTrip ? 'trip.stop' : 'trip.share')}
           </button>
         </div>
         {liveTrip && (
           <>
-            {liveTrip.texted && (delivery.data?.contacts ?? liveTrip.sharedWith.map((name) => ({ name, status: 'queued' as const }))).map((c) => (
+            {liveTrip.texted && (delivery.data?.contacts ?? liveTrip.sharedWith.map((name) => ({ name, status: QUEUED }))).map((c) => (
               <div key={c.name} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
                 <span>{c.name}</span>
-                <span style={{ fontWeight: 600, color: statusColor[c.status] }}>{statusText[c.status]}</span>
+                <span style={{ fontWeight: 600, color: statusColor[c.status] }}>{t(statusKey[c.status])}</span>
               </div>
             ))}
             {delivery.data?.contacts.some((c) => c.status === 'failed') && (
-              <div style={{ fontSize: '12.5px', color: '#F3B4A8' }}>Some texts did not go. Send the link yourself so they can follow you.</div>
+              <div style={{ fontSize: '12.5px', color: '#F3B4A8' }}>{t('trip.someFailed')}</div>
             )}
             <button className="tap" onClick={() => void sendYourself()} style={{ ...primaryBtn, height: '44px', background: 'var(--bg)', color: 'var(--ink)', fontSize: '14px' }}>
               <Icon d={ICON.share} size={16} />
-              {liveTrip.texted ? 'Send the link yourself' : 'Share link'}
+              {t(liveTrip.texted ? 'trip.sendYourself' : 'trip.shareLink')}
             </button>
           </>
         )}
       </div>
 
       <div className="rise" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-        <div style={{ ...kicker, marginBottom: '6px' }}>{`TODAY · ${stops.length} ${stops.length === 1 ? 'PLACE' : 'PLACES'}`}</div>
+        <div style={{ ...kicker, marginBottom: '6px' }}>{t('trip.today', { count: stops.length })}</div>
         {stops.map((s, i) => {
           const isSkipped = !s.done && skipped.includes(s.id);
           const isNext = next?.id === s.id;
@@ -404,11 +411,11 @@ export default function TripScreen() {
               </span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: '14.5px', fontWeight: 600, textDecoration: isSkipped ? 'line-through' : 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.place.name}</div>
-                <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{s.done ? 'Visited' : isSkipped ? 'Skipped' : isNext ? 'Next' : s.time}</div>
+                <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{s.done ? t('trip.visited') : isSkipped ? t('trip.skipped') : isNext ? t('trip.next') : s.time}</div>
               </div>
               {isSkipped && (
                 <button onClick={() => void skip(s, true)} style={textBtn}>
-                  Undo
+                  {t('trip.undo')}
                 </button>
               )}
             </div>
@@ -418,12 +425,12 @@ export default function TripScreen() {
 
       {dayLink && (
         <a href={dayLink.url} target="_blank" rel="noreferrer" className="rise tap" style={outlineBtn}>
-          {dayLink.more ? `Open the next ${dayLink.count} stops in Google Maps` : remaining.length > 1 ? 'Open the whole day in Google Maps' : 'Open in Google Maps'}
+          {dayLink.more ? t('trip.openNextN', { count: dayLink.count }) : t(remaining.length > 1 ? 'trip.openWholeDay' : 'place.openInGoogle')}
           <Icon d={ICON.ext} size={15} />
         </a>
       )}
       <button className="rise" disabled={busy} onClick={() => void endDay('user')} style={{ ...textBtn, alignSelf: 'center', color: 'var(--sos)' }}>
-        End day
+        {t('trip.endDay')}
       </button>
     </>
   );

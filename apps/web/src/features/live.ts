@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { trackingApi, type TrackingSession } from '../api/safety';
 import { rememberPosition } from './permissions';
+import i18n from '../i18n';
 
 export type LiveStatus = 'connecting' | 'live' | 'reconnecting';
 
@@ -99,6 +100,6 @@ export const setTripPublisher = (p: LivePublisher | null) => {
 /** "Aai", "Aai and Aman", "Aai, Aman and 2 more" */
 export function namesText(names: string[]) {
   if (names.length <= 1) return names[0] ?? '';
-  if (names.length === 2) return `${names[0]} and ${names[1]}`;
-  return `${names[0]}, ${names[1]} and ${names.length - 2} more`;
+  if (names.length === 2) return `${names[0]}${i18n.t('and')}${names[1]}`;
+  return `${names[0]}, ${names[1]}${i18n.t('more', { count: names.length - 2 })}`;
 }

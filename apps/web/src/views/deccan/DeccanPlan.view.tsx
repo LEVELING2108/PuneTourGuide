@@ -41,15 +41,15 @@ export default function DeccanPlanView({ v }: ViewProps) {
         <div style={{ padding: "calc(var(--sb) + 12px) 22px 0", display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="rise d1" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
             <div>
-              <div style={{ fontFamily: "var(--font-accent)", fontSize: "20px", color: "#A4462B", lineHeight: "1.2" }}>आजचा प्रवास</div>
+              <div style={{ fontFamily: "var(--font-accent)", fontSize: "20px", color: "#A4462B", lineHeight: "1.2" }}>{t('deccan.journeyToday')}</div>
               <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "38px", fontWeight: "400", lineHeight: "1" }}>
                 {v.dayName}{" "}
-                <span style={{ fontStyle: "italic", color: "var(--primary)" }}>journey</span>
+                <span style={{ fontStyle: "italic", color: "var(--primary)" }}>{t('plan.journey')}</span>
               </h1>
             </div>
             <div style={{ textAlign: "right" }}>
               <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", color: "#86611F" }}>{v.xp}</div>
-              <div style={{ fontSize: "11px", letterSpacing: "0.14em", color: "var(--muted)" }}>XP TODAY</div>
+              <div style={{ fontSize: "11px", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('plan.xpToday')}</div>
             </div>
           </div>
           <div className="rise d2" style={{ position: "relative", height: "44px", borderRadius: "22px", background: "#E7DAC4", padding: "4px", boxSizing: "border-box", display: "flex" }}>
@@ -72,7 +72,7 @@ export default function DeccanPlanView({ v }: ViewProps) {
               <Fragment key={s?.key ?? sIndex}>
                 <div className="ticket" style={{ position: "relative", height: "96px", display: "flex", borderRadius: "16px", overflow: "hidden", background: "var(--surface)", border: "1px solid var(--line)" }}>
                   <div style={{ width: "84px", background: s.tone, color: "var(--surface)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
-                    <div style={{ fontSize: "10px", letterSpacing: "0.16em", opacity: "0.85" }}>{"STOP "}{s.no}</div>
+                    <div style={{ fontSize: "10px", letterSpacing: "0.16em", opacity: "0.85" }}>{`${t('plan.stop')} `}{s.no}</div>
                     <div style={{ fontFamily: "var(--font-display)", fontSize: "24px", lineHeight: "1" }}>{s.time}</div>
                     <div style={{ fontSize: "11px", opacity: "0.85" }}>{s.ampm}</div>
                   </div>
@@ -97,9 +97,9 @@ export default function DeccanPlanView({ v }: ViewProps) {
                   {s.done && (
                     <>
                       <div className="stamp" aria-hidden="true" style={{ position: "absolute", right: "60px", top: "18px", width: "64px", height: "64px", borderRadius: "32px", border: "2px solid var(--primary)", color: "var(--primary)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontSize: "9.5px", fontWeight: "700", letterSpacing: "0.12em", lineHeight: "1.2", pointerEvents: "none" }}>
-                        <span>PUNE</span>
-                        <span style={{ fontFamily: "var(--font-accent)", fontSize: "13px", letterSpacing: "0" }}>पाहिले</span>
-                        <span>VISITED</span>
+                        <span>{t('deccan.stampPune')}</span>
+                        <span style={{ fontFamily: "var(--font-accent)", fontSize: "13px", letterSpacing: "0" }}>{t('deccan.stampSeen')}</span>
+                        <span>{t('deccan.stampVisited')}</span>
                       </div>
                     </>
                   )}
@@ -112,7 +112,7 @@ export default function DeccanPlanView({ v }: ViewProps) {
               <div className="rise d3" style={{ position: "relative", background: "var(--surface)", border: "1.5px dashed #D8C6A6", borderRadius: "16px", padding: "18px", display: "flex", flexDirection: "column", gap: "4px" }}>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: "21px", lineHeight: "1.1" }}>{v.emptyTitle}</div>
                 <div style={{ fontSize: "13px", color: "var(--muted)" }}>{v.emptyText}</div>
-                <Link to="/explore" style={{ marginTop: "6px", fontSize: "13.5px", fontWeight: "600", textDecoration: "none" }}>Open Explore</Link>
+                <Link to="/explore" style={{ marginTop: "6px", fontSize: "13.5px", fontWeight: "600", textDecoration: "none" }}>{t('plan.openExplore')}</Link>
               </div>
             </>
           )}
@@ -132,10 +132,10 @@ export default function DeccanPlanView({ v }: ViewProps) {
           )}
           <div className="rise d4" style={{ background: "var(--ink)", color: "var(--bg)", borderRadius: "18px", padding: "14px 16px", display: "flex", alignItems: "center", gap: "14px", borderTop: "3px solid var(--gold)" }}>
             <div style={{ flex: "1" }}>
-              <div style={{ fontSize: "15px", fontWeight: "600" }}>Share live trip</div>
+              <div style={{ fontSize: "15px", fontWeight: "600" }}>{t('plan.shareLive')}</div>
               <div style={{ fontSize: "13px", color: "#B5A795" }}>{v.shareText}</div>
             </div>
-            <button onClick={v.toggleShare} aria-label="Share live trip" aria-pressed={v.sharePressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
+            <button onClick={v.toggleShare} aria-label={t('plan.shareLive')} aria-pressed={v.sharePressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
               <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.trackBg }} />
               <span className="knob" style={{ position: "absolute", top: "4px", left: v.knob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.3)" }} />
             </button>

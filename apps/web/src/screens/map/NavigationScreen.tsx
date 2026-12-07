@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+import i18n from '../../i18n';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
@@ -45,12 +47,13 @@ const arrowFor = (s: RouteStep | undefined) => {
 };
 
 const shortTurn = (s: RouteStep) =>
-  s.type === 'arrive' ? 'arrive' : s.modifier?.includes('left') ? 'left' : s.modifier?.includes('right') ? 'right' : s.modifier === 'uturn' ? 'U-turn' : 'straight on';
+  i18n.t(s.type === 'arrive' ? 'directions.turnArrive' : s.modifier?.includes('left') ? 'directions.turnLeft' : s.modifier?.includes('right') ? 'directions.turnRight' : s.modifier === 'uturn' ? 'directions.turnU' : 'directions.turnStraight');
 
 const key = (p: LatLng | null) => (p ? `${p.lat.toFixed(4)},${p.lng.toFixed(4)}` : '');
 
 export default function NavigationScreen() {
   const p = usePalette();
+  const { t } = useTranslation();
   const [params] = useSearchParams();
   const { stopId } = useParams();
   const loggedIn = useIsLoggedIn();
@@ -156,31 +159,31 @@ export default function NavigationScreen() {
   let eta = '';
   let meta = '';
   if (!dest) {
-    instruction = place.isLoading ? 'Loading destination…' : 'Choose a place to get directions';
+    instruction = t(place.isLoading ? 'directions.loadingDest' : 'directions.choose');
   } else if (!me) {
-    instruction = watch.denied ? 'Turn on location to get directions' : 'Finding your location…';
+    instruction = t(watch.denied ? 'directions.turnOnLocation' : 'trip.findingLocation');
     meta = dest.name;
   } else if (arrived) {
-    nextDist = 'Arrived';
-    instruction = `You have arrived at ${dest.name}`;
+    nextDist = t('directions.arrived');
+    instruction = t('directions.arrivedAt', { name: dest.name });
     meta = dest.name;
   } else if (route.isError) {
-    instruction = 'Directions are unavailable right now';
-    meta = `${distText(metres(me, dest))} away in a straight line · ${dest.name}`;
+    instruction = t('directions.unavailable');
+    meta = t('directions.straightLine', { d: distText(metres(me, dest)), name: dest.name });
   } else if (!r) {
-    instruction = 'Finding the best way…';
+    instruction = t('directions.bestWay');
     meta = dest.name;
   } else {
     nextDist = distText(toNext || remaining);
-    instruction = next?.instruction ?? 'Continue';
+    instruction = next?.instruction ?? t('directions.continue');
     eta = durText(etaS);
-    meta = `${distText(remaining)}${mode === 'auto' ? ' by road' : ''} · arrive ${clockIn(etaS)} · ${dest.name}`;
+    meta = t(mode === 'auto' ? 'directions.metaRoad' : 'directions.metaWalk', { d: distText(remaining), time: clockIn(etaS), name: dest.name });
   }
-  const thenText = r && then && !arrived ? `Then ${shortTurn(then)} in ${distText(alongMetres(r.geometry, stepIdx[nextI], stepIdx[nextI + 1]))}` : '';
+  const thenText = r && then && !arrived ? t('directions.then', { turn: shortTurn(then), d: distText(alongMetres(r.geometry, stepIdx[nextI], stepIdx[nextI + 1])) }) : '';
 
   const markers = [
     ...(dest ? [{ key: 'dest', lat: dest.lat, lng: dest.lng, html: destinationPin(dest.name), title: dest.name, z: 500 }] : []),
-    ...(me ? [{ key: 'me', lat: me.lat, lng: me.lng, html: mePin(24, '0 4px 10px rgba(17,22,20,0.3)'), title: 'You are here', z: 1000 }] : []),
+    ...(me ? [{ key: 'me', lat: me.lat, lng: me.lng, html: mePin(24, '0 4px 10px rgba(17,22,20,0.3)'), title: t('map.youAreHere'), z: 1000 }] : []),
   ];
   const line: Pair[] = r ? r.geometry.slice(posIdx) : [];
   const lines = r
@@ -200,16 +203,15 @@ export default function NavigationScreen() {
           lines={lines}
           view={view}
           attributionTop={190}
-          label="Route map"
+          label={t('directions.routeMap')}
           onMoveEnd={() => setFollow(false)}
         />
       </Suspense>
     ),
-    modes: (['Walk', 'Auto'] as const).map((label) => {
-      const m: TravelMode = label === 'Walk' ? 'walk' : 'auto';
+    modes: (['walk', 'auto'] as const).map((m: TravelMode) => {
       return {
-        label,
-        key: label,
+        label: t(`directions.${m}`),
+        key: m,
         ...chipColors(p, m === mode),
         pick: () => {
           if (m === mode) return;
@@ -232,14 +234,14 @@ export default function NavigationScreen() {
       if (me) setView({ key: `re-${Date.now()}`, center: me, zoom: 17 });
     },
     infoText: [
-      liveTrip ? `${namesText(liveTrip.sharedWith)} can see your trip` : null,
-      hospital ? `${hospital.name} ${kmText(hospital.km)} from here` : 'Hospitals and police are on the Map under Help nearby',
+      liveTrip ? t('directions.canSee', { names: namesText(liveTrip.sharedWith) }) : null,
+      hospital ? t('directions.hospitalFrom', { name: hospital.name, km: kmText(hospital.km) }) : t('directions.helpOnMap'),
     ]
       .filter(Boolean)
       .join(' · '),
     infoDot: liveTrip ? '#2FA58A' : '#C8321C',
     endHref: inTrip ? '/trip' : '/plan',
-    endLabel: inTrip ? 'Back to trip' : 'End directions',
+    endLabel: t(inTrip ? 'directions.backToTrip' : 'directions.end'),
   };
   const arrivedStop = tripWatch.arrived;
   return (
