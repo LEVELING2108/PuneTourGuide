@@ -1,5 +1,6 @@
 // Generated from design-reference/deccan/DeccanPlace.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 import { NearbyPlaces } from '../../components/NearbyPlaces';
 
@@ -31,6 +32,7 @@ const css = `
 `;
 
 export default function DeccanPlaceView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-deccan-DeccanPlace" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-deccan-DeccanPlace" precedence="screens">{css}</style>
@@ -67,7 +69,7 @@ export default function DeccanPlaceView({ v }: ViewProps) {
             </defs>
             <rect width="390" height="12" fill="url(#zp)" />
           </svg>
-          <Link to="/explore" className="tap" aria-label="Back" onClick={v.back} style={{ position: "absolute", top: "calc(var(--sb) + 12px)", left: "20px", width: "44px", height: "44px", borderRadius: "22px", background: "rgba(255,251,243,0.18)", border: "1px solid rgba(255,251,243,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Link to="/explore" className="tap" aria-label={t('common.back')} onClick={v.back} style={{ position: "absolute", top: "calc(var(--sb) + 12px)", left: "20px", width: "44px", height: "44px", borderRadius: "22px", background: "rgba(255,251,243,0.18)", border: "1px solid rgba(255,251,243,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--surface)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 5l-7 7 7 7" />
             </svg>
@@ -100,15 +102,15 @@ export default function DeccanPlaceView({ v }: ViewProps) {
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", borderTop: "1.5px dashed #D8C6A6", paddingTop: "10px" }}>
             <div style={{ paddingRight: "10px" }}>
-              <div style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>OPEN</div>
+              <div style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('place.open')}</div>
               <div style={{ fontFamily: "var(--font-display)", fontSize: "18px" }}>{v.hours}</div>
             </div>
             <div>
-              <div style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>ENTRY</div>
+              <div style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('place.entry')}</div>
               <div style={{ fontFamily: "var(--font-display)", fontSize: "18px" }}>{v.fee}</div>
             </div>
             <div>
-              <div style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>VISIT</div>
+              <div style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('place.visit')}</div>
               <div style={{ fontFamily: "var(--font-display)", fontSize: "18px" }}>{v.visit}</div>
             </div>
           </div>
@@ -123,7 +125,7 @@ export default function DeccanPlaceView({ v }: ViewProps) {
             <span style={{ flex: "1", fontSize: "14.5px" }}>
               <b style={{ fontWeight: "600" }}>{v.hospitalName}</b>
               {" "}
-              <span style={{ color: "var(--muted)" }}>· nearest hospital{v.hospitalKm}</span>
+              <span style={{ color: "var(--muted)" }}>{`· ${t('place.nearestHospitalInline')}`}{v.hospitalKm}</span>
             </span>
           </Link>
           {v.visited && (
@@ -132,7 +134,7 @@ export default function DeccanPlaceView({ v }: ViewProps) {
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--surface)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>
               </span>
               <span style={{ flex: "1", fontSize: "14.5px" }}>
-                <b style={{ fontWeight: "600" }}>Visited</b>
+                <b style={{ fontWeight: "600" }}>{t('place.visited')}</b>
                 {" "}
                 <span style={{ color: "var(--muted)" }}>· {v.visitedText}</span>
               </span>
@@ -152,12 +154,12 @@ export default function DeccanPlaceView({ v }: ViewProps) {
           )}
         {v.googleHref && (
           <a href={v.googleHref} target="_blank" rel="noreferrer" style={{ alignSelf: "center", display: "flex", alignItems: "center", gap: "6px", padding: "8px 12px", color: "var(--muted)", fontSize: "13px", textDecoration: "none" }}>
-            Reviews and photos on Google Maps
+            {t('place.reviews')}
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
           </a>
         )}
           <div style={{ display: "flex", gap: "10px" }}>
-            <Link to={v.directionsHref} className="ghost" style={{ flex: "1", height: "56px", borderRadius: "28px", border: "1px solid #CDB894", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "15.5px", fontWeight: "600", color: "var(--ink)", textDecoration: "none" }}>Directions</Link>
+            <Link to={v.directionsHref} className="ghost" style={{ flex: "1", height: "56px", borderRadius: "28px", border: "1px solid #CDB894", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "15.5px", fontWeight: "600", color: "var(--ink)", textDecoration: "none" }}>{t('common.directions')}</Link>
             <Link to="/plan" className="cta" onClick={v.addToPlan} style={{ flex: "1.4", height: "56px", borderRadius: "28px", background: "var(--primary)", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "15.5px", fontWeight: "600", color: "var(--surface)", textDecoration: "none" }}>
               {v.ctaLabelDeccan}{" "}
               <span style={{ fontSize: "13px", color: "#F2C9DC" }}>{v.xpLabel}</span>
@@ -166,7 +168,7 @@ export default function DeccanPlaceView({ v }: ViewProps) {
           <div style={{ paddingTop: "18px" }}>
             <NearbyPlaces sections={v.nearbySections} loading={v.nearbyLoading} emptyText={v.nearbyEmpty} mapHref={v.nearbyMapHref} gutter={22} />
             <div style={{ height: "22px" }} />
-            <NearbyPlaces sections={v.googleSections} loading={v.googleLoading} loadingTitle="Side quests" emptyText={null} attribution="Places, ratings and photos: Google Maps" label="Side quests and food" gutter={22} />
+            <NearbyPlaces sections={v.googleSections} loading={v.googleLoading} loadingTitle={t('place.sideQuests')} emptyText={null} attribution={t('place.googleAttribution')} label={t('place.questsAndFood')} gutter={22} />
           </div>
         </div>
       </div>

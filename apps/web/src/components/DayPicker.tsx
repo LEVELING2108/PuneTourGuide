@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { weekdayText } from '../i18n';
 import { usePlan } from '../features/places';
 import { defaultDayId } from '../features/plan';
 import { usePlanStore } from '../stores/plan';
 import { Sheet } from './Sheet';
 
-const stopsText = (n: number) => (n === 0 ? 'Nothing planned yet' : `${n} ${n === 1 ? 'stop' : 'stops'}`);
-
 type SheetProps = { title: string; detail?: string; onPick: (dayId: number | null) => void };
 
 /** Bottom sheet: "Add to which day?" with one row per plan day. */
 export function DayPickerSheet({ title, detail, onPick }: SheetProps) {
+  const { t } = useTranslation();
   const plan = usePlan();
   const remembered = usePlanStore((s) => s.dayId);
   const days = plan.data ?? [];
@@ -22,8 +23,8 @@ export function DayPickerSheet({ title, detail, onPick }: SheetProps) {
 
   return (
     <Sheet title={title} detail={detail} onClose={() => onPick(null)}>
-      {plan.isLoading && <div style={{ fontSize: '13px', color: 'var(--muted)', padding: '12px 0' }}>Loading your days…</div>}
-      {plan.isError && <div role="alert" style={{ fontSize: '13px', color: 'var(--muted)', padding: '12px 0' }}>Couldn't load your plan. Check your connection and try again.</div>}
+      {plan.isLoading && <div style={{ fontSize: '13px', color: 'var(--muted)', padding: '12px 0' }}>{t('dayPicker.loading')}</div>}
+      {plan.isError && <div role="alert" style={{ fontSize: '13px', color: 'var(--muted)', padding: '12px 0' }}>{t('dayPicker.error')}</div>}
       {days.map((d) => {
         const on = d.id === preferred;
         return (
@@ -35,8 +36,8 @@ export function DayPickerSheet({ title, detail, onPick }: SheetProps) {
             style={{ minHeight: '60px', padding: '10px 16px', borderRadius: '16px', border: `1.5px solid ${on ? 'var(--primary)' : 'var(--line)'}`, background: 'var(--surface)', color: 'var(--ink)', fontFamily: 'var(--font-body)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', cursor: 'pointer', textAlign: 'left' }}
           >
             <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-              <span style={{ fontSize: '15px', fontWeight: 600 }}>{`Day ${d.day} · ${d.weekday}`}</span>
-              <span style={{ fontSize: '12.5px', color: 'var(--muted)' }}>{stopsText(d.stops.length)}</span>
+              <span style={{ fontSize: '15px', fontWeight: 600 }}>{t('common.day', { n: d.day, weekday: weekdayText(d.weekday) })}</span>
+              <span style={{ fontSize: '12.5px', color: 'var(--muted)' }}>{d.stops.length === 0 ? t('common.nothingPlanned') : t('common.stops', { count: d.stops.length })}</span>
             </span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={on ? 'var(--primary)' : 'var(--muted)'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M9 6l6 6-6 6" />

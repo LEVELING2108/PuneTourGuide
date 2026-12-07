@@ -1,5 +1,6 @@
 // Generated from design-reference/classic/Place.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 import { NearbyPlaces } from '../../components/NearbyPlaces';
 
@@ -30,6 +31,7 @@ const css = `
 `;
 
 export default function PlaceView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-classic-Place" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-classic-Place" precedence="screens">{css}</style>
@@ -42,8 +44,8 @@ export default function PlaceView({ v }: ViewProps) {
               <circle cx="210" cy="210" r="190" fill="none" stroke="var(--bg)" />
             </svg>
             {v.heroNote && (
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", marginTop: "-40px", fontSize: "12.5px", color: "rgba(246,246,243,0.72)" }}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+              <div style={{ position: "absolute", right: "22px", top: "calc(var(--sb) + 72px)", display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "rgba(246,246,243,0.75)" }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
                 {v.heroNote}
               </div>
             )}
@@ -54,7 +56,7 @@ export default function PlaceView({ v }: ViewProps) {
               </>
             )}
           </div>
-          <Link to="/explore" className="tap" aria-label="Back" onClick={v.back} style={{ position: "absolute", top: "calc(var(--sb) + 12px)", left: "20px", width: "44px", height: "44px", borderRadius: "22px", background: "rgba(246,246,243,0.16)", border: "1px solid rgba(246,246,243,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Link to="/explore" className="tap" aria-label={t('common.back')} onClick={v.back} style={{ position: "absolute", top: "calc(var(--sb) + 12px)", left: "20px", width: "44px", height: "44px", borderRadius: "22px", background: "rgba(246,246,243,0.16)", border: "1px solid rgba(246,246,243,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 5l-7 7 7 7" />
             </svg>
@@ -88,15 +90,15 @@ export default function PlaceView({ v }: ViewProps) {
         </p>
         <div className="rise d4" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
           <div style={{ padding: "14px 0", display: "flex", flexDirection: "column", gap: "4px" }}>
-            <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>OPEN</div>
+            <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('place.open')}</div>
             <div style={{ fontFamily: "var(--font-display)", fontSize: "21px" }}>{v.hours}</div>
           </div>
           <div style={{ padding: "14px 0 14px 14px", borderLeft: "1px solid var(--line)", display: "flex", flexDirection: "column", gap: "4px" }}>
-            <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>ENTRY</div>
+            <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('place.entry')}</div>
             <div style={{ fontFamily: "var(--font-display)", fontSize: "21px" }}>{v.fee}</div>
           </div>
           <div style={{ padding: "14px 0 14px 14px", borderLeft: "1px solid var(--line)", display: "flex", flexDirection: "column", gap: "4px" }}>
-            <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>VISIT</div>
+            <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('place.visit')}</div>
             <div style={{ fontFamily: "var(--font-display)", fontSize: "21px" }}>{v.visit}</div>
           </div>
         </div>
@@ -107,7 +109,7 @@ export default function PlaceView({ v }: ViewProps) {
             </svg>
           </div>
           <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-            <div style={{ fontSize: "12px", color: "var(--muted)" }}>Nearest hospital</div>
+            <div style={{ fontSize: "12px", color: "var(--muted)" }}>{t('place.nearestHospital')}</div>
             <div style={{ fontSize: "14.5px", fontWeight: "600" }}>{v.hospitalLine}</div>
           </div>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -120,7 +122,7 @@ export default function PlaceView({ v }: ViewProps) {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-              <div style={{ fontSize: "12px", color: "var(--muted)" }}>Visited</div>
+              <div style={{ fontSize: "12px", color: "var(--muted)" }}>{t('place.visited')}</div>
               <div style={{ fontSize: "14.5px", fontWeight: "600" }}>{v.visitedText}</div>
             </div>
           </div>
@@ -138,7 +140,7 @@ export default function PlaceView({ v }: ViewProps) {
         )}
         {v.googleHref && (
           <a href={v.googleHref} target="_blank" rel="noreferrer" style={{ alignSelf: "center", display: "flex", alignItems: "center", gap: "6px", padding: "8px 12px", color: "var(--muted)", fontSize: "13px", textDecoration: "none" }}>
-            Reviews and photos on Google Maps
+            {t('place.reviews')}
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
           </a>
         )}
@@ -147,7 +149,7 @@ export default function PlaceView({ v }: ViewProps) {
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 11l18-8-8 18-2-8z" />
             </svg>
-            Directions
+            {t('common.directions')}
           </Link>
           <Link to="/plan" className="cta" onClick={v.addToPlan} style={{ flex: "1.4", height: "56px", borderRadius: "28px", background: "var(--primary)", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "15px", fontWeight: "600", color: "var(--bg)", textDecoration: "none" }}>
             {v.ctaLabel}{" "}
@@ -157,7 +159,7 @@ export default function PlaceView({ v }: ViewProps) {
         <div style={{ paddingTop: "12px", paddingBottom: "32px" }}>
           <NearbyPlaces sections={v.nearbySections} loading={v.nearbyLoading} emptyText={v.nearbyEmpty} mapHref={v.nearbyMapHref} />
           <div style={{ height: "22px" }} />
-          <NearbyPlaces sections={v.googleSections} loading={v.googleLoading} loadingTitle="Side quests" emptyText={null} attribution="Places, ratings and photos: Google Maps" label="Side quests and food" />
+          <NearbyPlaces sections={v.googleSections} loading={v.googleLoading} loadingTitle={t('place.sideQuests')} emptyText={null} attribution={t('place.googleAttribution')} label={t('place.questsAndFood')} />
         </div>
       </div>
     </div>

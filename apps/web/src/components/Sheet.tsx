@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const css = `
 @keyframes sheet-fade{from{opacity:0}to{opacity:1}}
@@ -13,7 +14,8 @@ const css = `
 type Props = { title: string; detail?: string; cancel?: string; onClose: () => void; children: ReactNode };
 
 /** Bottom sheet (both themes, theme tokens only): closes on Escape, the backdrop or Cancel. */
-export function Sheet({ title, detail, cancel = 'Cancel', onClose, children }: Props) {
+export function Sheet({ title, detail, cancel, onClose, children }: Props) {
+  const { t } = useTranslation();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
@@ -37,7 +39,7 @@ export function Sheet({ title, detail, cancel = 'Cancel', onClose, children }: P
         </div>
         {children}
         <button onClick={onClose} style={{ height: '44px', border: 'none', background: 'transparent', color: 'var(--muted)', fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}>
-          {cancel}
+          {cancel ?? t('common.cancel')}
         </button>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { createElement, useEffect, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { PlanDay, RouteTicket } from '../api/itinerary';
+import i18n from '../i18n';
 import { useIsLoggedIn } from '../stores/auth';
 import { useSettingsStore } from '../stores/settings';
 import { mb, offlineApi, onWifi, packBytes, useOffline, type PackSummary } from './offline';
@@ -27,9 +28,9 @@ const MAP_ICON = createElement(
 
 function weakLine(r: RouteTicket) {
   const weak = r.stops.filter((s) => s.weakSignal);
-  if (weak.length === 1) return `Signal is weak at ${weak[0].name}`;
-  if (weak.length === r.stops.length) return `Signal is weak at ${weak.length === 2 ? 'both' : 'all'} stops`;
-  return `Signal is weak at ${weak.length} stops`;
+  if (weak.length === 1) return i18n.t('packs.weakOne', { name: weak[0].name });
+  if (weak.length === r.stops.length) return i18n.t(weak.length === 2 ? 'packs.weakBoth' : 'packs.weakAll');
+  return i18n.t('packs.weakSome', { n: weak.length });
 }
 
 type Ask = (a: { title: string; detail?: string; confirm: string; cancel?: string; note?: ReactNode }) => Promise<boolean>;
@@ -54,11 +55,11 @@ export function useRouteOffer() {
     const yes =
       (auto && onWifi()) ||
       (await ask({
-        title: 'Save offline help for this trip?',
-        detail: `${todo.map(short).join(' + ')} · ${mb(todo.reduce((n, p) => n + packBytes(p), 0))}. With no signal you still get the nearest hospitals and police, your stops, and 112.`,
+        title: i18n.t('packs.askTitle'),
+        detail: i18n.t('packs.askDetail', { names: todo.map(short).join(' + '), size: mb(todo.reduce((n, p) => n + packBytes(p), 0)) }),
         note: [MAP_ICON, createElement('span', { key: 't' }, weakLine(r))],
-        confirm: 'Download now',
-        cancel: 'Not now',
+        confirm: i18n.t('packs.download'),
+        cancel: i18n.t('packs.notNow'),
       }));
     if (yes) void downloadAll(todo);
   };
@@ -95,13 +96,13 @@ export function useDayPacks(day: PlanDay | undefined): DayPacks | null {
   const pct = Math.round((100 * packs.reduce((n, p) => n + (progress[p.id] ?? (have.has(p.id) ? 1 : 0)), 0)) / packs.length);
   const state = busy ? 'busy' : missing.length ? 'later' : 'done';
   return {
-    title: `Offline help · ${packs.map(short).join(', ')}`,
+    title: i18n.t('packs.lineTitle', { names: packs.map(short).join(', ') }),
     sub:
       state === 'busy'
-        ? `Downloading · ${pct}%`
+        ? i18n.t('packs.downloading', { pct })
         : state === 'done'
-          ? 'Saved on this phone · works with no signal'
-          : `Not saved yet · ${mb(missing.reduce((n, p) => n + packBytes(p), 0))}`,
+          ? i18n.t('packs.saved')
+          : i18n.t('packs.notSaved', { size: mb(missing.reduce((n, p) => n + packBytes(p), 0)) }),
     state,
     pct,
     save: () => downloadAll(missing.filter((p) => progress[p.id] === undefined)),

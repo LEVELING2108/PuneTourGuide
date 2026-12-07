@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import i18n from '../../i18n';
 import type { Stop } from '../../api/itinerary';
 import { useConfirm } from '../../components/Confirm';
 import { Themed } from '../../components/Themed';
@@ -170,7 +171,7 @@ export default function PlanScreen() {
     saveDayPacks: async () => {
       if (!dayPacks) return;
       const failed = await dayPacks.save();
-      if (failed) toast.flash("Couldn't save offline help. Try again on a better connection.");
+      if (failed) toast.flash(i18n.t('packs.saveFailed'));
     },
     startLabel: start.label,
     startMeta: start.meta,

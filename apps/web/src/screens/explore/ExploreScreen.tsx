@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { itineraryApi } from '../../api/itinerary';
 import { miscApi, type PlaceQuery } from '../../api/places';
 import { useConfirm } from '../../components/Confirm';
@@ -55,6 +56,7 @@ export default function ExploreScreen() {
   const theme = useTheme();
   const deccan = theme === 'deccan';
   const p = usePalette();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const qc = useQueryClient();
   const requireLogin = useRequireLogin();
@@ -90,7 +92,7 @@ export default function ExploreScreen() {
     const c = deccan
       ? { pressed: on ? 'true' : 'false', bg: on ? p.primary : p.surface, fg: on ? p.surface : p.ink, bd: on ? p.primary : p.chipBd }
       : chipColors(p, on);
-    return { label, key: label, ...c, pick: () => store.set({ cat: label }) };
+    return { label: t(`explore.chips.${label}`), key: label, ...c, pick: () => store.set({ cat: label }) };
   });
 
   const rows = list.map((pl) => {
@@ -104,17 +106,17 @@ export default function ExploreScreen() {
       added,
       notAdded: !added,
       pressed: added ? 'true' : 'false',
-      addLabel: added ? `Remove ${pl.name} from plan` : `Add ${pl.name} to plan`,
+      addLabel: t(added ? 'explore.removeLabel' : 'explore.addLabel', { name: pl.name }),
       addBg: added ? p.primary : p.surface,
       addBd: added ? p.primary : p.addBd,
       toggle: async () => {
         if (!requireLogin()) return;
-        const dayId = added ? undefined : await picker.ask('Add to which day?', pl.name);
+        const dayId = added ? undefined : await picker.ask(t('explore.addToWhichDay'), pl.name);
         if (dayId === null) return;
         togglePlan.mutate(
           { id: pl.id, planStopId: pl.planStopId, dayId },
           {
-            onSuccess: (r) => toast.flash(r.added ? `${pl.name} added to ${r.dayText}` : `${pl.name} removed from your plan`),
+            onSuccess: (r) => toast.flash(r.added ? t('explore.addedTo', { name: pl.name, day: r.dayText }) : t('explore.removed', { name: pl.name })),
             onError: (e) => toast.flash(e.message),
           }
         );
@@ -131,7 +133,7 @@ export default function ExploreScreen() {
       load: async (e: React.MouseEvent) => {
         e.preventDefault();
         if (!r || !requireLogin()) return;
-        const dayId = await picker.ask('Load into which day?', `${deccan ? (r.deccanTitle ?? r.title) : r.title} · ${r.stopCount} stops`);
+        const dayId = await picker.ask(t('explore.loadIntoWhichDay'), t('explore.routeDetail', { title: deccan ? (r.deccanTitle ?? r.title) : r.title, stops: t('common.stops', { count: r.stopCount }) }));
         if (dayId === null) return;
         try {
           await itineraryApi.fromRoute(r.id, dayId);
@@ -155,11 +157,11 @@ export default function ExploreScreen() {
     routes: routeItems,
     dots: [0, 1, 2].map((i) => ({ w: i === slide ? '20px' : '6px', bg: i === slide ? p.ink : p.slideDotOff })),
     empty: places.isSuccess && rows.length === 0 && !geo.isFetching && !nearAddress.isFetching,
-    emptyText: filtered ? 'Nothing matches yet. Try another search or fewer filters.' : 'Nothing here yet. Try another category.',
+    emptyText: t(filtered ? 'explore.emptyFiltered' : 'explore.emptyAll'),
     showToast: toast.show,
     toastText: toast.text,
-    heading: showingAddress ? `Near ${geo.data!.name}` : store.cat === 'All' ? (deccan ? 'Near you' : 'Nearby') : store.cat,
-    sortLabel: query.near ? 'By distance' : 'Popular',
+    heading: showingAddress ? t('explore.near', { place: geo.data!.name }) : store.cat === 'All' ? t(deccan ? 'explore.nearYou' : 'explore.nearby') : t(`explore.chips.${store.cat}`),
+    sortLabel: t(query.near ? 'explore.byDistance' : 'explore.popular'),
     q: store.q,
     onQuery: (e: React.ChangeEvent<HTMLInputElement>) => store.set({ q: e.target.value }),
     onSlide: (e: React.UIEvent<HTMLDivElement>) => {

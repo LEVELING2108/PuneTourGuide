@@ -7,7 +7,7 @@ import { DeccanOnly } from '../../components/Themed';
 import { useAccountRequired } from '../../features/account';
 import { useGooglePlace } from '../../features/googlePlaces';
 import { nearParam, useCurrentPosition } from '../../features/location';
-import { CATEGORY_LABEL, kmText, placeTone, usePlaces, useToggleSave } from '../../features/places';
+import { kmText, placeLabel, placeTone, usePlaces, useToggleSave } from '../../features/places';
 import { useFlash } from '../../lib/useFlash';
 import { useSeen } from '../../lib/useSeen';
 import { useTheme } from '../../stores/theme';
@@ -133,7 +133,7 @@ export default function SavedScreen() {
                           <span lang="mr" style={{ fontFamily: "'Mukta', sans-serif", fontSize: '13.5px', lineHeight: 1.2, color: 'var(--primary)' }}>{p.nameMr}</span>
                         )}
                         <span style={{ fontSize: '12.5px', color: 'var(--muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                          {[p.kind && p.category !== 'Heritage' ? p.kind : (CATEGORY_LABEL[p.category] ?? p.category), p.area, kmText(p.km)].filter(Boolean).join(' · ')}
+                          {[placeLabel(p), p.area, kmText(p.km)].filter(Boolean).join(' · ')}
                         </span>
                       </span>
                     </Link>

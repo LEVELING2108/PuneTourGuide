@@ -42,8 +42,8 @@ export default function ExploreView({ v }: ViewProps) {
       <div data-scroll="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", paddingBottom: "calc(var(--sab) + 112px)" }}>
         <div style={{ padding: "calc(var(--sb) + 16px) 24px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
           <div className="rise d1" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-            <div style={{ fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.16em", color: "var(--muted)" }}>PUNE, CURATED</div>
-            <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "44px", fontWeight: "400", lineHeight: "0.98" }}>Explore</h1>
+            <div style={{ fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.16em", color: "var(--muted)" }}>{t('explore.kicker')}</div>
+            <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "44px", fontWeight: "400", lineHeight: "0.98" }}>{t('explore.title')}</h1>
           </div>
           <div className="rise d2" style={{ display: "flex", gap: "10px" }}>
             <label style={{ flex: "1", display: "flex", alignItems: "center", gap: "12px", height: "50px", padding: "0 18px", borderRadius: "25px", background: "var(--surface)", border: "1px solid var(--line)" }}>
@@ -51,9 +51,9 @@ export default function ExploreView({ v }: ViewProps) {
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20l-3.5-3.5" />
               </svg>
-              <input type="search" enterKeyHint="search" aria-label="Search places" placeholder="Search places" value={v.q} onChange={v.onQuery} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent", color: "var(--ink)" }} />
+              <input type="search" enterKeyHint="search" aria-label={t('explore.search')} placeholder={t('explore.search')} value={v.q} onChange={v.onQuery} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent", color: "var(--ink)" }} />
             </label>
-            <Link to="/explore/filters" className="tap" aria-label="Filters" style={{ width: "50px", height: "50px", flexShrink: "0", borderRadius: "25px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Link to="/explore/filters" className="tap" aria-label={t('explore.filters')} style={{ width: "50px", height: "50px", flexShrink: "0", borderRadius: "25px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" strokeWidth="1.6" strokeLinecap="round">
                 <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
                 <circle cx="16" cy="7" r="2" />
@@ -71,21 +71,21 @@ export default function ExploreView({ v }: ViewProps) {
           <div className="rise d4" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             <div className="slide" onScroll={v.onSlide} style={{ display: "flex", gap: "10px", margin: "0 -24px", padding: "0 24px", scrollPaddingInline: "24px" }}>
               <Link to="/plan" className="lift" onClick={v.routes?.[0]?.load} style={{ flex: "0 0 290px", height: "132px", boxSizing: "border-box", borderRadius: "24px", background: "var(--primary)", color: "var(--bg)", padding: "18px 20px", display: "flex", flexDirection: "column", justifyContent: "space-between", textDecoration: "none" }}>
-                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#A9CFC6" }}>ROUTE · ON FOOT</div>
+                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#A9CFC6" }}>{t('explore.routeOnFoot')}</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                   <div style={{ fontFamily: "var(--font-display)", fontSize: "28px", lineHeight: "1" }}>{v.routes?.[0]?.title}</div>
                   <div style={{ fontSize: "12.5px", color: "#CFE3DE" }}>{v.routes?.[0]?.summary}</div>
                 </div>
               </Link>
               <Link to="/plan" className="lift" onClick={v.routes?.[1]?.load} style={{ flex: "0 0 290px", height: "132px", boxSizing: "border-box", borderRadius: "24px", background: "#4A3426", color: "var(--bg)", padding: "18px 20px", display: "flex", flexDirection: "column", justifyContent: "space-between", textDecoration: "none" }}>
-                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#E2C9B4" }}>ROUTE · BY CAR</div>
+                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#E2C9B4" }}>{t('explore.routeByCar')}</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                   <div style={{ fontFamily: "var(--font-display)", fontSize: "28px", lineHeight: "1" }}>{v.routes?.[1]?.title}</div>
                   <div style={{ fontSize: "12.5px", color: "#EADBCD" }}>{v.routes?.[1]?.summary}</div>
                 </div>
               </Link>
               <Link to="/plan" className="lift" onClick={v.routes?.[2]?.load} style={{ flex: "0 0 290px", height: "132px", boxSizing: "border-box", borderRadius: "24px", background: "#26303B", color: "var(--bg)", padding: "18px 20px", display: "flex", flexDirection: "column", justifyContent: "space-between", textDecoration: "none" }}>
-                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#BFCAD6" }}>ROUTE · BY AUTO</div>
+                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#BFCAD6" }}>{t('explore.routeByAuto')}</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                   <div style={{ fontFamily: "var(--font-display)", fontSize: "28px", lineHeight: "1" }}>{v.routes?.[2]?.title}</div>
                   <div style={{ fontSize: "12.5px", color: "#D3DCE5" }}>{v.routes?.[2]?.summary}</div>
