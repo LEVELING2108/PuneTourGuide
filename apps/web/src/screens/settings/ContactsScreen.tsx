@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useMutation } from '@tanstack/react-query';
 import { usersApi } from '../../api/auth';
 import { contactsApi } from '../../api/contacts';
@@ -26,6 +27,7 @@ const masked = (e164: string) => (e164.startsWith('+91') ? `+91 ••••• 
 
 export default function ContactsScreen() {
   const p = usePalette();
+  const { t } = useTranslation();
   const theme = useTheme();
   const loggedIn = useIsLoggedIn();
   const { smsWhenOffline, set } = useSettingsStore();
@@ -40,7 +42,7 @@ export default function ContactsScreen() {
     mutationFn: contactsApi.testAlert,
     onSuccess: (r) => {
       setSent(true);
-      toast.flash(`Test alert sent to ${namesText(r.sentTo)}`);
+      toast.flash(t('contacts.testSent', { names: namesText(r.sentTo) }));
     },
     onError: (err) => toast.flash(err.message),
   });
@@ -53,16 +55,16 @@ export default function ContactsScreen() {
       initial: c.name.charAt(0).toUpperCase(),
       tone: TONES[theme][i % TONES[theme].length],
       isPrimary: c.isPrimary,
-      meta: `${c.relation} · ${masked(c.phone)}`,
+      meta: `${t(`relation.${c.relation}`, { defaultValue: c.relation })} · ${masked(c.phone)}`,
       tel: `tel:${c.phone}`,
-      callLabel: `Call ${c.name}`,
+      callLabel: t('contacts.call', { name: c.name }),
       editHref: `/settings/contacts/${c.id}`,
-      editLabel: `Edit ${c.name}`,
+      editLabel: t('contacts.edit', { name: c.name }),
     })),
     empty: contactsQ.isSuccess && list.length === 0,
     canAdd: list.length < MAX,
-    countText: `${list.length} of ${MAX}`,
-    smsText: smsWhenOffline ? 'After the 112 call, SOS opens a text to all of them' : 'Off · only the server texts them',
+    countText: t('contacts.count', { n: list.length, max: MAX }),
+    smsText: t(smsWhenOffline ? 'contacts.smsOn' : 'contacts.smsOff'),
     smsPressed: sms.pressed,
     smsTrack: sms.track,
     smsKnob: sms.knob,
@@ -71,7 +73,7 @@ export default function ContactsScreen() {
       set({ smsWhenOffline: next });
       if (loggedIn) usersApi.update({ smsWhenOffline: next }).catch(() => set({ smsWhenOffline: !next }));
     },
-    testLabel: test.isPending ? 'Sending…' : sent ? 'Sent' : 'Send',
+    testLabel: t(test.isPending ? 'contacts.sending' : sent ? 'contacts.sent' : 'contacts.send'),
     testBusy: test.isPending || list.length === 0,
     testBg: sent ? p.softBg : p.surface,
     testFg: sent ? p.primary : p.ink,
@@ -80,7 +82,7 @@ export default function ContactsScreen() {
     toastKey: toast.key,
     toastText: toast.text,
     sendTest: () => {
-      if (!list.length) return toast.flash('Add an emergency contact first');
+      if (!list.length) return toast.flash(t('contacts.addFirst'));
       if (serverSms()) return test.mutate();
       // From this phone, like a real SOS: checks the numbers are right and the texts get through
       setSent(true);

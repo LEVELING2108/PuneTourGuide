@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { medicalApi, type MedicalInput } from '../../api/medical';
 import { Themed } from '../../components/Themed';
@@ -15,6 +16,7 @@ const show = (g: string) => g.replace('-', '−');
 /** Medical info (TECH_DESIGN §9.8): encrypted on the server, read back only by you. */
 export default function MedicalScreen() {
   const p = usePalette();
+  const { t } = useTranslation();
   const loggedIn = useIsLoggedIn();
   const qc = useQueryClient();
   const medicalQ = useQuery({ queryKey: ['medical'], queryFn: medicalApi.get, enabled: loggedIn });
@@ -32,7 +34,7 @@ export default function MedicalScreen() {
     mutationFn: medicalApi.put,
     onSuccess: (m) => {
       qc.setQueryData(['medical'], m);
-      setStatus({ text: 'Saved · encrypted, shared only during an SOS', ok: true });
+      setStatus({ text: t('medical.saved'), ok: true });
     },
     onError: (err) => setStatus({ text: err.message, ok: false }),
   });
@@ -62,7 +64,7 @@ export default function MedicalScreen() {
     lockPressed: lk.pressed,
     lockTrack: lk.track,
     lockKnob: lk.knob,
-    lockText: form.showOnLockScreen ? 'Contacts get allergies and medicines in an SOS; blood group always' : 'Only your blood group goes to contacts in an SOS',
+    lockText: t(form.showOnLockScreen ? 'medical.shareOn' : 'medical.shareOff'),
     toggleLock: () => {
       setStatus(null);
       setForm({ ...form, showOnLockScreen: !form.showOnLockScreen });
@@ -70,7 +72,7 @@ export default function MedicalScreen() {
     status: status?.text ?? '',
     statusColor: status?.ok ? p.primary : '#A3281A',
     saving: save.isPending,
-    saveLabel: save.isPending ? 'Saving…' : 'Save',
+    saveLabel: t(save.isPending ? 'common.saving' : 'common.save'),
     save: () => save.mutate(form),
   };
   return <Themed classic={MedicalView} deccan={DeccanMedicalView} v={v} />;
