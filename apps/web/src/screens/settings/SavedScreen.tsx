@@ -69,7 +69,7 @@ export default function SavedScreen() {
   const unsave = (p: PlaceSummary) => {
     toggle.mutate({ id: p.id, isSaved: true });
     setRemoved(p);
-    toast.flash(`Removed ${p.name}`);
+    toast.flash(t('savedPage.removed', { name: p.name }));
   };
   const undo = () => {
     if (!removed) return;
@@ -87,7 +87,7 @@ export default function SavedScreen() {
       <div data-scroll="" style={{ position: 'absolute', inset: 0, overflowY: 'auto', overflowX: 'hidden' }}>
         <div className="pad" style={{ padding: 'calc(var(--sb) + 12px) 24px 110px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
           <div className="rise" style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <Link to="/profile" aria-label="Back" style={{ width: '44px', height: '44px', borderRadius: '22px', border: '1px solid var(--line)', background: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <Link to="/profile" aria-label={t('common.back')} style={{ width: '44px', height: '44px', borderRadius: '22px', border: '1px solid var(--line)', background: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M15 5l-7 7 7 7" />
               </svg>
@@ -96,33 +96,33 @@ export default function SavedScreen() {
               {theme === 'deccan' ? (
                 <div lang="mr" style={{ ...kicker, letterSpacing: '0.04em', fontSize: '13px' }}>{t('saved.deccanKicker')}</div>
               ) : (
-                <div style={kicker}>YOUR PLACES</div>
+                <div style={kicker}>{t('savedPage.kicker')}</div>
               )}
-              <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '34px', fontWeight: 400, lineHeight: 1 }}>Saved places</h1>
+              <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '34px', fontWeight: 400, lineHeight: 1 }}>{t('profile.savedPlaces')}</h1>
             </div>
           </div>
 
-          {q.isLoading && <div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>Loading your places…</div>}
+          {q.isLoading && <div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>{t('savedPage.loading')}</div>}
           {q.isError && (
             <div role="alert" style={{ fontSize: '13.5px', color: 'var(--muted)' }}>
-              Couldn&apos;t load your saved places. Check your connection and try again.
+              {t('savedPage.error')}
             </div>
           )}
 
           {q.isSuccess && places.length === 0 && (
             <div className="rise box" style={{ ...box, padding: '22px 18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '22px', lineHeight: 1.05 }}>Nothing saved yet</div>
-              <div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>Tap the bookmark on any place to keep it here. Saved places sync to your account.</div>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: '22px', lineHeight: 1.05 }}>{t('savedPage.empty')}</div>
+              <div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>{t('savedPage.emptyText')}</div>
               <Link to="/explore" className="box" style={{ marginTop: '6px', alignSelf: 'flex-start', minHeight: '44px', display: 'flex', alignItems: 'center', padding: '0 18px', borderRadius: theme === 'deccan' ? '4px' : '22px', background: 'var(--primary)', color: 'var(--bg)', fontSize: '14px', fontWeight: 600, textDecoration: 'none' }}>
-                Explore places
+                {t('savedPage.explore')}
               </Link>
             </div>
           )}
 
           {places.length > 0 && (
             <>
-              <div style={{ fontSize: '13.5px', color: 'var(--muted)', marginTop: '-8px' }}>{`${places.length} saved · ${pos.known ? 'nearest first' : 'newest first'}`}</div>
-              <ul className="rise box" aria-label="Saved places" style={{ ...box, listStyle: 'none', margin: 0, padding: 0, overflow: 'hidden' }}>
+              <div style={{ fontSize: '13.5px', color: 'var(--muted)', marginTop: '-8px' }}>{t(pos.known ? 'savedPage.countNearest' : 'savedPage.countNewest', { n: places.length })}</div>
+              <ul className="rise box" aria-label={t('profile.savedPlaces')} style={{ ...box, listStyle: 'none', margin: 0, padding: 0, overflow: 'hidden' }}>
                 {places.map((p, i) => (
                   <li key={p.id} style={{ display: 'flex', alignItems: 'center', borderTop: i ? '1px solid var(--line)' : 'none' }}>
                     <Link to={`/place/${p.id}`} className="row" style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 0 12px 12px', color: 'var(--ink)', textDecoration: 'none' }}>
@@ -137,13 +137,13 @@ export default function SavedScreen() {
                         </span>
                       </span>
                     </Link>
-                    <button type="button" className="tap" onClick={() => unsave(p)} aria-label={`Remove ${p.name} from saved`} aria-pressed="true" style={{ width: '44px', height: '44px', margin: '0 8px 0 4px', border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, cursor: 'pointer' }}>
+                    <button type="button" className="tap" onClick={() => unsave(p)} aria-label={t('savedPage.removeLabel', { name: p.name })} aria-pressed="true" style={{ width: '44px', height: '44px', margin: '0 8px 0 4px', border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, cursor: 'pointer' }}>
                       {bookmark}
                     </button>
                   </li>
                 ))}
               </ul>
-              <div style={{ fontSize: '11px', color: 'var(--muted)', textAlign: 'right', marginTop: '-14px' }}>Photos: Google Maps</div>
+              <div style={{ fontSize: '11px', color: 'var(--muted)', textAlign: 'right', marginTop: '-14px' }}>{t('savedPage.photos')}</div>
             </>
           )}
         </div>
@@ -154,7 +154,7 @@ export default function SavedScreen() {
           <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{toast.text}</span>
           {removed && (
             <button type="button" onClick={undo} style={{ minHeight: '44px', padding: '0 14px', border: 'none', background: 'none', color: 'var(--gold)', font: '600 14px var(--font-body)', cursor: 'pointer', flexShrink: 0 }}>
-              Undo
+              {t('savedPage.undo')}
             </button>
           )}
         </div>

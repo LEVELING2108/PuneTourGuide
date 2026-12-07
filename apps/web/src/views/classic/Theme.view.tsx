@@ -1,5 +1,6 @@
 // Generated from design-reference/classic/Theme.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 
 const css = `
@@ -24,12 +25,13 @@ const css = `
 `;
 
 export default function ThemeView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-classic-Theme" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-classic-Theme" precedence="screens">{css}</style>
       <div data-scroll="" data-flex="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", padding: "calc(var(--sb) + 12px) 24px 32px", display: "flex", flexDirection: "column", gap: "20px" }}>
         <div className="rise d1" style={{ display: "flex", alignItems: "center" }}>
-          <Link to="/profile" className="tap" aria-label="Back" style={{ width: "44px", height: "44px", borderRadius: "22px", border: "1px solid #E1E4E0", background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Link to="/profile" className="tap" aria-label={t('common.back')} style={{ width: "44px", height: "44px", borderRadius: "22px", border: "1px solid #E1E4E0", background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 5l-7 7 7 7" />
             </svg>
@@ -37,20 +39,20 @@ export default function ThemeView({ v }: ViewProps) {
         </div>
         <div className="rise d2" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "40px", fontWeight: "400", lineHeight: "1" }}>
-            App{" "}
-            <span style={{ fontStyle: "italic", color: "var(--primary)" }}>theme</span>
+            {t('theme.titleA')}{" "}
+            <span style={{ fontStyle: "italic", color: "var(--primary)" }}>{t('theme.titleB')}</span>
           </h1>
           <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.5", color: "var(--muted)" }}>
-            Same app, same features. Pick the look you like. SOS always stays red.
+            {t('theme.intro')}
           </p>
         </div>
-        <div className="rise d3" role="radiogroup" aria-label="App theme" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+        <div className="rise d3" role="radiogroup" aria-label={t('profile.appTheme')} style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           <button className="opt" role="radio" aria-checked={v.classicChecked} onClick={v.pickClassic} style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "12px", borderRadius: "22px", border: `2px solid ${v.classicBd}`, background: "var(--surface)", boxShadow: v.classicShadow, textAlign: "left", cursor: "pointer", fontFamily: "var(--font-body)" }}>
             <div style={{ height: "132px", width: "100%", borderRadius: "14px", background: "var(--bg)", padding: "12px", boxSizing: "border-box", display: "flex", gap: "10px" }}>
               <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "8px" }}>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "1", color: "var(--ink)" }}>
-                  Where to,{" "}
-                  <i style={{ color: "var(--primary)" }}>today?</i>
+                  {t('theme.previewA')}{" "}
+                  <i style={{ color: "var(--primary)" }}>{t('theme.previewB')}</i>
                 </div>
                 <div style={{ flex: "1", borderRadius: "12px", background: "var(--primary)", padding: "8px 10px", color: "var(--bg)", display: "flex", flexDirection: "column", justifyContent: "flex-end", fontFamily: "var(--font-display)", fontSize: "15px" }}>Shaniwar Wada</div>
               </div>
@@ -62,8 +64,8 @@ export default function ThemeView({ v }: ViewProps) {
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "0 4px" }}>
               <div style={{ flex: "1" }}>
-                <div style={{ fontSize: "15.5px", fontWeight: "600", color: "var(--ink)" }}>Classic</div>
-                <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>Calm emerald and ivory, modern serif</div>
+                <div style={{ fontSize: "15.5px", fontWeight: "600", color: "var(--ink)" }}>{t('profile.classic')}</div>
+                <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>{t('theme.classicSub')}</div>
               </div>
               <span className="radio" style={{ width: "22px", height: "22px", borderRadius: "11px", boxSizing: "border-box", border: v.classicRing, background: "var(--surface)" }} />
             </div>
@@ -71,7 +73,7 @@ export default function ThemeView({ v }: ViewProps) {
           <button className="opt" role="radio" aria-checked={v.deccanChecked} onClick={v.pickDeccan} style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "12px", borderRadius: "22px", border: `2px solid ${v.deccanBd}`, background: "var(--surface)", boxShadow: v.deccanShadow, textAlign: "left", cursor: "pointer", fontFamily: "var(--font-body)" }}>
             <div style={{ height: "132px", width: "100%", borderRadius: "14px", background: "#F3EADB", padding: "12px", boxSizing: "border-box", display: "flex", gap: "10px", position: "relative", overflow: "hidden" }}>
               <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "6px" }}>
-                <div style={{ fontFamily: "'Yatra One', sans-serif", fontSize: "20px", lineHeight: "1.1", color: "#7A1F4E" }}>चला, फिरूया!</div>
+                <div style={{ fontFamily: "'Yatra One', sans-serif", fontSize: "20px", lineHeight: "1.1", color: "#7A1F4E" }}>{t('deccan.homeHeadline')}</div>
                 <div style={{ flex: "1", borderRadius: "10px", background: "#0E5B5E", position: "relative", overflow: "hidden" }}>
                   <svg width="200" height="8" viewBox="0 0 200 8" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0" }}>
                     <defs>
@@ -96,14 +98,14 @@ export default function ThemeView({ v }: ViewProps) {
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "0 4px" }}>
               <div style={{ flex: "1" }}>
-                <div style={{ fontSize: "15.5px", fontWeight: "600", color: "var(--ink)" }}>Deccan</div>
-                <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>Paithani colours, fort skylines, travel stamps</div>
+                <div style={{ fontSize: "15.5px", fontWeight: "600", color: "var(--ink)" }}>{t('profile.deccan')}</div>
+                <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>{t('theme.deccanSub')}</div>
               </div>
               <span className="radio" style={{ width: "22px", height: "22px", borderRadius: "11px", boxSizing: "border-box", border: v.deccanRing, background: "var(--surface)" }} />
             </div>
           </button>
         </div>
-        <Link className="rise d4 cta" to={v.applyHref} onClick={v.apply} style={{ marginTop: "auto", height: "56px", borderRadius: "28px", background: v.applyBg, color: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{"Use "}{v.chosen}{" theme"}</Link>
+        <Link className="rise d4 cta" to={v.applyHref} onClick={v.apply} style={{ marginTop: "auto", height: "56px", borderRadius: "28px", background: v.applyBg, color: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{t('theme.use', { name: v.chosen })}</Link>
       </div>
     </div>
   );

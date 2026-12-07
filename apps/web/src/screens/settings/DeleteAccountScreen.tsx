@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { usersApi } from '../../api/auth';
 import { useAccountRequired } from '../../features/account';
 import { forgetCachedContacts } from '../../features/contacts';
@@ -12,6 +13,7 @@ import { errorText } from '../account/shared';
  */
 export default function DeleteAccountScreen() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const user = useUser();
   const endLocalSession = useAuthStore((s) => s.endLocalSession);
   const [typed, setTyped] = useState('');
@@ -46,24 +48,24 @@ export default function DeleteAccountScreen() {
     <div className="scr" style={{ height: '100%', overflowY: 'auto', background: 'var(--bg)', color: 'var(--ink)', fontFamily: 'var(--font-body)' }}>
       <main style={{ padding: 'calc(var(--sb) + 12px) 24px 40px', display: 'flex', flexDirection: 'column', gap: 16 }}>
         <Link to="/settings" style={{ alignSelf: 'flex-start', minHeight: 44, padding: '0 16px', borderRadius: 22, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--ink)', display: 'flex', alignItems: 'center', textDecoration: 'none', fontSize: 15 }}>
-          ← Back
+          {t('deleteAccount.back')}
         </Link>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 34, lineHeight: 1.1, margin: '8px 0 0' }}>Delete your account</h1>
+        <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 34, lineHeight: 1.1, margin: '8px 0 0' }}>{t('deleteAccount.title')}</h1>
         <p style={{ margin: 0, fontSize: 15, lineHeight: 1.55, color: 'var(--muted)' }}>
           {user?.email || user?.name ? `${user.name}${user.email ? ` · ${user.email}` : ''}` : ''}
         </p>
         <div style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 18, padding: '16px 18px', fontSize: 15, lineHeight: 1.55 }}>
-          <p style={{ margin: '0 0 8px', fontWeight: 600 }}>This permanently removes:</p>
+          <p style={{ margin: '0 0 8px', fontWeight: 600 }}>{t('deleteAccount.removes')}</p>
           <ul style={{ margin: 0, paddingLeft: 20 }}>
-            <li>your profile, photo and sign-in on every device</li>
-            <li>your emergency contacts and medical info</li>
-            <li>your plans, saved places, stamps and XP</li>
-            <li>your SOS and trip-sharing history</li>
+            <li>{t('deleteAccount.item1')}</li>
+            <li>{t('deleteAccount.item2')}</li>
+            <li>{t('deleteAccount.item3')}</li>
+            <li>{t('deleteAccount.item4')}</li>
           </ul>
-          <p style={{ margin: '10px 0 0', color: 'var(--muted)' }}>It can’t be undone. SOS keeps working without an account: it still calls 112.</p>
+          <p style={{ margin: '10px 0 0', color: 'var(--muted)' }}>{t('deleteAccount.warning')}</p>
         </div>
         <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, fontWeight: 600, letterSpacing: '0.08em', color: 'var(--muted)' }}>
-          TYPE DELETE TO CONFIRM
+          {t('deleteAccount.typeToConfirm')}
           <input
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
@@ -85,10 +87,10 @@ export default function DeleteAccountScreen() {
           aria-disabled={!armed}
           style={{ height: 56, borderRadius: 28, border: 0, background: 'var(--sos-strong)', color: '#fff', fontSize: 16, fontWeight: 600, fontFamily: 'inherit', opacity: armed ? 1 : 0.5, cursor: armed ? 'pointer' : 'not-allowed' }}
         >
-          {busy ? 'Deleting…' : 'Delete my account'}
+          {t(busy ? 'deleteAccount.deleting' : 'deleteAccount.confirm')}
         </button>
         <Link to="/settings" style={{ alignSelf: 'center', color: 'var(--ink)', fontSize: 15, padding: 10 }}>
-          Keep my account
+          {t('deleteAccount.keep')}
         </Link>
       </main>
     </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Themed } from '../../components/Themed';
@@ -14,6 +15,7 @@ const DECCAN_PRIMARY = '#7A1F4E';
 export default function ThemeScreen() {
   const p = usePalette();
   const theme = useThemeStore((st) => st.theme);
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [choice, setChoice] = useState<ThemeName>(theme);
   const c = choice === 'classic';
@@ -33,7 +35,7 @@ export default function ThemeScreen() {
     deccanRing: c ? p.ringOff : `7px solid ${DECCAN_PRIMARY}`,
     pickClassic: () => setChoice('classic'),
     pickDeccan: () => setChoice('deccan'),
-    chosen: c ? 'Classic' : 'Deccan',
+    chosen: t(c ? 'profile.classic' : 'profile.deccan'),
     applyHref: '/',
     applyBg: deccanUi ? DECCAN_PRIMARY : c ? CLASSIC_PRIMARY : DECCAN_PRIMARY,
     apply: (e: React.MouseEvent) => {
