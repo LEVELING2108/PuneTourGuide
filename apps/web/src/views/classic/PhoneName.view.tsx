@@ -1,5 +1,6 @@
 // Generated from design-reference/classic/PhoneName.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
+import { Trans, useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 
 const css = `
@@ -31,6 +32,7 @@ const css = `
 `;
 
 export default function PhoneNameView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-classic-PhoneName" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--primary)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-classic-PhoneName" precedence="screens">{css}</style>
@@ -49,29 +51,29 @@ export default function PhoneNameView({ v }: ViewProps) {
           </div>
           <div className="rise d2" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "46px", fontWeight: "400", lineHeight: "0.95" }}>
-              Almost{" "}
-              <span style={{ fontStyle: "italic", color: "#A9CFC6" }}>there</span>
+              {t('phoneName.title1')}{" "}
+              <span style={{ fontStyle: "italic", color: "#A9CFC6" }}>{t('phoneName.title2')}</span>
             </h1>
             <div style={{ fontSize: "14px", color: "#CFE3DE" }}>
-              +91 98••• ••210 is verified. This number is new, so let's set up your account.
+              {t('phoneName.verified', { phone: v.phoneMasked })}
             </div>
           </div>
         </div>
       </div>
       <div className="up" style={{ position: "absolute", left: "0", right: "0", top: "calc(var(--sb) + 236px)", bottom: "0", background: "var(--bg)", borderRadius: "30px 30px 0 0", padding: "30px 24px 28px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "16px" }}>
         <label className="rise d3" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-          <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>WHAT SHOULD WE CALL YOU?</span>
+          <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('phoneName.whatCall')}</span>
           <span className="field" style={{ height: "50px", borderRadius: "14px", border: "1px solid #DDE1DD", background: "var(--surface)", display: "flex", alignItems: "center", padding: "0 16px" }}>
-            <input placeholder="Your name" autoComplete="name" aria-label="Your name" maxLength={60} value={v.name} onChange={v.onName} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent", color: "var(--ink)" }} />
+            <input placeholder={t('auth.yourName')} autoComplete="name" aria-label={t('auth.yourName')} maxLength={60} value={v.name} onChange={v.onName} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent", color: "var(--ink)" }} />
           </span>
         </label>
         <label className="rise d4" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
           <span style={{ display: "flex", justifyContent: "space-between" }}>
-            <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>EMAIL</span>
-            <span style={{ fontSize: "12px", color: "var(--muted)" }}>Optional</span>
+            <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('auth.emailLabel')}</span>
+            <span style={{ fontSize: "12px", color: "var(--muted)" }}>{t('phoneName.optional')}</span>
           </span>
           <span className="field" style={{ height: "50px", borderRadius: "14px", border: "1px solid #DDE1DD", background: "var(--surface)", display: "flex", alignItems: "center", padding: "0 16px" }}>
-            <input type="email" placeholder="For trip summaries and account recovery" autoComplete="email" aria-label="Email (optional)" value={v.email} onChange={v.onEmail} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "14.5px", background: "transparent", color: "var(--ink)" }} />
+            <input type="email" placeholder={t('phoneName.emailHint')} autoComplete="email" aria-label={t('phoneName.emailAria')} value={v.email} onChange={v.onEmail} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "14.5px", background: "transparent", color: "var(--ink)" }} />
           </span>
         </label>
         <div className="rise d5" style={{ display: "flex", alignItems: "flex-start", gap: "10px", textAlign: "left", fontFamily: "var(--font-body)" }}>
@@ -83,15 +85,12 @@ export default function PhoneNameView({ v }: ViewProps) {
           </span>
           </button>
           <span id="agree-text" onClick={v.agreeTextClick} style={{ fontSize: "13px", lineHeight: "1.45", color: "var(--muted)", cursor: "pointer" }}>
-            I agree to the{" "}
-            <Link to="/terms" style={{ color: "var(--primary)", fontWeight: "600", textDecoration: "none" }}>Terms</Link>
-            {" "}and{" "}
-            <Link to="/privacy" style={{ color: "var(--primary)", fontWeight: "600", textDecoration: "none" }}>Privacy Policy</Link>
+            <Trans i18nKey="auth.agree" components={{ terms: <Link to="/terms" style={{ color: "var(--primary)", fontWeight: "600", textDecoration: "none" }} />, privacy: <Link to="/privacy" style={{ color: "var(--primary)", fontWeight: "600", textDecoration: "none" }} /> }} />
           </span>
         </div>
         {v.error && <div role="alert" style={{ fontSize: "13px", color: "#A3281A", lineHeight: "1.4" }}>{v.error}</div>}
         <Link to="/first-contact" onClick={v.submit} className="rise d5 cta" aria-disabled={v.ctaDisabled} style={{ height: "56px", borderRadius: "28px", background: v.ctaBg, color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "15px", fontWeight: "600", textDecoration: "none", marginTop: "4px" }}>
-          Continue{" "}
+          {t('phoneName.continue')}{" "}
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
@@ -102,7 +101,7 @@ export default function PhoneNameView({ v }: ViewProps) {
             <path d="M9 12l2 2 4-4" />
           </svg>
           <div style={{ fontSize: "12.5px", lineHeight: "1.45", color: "#1E3D37" }}>
-            Next, we'll ask for one emergency contact. It takes 20 seconds and makes SOS work from day one.
+            {t('phoneName.nextNote')}
           </div>
         </div>
       </div>

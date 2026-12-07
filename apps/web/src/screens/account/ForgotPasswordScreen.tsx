@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { authApi } from '../../api/auth';
 import { errorText } from './shared';
@@ -8,6 +9,7 @@ import DeccanForgotPasswordView from '../../views/deccan/DeccanForgotPassword.vi
 /** "Check your inbox" is shown for every email: the screen never reveals which emails have accounts. */
 export default function ForgotPasswordScreen() {
   const [email, setEmail] = useState('');
+  const { t } = useTranslation();
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -15,7 +17,7 @@ export default function ForgotPasswordScreen() {
 
   const send = async () => {
     if (busy) return;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError('Enter the email you signed up with.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError(t('forgot.enterEmail'));
     setBusy(true);
     setError('');
     try {

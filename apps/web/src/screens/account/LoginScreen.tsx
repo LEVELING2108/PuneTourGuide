@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { authApi } from '../../api/auth';
@@ -11,6 +12,7 @@ import { serverSms } from '../../features/phoneSms';
 
 export default function LoginScreen() {
   const p = usePalette();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [mode, setMode] = useState<'email' | 'phone'>('email');
@@ -27,7 +29,7 @@ export default function LoginScreen() {
     e?.preventDefault();
     if (busy) return;
     if (!email.trim() || !password) {
-      setError('Enter your email and password.');
+      setError(t('login.enterBoth'));
       return;
     }
     setBusy(true);
@@ -46,7 +48,7 @@ export default function LoginScreen() {
     if (busy) return;
     const digits = phone.replace(/\D/g, '');
     if (!/^[6-9]\d{9}$/.test(digits)) {
-      setError('Enter your 10-digit mobile number.');
+      setError(t('auth.enterMobile'));
       return;
     }
     setBusy(true);
@@ -72,7 +74,7 @@ export default function LoginScreen() {
     pwType: show ? 'text' : 'password',
     hidden: !show,
     shown: show,
-    showLabel: show ? 'Hide password' : 'Show password',
+    showLabel: t(show ? 'login.hidePw' : 'login.showPw'),
     toggleShow: (e?: React.MouseEvent) => {
       e?.preventDefault();
       setShow(!show);
@@ -89,8 +91,8 @@ export default function LoginScreen() {
     submitEmail,
     sendCode,
     busy: busy ? 'true' : 'false',
-    loginLabel: busy ? 'Logging in…' : 'Log in',
-    sendLabel: busy && mode === 'phone' ? 'Sending…' : 'Send code',
+    loginLabel: t(busy ? 'login.loggingIn' : 'auth.logIn'),
+    sendLabel: t(busy && mode === 'phone' ? 'auth.sending' : 'auth.sendCode'),
     error,
     googleToken: async (idToken: string) => {
       if (busy) return;

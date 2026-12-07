@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { authApi } from '../../api/auth';
@@ -14,6 +15,7 @@ type OtpCredential = Credential & { code?: string };
 
 export default function OtpScreen() {
   const p = usePalette();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   // Read once: verify clears it, and the screen must not then think no code was requested
@@ -75,7 +77,7 @@ export default function OtpScreen() {
       const r = await authApi.otpSend(target.phone, channel);
       setDevCode(r.devCode);
       setSecs(r.resendIn);
-      if (channel === 'voice' && r.channel === 'sms') setError('Calls are not available here, so we sent the code by SMS again.');
+      if (channel === 'voice' && r.channel === 'sms') setError(t('otp.voiceFallback'));
     } catch (err) {
       setError(errorText(err));
     }
