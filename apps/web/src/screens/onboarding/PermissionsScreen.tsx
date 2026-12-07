@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Themed } from '../../components/Themed';
 import { usePalette } from '../../lib/palette';
 import { requestLocation, requestMotion } from '../../features/permissions';
@@ -7,12 +8,13 @@ import PermissionsView from '../../views/classic/Permissions.view';
 import DeccanPermissionsView from '../../views/deccan/DeccanPermissions.view';
 
 const DEFS = [
-  { key: 'loc', title: 'Location', why: 'Finds the nearest hospital and police, and sends your exact spot during an SOS.', delay: 'd2' },
-  { key: 'motion', title: 'Motion', why: 'Lets a hard shake start the SOS countdown when you can’t reach the screen.', delay: 'd3' },
+  { key: 'loc', title: 'perm.locTitle', why: 'perm.locWhy', delay: 'd2' },
+  { key: 'motion', title: 'perm.motionTitle', why: 'perm.motionWhy', delay: 'd3' },
 ] as const;
 
 export default function PermissionsScreen() {
   const p = usePalette();
+  const { t } = useTranslation();
   const { location, motion, setLocation, setMotion } = usePermissionStore();
   const state = { loc: location, motion };
 
@@ -20,6 +22,8 @@ export default function PermissionsScreen() {
     const on = state[d.key];
     return {
       ...d,
+      title: t(d.title),
+      why: t(d.why),
       key: d.key,
       isLoc: d.key === 'loc',
       isMotion: d.key === 'motion',
@@ -41,7 +45,7 @@ export default function PermissionsScreen() {
     <Themed
       classic={PermissionsView}
       deccan={DeccanPermissionsView}
-      v={{ perms, ctaLabel: count === 2 ? 'All set · continue' : 'Continue', done: markOnboarded }}
+      v={{ perms, ctaLabel: t(count === 2 ? 'perm.allSet' : 'perm.continue'), done: markOnboarded }}
     />
   );
 }

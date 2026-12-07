@@ -1,4 +1,5 @@
 // Generated from design-reference/deccan/DeccanSplash.dc.html by scripts/convert-designs.py, then wired up by hand.
+import { useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 
 const css = `
@@ -22,6 +23,7 @@ const css = `
 `;
 
 export default function DeccanSplashView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-deccan-DeccanSplash" onClick={v.go} style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--primary)", fontFamily: "var(--font-body)", color: "var(--bg)", textDecoration: "none" }}>
       <style href="scr-deccan-DeccanSplash" precedence="screens">{css}</style>
@@ -36,8 +38,8 @@ export default function DeccanSplashView({ v }: ViewProps) {
           Pune{" "}
           <span style={{ fontStyle: "italic", color: "#F2C9DC" }}>Explorer</span>
         </div>
-        <div className="rise r2" style={{ fontFamily: "var(--font-accent)", fontSize: "24px", color: "#E2B95B", position: "relative", marginTop: "-14px" }}>पुणे एक्सप्लोरर</div>
-        <div className="rise r2" style={{ fontSize: "14px", letterSpacing: "0.04em", color: "#F2D5E3", position: "relative" }}>Explore boldly. Help is always near.</div>
+        <div className="rise r2" style={{ fontFamily: "var(--font-accent)", fontSize: "24px", color: "#E2B95B", position: "relative", marginTop: "-14px" }}>{t('deccan.brand')}</div>
+        <div className="rise r2" style={{ fontSize: "14px", letterSpacing: "0.04em", color: "#F2D5E3", position: "relative" }}>{t('splash.tagline')}</div>
         <div className="rise r1" style={{ position: "absolute", right: "64px", top: "150px", width: "64px", height: "64px", borderRadius: "32px", background: "#E2B95B", opacity: "0.9" }} />
         <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0" }}>
           <defs>
@@ -58,7 +60,7 @@ export default function DeccanSplashView({ v }: ViewProps) {
         <path d="M0 120 V86 H30 V72 a14 14 0 0 1 28 0 V86 H110 V78 H118 V72 H126 V78 H134 V72 H142 V78 H150 V86 H170 V62 a22 22 0 0 1 44 0 V86 H260 V74 a12 12 0 0 1 24 0 V86 H330 V68 a16 16 0 0 1 32 0 V86 H390 V120 Z" fill="#4E0F30" />
         <path d="M182 120 V102 a10 10 0 0 1 20 0 V120 Z" fill="var(--primary)" />
       </svg>
-      <div className="hint" style={{ position: "absolute", left: "0", right: "0", textAlign: "center", bottom: "140px", fontSize: "12px", letterSpacing: "0.16em", color: "#F2C9DC" }}>TAP TO BEGIN</div>
+      <div className="hint" style={{ position: "absolute", left: "0", right: "0", textAlign: "center", bottom: "140px", fontSize: "12px", letterSpacing: "0.16em", color: "#F2C9DC" }}>{t('splash.tap')}</div>
     </div>
   );
 }
