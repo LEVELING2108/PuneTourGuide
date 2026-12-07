@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { dateLocale } from '../../i18n';
 import { Themed } from '../../components/Themed';
 import { lastPosition } from '../../features/permissions';
 import { savePrefs } from '../../features/preferences';
@@ -50,12 +51,20 @@ export default function LanguageScreen() {
     preview: t('language.moreSoon', { name: moreName ?? language }),
   };
   const auto = toggleColors(p, matchState);
+  // "Marathi" in the language you're reading the app in
+  const langName = (id: string, fallback: string) => {
+    try {
+      return new Intl.DisplayNames([dateLocale()], { type: 'language' }).of(id) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  };
 
   const v = {
     langs: PRIMARY.map((l) => {
       const on = l.id === language;
       // Marathi, Hindi and Gujarati are drafts until a native speaker has checked them
-      return { ...l, english: l.id === 'en' ? l.english : `${l.english} · ${t('language.beta')}`, key: l.id, checked: on ? 'true' : 'false', ring: on ? `7px solid ${p.primary}` : p.ringOff, pick: () => void savePrefs({ language: l.id }).catch(() => undefined) };
+      return { ...l, english: l.id === 'en' ? t('language.default') : `${langName(l.id, l.english)} · ${t('language.beta')}`, key: l.id, checked: on ? 'true' : 'false', ring: on ? `7px solid ${p.primary}` : p.ringOff, pick: () => void savePrefs({ language: l.id }).catch(() => undefined) };
     }),
     // The other 19 are not translated yet (#5): shown, but not offered
     allLangs: all.map(([id, label]) =>

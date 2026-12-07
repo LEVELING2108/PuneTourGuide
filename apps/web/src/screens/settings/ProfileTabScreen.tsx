@@ -1,4 +1,6 @@
 import type { CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
+import { dateLocale } from '../../i18n';
 import { useProfileSummary } from '../../features/profile';
 import { useTheme } from '../../stores/theme';
 import DeccanProfileView from '../../views/deccan/DeccanProfile.view';
@@ -34,6 +36,7 @@ const short = (name: string) => name.replace(/\s+(Cave Temple|Temple|Fort|Palace
 export default function ProfileTabScreen() {
   const theme = useTheme();
   const s = useProfileSummary();
+  const { t } = useTranslation();
   if (theme !== 'deccan') return <SettingsScreen />;
 
   const stamps = (s.stamps?.stamps ?? []).slice(0, 8).map((st, i) => {
@@ -50,22 +53,22 @@ export default function ProfileTabScreen() {
             : d === 3 && st.nameMr
               ? [{ text: short(st.nameMr), style: marathi }, { text: sub, style: small }]
               : [{ text: label, style: display }, { text: sub, style: small }];
-    return { key: st.placeId, cls: `s${(i % 5) + 1}`, title: `${st.name} · ${new Date(st.collectedAt).toLocaleDateString('en-IN')}`, style: { ...BASE, ...DESIGNS[d] }, lines };
+    return { key: st.placeId, cls: `s${(i % 5) + 1}`, title: `${st.name} · ${new Date(st.collectedAt).toLocaleDateString(dateLocale())}`, style: { ...BASE, ...DESIGNS[d] }, lines };
   });
 
   const v = {
     name: s.name,
     initials: s.initials,
     avatarUrl: s.avatarUrl,
-    levelLine: `Level ${s.level} · ${s.levelName}`,
-    xp: s.xp.toLocaleString('en-IN'),
+    levelLine: t('profile.levelLine', { n: s.level, name: s.levelName }),
+    xp: s.xp.toLocaleString(dateLocale()),
     levelPct: s.levelPct,
     toNextText: s.toNextText,
     editHref: s.loggedIn ? '/settings/profile' : '/login?next=%2Fprofile',
-    editText: s.loggedIn ? 'Edit' : 'Log in',
-    stampCount: s.stamps ? `${s.stamps.collected} of ${s.stamps.total}` : '',
+    editText: t(s.loggedIn ? 'profile.edit' : 'profile.logIn'),
+    stampCount: s.stamps ? t('profile.nOfTotal', { n: s.stamps.collected, total: s.stamps.total }) : '',
     stamps,
-    nextText: stamps.length ? 'Next stamp' : 'First stamp',
+    nextText: t(stamps.length ? 'profile.nextStamp' : 'profile.firstStamp'),
     visitedHref: s.loggedIn ? '/profile/visited' : '/login?next=%2Fprofile%2Fvisited',
     savedText: s.savedText,
     savedHref: s.savedHref,

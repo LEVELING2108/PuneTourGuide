@@ -28,7 +28,7 @@ const KINDS = ['Wada', 'Hill', 'Food lane', 'Cave temple', 'Lake', 'Garden'];
 export const kindText = (k: string) => ([...CATEGORIES, ...KINDS].includes(k) ? i18n.t(`cat.${k}`) : k);
 
 /** The label a list row shows: the kind (Wada, Hill…) unless it is plain Heritage, else the category. */
-export const placeLabel = (p: Pick<PlaceSummary, 'kind' | 'category'>) => kindText(p.kind && p.category !== 'Heritage' ? p.kind : p.category);
+export const placeLabel = (p: { kind: string | null; category: string }) => kindText(p.kind && p.category !== 'Heritage' ? p.kind : p.category);
 
 /** Deccan's Marathi tag on a row: a decoration, the same in every language. */
 const marathiKind = (p: Pick<PlaceSummary, 'kind' | 'category'>) => {

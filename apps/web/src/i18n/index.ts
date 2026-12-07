@@ -33,8 +33,8 @@ i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false },
 });
 
-/** Locale for dates and numbers in the chosen language, e.g. "mr-IN". */
-export const dateLocale = () => `${uiLanguage(i18n.language)}-IN`;
+/** Locale for dates and numbers. Digits stay 0-9 in every language, like the rest of the app. */
+export const dateLocale = () => `${uiLanguage(i18n.language)}-IN-u-nu-latn`;
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 /** The server's English weekday ("Monday" or "Mon") in the chosen language, long or short to match. */
