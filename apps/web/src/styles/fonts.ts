@@ -31,7 +31,7 @@ import '@fontsource/mukta-vaani/gujarati-400.css';
 import '@fontsource/mukta-vaani/gujarati-500.css';
 import '@fontsource/mukta-vaani/gujarati-600.css';
 import '@fontsource/mukta-vaani/gujarati-700.css';
-// Tamil, Telugu, Kannada (Noto Sans: built into assets/more/, so only phones that use them keep a copy)
+// Tamil, Telugu, Kannada, Malayalam, Bengali, Odia (Noto Sans: built into assets/more/, so only phones that use them keep a copy)
 import '@fontsource/noto-sans-tamil/tamil-400.css';
 import '@fontsource/noto-sans-tamil/tamil-500.css';
 import '@fontsource/noto-sans-tamil/tamil-600.css';
@@ -44,3 +44,15 @@ import '@fontsource/noto-sans-kannada/kannada-400.css';
 import '@fontsource/noto-sans-kannada/kannada-500.css';
 import '@fontsource/noto-sans-kannada/kannada-600.css';
 import '@fontsource/noto-sans-kannada/kannada-700.css';
+import '@fontsource/noto-sans-malayalam/malayalam-400.css';
+import '@fontsource/noto-sans-malayalam/malayalam-500.css';
+import '@fontsource/noto-sans-malayalam/malayalam-600.css';
+import '@fontsource/noto-sans-malayalam/malayalam-700.css';
+import '@fontsource/noto-sans-bengali/bengali-400.css';
+import '@fontsource/noto-sans-bengali/bengali-500.css';
+import '@fontsource/noto-sans-bengali/bengali-600.css';
+import '@fontsource/noto-sans-bengali/bengali-700.css';
+import '@fontsource/noto-sans-oriya/oriya-400.css';
+import '@fontsource/noto-sans-oriya/oriya-500.css';
+import '@fontsource/noto-sans-oriya/oriya-600.css';
+import '@fontsource/noto-sans-oriya/oriya-700.css';
