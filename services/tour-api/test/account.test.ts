@@ -70,6 +70,8 @@ describe('mobile OTP', () => {
     const soon = await api().post('/api/v1/auth/otp/send').send({ phone: PHONE });
     expect(soon.status).toBe(429);
     expect(soon.body.error.code).toBe('OTP_COOLDOWN');
+    // The app translates the message, so the number travels on its own too
+    expect(soon.body.error.details).toEqual({ seconds: 30 });
     await invalidateCache('tour:otp:cool:*');
     const call = await api().post('/api/v1/auth/otp/send').send({ phone: PHONE, channel: 'voice' });
     expect(call.body.data.channel).toBe('voice');
@@ -83,6 +85,7 @@ describe('mobile OTP', () => {
     for (let i = 0; i < 5; i++) {
       const r = await api().post('/api/v1/auth/otp/verify').send({ phone: PHONE, code: wrong });
       expect(r.body.error.code).toBe('OTP_WRONG');
+      expect(r.body.error.details).toEqual({ left: 4 - i });
     }
     const locked = await api().post('/api/v1/auth/otp/verify').send({ phone: PHONE, code: good });
     expect(locked.status).toBe(429);

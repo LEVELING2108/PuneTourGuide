@@ -74,7 +74,9 @@ export const accountService = {
     const phone = phoneOrThrow(rawPhone);
     const tag = sha256(phone).slice(0, 24);
     if (!(await takeCooldown(`tour:otp:cool:${tag}`, OTP_COOLDOWN_S))) {
-      throw new AppError(429, 'OTP_COOLDOWN', `Wait ${OTP_COOLDOWN_S} seconds before asking for another code`);
+      throw new AppError(429, 'OTP_COOLDOWN', `Wait ${OTP_COOLDOWN_S} seconds before asking for another code`, {
+        seconds: OTP_COOLDOWN_S,
+      });
     }
     if ((await bump(`tour:otp:hour:${tag}`, 3600)) > OTP_PER_HOUR) throw tooMany('OTP_LIMIT', 'Too many codes for this number. Try again in an hour.');
 
@@ -100,7 +102,11 @@ export const accountService = {
     const b = Buffer.from(row.codeHash, 'hex');
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
       const left = OTP_MAX_ATTEMPTS - attempts;
-      throw badRequest('OTP_WRONG', left > 0 ? `That code is not right. ${left} ${left === 1 ? 'try' : 'tries'} left.` : 'That code is not right. Ask for a new one.');
+      throw badRequest(
+        'OTP_WRONG',
+        left > 0 ? `That code is not right. ${left} ${left === 1 ? 'try' : 'tries'} left.` : 'That code is not right. Ask for a new one.',
+        { left: Math.max(left, 0) }
+      );
     }
     await otpRepo.clear(phone);
     const existing = await usersRepo.findByPhone(phone);

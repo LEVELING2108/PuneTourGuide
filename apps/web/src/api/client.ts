@@ -5,17 +5,21 @@
  * - unwraps { data, meta } and turns { error } into ApiError
  */
 import { isNative, nativeRefresh } from '../lib/native';
+import { errorMessage } from './errorMessage';
 
 export const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '/api/v1';
 
 export class ApiError extends Error {
+  /** The server's own (English) message; `message` is the text in the app's language. */
+  public readonly serverMessage: string;
   constructor(
     public status: number,
     public code: string,
     message: string,
     public details?: unknown
   ) {
-    super(message);
+    super(errorMessage(status, code, message, details));
+    this.serverMessage = message;
   }
   get isOffline() {
     return this.status === 0;
