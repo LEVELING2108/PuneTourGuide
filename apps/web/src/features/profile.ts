@@ -9,13 +9,7 @@ import { useIsLoggedIn, useUser } from '../stores/auth';
 import { useSettingsStore } from '../stores/settings';
 import { useTheme } from '../stores/theme';
 import { initials } from '../lib/text';
-
-const LANGUAGE_NAMES: Record<string, string> = {
-  en: 'English', mr: 'मराठी', hi: 'हिन्दी', gu: 'ગુજરાતી', as: 'Assamese', bn: 'Bengali', brx: 'Bodo', doi: 'Dogri', kn: 'Kannada',
-  ks: 'Kashmiri', kok: 'Konkani', mai: 'Maithili', ml: 'Malayalam', mni: 'Manipuri', ne: 'Nepali', or: 'Odia', pa: 'Punjabi',
-  sa: 'Sanskrit', sat: 'Santali', sd: 'Sindhi', ta: 'Tamil', te: 'Telugu', ur: 'Urdu',
-};
-export const languageName = (code: string) => LANGUAGE_NAMES[code] ?? code;
+import { nativeName } from '../i18n/names';
 
 /** Everything the profile / settings / passport screens show about you, from real data. */
 export function useProfileSummary() {
@@ -62,7 +56,7 @@ export function useProfileSummary() {
     contactsText: contacts.length ? namesText(contacts.map((c) => c.name)) : t(loggedIn ? 'profile.contactsAdd' : 'profile.contactsLogin'),
     contactsCount: contacts.length,
     offlineText: saved.length ? t('profile.offlineSaved', { n: saved.length, names: namesText(saved.map((p) => p.name.replace(/ (Fort|peths)$/, ''))) }) : t('profile.offlineNone'),
-    languageText: languageName(language),
+    languageText: nativeName(language),
     themeText: t(theme === 'deccan' ? 'profile.deccan' : 'profile.classic'),
     stamps: stampsQ.data,
   };

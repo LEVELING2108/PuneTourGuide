@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import en from './locales/en.json';
 import i18n, { BUILT_IN_LANGUAGES, loadLanguage, READY_LANGUAGES } from './index';
+import { ENGLISH_NAMES, NATIVE_NAMES } from './names';
 
 type Tree = { [k: string]: string | Tree };
 
@@ -26,6 +27,18 @@ const FILES = Object.entries(import.meta.glob<Tree>(['./locales/*.json', '!./loc
 it('finds every language file, including the built-in ones', () => {
   expect(READY_LANGUAGES).toEqual(['en', ...FILES.map(([id]) => id).sort()]);
   for (const id of BUILT_IN_LANGUAGES) expect(READY_LANGUAGES).toContain(id);
+});
+
+it('names every translated language in itself, without the browser', () => {
+  for (const id of READY_LANGUAGES) {
+    expect(ENGLISH_NAMES[id], id).toBeTruthy();
+    expect(NATIVE_NAMES[id], id).toBeTruthy();
+  }
+  // Marathi, Hindi and Gujarati are named in each file's own script, not left in English
+  for (const [id, file] of FILES) {
+    const names = (file.language as Tree).names as Tree;
+    for (const code of ['mr', 'hi', 'gu']) expect(names[code], `${id} ${code}`).not.toBe(ENGLISH_NAMES[code]);
+  }
 });
 
 describe.each(FILES)('%s translation', (_lang, file) => {
