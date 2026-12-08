@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import en from './locales/en.json';
-import { BUILT_IN_LANGUAGES, READY_LANGUAGES } from './index';
+import i18n, { BUILT_IN_LANGUAGES, loadLanguage, READY_LANGUAGES } from './index';
 
 type Tree = { [k: string]: string | Tree };
 
@@ -42,5 +42,17 @@ describe.each(FILES)('%s translation', (_lang, file) => {
   it('keeps the Deccan Marathi decorations as they are', () => {
     expect((file as Tree).deccan).toEqual(en.deccan);
     expect((file as Tree).saved).toEqual(en.saved);
+  });
+});
+
+describe('every language loads in the app', () => {
+  it.each(READY_LANGUAGES.filter((id) => id !== 'en'))('%s', async (id) => {
+    await loadLanguage(id);
+    const t = i18n.getFixedT(id);
+    // SOS text is really translated, with the number and placeholders intact
+    expect(t('sos.callNow')).not.toBe(en.sos.callNow);
+    expect(t('sos.callNow')).toContain('112');
+    expect(t('sos.medical', { group: 'B+' })).toContain('B+');
+    expect(t('home.places', { count: 3 })).toContain('3');
   });
 });
