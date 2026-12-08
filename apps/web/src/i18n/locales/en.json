@@ -126,7 +126,12 @@
     "use": "Use {{name}}",
     "default": "Default",
     "sample": "Where to today?",
-    "draftNote": "This translation is a draft, so some words may be wrong. SOS always calls 112."
+    "draftNote": "This translation is a draft, so some words may be wrong. SOS always calls 112.",
+    "names": {
+      "mr": "Marathi",
+      "hi": "Hindi",
+      "gu": "Gujarati"
+    }
   },
   "deccan": {
     "homeHeadline": "चला, फिरूया!",
