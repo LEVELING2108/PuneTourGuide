@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import i18n, { weekdayText } from '../../i18n';
+import i18n, { isRtl, weekdayText } from '../../i18n';
 import type { Stop } from '../../api/itinerary';
 import { useConfirm } from '../../components/Confirm';
 import { Themed } from '../../components/Themed';
@@ -128,7 +128,7 @@ export default function PlanScreen() {
     countText: list.length ? t('plan.left', { stops: t('common.stops', { count: list.length }), n: left }) : '',
     xpLabel: t('plan.xpEarned', { n: earned }),
     xp: `+${earned}`,
-    segX: idx === 0 ? '0%' : '100%',
+    segX: idx === 0 ? '0%' : isRtl() ? '-100%' : '100%',
     day1Color: idx === 0 ? p.onInk : p.muted,
     day2Color: idx === 1 ? p.onInk : p.muted,
     c1: idx === 0 ? p.onInk : p.muted,

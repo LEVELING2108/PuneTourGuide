@@ -39,8 +39,8 @@ export default function DeccanPlaceView({ v }: ViewProps) {
       <div data-scroll="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden" }}>
         <div style={{ height: "calc(var(--sb) + 316px)", position: "relative", overflow: "hidden", background: "#0E5B5E" }}>
           <div className="zoom" style={{ position: "absolute", inset: "0" }}>
-            <div style={{ position: "absolute", left: "60px", top: "calc(var(--sb) + 46px)", width: "70px", height: "70px", borderRadius: "35px", background: "#E2B95B", opacity: "0.85" }} />
-            <svg width="390" height="170" viewBox="0 0 390 170" aria-hidden="true" style={{ position: "absolute", left: "0", bottom: "0" }}>
+            <div style={{ position: "absolute", insetInlineStart: "60px", top: "calc(var(--sb) + 46px)", width: "70px", height: "70px", borderRadius: "35px", background: "#E2B95B", opacity: "0.85" }} />
+            <svg width="390" height="170" viewBox="0 0 390 170" aria-hidden="true" style={{ position: "absolute", insetInlineStart: "0", bottom: "0" }}>
               <path d="M0 120 Q90 80 180 104 T390 92 V170 H0 Z" fill="#0A4A4C" />
               <path d="M30 170 V96 H360 V170 Z" fill="#073638" />
               <path d="M24 96 H366 V86 H24 Z" fill="#073638" />
@@ -48,7 +48,7 @@ export default function DeccanPlaceView({ v }: ViewProps) {
               <path d="M48 170 V130 a14 14 0 0 1 28 0 V170 Z M92 170 V130 a14 14 0 0 1 28 0 V170 Z M136 170 V130 a14 14 0 0 1 28 0 V170 Z M180 170 V124 a15 15 0 0 1 30 0 V170 Z M226 170 V130 a14 14 0 0 1 28 0 V170 Z M270 170 V130 a14 14 0 0 1 28 0 V170 Z M314 170 V130 a14 14 0 0 1 28 0 V170 Z" fill="#0E5B5E" />
             </svg>
             {v.heroNote && (
-              <div style={{ position: "absolute", right: "22px", top: "calc(var(--sb) + 72px)", display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "rgba(246,246,243,0.75)" }}>
+              <div style={{ position: "absolute", insetInlineEnd: "22px", top: "calc(var(--sb) + 72px)", display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "rgba(246,246,243,0.75)" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
                 {v.heroNote}
               </div>
@@ -60,7 +60,7 @@ export default function DeccanPlaceView({ v }: ViewProps) {
               </>
             )}
           </div>
-          <svg width="390" height="12" viewBox="0 0 390 12" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0" }}>
+          <svg width="390" height="12" viewBox="0 0 390 12" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0" }}>
             <defs>
               <pattern id="zp" width="12" height="12" patternUnits="userSpaceOnUse">
                 <rect width="12" height="12" fill="var(--gold)" />
@@ -69,29 +69,29 @@ export default function DeccanPlaceView({ v }: ViewProps) {
             </defs>
             <rect width="390" height="12" fill="url(#zp)" />
           </svg>
-          <Link to="/explore" className="tap" aria-label={t('common.back')} onClick={v.back} style={{ position: "absolute", top: "calc(var(--sb) + 12px)", left: "20px", width: "44px", height: "44px", borderRadius: "22px", background: "rgba(255,251,243,0.18)", border: "1px solid rgba(255,251,243,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Link to="/explore" className="tap" aria-label={t('common.back')} onClick={v.back} style={{ position: "absolute", top: "calc(var(--sb) + 12px)", insetInlineStart: "20px", width: "44px", height: "44px", borderRadius: "22px", background: "rgba(255,251,243,0.18)", border: "1px solid rgba(255,251,243,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--surface)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 5l-7 7 7 7" />
             </svg>
           </Link>
-          <button className="tap" onClick={v.toggleSave} aria-label={v.saveLabel} aria-pressed={v.savePressed} style={{ position: "absolute", top: "calc(var(--sb) + 12px)", right: "20px", width: "44px", height: "44px", borderRadius: "22px", background: v.saveBg, border: "1px solid rgba(255,251,243,0.35)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+          <button className="tap" onClick={v.toggleSave} aria-label={v.saveLabel} aria-pressed={v.savePressed} style={{ position: "absolute", top: "calc(var(--sb) + 12px)", insetInlineEnd: "20px", width: "44px", height: "44px", borderRadius: "22px", background: v.saveBg, border: "1px solid rgba(255,251,243,0.35)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill={v.saveFill} stroke={v.saveStroke} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
               <path d="M6 3h12v18l-6-4-6 4z" />
             </svg>
           </button>
-          {v.heroCredit && <div style={{ position: "absolute", top: "calc(var(--sb) + 62px)", left: "20px", fontSize: "10.5px", color: "rgba(255,251,243,0.9)", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>{v.heroCredit}</div>}
+          {v.heroCredit && <div style={{ position: "absolute", top: "calc(var(--sb) + 62px)", insetInlineStart: "20px", fontSize: "10.5px", color: "rgba(255,251,243,0.9)", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>{v.heroCredit}</div>}
           {v.showToast && (
-            <div className="toast" role="status" style={{ position: "absolute", top: "calc(var(--sb) + 66px)", right: "20px", padding: "10px 14px", borderRadius: "12px", background: "var(--surface)", color: "var(--ink)", fontSize: "13.5px", fontWeight: "600", boxShadow: "0 14px 28px -14px rgba(35,28,23,0.6)", borderLeft: "3px solid var(--gold)", zIndex: "3" }}>{v.toastText}</div>
+            <div className="toast" role="status" style={{ position: "absolute", top: "calc(var(--sb) + 66px)", insetInlineEnd: "20px", padding: "10px 14px", borderRadius: "12px", background: "var(--surface)", color: "var(--ink)", fontSize: "13.5px", fontWeight: "600", boxShadow: "0 14px 28px -14px rgba(35,28,23,0.6)", borderInlineStart: "3px solid var(--gold)", zIndex: "3" }}>{v.toastText}</div>
           )}
         </div>
         <div className="rise d2" style={{ position: "relative", margin: "-60px 18px 0", background: "var(--surface)", borderRadius: "10px", padding: "22px 20px 18px", boxShadow: "0 24px 40px -24px rgba(35,28,23,0.55)", display: "flex", flexDirection: "column", gap: "12px" }}>
-          <div className="stampin" style={{ position: "absolute", top: "-26px", right: "18px", padding: "4px", background: "var(--surface)", border: "2px dashed #CDB894", borderRadius: "4px", transform: "rotate(-8deg)" }}>
+          <div className="stampin" style={{ position: "absolute", top: "-26px", insetInlineEnd: "18px", padding: "4px", background: "var(--surface)", border: "2px dashed #CDB894", borderRadius: "4px", transform: "rotate(-8deg)" }}>
             <div style={{ width: "62px", height: "72px", background: "var(--primary)", color: "var(--surface)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
               <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "1" }}>{v.stampTop}</div>
               <div style={{ fontSize: "9.5px", letterSpacing: "0.14em", color: "#F2C9DC" }}>{v.stampBottom}</div>
             </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "2px", paddingRight: "80px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "2px", paddingInlineEnd: "80px" }}>
             <div style={{ fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.16em", color: "#A4462B" }}>{v.kicker}</div>
             <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "34px", fontWeight: "400", lineHeight: "1" }}>{v.name}</h1>
             <div style={{ fontFamily: "var(--font-accent)", fontSize: "17px", color: "var(--primary)" }}>{v.nameMr}</div>
@@ -101,7 +101,7 @@ export default function DeccanPlaceView({ v }: ViewProps) {
             {v.description}
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", borderTop: "1.5px dashed #D8C6A6", paddingTop: "10px" }}>
-            <div style={{ paddingRight: "10px" }}>
+            <div style={{ paddingInlineEnd: "10px" }}>
               <div style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('place.open')}</div>
               <div style={{ fontFamily: "var(--font-display)", fontSize: "18px" }}>{v.hours}</div>
             </div>
@@ -141,7 +141,7 @@ export default function DeccanPlaceView({ v }: ViewProps) {
             </div>
           )}
           {v.notVisited && (
-            <button className="tap" onClick={v.markVisited} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "0", border: "none", background: "transparent", color: "var(--ink)", fontFamily: "var(--font-body)", textAlign: "left", cursor: "pointer" }}>
+            <button className="tap" onClick={v.markVisited} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "0", border: "none", background: "transparent", color: "var(--ink)", fontFamily: "var(--font-body)", textAlign: "start", cursor: "pointer" }}>
               <span style={{ width: "34px", height: "34px", borderRadius: "17px", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
               </span>

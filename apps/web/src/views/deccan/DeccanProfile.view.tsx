@@ -46,7 +46,7 @@ export default function DeccanProfileView({ v }: ViewProps) {
             </h1>
           </div>
           <Link to={v.editHref} className="rise d2 tap" style={{ position: "relative", display: "block", borderRadius: "16px", overflow: "hidden", background: "var(--primary)", color: "var(--surface)", padding: "22px 18px 16px", textDecoration: "none", boxShadow: "0 20px 34px -22px rgba(92,18,57,0.8)" }}>
-            <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0" }}>
+            <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0" }}>
               <defs>
                 <pattern id="zq" width="10" height="10" patternUnits="userSpaceOnUse">
                   <rect width="10" height="10" fill="var(--gold)" />
@@ -64,7 +64,7 @@ export default function DeccanProfileView({ v }: ViewProps) {
                 <div style={{ fontFamily: "var(--font-display)", fontSize: "26px", lineHeight: "1.05" }}>{v.name}</div>
                 <div style={{ fontSize: "13px", color: "#F2D5E3" }}>{v.levelLine}</div>
               </div>
-              <div style={{ textAlign: "right" }}>
+              <div style={{ textAlign: "end" }}>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", color: "#E2B95B" }}>{v.xp}</div>
                 <div style={{ fontSize: "10.5px", letterSpacing: "0.14em", color: "#F2C9DC" }}>XP</div>
               </div>
@@ -138,7 +138,7 @@ export default function DeccanProfileView({ v }: ViewProps) {
           </div>
         </div>
       </div>
-      <nav className="rise d6" aria-label={t('nav.main')} style={{ position: "absolute", left: "16px", right: "16px", bottom: "calc(var(--sab) + 20px)", height: "64px", borderRadius: "32px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", boxSizing: "border-box", boxShadow: "0 20px 40px -18px rgba(35,28,23,0.6)", borderTop: "2px solid var(--gold)" }}>
+      <nav className="rise d6" aria-label={t('nav.main')} style={{ position: "absolute", insetInlineStart: "16px", insetInlineEnd: "16px", bottom: "calc(var(--sab) + 20px)", height: "64px", borderRadius: "32px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", boxSizing: "border-box", boxShadow: "0 20px 40px -18px rgba(35,28,23,0.6)", borderTop: "2px solid var(--gold)" }}>
         <Link to="/" className="tap navi" aria-label={t('nav.home')} style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#B5A795", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />

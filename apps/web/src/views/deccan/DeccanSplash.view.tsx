@@ -40,8 +40,8 @@ export default function DeccanSplashView({ v }: ViewProps) {
         </div>
         <div className="rise r2" style={{ fontFamily: "var(--font-accent)", fontSize: "24px", color: "#E2B95B", position: "relative", marginTop: "-14px" }}>{t('deccan.brand')}</div>
         <div className="rise r2" style={{ fontSize: "14px", letterSpacing: "0.04em", color: "#F2D5E3", position: "relative" }}>{t('splash.tagline')}</div>
-        <div className="rise r1" style={{ position: "absolute", right: "64px", top: "150px", width: "64px", height: "64px", borderRadius: "32px", background: "#E2B95B", opacity: "0.9" }} />
-        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0" }}>
+        <div className="rise r1" style={{ position: "absolute", insetInlineEnd: "64px", top: "150px", width: "64px", height: "64px", borderRadius: "32px", background: "#E2B95B", opacity: "0.9" }} />
+        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0" }}>
           <defs>
             <pattern id="zs" width="10" height="10" patternUnits="userSpaceOnUse">
               <rect width="10" height="10" fill="var(--gold)" />
@@ -51,16 +51,16 @@ export default function DeccanSplashView({ v }: ViewProps) {
           <rect width="390" height="10" fill="url(#zs)" />
         </svg>
       </div>
-      <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0" }} aria-hidden="true">
+      <div style={{ position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", top: "0", bottom: "0" }} aria-hidden="true">
         <span className="wave" />
         <span className="wave w2" />
       </div>
-      <svg width="390" height="120" viewBox="0 0 390 120" aria-hidden="true" style={{ position: "absolute", left: "0", bottom: "0" }}>
+      <svg width="390" height="120" viewBox="0 0 390 120" aria-hidden="true" style={{ position: "absolute", insetInlineStart: "0", bottom: "0" }}>
         <path d="M0 80 Q70 40 140 66 T280 52 T390 62 V120 H0 Z" fill="#6A1A44" />
         <path d="M0 120 V86 H30 V72 a14 14 0 0 1 28 0 V86 H110 V78 H118 V72 H126 V78 H134 V72 H142 V78 H150 V86 H170 V62 a22 22 0 0 1 44 0 V86 H260 V74 a12 12 0 0 1 24 0 V86 H330 V68 a16 16 0 0 1 32 0 V86 H390 V120 Z" fill="#4E0F30" />
         <path d="M182 120 V102 a10 10 0 0 1 20 0 V120 Z" fill="var(--primary)" />
       </svg>
-      <div className="hint" style={{ position: "absolute", left: "0", right: "0", textAlign: "center", bottom: "140px", fontSize: "12px", letterSpacing: "0.16em", color: "#F2C9DC" }}>{t('splash.tap')}</div>
+      <div className="hint" style={{ position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", textAlign: "center", bottom: "140px", fontSize: "12px", letterSpacing: "0.16em", color: "#F2C9DC" }}>{t('splash.tap')}</div>
     </div>
   );
 }

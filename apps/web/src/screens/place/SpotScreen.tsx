@@ -80,14 +80,14 @@ export default function SpotScreen() {
               <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 35%)' }} />
             </>
           )}
-          <Link to="/explore" onClick={back} className="tap" aria-label={t('common.back')} style={{ position: 'absolute', top: 'calc(var(--sb) + 12px)', left: '20px', width: '44px', height: '44px', borderRadius: '22px', background: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Link to="/explore" onClick={back} className="tap" aria-label={t('common.back')} style={{ position: 'absolute', top: 'calc(var(--sb) + 12px)', insetInlineStart: '20px', width: '44px', height: '44px', borderRadius: '22px', background: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15 5l-7 7 7 7" />
             </svg>
           </Link>
-          {hero && photoCredit(hero) && <div style={{ position: 'absolute', top: 'calc(var(--sb) + 64px)', left: '20px', fontSize: '10.5px', color: 'rgba(255,255,255,0.9)', textShadow: '0 1px 2px rgba(0,0,0,0.6)' }}>{photoCredit(hero)}</div>}
+          {hero && photoCredit(hero) && <div style={{ position: 'absolute', top: 'calc(var(--sb) + 64px)', insetInlineStart: '20px', fontSize: '10.5px', color: 'rgba(255,255,255,0.9)', textShadow: '0 1px 2px rgba(0,0,0,0.6)' }}>{photoCredit(hero)}</div>}
           {toast.show && (
-            <div className="toast" role="status" style={{ position: 'absolute', top: 'calc(var(--sb) + 64px)', right: '20px', padding: '10px 14px', borderRadius: '14px', background: 'var(--surface)', color: 'var(--ink)', fontSize: '13px', fontWeight: 600, boxShadow: '0 14px 28px -14px rgba(0,0,0,0.5)' }}>
+            <div className="toast" role="status" style={{ position: 'absolute', top: 'calc(var(--sb) + 64px)', insetInlineEnd: '20px', padding: '10px 14px', borderRadius: '14px', background: 'var(--surface)', color: 'var(--ink)', fontSize: '13px', fontWeight: 600, boxShadow: '0 14px 28px -14px rgba(0,0,0,0.5)' }}>
               {toast.text}
             </div>
           )}
@@ -126,7 +126,7 @@ export default function SpotScreen() {
                   </span>
                 </div>
               ) : (
-                <button className="rise tap" onClick={markVisited} style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: 0, border: 'none', background: 'transparent', color: 'var(--ink)', fontFamily: 'var(--font-body)', textAlign: 'left', cursor: 'pointer' }}>
+                <button className="rise tap" onClick={markVisited} style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: 0, border: 'none', background: 'transparent', color: 'var(--ink)', fontFamily: 'var(--font-body)', textAlign: 'start', cursor: 'pointer' }}>
                   <span style={{ width: '40px', height: '40px', borderRadius: '20px', border: '1px solid var(--line)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
                   </span>

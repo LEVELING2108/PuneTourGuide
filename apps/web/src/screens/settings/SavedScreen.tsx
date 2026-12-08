@@ -41,7 +41,7 @@ function Thumb({ place, tone }: { place: PlaceSummary; tone: string }) {
       {photo ? (
         <img className="thumb" src={photo} alt="" decoding="async" onError={() => setFailed(true)} style={{ background: tone }} />
       ) : (
-        <span className="thumb" style={{ background: `color-mix(in srgb, ${tone} 22%, var(--surface))`, borderLeft: `6px solid ${tone}`, boxSizing: 'border-box' }} />
+        <span className="thumb" style={{ background: `color-mix(in srgb, ${tone} 22%, var(--surface))`, borderInlineStart: `6px solid ${tone}`, boxSizing: 'border-box' }} />
       )}
     </span>
   );
@@ -82,7 +82,7 @@ export default function SavedScreen() {
     <div className={`scr scr-${theme}-Saved saved`} style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: 'var(--bg)', fontFamily: 'var(--font-body)', color: 'var(--ink)' }}>
       <style href="saved" precedence="screens">{css}</style>
       <DeccanOnly>
-        <div aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '10px', zIndex: 1, background: 'repeating-linear-gradient(90deg, var(--gold) 0 6px, var(--primary) 6px 12px)', opacity: 0.85 }} />
+        <div aria-hidden="true" style={{ position: 'absolute', top: 0, insetInlineStart: 0, insetInlineEnd: 0, height: '10px', zIndex: 1, background: 'repeating-linear-gradient(90deg, var(--gold) 0 6px, var(--primary) 6px 12px)', opacity: 0.85 }} />
       </DeccanOnly>
       <div data-scroll="" style={{ position: 'absolute', inset: 0, overflowY: 'auto', overflowX: 'hidden' }}>
         <div className="pad" style={{ padding: 'calc(var(--sb) + 12px) 24px 110px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
@@ -125,7 +125,7 @@ export default function SavedScreen() {
               <ul className="rise box" aria-label={t('profile.savedPlaces')} style={{ ...box, listStyle: 'none', margin: 0, padding: 0, overflow: 'hidden' }}>
                 {places.map((p, i) => (
                   <li key={p.id} style={{ display: 'flex', alignItems: 'center', borderTop: i ? '1px solid var(--line)' : 'none' }}>
-                    <Link to={`/place/${p.id}`} className="row" style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 0 12px 12px', color: 'var(--ink)', textDecoration: 'none' }}>
+                    <Link to={`/place/${p.id}`} className="row" style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: '14px', paddingBlock: '12px', paddingInline: '12px 0', color: 'var(--ink)', textDecoration: 'none' }}>
                       <Thumb place={p} tone={placeTone(p.category, theme)} />
                       <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
                         <span className="name">{p.name}</span>
@@ -137,20 +137,20 @@ export default function SavedScreen() {
                         </span>
                       </span>
                     </Link>
-                    <button type="button" className="tap" onClick={() => unsave(p)} aria-label={t('savedPage.removeLabel', { name: p.name })} aria-pressed="true" style={{ width: '44px', height: '44px', margin: '0 8px 0 4px', border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, cursor: 'pointer' }}>
+                    <button type="button" className="tap" onClick={() => unsave(p)} aria-label={t('savedPage.removeLabel', { name: p.name })} aria-pressed="true" style={{ width: '44px', height: '44px', marginBlock: '0', marginInline: '4px 8px', border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, cursor: 'pointer' }}>
                       {bookmark}
                     </button>
                   </li>
                 ))}
               </ul>
-              <div style={{ fontSize: '11px', color: 'var(--muted)', textAlign: 'right', marginTop: '-14px' }}>{t('savedPage.photos')}</div>
+              <div style={{ fontSize: '11px', color: 'var(--muted)', textAlign: 'end', marginTop: '-14px' }}>{t('savedPage.photos')}</div>
             </>
           )}
         </div>
       </div>
 
       {toast.show && toast.text && (
-        <div key={toast.key} className="toast" role="status" style={{ position: 'absolute', left: '16px', right: '16px', bottom: 'calc(var(--sab) + 24px)', zIndex: 2, minHeight: '52px', borderRadius: '16px', padding: '0 6px 0 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', background: 'var(--ink)', color: 'var(--bg)', fontSize: '14px', boxShadow: '0 14px 28px -14px rgba(0,0,0,0.5)' }}>
+        <div key={toast.key} className="toast" role="status" style={{ position: 'absolute', insetInlineStart: '16px', insetInlineEnd: '16px', bottom: 'calc(var(--sab) + 24px)', zIndex: 2, minHeight: '52px', borderRadius: '16px', paddingBlock: '0', paddingInline: '16px 6px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', background: 'var(--ink)', color: 'var(--bg)', fontSize: '14px', boxShadow: '0 14px 28px -14px rgba(0,0,0,0.5)' }}>
           <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{toast.text}</span>
           {removed && (
             <button type="button" onClick={undo} style={{ minHeight: '44px', padding: '0 14px', border: 'none', background: 'none', color: 'var(--gold)', font: '600 14px var(--font-body)', cursor: 'pointer', flexShrink: 0 }}>

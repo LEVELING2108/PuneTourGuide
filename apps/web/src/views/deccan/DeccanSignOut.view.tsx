@@ -24,7 +24,7 @@ export default function DeccanSignOutView({ v }: ViewProps) {
       <style href="scr-deccan-DeccanSignOut" precedence="screens">{css}</style>
       {v.underlay /* dc-import DeccanSettings  */}
       <div className="scrim" style={{ position: "absolute", inset: "0", background: "rgba(35,28,23,0.5)" }} />
-      <div className="up" role="dialog" aria-label={t('profile.signOut')} style={{ position: "absolute", left: "0", right: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", borderTop: "3px solid var(--gold)", padding: "12px 24px 36px", display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="up" role="dialog" aria-label={t('profile.signOut')} style={{ position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", borderTop: "3px solid var(--gold)", padding: "12px 24px 36px", display: "flex", flexDirection: "column", gap: "16px" }}>
         <div style={{ width: "36px", height: "4px", borderRadius: "2px", background: "#D8C6A6", alignSelf: "center" }} />
         <div style={{ display: "flex", flexDirection: "column", gap: "8px", paddingTop: "6px" }}>
           <div style={{ display: "flex", flexDirection: "column" }}>

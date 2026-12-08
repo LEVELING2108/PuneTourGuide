@@ -38,6 +38,17 @@ i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false },
 });
 
+/** Languages written right to left (the layout mirrors for them). */
+export const RTL_LANGUAGES: readonly string[] = ['ur', 'sd', 'ks'];
+/** Text direction of the language the app shows (a chosen RTL language without a translation shows English, left to right). */
+export const textDir = (lang: string): 'rtl' | 'ltr' => (RTL_LANGUAGES.includes(uiLanguage(lang)) ? 'rtl' : 'ltr');
+/** Is the app laid out right to left now. */
+export const isRtl = () => textDir(i18n.language) === 'rtl';
+// <html dir> follows the language on screen, so the layout and the strings always switch together
+i18n.on('languageChanged', (lang) => {
+  if (typeof document !== 'undefined') document.documentElement.dir = textDir(lang);
+});
+
 /** Locale for dates and numbers. Digits stay 0-9 in every language, like the rest of the app. */
 export const dateLocale = () => `${uiLanguage(i18n.language)}-IN-u-nu-latn`;
 

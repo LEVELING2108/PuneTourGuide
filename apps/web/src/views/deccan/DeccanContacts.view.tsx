@@ -34,7 +34,7 @@ export default function DeccanContactsView({ v }: ViewProps) {
     <div className="scr scr-deccan-DeccanContacts" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-deccan-DeccanContacts" precedence="screens">{css}</style>
       <div data-scroll="" data-flex="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", padding: "calc(var(--sb) + 12px) 24px 32px", display: "flex", flexDirection: "column", gap: "20px" }}>
-        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0", zIndex: "6", pointerEvents: "none" }}>
+        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0", zIndex: "6", pointerEvents: "none" }}>
           <defs>
             <pattern id="zz" width="10" height="10" patternUnits="userSpaceOnUse">
               <rect width="10" height="10" fill="var(--gold)" />
@@ -109,7 +109,7 @@ export default function DeccanContactsView({ v }: ViewProps) {
             </div>
             <button onClick={v.toggleSms} aria-label={t('contacts.textFromPhone')} aria-pressed={v.smsPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
               <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.smsTrack }} />
-              <span className="knob" style={{ position: "absolute", top: "4px", left: v.smsKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+              <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: v.smsKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
             </button>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 0" }}>
@@ -123,7 +123,7 @@ export default function DeccanContactsView({ v }: ViewProps) {
       </div>
       {v.showToast && (
         <>
-          <div className="toast" role="status" style={{ position: "absolute", left: "24px", right: "24px", bottom: "32px", padding: "14px 16px", borderRadius: "16px", background: "var(--ink)", color: "var(--bg)", fontSize: "13.5px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 16px 30px -14px rgba(35,28,23,0.6)" }}>
+          <div className="toast" role="status" style={{ position: "absolute", insetInlineStart: "24px", insetInlineEnd: "24px", bottom: "32px", padding: "14px 16px", borderRadius: "16px", background: "var(--ink)", color: "var(--bg)", fontSize: "13.5px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 16px 30px -14px rgba(35,28,23,0.6)" }}>
             <span style={{ width: "8px", height: "8px", borderRadius: "4px", background: "#2FA58A", flexShrink: "0" }} />
             {v.toastText}
           </div>

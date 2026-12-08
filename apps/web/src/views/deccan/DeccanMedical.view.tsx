@@ -33,7 +33,7 @@ export default function DeccanMedicalView({ v }: ViewProps) {
     <div className="scr scr-deccan-DeccanMedical" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-deccan-DeccanMedical" precedence="screens">{css}</style>
       <div data-scroll="" data-flex="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", padding: "calc(var(--sb) + 12px) 24px 32px", display: "flex", flexDirection: "column", gap: "18px" }}>
-        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0", zIndex: "6", pointerEvents: "none" }}>
+        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0", zIndex: "6", pointerEvents: "none" }}>
           <defs>
             <pattern id="zz" width="10" height="10" patternUnits="userSpaceOnUse">
               <rect width="10" height="10" fill="var(--gold)" />
@@ -104,7 +104,7 @@ export default function DeccanMedicalView({ v }: ViewProps) {
           </div>
           <button onClick={v.toggleLock} aria-label={t('medical.share')} aria-pressed={v.lockPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
             <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.lockTrack }} />
-            <span className="knob" style={{ position: "absolute", top: "4px", left: v.lockKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+            <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: v.lockKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
           </button>
         </div>
         {v.status && (

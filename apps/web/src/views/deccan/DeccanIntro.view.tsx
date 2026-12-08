@@ -44,7 +44,7 @@ export default function DeccanIntroView({ v }: ViewProps) {
     <div className="scr scr-deccan-DeccanIntro" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-deccan-DeccanIntro" precedence="screens">{css}</style>
       <div data-scroll="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden" }}>
-        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0", zIndex: "6", pointerEvents: "none" }}>
+        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0", zIndex: "6", pointerEvents: "none" }}>
           <defs>
             <pattern id="zz" width="10" height="10" patternUnits="userSpaceOnUse">
               <rect width="10" height="10" fill="var(--gold)" />
@@ -53,7 +53,7 @@ export default function DeccanIntroView({ v }: ViewProps) {
           </defs>
           <rect width="390" height="10" fill="url(#zz)" />
         </svg>
-        <div className="rise d1" style={{ position: "absolute", top: "calc(var(--sb) + 12px)", left: "24px", right: "24px", height: "44px", display: "flex", alignItems: "center", justifyContent: "space-between", zIndex: "2" }}>
+        <div className="rise d1" style={{ position: "absolute", top: "calc(var(--sb) + 12px)", insetInlineStart: "24px", insetInlineEnd: "24px", height: "44px", display: "flex", alignItems: "center", justifyContent: "space-between", zIndex: "2" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="9.5" />
@@ -63,10 +63,10 @@ export default function DeccanIntroView({ v }: ViewProps) {
           </div>
           <Link to="/permissions" onClick={v.done} style={{ height: "44px", display: "flex", alignItems: "center", padding: "0 4px", fontSize: "14px", fontWeight: "600", color: "var(--muted)", textDecoration: "none" }}>{t('intro.skip')}</Link>
         </div>
-        <div className="track" ref={v.trackRef} onScroll={v.onSlide} tabIndex={0} role="region" aria-label={t('intro.region')} style={{ position: "absolute", top: "calc(var(--sb) + 68px)", left: "0", width: "100%", bottom: "calc(var(--sab) + 164px)", display: "flex" }}>
+        <div className="track" ref={v.trackRef} onScroll={v.onSlide} tabIndex={0} role="region" aria-label={t('intro.region')} style={{ position: "absolute", top: "calc(var(--sb) + 68px)", insetInlineStart: "0", width: "100%", bottom: "calc(var(--sab) + 164px)", display: "flex" }}>
           <section aria-label={t('intro.s1')} style={{ flex: "0 0 100%", boxSizing: "border-box", padding: "0 24px", display: "flex", flexDirection: "column", gap: "26px" }}>
             <div style={{ flex: "0 1 380px", minHeight: "220px", borderRadius: "32px", background: "var(--primary)", position: "relative", overflow: "hidden" }}>
-              <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0", zIndex: "1", pointerEvents: "none" }}>
+              <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0", zIndex: "1", pointerEvents: "none" }}>
                 <defs>
                   <pattern id="zi" width="10" height="10" patternUnits="userSpaceOnUse">
                     <rect width="10" height="10" fill="var(--gold)" />
@@ -75,15 +75,15 @@ export default function DeccanIntroView({ v }: ViewProps) {
                 </defs>
                 <rect width="390" height="10" fill="url(#zi)" />
               </svg>
-              <svg width="342" height="80" viewBox="0 0 390 96" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", left: "0", bottom: "0", width: "100%", opacity: "0.55" }}>
+              <svg width="342" height="80" viewBox="0 0 390 96" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", insetInlineStart: "0", bottom: "0", width: "100%", opacity: "0.55" }}>
                 <path d="M0 96 V66 H30 V54 a14 14 0 0 1 28 0 V66 H110 V58 H118 V52 H126 V58 H134 V52 H142 V58 H150 V66 H170 V44 a22 22 0 0 1 44 0 V66 H260 V56 a12 12 0 0 1 24 0 V66 H330 V50 a16 16 0 0 1 32 0 V66 H390 V96 Z" fill="#4E0F30" />
               </svg>
-              <svg width="360" height="360" viewBox="0 0 360 360" aria-hidden="true" style={{ position: "absolute", right: "-150px", bottom: "-150px", opacity: "0.14" }}>
+              <svg width="360" height="360" viewBox="0 0 360 360" aria-hidden="true" style={{ position: "absolute", insetInlineEnd: "-150px", bottom: "-150px", opacity: "0.14" }}>
                 <circle cx="180" cy="180" r="80" fill="none" stroke="var(--bg)" />
                 <circle cx="180" cy="180" r="130" fill="none" stroke="var(--bg)" />
                 <circle cx="180" cy="180" r="175" fill="none" stroke="var(--bg)" />
               </svg>
-              <div className="bob" style={{ position: "absolute", left: "24px", top: "40px" }}>
+              <div className="bob" style={{ position: "absolute", insetInlineStart: "24px", top: "40px" }}>
                 <div style={{ transform: "rotate(-4deg)", width: "228px", display: "flex", alignItems: "center", gap: "12px", padding: "10px", borderRadius: "18px", background: "var(--surface)", boxShadow: "0 18px 30px -18px rgba(0,0,0,0.5)" }}>
                   <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "#3A2A22" }} />
                   <div>
@@ -92,7 +92,7 @@ export default function DeccanIntroView({ v }: ViewProps) {
                   </div>
                 </div>
               </div>
-              <div className="bob b2" style={{ position: "absolute", left: "86px", top: "128px" }}>
+              <div className="bob b2" style={{ position: "absolute", insetInlineStart: "86px", top: "128px" }}>
                 <div style={{ transform: "rotate(3deg)", width: "228px", display: "flex", alignItems: "center", gap: "12px", padding: "10px", borderRadius: "18px", background: "var(--surface)", boxShadow: "0 18px 30px -18px rgba(0,0,0,0.5)" }}>
                   <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "#0E5B5E" }} />
                   <div>
@@ -101,7 +101,7 @@ export default function DeccanIntroView({ v }: ViewProps) {
                   </div>
                 </div>
               </div>
-              <div className="bob b3" style={{ position: "absolute", left: "36px", top: "216px" }}>
+              <div className="bob b3" style={{ position: "absolute", insetInlineStart: "36px", top: "216px" }}>
                 <div style={{ transform: "rotate(-2deg)", width: "228px", display: "flex", alignItems: "center", gap: "12px", padding: "10px", borderRadius: "18px", background: "var(--surface)", boxShadow: "0 18px 30px -18px rgba(0,0,0,0.5)" }}>
                   <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "#A4462B" }} />
                   <div>
@@ -110,7 +110,7 @@ export default function DeccanIntroView({ v }: ViewProps) {
                   </div>
                 </div>
               </div>
-              <div style={{ position: "absolute", left: "22px", right: "22px", bottom: "22px", display: "flex", flexWrap: "wrap", gap: "6px" }}>
+              <div style={{ position: "absolute", insetInlineStart: "22px", insetInlineEnd: "22px", bottom: "22px", display: "flex", flexWrap: "wrap", gap: "6px" }}>
                 <span style={{ padding: "5px 11px", borderRadius: "14px", background: "var(--bg)", color: "var(--primary)", fontSize: "12.5px", fontWeight: "600" }}>{SELF_NAMES[0]}</span>
                 <span style={{ padding: "3px 11px", borderRadius: "14px", border: "1px solid rgba(255,251,243,0.4)", color: "var(--bg)", fontFamily: "var(--font-body)", fontSize: "14px" }}>{SELF_NAMES[1]}</span>
                 <span style={{ padding: "3px 11px", borderRadius: "14px", border: "1px solid rgba(255,251,243,0.4)", color: "var(--bg)", fontFamily: "var(--font-body)", fontSize: "14px" }}>{SELF_NAMES[2]}</span>
@@ -130,7 +130,7 @@ export default function DeccanIntroView({ v }: ViewProps) {
           </section>
           <section aria-label={t('intro.s2')} style={{ flex: "0 0 100%", boxSizing: "border-box", padding: "0 24px", display: "flex", flexDirection: "column", gap: "26px" }}>
             <div style={{ flex: "0 1 380px", minHeight: "220px", borderRadius: "32px", background: "#0E5B5E", position: "relative", overflow: "hidden" }}>
-              <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0", zIndex: "1", pointerEvents: "none" }}>
+              <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0", zIndex: "1", pointerEvents: "none" }}>
                 <defs>
                   <pattern id="zi" width="10" height="10" patternUnits="userSpaceOnUse">
                     <rect width="10" height="10" fill="var(--gold)" />
@@ -139,7 +139,7 @@ export default function DeccanIntroView({ v }: ViewProps) {
                 </defs>
                 <rect width="390" height="10" fill="url(#zi)" />
               </svg>
-              <div className="bob" style={{ position: "absolute", left: "28px", right: "28px", top: "44px" }}>
+              <div className="bob" style={{ position: "absolute", insetInlineStart: "28px", insetInlineEnd: "28px", top: "44px" }}>
                 <div style={{ background: "var(--surface)", borderRadius: "22px", padding: "18px 18px 8px", boxShadow: "0 22px 40px -22px rgba(0,0,0,0.6)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: "10px" }}>
                     <div style={{ fontFamily: "var(--font-display)", fontSize: "22px" }}>{weekdayText(SAMPLE.day)}</div>
@@ -176,7 +176,7 @@ export default function DeccanIntroView({ v }: ViewProps) {
                   </div>
                 </div>
               </div>
-              <div className="bob b2" style={{ position: "absolute", left: "28px", bottom: "30px", display: "flex", alignItems: "center", gap: "8px", padding: "10px 14px", borderRadius: "16px", background: "var(--bg)", fontSize: "13px", fontWeight: "600", color: "var(--ink)", boxShadow: "0 14px 24px -14px rgba(0,0,0,0.6)" }}>
+              <div className="bob b2" style={{ position: "absolute", insetInlineStart: "28px", bottom: "30px", display: "flex", alignItems: "center", gap: "8px", padding: "10px 14px", borderRadius: "16px", background: "var(--bg)", fontSize: "13px", fontWeight: "600", color: "var(--ink)", boxShadow: "0 14px 24px -14px rgba(0,0,0,0.6)" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 17l6-6 4 4 6-8" />
                   <path d="M15 7h5v5" />
@@ -188,7 +188,7 @@ export default function DeccanIntroView({ v }: ViewProps) {
               <div style={{ fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.16em", color: "var(--primary)" }}>{t('intro.k2Deccan')}</div>
               <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "40px", fontWeight: "400", lineHeight: "1" }}>
                 {t('intro.t2a')}{" "}
-                <span style={{ fontStyle: "italic", color: "var(--primary)", paddingRight: "0.1em" }}>{t('intro.t2b')}</span>
+                <span style={{ fontStyle: "italic", color: "var(--primary)", paddingInlineEnd: "0.1em" }}>{t('intro.t2b')}</span>
                 {" "}{t('intro.t2c')}
               </h2>
               <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.5", color: "#4A3D33" }}>
@@ -198,7 +198,7 @@ export default function DeccanIntroView({ v }: ViewProps) {
           </section>
           <section aria-label={t('intro.s3')} style={{ flex: "0 0 100%", boxSizing: "border-box", padding: "0 24px", display: "flex", flexDirection: "column", gap: "26px" }}>
             <div style={{ flex: "0 1 380px", minHeight: "220px", borderRadius: "32px", background: "#8F1D12", position: "relative", overflow: "hidden" }}>
-              <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0", zIndex: "1", pointerEvents: "none" }}>
+              <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0", zIndex: "1", pointerEvents: "none" }}>
                 <defs>
                   <pattern id="zi" width="10" height="10" patternUnits="userSpaceOnUse">
                     <rect width="10" height="10" fill="var(--gold)" />
@@ -207,20 +207,20 @@ export default function DeccanIntroView({ v }: ViewProps) {
                 </defs>
                 <rect width="390" height="10" fill="url(#zi)" />
               </svg>
-              <div style={{ position: "absolute", left: "50%", top: "46%", width: "0", height: "0" }}>
+              <div style={{ position: "absolute", insetInlineStart: "50%", top: "46%", width: "0", height: "0" }}>
                 <span className="rip" />
                 <span className="rip rp2" />
-                <div style={{ position: "absolute", left: "-54px", top: "-54px", width: "108px", height: "108px", borderRadius: "54px", background: "var(--surface)", color: "#8F1D12", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "22px", fontWeight: "700", letterSpacing: "0.1em", boxShadow: "0 20px 40px -16px rgba(0,0,0,0.5)" }}>SOS</div>
+                <div style={{ position: "absolute", insetInlineStart: "-54px", top: "-54px", width: "108px", height: "108px", borderRadius: "54px", background: "var(--surface)", color: "#8F1D12", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "22px", fontWeight: "700", letterSpacing: "0.1em", boxShadow: "0 20px 40px -16px rgba(0,0,0,0.5)" }}>SOS</div>
               </div>
-              <div className="bob" style={{ position: "absolute", left: "20px", top: "30px", display: "flex", alignItems: "center", gap: "8px", padding: "9px 13px", borderRadius: "14px", background: "var(--surface)", fontSize: "12.5px", fontWeight: "600", boxShadow: "0 14px 24px -14px rgba(0,0,0,0.6)" }}>
+              <div className="bob" style={{ position: "absolute", insetInlineStart: "20px", top: "30px", display: "flex", alignItems: "center", gap: "8px", padding: "9px 13px", borderRadius: "14px", background: "var(--surface)", fontSize: "12.5px", fontWeight: "600", boxShadow: "0 14px 24px -14px rgba(0,0,0,0.6)" }}>
                 <span style={{ width: "8px", height: "8px", borderRadius: "4px", background: "#C8321C" }} />
                 {t('intro.hospital')}
               </div>
-              <div className="bob b2" style={{ position: "absolute", right: "18px", top: "248px", display: "flex", alignItems: "center", gap: "8px", padding: "9px 13px", borderRadius: "14px", background: "var(--surface)", fontSize: "12.5px", fontWeight: "600", boxShadow: "0 14px 24px -14px rgba(0,0,0,0.6)" }}>
+              <div className="bob b2" style={{ position: "absolute", insetInlineEnd: "18px", top: "248px", display: "flex", alignItems: "center", gap: "8px", padding: "9px 13px", borderRadius: "14px", background: "var(--surface)", fontSize: "12.5px", fontWeight: "600", boxShadow: "0 14px 24px -14px rgba(0,0,0,0.6)" }}>
                 <span style={{ width: "8px", height: "8px", borderRadius: "4px", background: "#2FA58A" }} />
                 {t('intro.liveShared')}
               </div>
-              <div className="bob b3" style={{ position: "absolute", left: "24px", bottom: "26px", display: "flex", alignItems: "center", gap: "8px", padding: "9px 13px", borderRadius: "14px", background: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.35)", color: "var(--surface)", fontSize: "12.5px", fontWeight: "600" }}>
+              <div className="bob b3" style={{ position: "absolute", insetInlineStart: "24px", bottom: "26px", display: "flex", alignItems: "center", gap: "8px", padding: "9px 13px", borderRadius: "14px", background: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.35)", color: "var(--surface)", fontSize: "12.5px", fontWeight: "600" }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 3v12M7 10l5 5 5-5M4 20h16" />
                 </svg>
@@ -240,7 +240,7 @@ export default function DeccanIntroView({ v }: ViewProps) {
           </section>
         </div>
       </div>
-      <div style={{ position: "absolute", left: "24px", right: "24px", bottom: "calc(var(--sab) + 36px)", display: "flex", flexDirection: "column", gap: "18px", alignItems: "center" }}>
+      <div style={{ position: "absolute", insetInlineStart: "24px", insetInlineEnd: "24px", bottom: "calc(var(--sab) + 36px)", display: "flex", flexDirection: "column", gap: "18px", alignItems: "center" }}>
         <div aria-hidden="true" style={{ display: "flex", gap: "6px" }}>
           {((v.dots ?? []) as any[]).map((d: any, dIndex: number) => (
             <Fragment key={d?.key ?? dIndex}>

@@ -30,7 +30,7 @@ export default function DeccanNavigationView({ v }: ViewProps) {
       <style href="scr-deccan-DeccanNavigation" precedence="screens">{css}</style>
       {v.mapNode}
       <div data-scroll="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", pointerEvents: "none", zIndex: "2" }}>
-        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0", zIndex: "6", pointerEvents: "none" }}>
+        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0", zIndex: "6", pointerEvents: "none" }}>
           <defs>
             <pattern id="zz" width="10" height="10" patternUnits="userSpaceOnUse">
               <rect width="10" height="10" fill="var(--gold)" />
@@ -39,7 +39,7 @@ export default function DeccanNavigationView({ v }: ViewProps) {
           </defs>
           <rect width="390" height="10" fill="url(#zz)" />
         </svg>
-        <div className="down" role="status" aria-live="polite" style={{ position: "absolute", top: "calc(var(--sb) + 12px)", left: "16px", right: "16px", background: "var(--ink)", color: "var(--bg)", borderRadius: "24px", borderBottom: "3px solid var(--gold)", padding: "16px 18px", display: "flex", gap: "16px", alignItems: "center", boxShadow: "0 20px 40px -20px rgba(35,28,23,0.7)" }}>
+        <div className="down" role="status" aria-live="polite" style={{ position: "absolute", top: "calc(var(--sb) + 12px)", insetInlineStart: "16px", insetInlineEnd: "16px", background: "var(--ink)", color: "var(--bg)", borderRadius: "24px", borderBottom: "3px solid var(--gold)", padding: "16px 18px", display: "flex", gap: "16px", alignItems: "center", boxShadow: "0 20px 40px -20px rgba(35,28,23,0.7)" }}>
           <div style={{ width: "52px", height: "52px", borderRadius: "16px", background: "var(--primary)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}>
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               {((v.arrow ?? []) as string[]).map((d) => (
@@ -60,15 +60,15 @@ export default function DeccanNavigationView({ v }: ViewProps) {
             </div>
           </div>
         </div>
-        {v.hasThen && <div className="down" style={{ position: "absolute", top: "calc(var(--sb) + 108px)", left: "30px", padding: "8px 14px", borderRadius: "0 0 16px 16px", background: "#3A302A", color: "#E3D6C4", fontSize: "12.5px" }}>{v.thenText}</div>}
-        <button className="tap" onClick={v.recenter} aria-label={t('directions.recentre')} style={{ pointerEvents: "auto", position: "absolute", right: "20px", top: "calc(var(--sb) + 426px)", width: "48px", height: "48px", borderRadius: "24px", border: "none", background: "var(--surface)", boxShadow: "0 10px 24px -12px rgba(35,28,23,0.5)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+        {v.hasThen && <div className="down" style={{ position: "absolute", top: "calc(var(--sb) + 108px)", insetInlineStart: "30px", padding: "8px 14px", borderRadius: "0 0 16px 16px", background: "#3A302A", color: "#E3D6C4", fontSize: "12.5px" }}>{v.thenText}</div>}
+        <button className="tap" onClick={v.recenter} aria-label={t('directions.recentre')} style={{ pointerEvents: "auto", position: "absolute", insetInlineEnd: "20px", top: "calc(var(--sb) + 426px)", width: "48px", height: "48px", borderRadius: "24px", border: "none", background: "var(--surface)", boxShadow: "0 10px 24px -12px rgba(35,28,23,0.5)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="3" />
             <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
           </svg>
         </button>
       </div>
-      <div className="sheet" style={{ zIndex: "3", position: "absolute", left: "0", right: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", borderTop: "3px solid var(--gold)", boxShadow: "0 -20px 40px -24px rgba(35,28,23,0.35)", padding: "12px 24px 32px", display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="sheet" style={{ zIndex: "3", position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", borderTop: "3px solid var(--gold)", boxShadow: "0 -20px 40px -24px rgba(35,28,23,0.35)", padding: "12px 24px 32px", display: "flex", flexDirection: "column", gap: "16px" }}>
         <div style={{ width: "36px", height: "4px", borderRadius: "2px", background: "#D8C6A6", alignSelf: "center" }} />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>

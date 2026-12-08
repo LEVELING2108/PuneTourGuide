@@ -24,7 +24,7 @@ export default function SignOutView({ v }: ViewProps) {
       <style href="scr-classic-SignOut" precedence="screens">{css}</style>
       {v.underlay /* dc-import Profile  */}
       <div className="scrim" style={{ position: "absolute", inset: "0", background: "rgba(17,22,20,0.5)" }} />
-      <div className="up" role="dialog" aria-label={t('profile.signOut')} style={{ position: "absolute", left: "0", right: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", padding: "12px 24px 36px", display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="up" role="dialog" aria-label={t('profile.signOut')} style={{ position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", padding: "12px 24px 36px", display: "flex", flexDirection: "column", gap: "16px" }}>
         <div style={{ width: "36px", height: "4px", borderRadius: "2px", background: "#D5DAD6", alignSelf: "center" }} />
         <div style={{ display: "flex", flexDirection: "column", gap: "8px", paddingTop: "6px" }}>
           <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "32px", fontWeight: "400", lineHeight: "1" }}>{t('signOut.title')}</h2>

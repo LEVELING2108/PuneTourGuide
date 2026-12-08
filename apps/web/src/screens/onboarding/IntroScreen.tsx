@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { Themed } from '../../components/Themed';
+import { isRtl } from '../../i18n';
 import { usePalette } from '../../lib/palette';
 import { markOnboarded } from '../../stores/onboarding';
 import IntroView from '../../views/classic/Intro.view';
@@ -24,13 +25,13 @@ export default function IntroScreen() {
     trackRef,
     onSlide: (e: React.UIEvent<HTMLDivElement>) => {
       const el = e.currentTarget;
-      const n = Math.max(0, Math.min(2, Math.round(el.scrollLeft / el.clientWidth)));
+      const n = Math.max(0, Math.min(2, Math.round(Math.abs(el.scrollLeft) / el.clientWidth)));
       if (n !== i) setI(n);
     },
     next: () => {
       const n = Math.min(2, i + 1);
       const el = track.current;
-      if (el?.scrollTo) el.scrollTo({ left: n * el.clientWidth, behavior: 'smooth' });
+      if (el?.scrollTo) el.scrollTo({ left: (isRtl() ? -n : n) * el.clientWidth, behavior: 'smooth' });
       else setI(n);
     },
     // Leaving the intro (Skip, Get started, Log in) means it was seen

@@ -53,7 +53,7 @@ export default function ResetPasswordScreen() {
   return (
     <div className="scr" style={{ width: '100%', height: '100%', overflowY: 'auto', background: 'var(--bg)', color: 'var(--ink)', fontFamily: 'var(--font-body)', padding: '72px 24px 32px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 20 }}>
       <DeccanOnly>
-        <div aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 6, background: 'var(--gold)' }} />
+        <div aria-hidden="true" style={{ position: 'absolute', top: 0, insetInlineStart: 0, insetInlineEnd: 0, height: 6, background: 'var(--gold)' }} />
       </DeccanOnly>
       <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 40, fontWeight: 400, lineHeight: 1 }}>
         {done ? t('reset.changed') : `${t('reset.title1')} `}

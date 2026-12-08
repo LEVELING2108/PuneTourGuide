@@ -133,7 +133,7 @@ export default function ProfileView({ v }: ViewProps) {
               </div>
               <button onClick={v.toggleShake} aria-label={t('profile.shake')} aria-pressed={v.shakePressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
                 <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.shakeTrack }} />
-                <span className="knob" style={{ position: "absolute", top: "4px", left: v.shakeKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+                <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: v.shakeKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
               </button>
             </div>
             <Link to="/settings/offline" className="row" style={{ display: "flex", alignItems: "center", gap: "14px", padding: "11px 8px", margin: "0 -8px", borderRadius: "14px", textDecoration: "none", color: "var(--ink)" }}>
@@ -189,7 +189,7 @@ export default function ProfileView({ v }: ViewProps) {
               </div>
               <button onClick={v.toggleNotify} aria-describedby="trip-reminders-note" aria-label={t('profile.tripReminders')} aria-pressed={v.notifyPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
                 <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.notifyTrack }} />
-                <span className="knob" style={{ position: "absolute", top: "4px", left: v.notifyKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+                <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: v.notifyKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
               </button>
             </div>
             <Link to={v.signHref} className="row" style={{ display: "flex", alignItems: "center", gap: "14px", padding: "11px 8px", margin: "0 -8px", borderRadius: "14px", textDecoration: "none", color: "#A3281A" }}>
@@ -201,7 +201,7 @@ export default function ProfileView({ v }: ViewProps) {
           </div>
         </div>
       </div>
-      <nav className="rise d6" aria-label={t('nav.main')} style={{ position: "absolute", left: "16px", right: "16px", bottom: "calc(var(--sab) + 20px)", height: "64px", borderRadius: "32px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", boxSizing: "border-box", boxShadow: "0 20px 40px -18px rgba(17,22,20,0.6)" }}>
+      <nav className="rise d6" aria-label={t('nav.main')} style={{ position: "absolute", insetInlineStart: "16px", insetInlineEnd: "16px", bottom: "calc(var(--sab) + 20px)", height: "64px", borderRadius: "32px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", boxSizing: "border-box", boxShadow: "0 20px 40px -18px rgba(17,22,20,0.6)" }}>
         <Link to="/" className="tap navi" aria-label={t('nav.home')} style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#A3ADA9", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />

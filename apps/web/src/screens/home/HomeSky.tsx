@@ -26,7 +26,7 @@ export function HomeSky({ sky }: { sky: Sky }) {
   const low = sky === 'dawn' || sky === 'dusk';
   return (
     <div aria-hidden="true" data-sky={sky} style={{ position: 'absolute', inset: 0 }}>
-      <svg viewBox="0 0 342 178" preserveAspectRatio="xMaxYMax slice" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
+      <svg className="mirror-rtl" viewBox="0 0 342 178" preserveAspectRatio="xMaxYMax slice" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
         <defs>
           <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" style={{ stopColor: SKY[sky].top }} />
@@ -74,7 +74,7 @@ export function HomeSky({ sky }: { sky: Sky }) {
         </g>
       </svg>
       <DeccanOnly>
-        <svg width="100%" height="12" style={{ position: 'absolute', top: 0, left: 0 }}>
+        <svg width="100%" height="12" style={{ position: 'absolute', top: 0, insetInlineStart: 0 }}>
           <defs>
             <pattern id={`${id}z`} width="12" height="12" patternUnits="userSpaceOnUse">
               <rect width="12" height="12" fill="var(--gold)" />

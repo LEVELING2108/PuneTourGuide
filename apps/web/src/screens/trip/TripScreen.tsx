@@ -196,7 +196,7 @@ export default function TripScreen() {
     <div className={`scr scr-${theme}-Trip trip`} style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: 'var(--bg)', fontFamily: 'var(--font-body)', color: 'var(--ink)' }}>
       <style href="trip" precedence="screens">{css}</style>
       <DeccanOnly>
-        <svg width="100%" height="10" aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, zIndex: 1 }}>
+        <svg width="100%" height="10" aria-hidden="true" style={{ position: 'absolute', top: 0, insetInlineStart: 0, zIndex: 1 }}>
           <defs>
             <pattern id="trip-zari" width="12" height="10" patternUnits="userSpaceOnUse">
               <rect width="12" height="10" fill="var(--gold)" />
@@ -210,7 +210,7 @@ export default function TripScreen() {
         <div style={{ padding: 'calc(var(--sb) + 14px) 24px 0', display: 'flex', flexDirection: 'column', gap: '18px' }}>{children}</div>
       </div>
       {toast.show && (
-        <div key={toast.key} className="toast" role="status" style={{ position: 'absolute', left: '24px', right: '24px', bottom: 'calc(var(--sab) + 24px)', padding: '13px 16px', borderRadius: '16px', background: 'var(--ink)', color: 'var(--bg)', fontSize: '13px', boxShadow: '0 16px 30px -14px rgba(0,0,0,0.5)', zIndex: 5 }}>
+        <div key={toast.key} className="toast" role="status" style={{ position: 'absolute', insetInlineStart: '24px', insetInlineEnd: '24px', bottom: 'calc(var(--sab) + 24px)', padding: '13px 16px', borderRadius: '16px', background: 'var(--ink)', color: 'var(--bg)', fontSize: '13px', boxShadow: '0 16px 30px -14px rgba(0,0,0,0.5)', zIndex: 5 }}>
           {toast.text}
         </div>
       )}

@@ -38,13 +38,13 @@ export default function PlaceView({ v }: ViewProps) {
       <div data-scroll="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden" }}>
         <div style={{ height: "calc(var(--sb) + 356px)", position: "relative", overflow: "hidden", background: "var(--primary)" }}>
           <div className="zoom" style={{ position: "absolute", inset: "0", background: "var(--primary)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <svg width="420" height="420" viewBox="0 0 420 420" aria-hidden="true" style={{ position: "absolute", right: "-120px", top: "-80px", opacity: "0.16" }}>
+            <svg width="420" height="420" viewBox="0 0 420 420" aria-hidden="true" style={{ position: "absolute", insetInlineEnd: "-120px", top: "-80px", opacity: "0.16" }}>
               <circle cx="210" cy="210" r="90" fill="none" stroke="var(--bg)" />
               <circle cx="210" cy="210" r="140" fill="none" stroke="var(--bg)" />
               <circle cx="210" cy="210" r="190" fill="none" stroke="var(--bg)" />
             </svg>
             {v.heroNote && (
-              <div style={{ position: "absolute", right: "22px", top: "calc(var(--sb) + 72px)", display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "rgba(246,246,243,0.75)" }}>
+              <div style={{ position: "absolute", insetInlineEnd: "22px", top: "calc(var(--sb) + 72px)", display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "rgba(246,246,243,0.75)" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
                 {v.heroNote}
               </div>
@@ -56,23 +56,23 @@ export default function PlaceView({ v }: ViewProps) {
               </>
             )}
           </div>
-          <Link to="/explore" className="tap" aria-label={t('common.back')} onClick={v.back} style={{ position: "absolute", top: "calc(var(--sb) + 12px)", left: "20px", width: "44px", height: "44px", borderRadius: "22px", background: "rgba(246,246,243,0.16)", border: "1px solid rgba(246,246,243,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Link to="/explore" className="tap" aria-label={t('common.back')} onClick={v.back} style={{ position: "absolute", top: "calc(var(--sb) + 12px)", insetInlineStart: "20px", width: "44px", height: "44px", borderRadius: "22px", background: "rgba(246,246,243,0.16)", border: "1px solid rgba(246,246,243,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 5l-7 7 7 7" />
             </svg>
           </Link>
-          <button className="tap" onClick={v.toggleSave} aria-label={v.saveLabel} aria-pressed={v.savePressed} style={{ position: "absolute", top: "calc(var(--sb) + 12px)", right: "20px", width: "44px", height: "44px", borderRadius: "22px", background: v.saveBg, border: "1px solid rgba(246,246,243,0.3)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+          <button className="tap" onClick={v.toggleSave} aria-label={v.saveLabel} aria-pressed={v.savePressed} style={{ position: "absolute", top: "calc(var(--sb) + 12px)", insetInlineEnd: "20px", width: "44px", height: "44px", borderRadius: "22px", background: v.saveBg, border: "1px solid rgba(246,246,243,0.3)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill={v.saveFill} stroke={v.saveStroke} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M6 3h12v18l-6-4-6 4z" />
             </svg>
           </button>
-          {v.heroCredit && <div style={{ position: "absolute", top: "calc(var(--sb) + 64px)", left: "20px", fontSize: "10.5px", color: "rgba(246,246,243,0.85)", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>{v.heroCredit}</div>}
+          {v.heroCredit && <div style={{ position: "absolute", top: "calc(var(--sb) + 64px)", insetInlineStart: "20px", fontSize: "10.5px", color: "rgba(246,246,243,0.85)", textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>{v.heroCredit}</div>}
           {v.showToast && (
             <>
-              <div className="toast" role="status" style={{ position: "absolute", top: "calc(var(--sb) + 68px)", right: "20px", padding: "10px 14px", borderRadius: "14px", background: "var(--bg)", color: "var(--ink)", fontSize: "13px", fontWeight: "600", boxShadow: "0 14px 28px -14px rgba(0,0,0,0.5)" }}>{v.toastText}</div>
+              <div className="toast" role="status" style={{ position: "absolute", top: "calc(var(--sb) + 68px)", insetInlineEnd: "20px", padding: "10px 14px", borderRadius: "14px", background: "var(--bg)", color: "var(--ink)", fontSize: "13px", fontWeight: "600", boxShadow: "0 14px 28px -14px rgba(0,0,0,0.5)" }}>{v.toastText}</div>
             </>
           )}
-          <div className="rise d2" style={{ position: "absolute", left: "24px", right: "24px", bottom: "44px", color: "var(--bg)", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="rise d2" style={{ position: "absolute", insetInlineStart: "24px", insetInlineEnd: "24px", bottom: "44px", color: "var(--bg)", display: "flex", flexDirection: "column", gap: "6px" }}>
             <div style={{ fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.16em", color: "#A9CFC6" }}>{v.kicker}</div>
             <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "48px", fontWeight: "400", lineHeight: "0.95" }}>
               {v.titleA}
@@ -84,7 +84,7 @@ export default function PlaceView({ v }: ViewProps) {
           </div>
         </div>
       </div>
-      <div style={{ position: "absolute", top: "calc(var(--sb) + 328px)", left: "0", right: "0", bottom: "0", background: "var(--bg)", borderRadius: "30px 30px 0 0", padding: "28px 24px 28px", display: "flex", flexDirection: "column", gap: "20px", overflowY: "auto", boxSizing: "border-box" }}>
+      <div style={{ position: "absolute", top: "calc(var(--sb) + 328px)", insetInlineStart: "0", insetInlineEnd: "0", bottom: "0", background: "var(--bg)", borderRadius: "30px 30px 0 0", padding: "28px 24px 28px", display: "flex", flexDirection: "column", gap: "20px", overflowY: "auto", boxSizing: "border-box" }}>
         <p className="rise d3" style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#2C3431" }}>
           {v.description}
         </p>
@@ -93,11 +93,11 @@ export default function PlaceView({ v }: ViewProps) {
             <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('place.open')}</div>
             <div style={{ fontFamily: "var(--font-display)", fontSize: "21px" }}>{v.hours}</div>
           </div>
-          <div style={{ padding: "14px 0 14px 14px", borderLeft: "1px solid var(--line)", display: "flex", flexDirection: "column", gap: "4px" }}>
+          <div style={{ paddingBlock: "14px", paddingInline: "14px 0", borderInlineStart: "1px solid var(--line)", display: "flex", flexDirection: "column", gap: "4px" }}>
             <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('place.entry')}</div>
             <div style={{ fontFamily: "var(--font-display)", fontSize: "21px" }}>{v.fee}</div>
           </div>
-          <div style={{ padding: "14px 0 14px 14px", borderLeft: "1px solid var(--line)", display: "flex", flexDirection: "column", gap: "4px" }}>
+          <div style={{ paddingBlock: "14px", paddingInline: "14px 0", borderInlineStart: "1px solid var(--line)", display: "flex", flexDirection: "column", gap: "4px" }}>
             <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('place.visit')}</div>
             <div style={{ fontFamily: "var(--font-display)", fontSize: "21px" }}>{v.visit}</div>
           </div>
@@ -128,7 +128,7 @@ export default function PlaceView({ v }: ViewProps) {
           </div>
         )}
         {v.notVisited && (
-          <button className="rise d5 tap" onClick={v.markVisited} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "0", border: "none", background: "transparent", color: "var(--ink)", fontFamily: "var(--font-body)", textAlign: "left", cursor: "pointer" }}>
+          <button className="rise d5 tap" onClick={v.markVisited} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "0", border: "none", background: "transparent", color: "var(--ink)", fontFamily: "var(--font-body)", textAlign: "start", cursor: "pointer" }}>
             <span style={{ width: "40px", height: "40px", borderRadius: "20px", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
             </span>

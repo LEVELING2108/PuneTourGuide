@@ -33,7 +33,7 @@ export default function DeccanOfflineView({ v }: ViewProps) {
     <div className="scr scr-deccan-DeccanOffline" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-deccan-DeccanOffline" precedence="screens">{css}</style>
       <div data-scroll="" data-flex="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", padding: "calc(var(--sb) + 12px) 24px 32px", display: "flex", flexDirection: "column", gap: "20px" }}>
-        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0", zIndex: "6", pointerEvents: "none" }}>
+        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0", zIndex: "6", pointerEvents: "none" }}>
           <defs>
             <pattern id="zz" width="10" height="10" patternUnits="userSpaceOnUse">
               <rect width="10" height="10" fill="var(--gold)" />
@@ -91,13 +91,13 @@ export default function DeccanOfflineView({ v }: ViewProps) {
               </div>
               )}
               {x.gone && !x.warn && (
-<div className="swap" style={{ height: "52px", borderRadius: "16px", background: "#EFE4D2", padding: "0 8px 0 16px", display: "flex", alignItems: "center", gap: "10px", fontSize: "13.5px", color: "#4A3D33" }}>
+<div className="swap" style={{ height: "52px", borderRadius: "16px", background: "#EFE4D2", paddingBlock: "0", paddingInline: "16px 8px", display: "flex", alignItems: "center", gap: "10px", fontSize: "13.5px", color: "#4A3D33" }}>
                 <span style={{ flex: "1" }}>{x.goneText}</span>
                 <button className="tap" onClick={x.undo} style={{ height: "40px", padding: "0 14px", border: "none", borderRadius: "20px", background: "transparent", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "700", color: "var(--primary)", cursor: "pointer" }}>{t('common.undo')}</button>
               </div>
               )}
               {x.gone && x.warn && (
-<div className="swap" style={{ height: "52px", borderRadius: "16px", background: "#FDF0E1", padding: "0 8px 0 16px", display: "flex", alignItems: "center", gap: "10px", fontSize: "13px", color: "#6E3A0E" }}>
+<div className="swap" style={{ height: "52px", borderRadius: "16px", background: "#FDF0E1", paddingBlock: "0", paddingInline: "16px 8px", display: "flex", alignItems: "center", gap: "10px", fontSize: "13px", color: "#6E3A0E" }}>
                 <span style={{ flex: "1" }}>{x.goneText}</span>
                 <button className="tap" onClick={x.undo} style={{ height: "40px", padding: "0 14px", border: "none", borderRadius: "20px", background: "transparent", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "700", color: "#8A4A12", cursor: "pointer" }}>{t('common.undo')}</button>
               </div>
@@ -143,7 +143,7 @@ export default function DeccanOfflineView({ v }: ViewProps) {
           </div>
           <button onClick={v.toggleAuto} aria-label={t('offline.autoShort')} aria-pressed={v.autoPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
             <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.autoTrack }} />
-            <span className="knob" style={{ position: "absolute", top: "4px", left: v.autoKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+            <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: v.autoKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
           </button>
         </div>
       </div>

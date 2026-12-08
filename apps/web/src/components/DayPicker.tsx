@@ -33,7 +33,7 @@ export function DayPickerSheet({ title, detail, onPick }: SheetProps) {
             ref={on ? first : undefined}
             className="sheet-option"
             onClick={() => onPick(d.id)}
-            style={{ minHeight: '60px', padding: '10px 16px', borderRadius: '16px', border: `1.5px solid ${on ? 'var(--primary)' : 'var(--line)'}`, background: 'var(--surface)', color: 'var(--ink)', fontFamily: 'var(--font-body)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', cursor: 'pointer', textAlign: 'left' }}
+            style={{ minHeight: '60px', padding: '10px 16px', borderRadius: '16px', border: `1.5px solid ${on ? 'var(--primary)' : 'var(--line)'}`, background: 'var(--surface)', color: 'var(--ink)', fontFamily: 'var(--font-body)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', cursor: 'pointer', textAlign: 'start' }}
           >
             <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
               <span style={{ fontSize: '15px', fontWeight: 600 }}>{t('common.day', { n: d.day, weekday: weekdayText(d.weekday) })}</span>

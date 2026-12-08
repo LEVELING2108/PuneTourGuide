@@ -52,7 +52,7 @@ export default function PlanView({ v }: ViewProps) {
             </button>
           </div>
           <div className="rise d2" style={{ position: "relative", height: "46px", borderRadius: "23px", background: "#E9EBE7", padding: "4px", boxSizing: "border-box", display: "flex" }}>
-            <div className="seg" style={{ position: "absolute", top: "4px", left: "4px", width: "calc(50% - 4px)", height: "38px", borderRadius: "19px", background: "var(--ink)", transform: `translateX(${v.segX})` }} />
+            <div className="seg" style={{ position: "absolute", top: "4px", insetInlineStart: "4px", width: "calc(50% - 4px)", height: "38px", borderRadius: "19px", background: "var(--ink)", transform: `translateX(${v.segX})` }} />
             <button className="segtxt" onClick={v.pickDay1} aria-pressed={v.day1Pressed} style={{ position: "relative", flex: "1", border: "none", background: "transparent", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", color: v.day1Color, cursor: "pointer" }}>{v.day1Label}</button>
             <button className="segtxt" onClick={v.pickDay2} aria-pressed={v.day2Pressed} style={{ position: "relative", flex: "1", border: "none", background: "transparent", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", color: v.day2Color, cursor: "pointer" }}>{v.day2Label}</button>
           </div>
@@ -99,7 +99,7 @@ export default function PlanView({ v }: ViewProps) {
           {v.showStart && (
             <>
               {v.dayPacks && <DayPacksLine packs={v.dayPacks} radius="18px" onSave={v.saveDayPacks} />}
-              <button className="rise d4 tap" onClick={v.startDay} aria-busy={v.startBusy} style={{ height: "60px", borderRadius: "30px", border: "none", background: "var(--primary)", color: "var(--surface)", fontFamily: "var(--font-body)", display: "flex", alignItems: "center", gap: "12px", padding: "0 20px 0 22px", cursor: "pointer", boxShadow: "0 16px 30px -18px var(--primary)" }}>
+              <button className="rise d4 tap" onClick={v.startDay} aria-busy={v.startBusy} style={{ height: "60px", borderRadius: "30px", border: "none", background: "var(--primary)", color: "var(--surface)", fontFamily: "var(--font-body)", display: "flex", alignItems: "center", gap: "12px", paddingBlock: "0", paddingInline: "22px 20px", cursor: "pointer", boxShadow: "0 16px 30px -18px var(--primary)" }}>
                 <span style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "2px" }}>
                   <span style={{ fontSize: "16px", fontWeight: "600" }}>{v.startLabel}</span>
                   <span style={{ fontSize: "12.5px", opacity: "0.8" }}>{v.startMeta}</span>
@@ -117,20 +117,20 @@ export default function PlanView({ v }: ViewProps) {
             </div>
             <button onClick={v.toggleShare} aria-label={t('plan.shareLive')} aria-pressed={v.sharing} style={{ position: "relative", width: "52px", height: "32px", borderRadius: "16px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
               <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.trackBg }} />
-              <span className="knob" style={{ position: "absolute", top: "4px", left: v.knobLeft, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+              <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: v.knobLeft, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
             </button>
           </div>
         </div>
       </div>
       {v.showToast && (
         <>
-          <div className="toast" role="status" style={{ position: "absolute", left: "24px", right: "24px", bottom: "calc(var(--sab) + 100px)", padding: "13px 16px", borderRadius: "16px", background: "var(--ink)", color: "var(--bg)", fontSize: "13px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 16px 30px -14px rgba(17,22,20,0.6)", zIndex: "3" }}>
+          <div className="toast" role="status" style={{ position: "absolute", insetInlineStart: "24px", insetInlineEnd: "24px", bottom: "calc(var(--sab) + 100px)", padding: "13px 16px", borderRadius: "16px", background: "var(--ink)", color: "var(--bg)", fontSize: "13px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 16px 30px -14px rgba(17,22,20,0.6)", zIndex: "3" }}>
             <span style={{ width: "8px", height: "8px", borderRadius: "4px", background: "#2FA58A", flexShrink: "0" }} />
             {v.toastText}
           </div>
         </>
       )}
-      <nav className="rise d6" aria-label={t('nav.main')} style={{ position: "absolute", left: "16px", right: "16px", bottom: "calc(var(--sab) + 20px)", height: "64px", borderRadius: "32px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", boxSizing: "border-box", boxShadow: "0 20px 40px -18px rgba(17,22,20,0.6)" }}>
+      <nav className="rise d6" aria-label={t('nav.main')} style={{ position: "absolute", insetInlineStart: "16px", insetInlineEnd: "16px", bottom: "calc(var(--sab) + 20px)", height: "64px", borderRadius: "32px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", boxSizing: "border-box", boxShadow: "0 20px 40px -18px rgba(17,22,20,0.6)" }}>
         <Link to="/" className="tap navi" aria-label={t('nav.home')} style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#A3ADA9", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
