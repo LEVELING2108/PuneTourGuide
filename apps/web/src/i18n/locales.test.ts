@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import en from './locales/en.json';
-import gu from './locales/gu.json';
-import hi from './locales/hi.json';
-import mr from './locales/mr.json';
+import { BUILT_IN_LANGUAGES, READY_LANGUAGES } from './index';
 
 type Tree = { [k: string]: string | Tree };
 
@@ -20,11 +18,17 @@ const vars = (s: string) => [...s.matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]).s
 
 const EN = flat(en);
 
-describe.each([
-  ['mr', mr],
-  ['hi', hi],
-  ['gu', gu],
-] as const)('%s translation', (_lang, file) => {
+/** Every translation file, so a new language is checked the moment its file is added. */
+const FILES = Object.entries(import.meta.glob<Tree>(['./locales/*.json', '!./locales/en.json'], { eager: true, import: 'default' })).map(
+  ([path, file]) => [path.replace(/^.*\/(\w+)\.json$/, '$1'), file] as const
+);
+
+it('finds every language file, including the built-in ones', () => {
+  expect(READY_LANGUAGES).toEqual(['en', ...FILES.map(([id]) => id).sort()]);
+  for (const id of BUILT_IN_LANGUAGES) expect(READY_LANGUAGES).toContain(id);
+});
+
+describe.each(FILES)('%s translation', (_lang, file) => {
   const L = flat(file as Tree);
 
   it('has every English key, and nothing extra', () => {

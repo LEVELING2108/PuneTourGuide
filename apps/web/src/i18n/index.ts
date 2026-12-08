@@ -2,20 +2,25 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './locales/en.json';
 
-export const PRIMARY_LANGUAGES = ['en', 'mr', 'hi', 'gu'] as const;
-export type UiLanguage = (typeof PRIMARY_LANGUAGES)[number];
-
 /**
- * English ships with the app; the others load when chosen. Each is its own file in the build, so the
- * service worker keeps all of them for offline use (SOS works offline in your language).
+ * English ships with the app; every other language is a file in ./locales and loads when chosen.
+ * Adding a language = adding its file (same keys as en.json, checked by locales.test.ts).
+ * Marathi, Hindi and Gujarati are saved on every phone with the app, so SOS works offline in them from the
+ * first visit; any other language is saved for offline use once it has been chosen (see vite.config.ts and sw.ts).
  */
-const LOADERS: Record<Exclude<UiLanguage, 'en'>, () => Promise<{ default: Record<string, unknown> }>> = {
-  mr: () => import('./locales/mr.json'),
-  hi: () => import('./locales/hi.json'),
-  gu: () => import('./locales/gu.json'),
-};
+const FILES = import.meta.glob<{ default: Record<string, unknown> }>(['./locales/*.json', '!./locales/en.json']);
+const LOADERS: Record<string, () => Promise<{ default: Record<string, unknown> }>> = Object.fromEntries(
+  Object.entries(FILES).map(([path, load]) => [path.replace(/^.*\/(\w+)\.json$/, '$1'), load])
+);
 
-export const uiLanguage = (lang: string): UiLanguage => ((PRIMARY_LANGUAGES as readonly string[]).includes(lang) ? (lang as UiLanguage) : 'en');
+/** Languages the app is translated into. */
+export const READY_LANGUAGES: readonly string[] = ['en', ...Object.keys(LOADERS).sort()];
+/** Languages saved with the app itself (the others are saved once chosen). */
+export const BUILT_IN_LANGUAGES = ['en', 'mr', 'hi', 'gu'] as const;
+export type UiLanguage = string;
+
+/** The language the app shows for a chosen one: itself if translated, otherwise English. */
+export const uiLanguage = (lang: string): UiLanguage => (READY_LANGUAGES.includes(lang) ? lang : 'en');
 
 /** Load a language's strings once (no-op for English or one already loaded). */
 export async function loadLanguage(lang: string) {
