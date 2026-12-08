@@ -52,7 +52,7 @@ export const contactsService = {
   async create(userId: number, input: { name: string; relation: string; phone: string; isPrimary?: boolean }) {
     const phone = phoneOrThrow(input.phone);
     const count = await contactsRepo.count(userId);
-    if (count >= MAX_CONTACTS) throw conflict('CONTACT_LIMIT', `You can have up to ${MAX_CONTACTS} emergency contacts`);
+    if (count >= MAX_CONTACTS) throw conflict('CONTACT_LIMIT', `You can have up to ${MAX_CONTACTS} emergency contacts`, { max: MAX_CONTACTS });
     if (await contactsRepo.byPhone(userId, phone)) throw conflict('CONTACT_EXISTS', 'This number is already one of your contacts');
     // The first contact is always the primary one
     const isPrimary = count === 0 || !!input.isPrimary;
@@ -84,7 +84,7 @@ export const contactsService = {
     if (!contacts.length) throw conflict('NO_CONTACTS', 'Add an emergency contact first');
     const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
     const key = `tour:test-alert:${userId}:${day}`;
-    if ((await countToday(key)) > TEST_ALERTS_PER_DAY) throw tooMany('TEST_ALERT_LIMIT', 'You can send 3 test alerts a day');
+    if ((await countToday(key)) > TEST_ALERTS_PER_DAY) throw tooMany('TEST_ALERT_LIMIT', `You can send ${TEST_ALERTS_PER_DAY} test alerts a day`, { max: TEST_ALERTS_PER_DAY });
     const user = await usersRepo.findById(userId);
     await enqueueSms(userId, contacts.map((c) => testSms(c, user?.name ?? '')));
     return { sentTo: contacts.map((c) => c.name) };

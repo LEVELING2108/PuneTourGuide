@@ -85,7 +85,7 @@ export const runService = {
   /** Start a day, or carry on with it if it is already running. Starting another day ends the old one. */
   async start(userId: number, dayId: number) {
     const day = await itineraryService.targetDay(userId, dayId);
-    if (!day.stops.length) throw badRequest('DAY_EMPTY', `Add places to Day ${day.day} before starting it`);
+    if (!day.stops.length) throw badRequest('DAY_EMPTY', `Add places to Day ${day.day} before starting it`, { day: day.day });
     const now = await running(userId);
     if (now?.dayId === day.id) return toRunDto(now);
     if (now) await finish(userId, now, 'replaced');

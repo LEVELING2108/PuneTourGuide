@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { authApi } from '../../api/auth';
+import { ApiError } from '../../api/client';
 import { DeccanOnly } from '../../components/Themed';
 import { errorText, passwordScore } from './shared';
 
@@ -20,12 +21,15 @@ export default function ResetPasswordScreen() {
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  /** The link itself is no good (expired or used): offer a new one. */
+  const [linkBad, setLinkBad] = useState(false);
   const [done, setDone] = useState(false);
   const score = passwordScore(pw);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (busy) return;
+    setLinkBad(false);
     if (pw.length < 8) return setError(t('reset.min8'));
     if (score < 2) return setError(t('auth.stronger'));
     if (pw !== again) return setError(t('reset.noMatch'));
@@ -36,6 +40,7 @@ export default function ResetPasswordScreen() {
       setDone(true);
     } catch (err) {
       setError(errorText(err));
+      setLinkBad(err instanceof ApiError && err.code === 'RESET_INVALID');
     } finally {
       setBusy(false);
     }
@@ -84,7 +89,7 @@ export default function ResetPasswordScreen() {
           </label>
           {error && (
             <div role="alert" style={{ fontSize: 13, color: '#A3281A' }}>
-              {error} {/expired|used/.test(error) && <Link to="/forgot">{t('reset.newLink')}</Link>}
+              {error} {linkBad && <Link to="/forgot">{t('reset.newLink')}</Link>}
             </div>
           )}
           <button type="submit" style={{ ...cta, opacity: busy ? 0.7 : 1 }} disabled={busy}>
