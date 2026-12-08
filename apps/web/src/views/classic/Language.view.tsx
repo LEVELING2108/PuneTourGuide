@@ -46,6 +46,7 @@ export default function LanguageView({ v }: ViewProps) {
           <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#A9CFC6" }}>{t('language.preview')}</div>
           <div style={{ fontFamily: v.previewFont, fontSize: v.previewSize, lineHeight: "1.1" }}>{v.preview}</div>
         </div>
+        {v.draftNote && <div className="rise d3" style={{ fontSize: "12.5px", lineHeight: "1.4", color: "var(--muted)" }}>{v.draftNote}</div>}
         <div className="rise d4" style={{ display: "flex", flexDirection: "column" }} role="radiogroup" aria-label={t('language.appLanguage')}>
           {v.collapsed && (
             <>

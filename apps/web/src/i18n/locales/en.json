@@ -124,7 +124,9 @@
     "matchState": "Match the state I'm in",
     "matchStateSub": "Suggests the local language when you travel",
     "use": "Use {{name}}",
-    "default": "Default"
+    "default": "Default",
+    "sample": "Where to today?",
+    "draftNote": "This translation is a draft, so some words may be wrong. SOS always calls 112."
   },
   "deccan": {
     "homeHeadline": "चला, फिरूया!",

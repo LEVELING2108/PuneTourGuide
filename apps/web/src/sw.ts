@@ -41,6 +41,13 @@ registerRoute(
   })
 );
 
+// Languages beyond English, Marathi, Hindi and Gujarati, and their fonts: saved the first time they are used,
+// so the app keeps working offline in the language you chose. File names carry a hash, so a copy never goes stale.
+registerRoute(
+  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/assets/more/'),
+  new CacheFirst({ cacheName: 'languages', plugins: [new ExpirationPlugin({ maxEntries: 80, purgeOnQuotaError: false })] })
+);
+
 // Profile photos have immutable URLs.
 registerRoute(
   ({ url }) => url.pathname.startsWith('/api/v1/avatars/'),

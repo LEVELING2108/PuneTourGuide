@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { dateLocale } from '../../i18n';
+import { dateLocale, READY_LANGUAGES } from '../../i18n';
 import { Themed } from '../../components/Themed';
 import { lastPosition } from '../../features/permissions';
 import { savePrefs } from '../../features/preferences';
@@ -42,23 +42,24 @@ export default function LanguageScreen() {
   const [expanded, setExpanded] = useState(false);
 
   const all: [string, string][] = [['en', 'English'], ['mr', 'Marathi'], ['hi', 'Hindi'], ['gu', 'Gujarati'], ...MORE_LANGUAGES];
-  const ready = new Set(PRIMARY.map((l) => l.id));
+  const ready = new Set(READY_LANGUAGES);
   const moreName = Object.fromEntries(MORE_LANGUAGES)[language];
-  const cur = PRIMARY.find((l) => l.id === language) ?? {
-    id: language,
-    native: moreName ?? language,
-    english: moreName ?? language,
-    preview: t('language.moreSoon', { name: moreName ?? language }),
-  };
-  const auto = toggleColors(p, matchState);
-  // "Marathi" in the language you're reading the app in
-  const langName = (id: string, fallback: string) => {
+  // A language's name in some language (browsers don't know every Indian language: then the English name)
+  const nameIn = (locale: string, id: string, fallback: string) => {
     try {
-      return new Intl.DisplayNames([dateLocale()], { type: 'language' }).of(id) ?? fallback;
+      const name = new Intl.DisplayNames([locale], { type: 'language' }).of(id);
+      return name && name !== id ? name : fallback;
     } catch {
       return fallback;
     }
   };
+  // "Marathi" in the language you're reading the app in
+  const langName = (id: string, fallback: string) => nameIn(dateLocale(), id, fallback);
+  const cur = PRIMARY.find((l) => l.id === language) ??
+    (ready.has(language)
+      ? { id: language, native: nameIn(language, language, moreName ?? language), english: moreName ?? language, preview: t('language.sample') }
+      : { id: language, native: moreName ?? language, english: moreName ?? language, preview: t('language.moreSoon', { name: moreName ?? language }) });
+  const auto = toggleColors(p, matchState);
 
   const v = {
     langs: PRIMARY.map((l) => {
@@ -66,13 +67,15 @@ export default function LanguageScreen() {
       // Marathi, Hindi and Gujarati are drafts until a native speaker has checked them
       return { ...l, english: l.id === 'en' ? t('language.default') : `${langName(l.id, l.english)} · ${t('language.beta')}`, key: l.id, checked: on ? 'true' : 'false', ring: on ? `7px solid ${p.primary}` : p.ringOff, pick: () => void savePrefs({ language: l.id }).catch(() => undefined) };
     }),
-    // The other 19 are not translated yet (#5): shown, but not offered
+    // Languages without a translation file yet are shown, but not offered
     allLangs: all.map(([id, label]) =>
       ready.has(id)
         ? { label, key: id, ...chipColors(p, id === language), disabled: false, pick: () => void savePrefs({ language: id }).catch(() => undefined) }
         : { label, key: id, ...chipColors(p, id === language), disabled: true, pick: undefined }
     ),
     moreNote: t('language.comingSoon'),
+    // Every translation is a draft until a native speaker has checked it
+    draftNote: language !== 'en' && ready.has(language) ? t('language.draftNote') : '',
     collapsed: !expanded,
     expanded,
     expandedAttr: expanded ? 'true' : 'false',
