@@ -31,3 +31,16 @@ import '@fontsource/mukta-vaani/gujarati-400.css';
 import '@fontsource/mukta-vaani/gujarati-500.css';
 import '@fontsource/mukta-vaani/gujarati-600.css';
 import '@fontsource/mukta-vaani/gujarati-700.css';
+// Tamil, Telugu, Kannada (Noto Sans: built into assets/more/, so only phones that use them keep a copy)
+import '@fontsource/noto-sans-tamil/tamil-400.css';
+import '@fontsource/noto-sans-tamil/tamil-500.css';
+import '@fontsource/noto-sans-tamil/tamil-600.css';
+import '@fontsource/noto-sans-tamil/tamil-700.css';
+import '@fontsource/noto-sans-telugu/telugu-400.css';
+import '@fontsource/noto-sans-telugu/telugu-500.css';
+import '@fontsource/noto-sans-telugu/telugu-600.css';
+import '@fontsource/noto-sans-telugu/telugu-700.css';
+import '@fontsource/noto-sans-kannada/kannada-400.css';
+import '@fontsource/noto-sans-kannada/kannada-500.css';
+import '@fontsource/noto-sans-kannada/kannada-600.css';
+import '@fontsource/noto-sans-kannada/kannada-700.css';

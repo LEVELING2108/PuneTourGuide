@@ -84,7 +84,7 @@ export default function LanguageScreen() {
     toggleMore: () => setExpanded(!expanded),
     preview: cur.preview,
     chosen: cur.native,
-    previewFont: language === 'en' ? p.displayFont : "'Mukta', 'Mukta Vaani', sans-serif",
+    previewFont: language === 'en' ? p.displayFont : "'Mukta', 'Mukta Vaani', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', sans-serif",
     previewSize: language === 'en' ? '34px' : '30px',
     autoPressed: auto.pressed,
     autoTrack: auto.track,
