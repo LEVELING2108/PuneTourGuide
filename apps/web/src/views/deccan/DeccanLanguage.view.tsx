@@ -34,7 +34,7 @@ export default function DeccanLanguageView({ v }: ViewProps) {
     <div className="scr scr-deccan-DeccanLanguage" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-deccan-DeccanLanguage" precedence="screens">{css}</style>
       <div data-scroll="" data-flex="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", padding: "calc(var(--sb) + 12px) 24px 32px", display: "flex", flexDirection: "column", gap: "20px" }}>
-        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0", zIndex: "6", pointerEvents: "none" }}>
+        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0", zIndex: "6", pointerEvents: "none" }}>
           <defs>
             <pattern id="zz" width="10" height="10" patternUnits="userSpaceOnUse">
               <rect width="10" height="10" fill="var(--gold)" />
@@ -55,7 +55,7 @@ export default function DeccanLanguageView({ v }: ViewProps) {
           <h1 className="rise d2" style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "40px", fontWeight: "400", lineHeight: "1" }}>{t('language.title')}</h1>
         </div>
         <div className="rise d3" style={{ position: "relative", overflow: "hidden", height: "112px", borderRadius: "16px", background: "var(--primary)", color: "var(--bg)", padding: "18px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-          <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0", zIndex: "1", pointerEvents: "none" }}>
+          <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0", zIndex: "1", pointerEvents: "none" }}>
             <defs>
               <pattern id="zi" width="10" height="10" patternUnits="userSpaceOnUse">
                 <rect width="10" height="10" fill="var(--gold)" />
@@ -73,7 +73,7 @@ export default function DeccanLanguageView({ v }: ViewProps) {
             <>
               {((v.langs ?? []) as any[]).map((l: any, lIndex: number) => (
                 <Fragment key={l?.key ?? lIndex}>
-                  <button className="tap" onClick={l.pick} role="radio" aria-checked={l.checked} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 4px", border: "none", borderBottom: "1px solid var(--line)", background: "transparent", textAlign: "left", cursor: "pointer", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
+                  <button className="tap" onClick={l.pick} role="radio" aria-checked={l.checked} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 4px", border: "none", borderBottom: "1px solid var(--line)", background: "transparent", textAlign: "start", cursor: "pointer", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
                     <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "1px" }}>
                       <div style={{ fontFamily: "'Mukta', 'Mukta Vaani', var(--font-body)", fontSize: "18px", fontWeight: "600" }}>{l.native}</div>
                       <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>{l.english}</div>
@@ -96,7 +96,7 @@ export default function DeccanLanguageView({ v }: ViewProps) {
               </div>
             </>
           )}
-          <button className="tap" onClick={v.toggleMore} aria-expanded={v.expandedAttr} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 4px", border: "none", background: "transparent", textAlign: "left", cursor: "pointer", fontFamily: "var(--font-body)", color: "var(--primary)" }}>
+          <button className="tap" onClick={v.toggleMore} aria-expanded={v.expandedAttr} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 4px", border: "none", background: "transparent", textAlign: "start", cursor: "pointer", fontFamily: "var(--font-body)", color: "var(--primary)" }}>
             <div style={{ flex: "1", fontSize: "14.5px", fontWeight: "600" }}>{v.moreLabel}</div>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ transform: `rotate(${v.chevron})`, transition: "transform .35s" }}>
               <path d="M9 6l6 6-6 6" />
@@ -110,7 +110,7 @@ export default function DeccanLanguageView({ v }: ViewProps) {
           </div>
           <button onClick={v.toggleAuto} aria-label={t('language.matchState')} aria-pressed={v.autoPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
             <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.autoTrack }} />
-            <span className="knob" style={{ position: "absolute", top: "4px", left: v.autoKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+            <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: v.autoKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
           </button>
         </div>
         <Link to="/settings" className="rise d6 cta" style={{ marginTop: "auto", height: "56px", borderRadius: "28px", background: "var(--primary)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{t('language.use', { name: v.chosen })}</Link>

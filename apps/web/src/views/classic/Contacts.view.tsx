@@ -97,7 +97,7 @@ export default function ContactsView({ v }: ViewProps) {
             </div>
             <button onClick={v.toggleSms} aria-label={t('contacts.textFromPhone')} aria-pressed={v.smsPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
               <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.smsTrack }} />
-              <span className="knob" style={{ position: "absolute", top: "4px", left: v.smsKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+              <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: v.smsKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
             </button>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 0" }}>
@@ -111,7 +111,7 @@ export default function ContactsView({ v }: ViewProps) {
       </div>
       {v.showToast && (
         <>
-          <div className="toast" role="status" style={{ position: "absolute", left: "24px", right: "24px", bottom: "32px", padding: "14px 16px", borderRadius: "16px", background: "var(--ink)", color: "var(--bg)", fontSize: "13.5px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 16px 30px -14px rgba(17,22,20,0.6)" }}>
+          <div className="toast" role="status" style={{ position: "absolute", insetInlineStart: "24px", insetInlineEnd: "24px", bottom: "32px", padding: "14px 16px", borderRadius: "16px", background: "var(--ink)", color: "var(--bg)", fontSize: "13.5px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 16px 30px -14px rgba(17,22,20,0.6)" }}>
             <span style={{ width: "8px", height: "8px", borderRadius: "4px", background: "#2FA58A", flexShrink: "0" }} />
             {v.toastText}
           </div>

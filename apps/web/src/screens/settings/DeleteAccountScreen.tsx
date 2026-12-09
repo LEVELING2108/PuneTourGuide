@@ -56,7 +56,7 @@ export default function DeleteAccountScreen() {
         </p>
         <div style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 18, padding: '16px 18px', fontSize: 15, lineHeight: 1.55 }}>
           <p style={{ margin: '0 0 8px', fontWeight: 600 }}>{t('deleteAccount.removes')}</p>
-          <ul style={{ margin: 0, paddingLeft: 20 }}>
+          <ul style={{ margin: 0, paddingInlineStart: 20 }}>
             <li>{t('deleteAccount.item1')}</li>
             <li>{t('deleteAccount.item2')}</li>
             <li>{t('deleteAccount.item3')}</li>

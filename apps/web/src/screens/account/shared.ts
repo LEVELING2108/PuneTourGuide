@@ -1,4 +1,4 @@
-import i18n from '../../i18n';
+import i18n, { isRtl } from '../../i18n';
 import { ApiError } from '../../api/client';
 import type { Palette } from '../../lib/palette';
 
@@ -8,7 +8,8 @@ export const modeTabs = (p: Palette, mode: 'email' | 'phone', setMode: (m: 'emai
   return {
     isEmail: email,
     isPhone: !email,
-    segX: email ? '0%' : '100%',
+    // The slider moves toward the reading end (right in LTR, left in RTL)
+    segX: email ? '0%' : isRtl() ? '-100%' : '100%',
     emailSel: email ? 'true' : 'false',
     phoneSel: email ? 'false' : 'true',
     emailColor: email ? p.ink : p.muted,

@@ -36,7 +36,7 @@ export default function DeccanEditProfileView({ v }: ViewProps) {
     <div className="scr scr-deccan-DeccanEditProfile" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-deccan-DeccanEditProfile" precedence="screens">{css}</style>
       <div data-scroll="" data-flex="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", padding: "calc(var(--sb) + 12px) 24px 32px", display: "flex", flexDirection: "column", gap: "20px" }}>
-        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0", zIndex: "6", pointerEvents: "none" }}>
+        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0", zIndex: "6", pointerEvents: "none" }}>
           <defs>
             <pattern id="zz" width="10" height="10" patternUnits="userSpaceOnUse">
               <rect width="10" height="10" fill="var(--gold)" />
@@ -61,7 +61,7 @@ export default function DeccanEditProfileView({ v }: ViewProps) {
           <div style={{ position: "relative", width: "96px", height: "96px", borderRadius: "48px", background: v.avatarBg, color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-display)", fontSize: v.avatarSize, letterSpacing: v.avatarTrack }}>
             {v.avatarUrl && <img src={v.avatarUrl} alt={t('editProfile.photoAlt')} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover" }} />}
             {v.avatarText}{" "}
-            <button className="tap" onClick={v.openPhoto} aria-label={t('editProfile.changePhoto')} style={{ position: "absolute", right: "-2px", bottom: "-2px", width: "36px", height: "36px", borderRadius: "18px", border: "3px solid var(--bg)", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+            <button className="tap" onClick={v.openPhoto} aria-label={t('editProfile.changePhoto')} style={{ position: "absolute", insetInlineEnd: "-2px", bottom: "-2px", width: "36px", height: "36px", borderRadius: "18px", border: "3px solid var(--bg)", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
                 <circle cx="12" cy="13" r="3.5" />
@@ -84,7 +84,7 @@ export default function DeccanEditProfileView({ v }: ViewProps) {
           </label>
           <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
             <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('editProfile.phoneLabel')}</span>
-            <span className="field" style={{ height: "50px", borderRadius: "14px", border: "1px solid #DCCDB6", background: "var(--surface)", display: "flex", alignItems: "center", gap: "10px", padding: "0 16px" }}>
+            <span className="field" dir="ltr" style={{ height: "50px", borderRadius: "14px", border: "1px solid #DCCDB6", background: "var(--surface)", display: "flex", alignItems: "center", gap: "10px", padding: "0 16px" }}>
               <span style={{ fontSize: "15px", color: "var(--muted)" }}>+91</span>
               <input value={v.phone} readOnly aria-label={t('editProfile.phone')} placeholder={t('editProfile.phoneHint')} style={{ border: "none", outline: "none", flex: "1", fontFamily: "var(--font-body)", fontSize: "15px", background: "transparent", color: "var(--ink)" }} />
             </span>
@@ -109,17 +109,17 @@ export default function DeccanEditProfileView({ v }: ViewProps) {
       {v.photoOpen && (
         <>
           <button className="scrim" onClick={v.closePhoto} aria-label={t('common.close')} style={{ position: "absolute", inset: "0", border: "none", padding: "0", background: "rgba(35,28,23,0.5)", cursor: "pointer" }} />
-          <div className="sheetup" role="dialog" aria-label={t('editProfile.photoTitle')} style={{ position: "absolute", left: "0", right: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", borderTop: "3px solid var(--gold)", padding: "12px 24px 32px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="sheetup" role="dialog" aria-label={t('editProfile.photoTitle')} style={{ position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", borderTop: "3px solid var(--gold)", padding: "12px 24px 32px", display: "flex", flexDirection: "column", gap: "6px" }}>
             <div style={{ width: "36px", height: "4px", borderRadius: "2px", background: "#D8C6A6", alignSelf: "center", marginBottom: "10px" }} />
             <h2 style={{ margin: "0 0 6px", fontFamily: "var(--font-display)", fontSize: "26px", fontWeight: "400" }}>{t('editProfile.photoTitle')}</h2>
-            <button className="tap opt" onClick={v.takePhoto} style={{ display: "flex", alignItems: "center", gap: "14px", height: "54px", padding: "0 8px", border: "none", borderRadius: "14px", background: "transparent", fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: "600", color: "var(--ink)", textAlign: "left", cursor: "pointer" }}>
+            <button className="tap opt" onClick={v.takePhoto} style={{ display: "flex", alignItems: "center", gap: "14px", height: "54px", padding: "0 8px", border: "none", borderRadius: "14px", background: "transparent", fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: "600", color: "var(--ink)", textAlign: "start", cursor: "pointer" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
                 <circle cx="12" cy="13" r="3.5" />
               </svg>
               {t('editProfile.takePhoto')}
             </button>
-            <button className="tap opt" onClick={v.pickGallery} style={{ display: "flex", alignItems: "center", gap: "14px", height: "54px", padding: "0 8px", border: "none", borderRadius: "14px", background: "transparent", fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: "600", color: "var(--ink)", textAlign: "left", cursor: "pointer" }}>
+            <button className="tap opt" onClick={v.pickGallery} style={{ display: "flex", alignItems: "center", gap: "14px", height: "54px", padding: "0 8px", border: "none", borderRadius: "14px", background: "transparent", fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: "600", color: "var(--ink)", textAlign: "start", cursor: "pointer" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="4" width="18" height="16" rx="2" />
                 <circle cx="9" cy="10" r="2" />
@@ -127,7 +127,7 @@ export default function DeccanEditProfileView({ v }: ViewProps) {
               </svg>
               {t('editProfile.gallery')}
             </button>
-            <button className="tap opt" onClick={v.removePhoto} style={{ display: "flex", alignItems: "center", gap: "14px", height: "54px", padding: "0 8px", border: "none", borderRadius: "14px", background: "transparent", fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: "600", color: "#A3281A", textAlign: "left", cursor: "pointer" }}>
+            <button className="tap opt" onClick={v.removePhoto} style={{ display: "flex", alignItems: "center", gap: "14px", height: "54px", padding: "0 8px", border: "none", borderRadius: "14px", background: "transparent", fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: "600", color: "#A3281A", textAlign: "start", cursor: "pointer" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
               </svg>

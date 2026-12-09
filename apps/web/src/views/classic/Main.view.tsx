@@ -50,7 +50,7 @@ export default function MainView({ v }: ViewProps) {
           </label>
           <Link to={v.nextHref} className="rise d3 lift" style={{ position: "relative", height: "188px", borderRadius: "16px", overflow: "hidden", background: "var(--primary)", color: "white", textDecoration: "none", display: "block", flexShrink: "0" }}>
             <HomeSky sky={v.sky} />
-            <div style={{ position: "absolute", left: "20px", top: "20px", right: "115px", display: "flex", flexDirection: "column", gap: "4px" }}>
+            <div style={{ position: "absolute", insetInlineStart: "20px", top: "20px", insetInlineEnd: "115px", display: "flex", flexDirection: "column", gap: "4px" }}>
               <div style={{ fontSize: "14px" }}>{v.nextKicker}</div>
               <div style={{ fontFamily: "var(--font-display)", fontSize: "28px", lineHeight: "32px", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{v.nextName}</div>
               <div style={{ fontSize: "14px", lineHeight: "20px" }}>
@@ -109,8 +109,8 @@ export default function MainView({ v }: ViewProps) {
           </div>
         </div>
       </div>
-      <Link to="/sos" className="tap sos" aria-label={t('nav.sos')} style={{ position: "absolute", right: "24px", bottom: "calc(var(--sab) + 100px)", width: "60px", height: "60px", borderRadius: "30px", background: "#C8321C", color: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textDecoration: "none", boxShadow: "0 14px 30px -12px rgba(200,50,28,0.75)" }}>SOS</Link>
-      <nav className="rise d6" aria-label={t('nav.main')} style={{ position: "absolute", left: "16px", right: "16px", bottom: "calc(var(--sab) + 20px)", height: "64px", borderRadius: "32px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", boxSizing: "border-box", boxShadow: "0 20px 40px -18px rgba(17,22,20,0.6)" }}>
+      <Link to="/sos" className="tap sos" aria-label={t('nav.sos')} style={{ position: "absolute", insetInlineEnd: "24px", bottom: "calc(var(--sab) + 100px)", width: "60px", height: "60px", borderRadius: "30px", background: "#C8321C", color: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textDecoration: "none", boxShadow: "0 14px 30px -12px rgba(200,50,28,0.75)" }}>SOS</Link>
+      <nav className="rise d6" aria-label={t('nav.main')} style={{ position: "absolute", insetInlineStart: "16px", insetInlineEnd: "16px", bottom: "calc(var(--sab) + 20px)", height: "64px", borderRadius: "32px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", boxSizing: "border-box", boxShadow: "0 20px 40px -18px rgba(17,22,20,0.6)" }}>
         <Link to="/" className="tap" style={{ height: "48px", padding: "0 18px", borderRadius: "24px", background: "var(--bg)", color: "var(--ink)", display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", fontWeight: "600", textDecoration: "none" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />

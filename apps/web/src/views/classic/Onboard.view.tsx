@@ -38,13 +38,13 @@ export default function OnboardView({ v }: ViewProps) {
     <div className="scr scr-classic-Onboard" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--primary)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-classic-Onboard" precedence="screens">{css}</style>
       <div data-scroll="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden" }}>
-        <svg className="rings" width="440" height="440" viewBox="0 0 440 440" aria-hidden="true" style={{ position: "absolute", right: "-170px", top: "-160px", opacity: "0.16" }}>
+        <svg className="rings" width="440" height="440" viewBox="0 0 440 440" aria-hidden="true" style={{ position: "absolute", insetInlineEnd: "-170px", top: "-160px", opacity: "0.16" }}>
           <circle cx="220" cy="220" r="80" fill="none" stroke="var(--bg)" />
           <circle cx="220" cy="220" r="130" fill="none" stroke="var(--bg)" strokeDasharray="2 6" />
           <circle cx="220" cy="220" r="180" fill="none" stroke="var(--bg)" />
           <circle cx="220" cy="220" r="215" fill="none" stroke="var(--bg)" strokeDasharray="1 9" />
         </svg>
-        <div style={{ position: "absolute", top: "calc(var(--sb) + 12px)", left: "24px", right: "24px", display: "flex", flexDirection: "column", gap: "18px", color: "var(--bg)" }}>
+        <div style={{ position: "absolute", top: "calc(var(--sb) + 12px)", insetInlineStart: "24px", insetInlineEnd: "24px", display: "flex", flexDirection: "column", gap: "18px", color: "var(--bg)" }}>
           <div className="rise d1" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <div style={{ flex: "1", height: "3px", borderRadius: "2px", background: "rgba(246,246,243,0.2)", overflow: "hidden" }}>
               <div className="grow" style={{ height: "3px", background: "var(--bg)", borderRadius: "2px" }} />
@@ -62,7 +62,7 @@ export default function OnboardView({ v }: ViewProps) {
           </div>
         </div>
       </div>
-      <div className="up" style={{ position: "absolute", left: "0", right: "0", top: "calc(var(--sb) + 170px)", bottom: "0", background: "var(--bg)", borderRadius: "30px 30px 0 0", padding: "24px 24px 22px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "13px" }}>
+      <div className="up" style={{ position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", top: "calc(var(--sb) + 170px)", bottom: "0", background: "var(--bg)", borderRadius: "30px 30px 0 0", padding: "24px 24px 22px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "13px" }}>
         <button className="rise d3 tap pick" onClick={v.pickContact} style={{ height: "54px", flexShrink: "0", borderRadius: "27px", border: "1px solid #D5DAD6", background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: "600", color: "var(--ink)", cursor: "pointer" }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <rect x="4" y="3" width="16" height="18" rx="2" />
@@ -91,14 +91,14 @@ export default function OnboardView({ v }: ViewProps) {
         </div>
         <label className="rise d5" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
           <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('auth.mobileLabel')}</span>
-          <span className="field" style={{ height: "48px", borderRadius: "14px", border: "1px solid #DDE1DD", background: "var(--surface)", display: "flex", alignItems: "center", gap: "12px", padding: "0 16px 0 5px" }}>
+          <span className="field" dir="ltr" style={{ height: "48px", borderRadius: "14px", border: "1px solid #DDE1DD", background: "var(--surface)", display: "flex", alignItems: "center", gap: "12px", paddingBlock: "0", paddingInline: "5px 16px" }}>
             <span style={{ height: "38px", padding: "0 10px", borderRadius: "10px", background: "#F0F1EE", display: "flex", alignItems: "center", fontSize: "14.5px", fontWeight: "600", color: "var(--ink)" }}>+91</span>
             <input type="tel" inputMode="numeric" placeholder="98XXX XXXXX" aria-label={t('onboard.theirMobile')} autoComplete="off" value={v.phone} onChange={v.onPhone} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "16px", letterSpacing: "0.04em", background: "transparent", color: "var(--ink)" }} />
           </span>
         </label>
         <div className="rise d5" style={{ borderRadius: "16px", background: "var(--surface)", border: "1px solid var(--line)", padding: "12px 14px", display: "flex", flexDirection: "column", gap: "6px" }}>
           <div style={{ fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.14em", color: "var(--muted)" }}>{v.willGet}</div>
-          <div style={{ alignSelf: "flex-start", maxWidth: "92%", padding: "9px 12px", borderRadius: "14px 14px 14px 4px", background: "#F0F1EE", fontSize: "12.5px", lineHeight: "1.45", color: "var(--ink)" }}>
+          <div style={{ alignSelf: "flex-start", maxWidth: "92%", padding: "9px 12px", borderRadius: "14px", borderEndStartRadius: "4px", background: "#F0F1EE", fontSize: "12.5px", lineHeight: "1.45", color: "var(--ink)" }}>
             {v.smsPreview}
           </div>
           <div style={{ fontSize: "11px", color: "var(--muted)" }}>{v.smsNote}</div>

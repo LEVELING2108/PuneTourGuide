@@ -47,7 +47,7 @@ export default function ThemeView({ v }: ViewProps) {
           </p>
         </div>
         <div className="rise d3" role="radiogroup" aria-label={t('profile.appTheme')} style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          <button className="opt" role="radio" aria-checked={v.classicChecked} onClick={v.pickClassic} style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "12px", borderRadius: "22px", border: `2px solid ${v.classicBd}`, background: "var(--surface)", boxShadow: v.classicShadow, textAlign: "left", cursor: "pointer", fontFamily: "var(--font-body)" }}>
+          <button className="opt" role="radio" aria-checked={v.classicChecked} onClick={v.pickClassic} style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "12px", borderRadius: "22px", border: `2px solid ${v.classicBd}`, background: "var(--surface)", boxShadow: v.classicShadow, textAlign: "start", cursor: "pointer", fontFamily: "var(--font-body)" }}>
             <div style={{ height: "132px", width: "100%", borderRadius: "14px", background: "var(--bg)", padding: "12px", boxSizing: "border-box", display: "flex", gap: "10px" }}>
               <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "8px" }}>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "1", color: "var(--ink)" }}>
@@ -70,12 +70,12 @@ export default function ThemeView({ v }: ViewProps) {
               <span className="radio" style={{ width: "22px", height: "22px", borderRadius: "11px", boxSizing: "border-box", border: v.classicRing, background: "var(--surface)" }} />
             </div>
           </button>
-          <button className="opt" role="radio" aria-checked={v.deccanChecked} onClick={v.pickDeccan} style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "12px", borderRadius: "22px", border: `2px solid ${v.deccanBd}`, background: "var(--surface)", boxShadow: v.deccanShadow, textAlign: "left", cursor: "pointer", fontFamily: "var(--font-body)" }}>
+          <button className="opt" role="radio" aria-checked={v.deccanChecked} onClick={v.pickDeccan} style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "12px", borderRadius: "22px", border: `2px solid ${v.deccanBd}`, background: "var(--surface)", boxShadow: v.deccanShadow, textAlign: "start", cursor: "pointer", fontFamily: "var(--font-body)" }}>
             <div style={{ height: "132px", width: "100%", borderRadius: "14px", background: "#F3EADB", padding: "12px", boxSizing: "border-box", display: "flex", gap: "10px", position: "relative", overflow: "hidden" }}>
               <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "6px" }}>
                 <div style={{ fontFamily: "'Yatra One', sans-serif", fontSize: "20px", lineHeight: "1.1", color: "#7A1F4E" }}>{t('deccan.homeHeadline')}</div>
                 <div style={{ flex: "1", borderRadius: "10px", background: "#0E5B5E", position: "relative", overflow: "hidden" }}>
-                  <svg width="200" height="8" viewBox="0 0 200 8" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0" }}>
+                  <svg width="200" height="8" viewBox="0 0 200 8" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0" }}>
                     <defs>
                       <pattern id="zt" width="8" height="8" patternUnits="userSpaceOnUse">
                         <rect width="8" height="8" fill="#C59A3A" />
@@ -84,10 +84,10 @@ export default function ThemeView({ v }: ViewProps) {
                     </defs>
                     <rect width="200" height="8" fill="url(#zt)" />
                   </svg>
-                  <svg width="200" height="34" viewBox="0 0 390 96" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", left: "0", bottom: "0", width: "100%" }}>
+                  <svg width="200" height="34" viewBox="0 0 390 96" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", insetInlineStart: "0", bottom: "0", width: "100%" }}>
                     <path d="M0 96 V66 H30 V54 a14 14 0 0 1 28 0 V66 H110 V58 H150 V66 H170 V44 a22 22 0 0 1 44 0 V66 H260 V56 a12 12 0 0 1 24 0 V66 H330 V50 a16 16 0 0 1 32 0 V66 H390 V96 Z" fill="#073638" />
                   </svg>
-                  <div style={{ position: "absolute", left: "10px", top: "14px", fontFamily: "'DM Serif Display', serif", fontSize: "15px", color: "#FFFBF3" }}>Shaniwar Wada</div>
+                  <div style={{ position: "absolute", insetInlineStart: "10px", top: "14px", fontFamily: "'DM Serif Display', serif", fontSize: "15px", color: "#FFFBF3" }}>Shaniwar Wada</div>
                 </div>
               </div>
               <div style={{ width: "72px", display: "grid", gridTemplateRows: "repeat(3, minmax(0, 1fr))", gap: "6px" }}>

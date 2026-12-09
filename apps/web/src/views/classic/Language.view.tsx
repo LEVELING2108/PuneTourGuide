@@ -52,7 +52,7 @@ export default function LanguageView({ v }: ViewProps) {
             <>
               {((v.langs ?? []) as any[]).map((l: any, lIndex: number) => (
                 <Fragment key={l?.key ?? lIndex}>
-                  <button className="tap" onClick={l.pick} role="radio" aria-checked={l.checked} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 4px", border: "none", borderBottom: "1px solid var(--line)", background: "transparent", textAlign: "left", cursor: "pointer", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
+                  <button className="tap" onClick={l.pick} role="radio" aria-checked={l.checked} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 4px", border: "none", borderBottom: "1px solid var(--line)", background: "transparent", textAlign: "start", cursor: "pointer", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
                     <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "1px" }}>
                       <div style={{ fontFamily: "'Mukta', 'Mukta Vaani', var(--font-body)", fontSize: "18px", fontWeight: "600" }}>{l.native}</div>
                       <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>{l.english}</div>
@@ -75,7 +75,7 @@ export default function LanguageView({ v }: ViewProps) {
               </div>
             </>
           )}
-          <button className="tap" onClick={v.toggleMore} aria-expanded={v.expandedAttr} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 4px", border: "none", background: "transparent", textAlign: "left", cursor: "pointer", fontFamily: "var(--font-body)", color: "var(--primary)" }}>
+          <button className="tap" onClick={v.toggleMore} aria-expanded={v.expandedAttr} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 4px", border: "none", background: "transparent", textAlign: "start", cursor: "pointer", fontFamily: "var(--font-body)", color: "var(--primary)" }}>
             <div style={{ flex: "1", fontSize: "14.5px", fontWeight: "600" }}>{v.moreLabel}</div>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ transform: `rotate(${v.chevron})`, transition: "transform .35s" }}>
               <path d="M9 6l6 6-6 6" />
@@ -89,7 +89,7 @@ export default function LanguageView({ v }: ViewProps) {
           </div>
           <button onClick={v.toggleAuto} aria-label={t('language.matchState')} aria-pressed={v.autoPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
             <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.autoTrack }} />
-            <span className="knob" style={{ position: "absolute", top: "4px", left: v.autoKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+            <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: v.autoKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
           </button>
         </div>
         <Link to="/profile" className="rise d6 cta" style={{ marginTop: "auto", height: "56px", borderRadius: "28px", background: "var(--primary)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{t('language.use', { name: v.chosen })}</Link>

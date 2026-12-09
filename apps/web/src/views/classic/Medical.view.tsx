@@ -92,7 +92,7 @@ export default function MedicalView({ v }: ViewProps) {
           </div>
           <button onClick={v.toggleLock} aria-label={t('medical.share')} aria-pressed={v.lockPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
             <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.lockTrack }} />
-            <span className="knob" style={{ position: "absolute", top: "4px", left: v.lockKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+            <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: v.lockKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
           </button>
         </div>
         {v.status && (

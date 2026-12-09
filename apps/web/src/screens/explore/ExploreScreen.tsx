@@ -168,7 +168,7 @@ export default function ExploreScreen() {
       const el = e.currentTarget;
       const first = el.firstElementChild as HTMLElement | null;
       const step = first ? first.offsetWidth + 12 : 300;
-      const i = Math.max(0, Math.min(2, Math.round(el.scrollLeft / step)));
+      const i = Math.max(0, Math.min(2, Math.round(Math.abs(el.scrollLeft) / step)));
       if (i !== slide) setSlide(i);
     },
   };

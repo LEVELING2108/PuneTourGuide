@@ -40,11 +40,11 @@ export default function SplashView({ v }: ViewProps) {
         </div>
         <div className="rise r2" style={{ fontSize: "14px", letterSpacing: "0.04em", color: "#CFE3DE", position: "relative" }}>{t('splash.tagline')}</div>
       </div>
-      <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0" }} aria-hidden="true">
+      <div style={{ position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", top: "0", bottom: "0" }} aria-hidden="true">
         <span className="wave" />
         <span className="wave w2" />
       </div>
-      <div className="hint" style={{ position: "absolute", left: "0", right: "0", textAlign: "center", bottom: "56px", fontSize: "12px", letterSpacing: "0.16em", color: "#A9CFC6" }}>{t('splash.tap')}</div>
+      <div className="hint" style={{ position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", textAlign: "center", bottom: "56px", fontSize: "12px", letterSpacing: "0.16em", color: "#A9CFC6" }}>{t('splash.tap')}</div>
     </div>
   );
 }

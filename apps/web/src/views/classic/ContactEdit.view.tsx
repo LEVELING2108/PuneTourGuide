@@ -82,7 +82,7 @@ export default function ContactEditView({ v }: ViewProps) {
         </div>
         <label className="rise d4" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
           <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('contactEdit.mobileLabel')}</span>
-          <span className="field" style={{ height: "50px", borderRadius: "14px", border: "1px solid #DDE1DD", background: "var(--surface)", display: "flex", alignItems: "center", gap: "12px", padding: "0 16px 0 5px" }}>
+          <span className="field" dir="ltr" style={{ height: "50px", borderRadius: "14px", border: "1px solid #DDE1DD", background: "var(--surface)", display: "flex", alignItems: "center", gap: "12px", paddingBlock: "0", paddingInline: "5px 16px" }}>
             <span style={{ height: "40px", padding: "0 10px", borderRadius: "10px", background: "#F0F1EE", display: "flex", alignItems: "center", fontSize: "14.5px", fontWeight: "600" }}>+91</span>
             <input type="tel" inputMode="numeric" value={v.phone} placeholder="98XXX XXXXX" style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "16px", letterSpacing: "0.04em", background: "transparent", color: "var(--ink)" }} onChange={v.onPhone} autoComplete="tel" aria-label={t('contactEdit.mobile')} />
           </span>
@@ -94,7 +94,7 @@ export default function ContactEditView({ v }: ViewProps) {
           </div>
           <button onClick={v.togglePrimary} aria-label={t('contactEdit.primary')} aria-pressed={v.primaryPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
             <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.primaryTrack }} />
-            <span className="knob" style={{ position: "absolute", top: "4px", left: v.primaryKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+            <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: v.primaryKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
           </button>
         </div>
         <div className="rise d6" style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: "12px" }}>

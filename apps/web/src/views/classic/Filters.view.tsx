@@ -28,7 +28,7 @@ export default function FiltersView({ v }: ViewProps) {
       <style href="scr-classic-Filters" precedence="screens">{css}</style>
       {v.underlay /* dc-import Explore  */}
       <Link to="/explore" className="scrim" aria-label={t('filters.close')} style={{ position: "absolute", inset: "0", background: "rgba(17,22,20,0.5)" }} />
-      <div className="up" role="dialog" aria-label={t('filters.title')} style={{ position: "absolute", left: "0", right: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", padding: "12px 24px 32px", display: "flex", flexDirection: "column", gap: "18px" }}>
+      <div className="up" role="dialog" aria-label={t('filters.title')} style={{ position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", padding: "12px 24px 32px", display: "flex", flexDirection: "column", gap: "18px" }}>
         <div style={{ width: "36px", height: "4px", borderRadius: "2px", background: "#D5DAD6", alignSelf: "center" }} />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
           <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "30px", fontWeight: "400" }}>{t('filters.title')}</h2>
@@ -54,7 +54,7 @@ export default function FiltersView({ v }: ViewProps) {
                 </div>
                 <button onClick={t.flip} aria-label={t.title} aria-pressed={t.pressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
                   <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: t.trackBg }} />
-                  <span className="knob" style={{ position: "absolute", top: "4px", left: t.knob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+                  <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: t.knob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
                 </button>
               </div>
             </Fragment>
