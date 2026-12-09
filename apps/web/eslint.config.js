@@ -101,6 +101,8 @@ export default tseslint.config(
       'src/screens/settings/SignOutScreen.tsx',
       'src/screens/settings/ThemeScreen.tsx',
       'src/screens/settings/VisitedScreen.tsx',
+      'src/screens/settings/TripsScreen.tsx',
+      'src/screens/settings/TripDetailScreen.tsx',
       'src/views/classic/Language.view.tsx',
       'src/views/classic/Profile.view.tsx',
       'src/views/classic/SignOut.view.tsx',

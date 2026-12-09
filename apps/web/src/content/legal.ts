@@ -28,7 +28,7 @@ export const privacy = (): LegalDoc => ({
         'Emergency contacts: the names and mobile numbers you add, used only to send them your SOS, “I’m safe”, trip and test messages. By adding someone you confirm they agree to receive these messages.',
         'Medical information (optional): blood group, allergies, medicines and notes. It is encrypted on our server and included only in the SOS text sent to your emergency contacts.',
         'Profile photo (optional): re-encoded on upload, which removes location and camera details from the file.',
-        'Plans, saved places, stamps and XP: to provide those features.',
+        'Plans, trip history, saved places, stamps and XP: to provide those features.',
         'Android waitlist (on our website, no account needed): only your email address, to send you one email when the Android app launches. Nothing else is sent to it.',
         'Technical logs: time, request id, page path and result of each request, kept 14 to 30 days for security and fixing faults. They never contain passwords, codes, tokens, medical information or message text, and phone numbers are masked.',
       ],
@@ -59,7 +59,7 @@ export const privacy = (): LegalDoc => ({
     {
       heading: 'How long we keep it',
       body: [
-        'Account data, contacts, medical information and plans: until you delete them or your account.',
+        'Account data, contacts, medical information, plans and trip history: until you delete them or your account.',
         'Live location: at most 24 hours. SOS records: until you delete your account. Message delivery records: 90 days, with masked numbers only. Records of shared trips: 30 days after the trip.',
         'Login codes and password-reset links: deleted within a day of expiring. Signed-out or expired sessions: 30 days.',
         'Android waitlist: deleted 30 days after the launch email is sent. To be removed sooner, write to us.',
@@ -69,7 +69,7 @@ export const privacy = (): LegalDoc => ({
     {
       heading: 'Your rights',
       body: [
-        'You can see and correct your data in the app (Profile, Emergency contacts, Medical info), and delete your account at any time in Settings → Sign out → Delete my account. Deletion removes your account, contacts, medical information, plans, photo, sessions and SOS records.',
+        'You can see and correct your data in the app (Profile, Emergency contacts, Medical info), and delete your account at any time in Settings → Sign out → Delete my account. Deletion removes your account, contacts, medical information, plans, trip history, photo, sessions and SOS records.',
         `For any other request (a copy of your data, a correction, a complaint, or naming someone to act for you), write to ${contact()}. We reply within 30 days. If you are not satisfied, you can complain to the Data Protection Board of India.`,
       ],
     },

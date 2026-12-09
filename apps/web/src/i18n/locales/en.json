@@ -409,6 +409,7 @@
   },
   "trip": {
     "back": "Back to plan",
+    "seeAll": "See all your trips",
     "loading": "Loading your trip…",
     "dayDone": "Day {{n}} done",
     "endedAuto": "ENDED AUTOMATICALLY",
@@ -561,6 +562,9 @@
     "savedBookmarked": "{{n}} saved · places you bookmarked",
     "savedNone": "None yet · tap the bookmark on a place",
     "savedLogin": "Log in to keep places for later",
+    "tripHistory": "Trip history",
+    "tripsText": "Your days out, place by place",
+    "tripsLogin": "Log in to see your past trips",
     "contactsAdd": "Add someone to alert in an SOS",
     "contactsLogin": "Log in to add contacts",
     "offlineSaved": "{{n}} saved · {{names}}",
@@ -645,6 +649,27 @@
       "Food_one": "{{count}} food stop",
       "Food_other": "{{count}} food stops"
     }
+  },
+  "trips": {
+    "kicker": "YOUR DAYS OUT",
+    "loading": "Loading your trips…",
+    "error": "Couldn't load your trips. Check your connection and try again.",
+    "errorOne": "Couldn't load this trip. Check your connection and try again.",
+    "notFound": "This trip isn't in your history.",
+    "empty": "No trips yet",
+    "emptyText": "Start a day from your plan. When it ends, it shows up here with every place you visited.",
+    "dayShort": "DAY",
+    "dayKicker": "DAY {{n}} · TRIP",
+    "places_one": "{{count}} place",
+    "places_other": "{{count}} places",
+    "older": "Show older trips",
+    "placesHeading": "PLACES IN ORDER",
+    "noPlaces": "This trip's places were removed from your plan before history was kept.",
+    "remove": "Remove from history",
+    "removeTitle": "Remove this trip from your history?",
+    "removeDetail": "Your plan, XP and stamps stay as they are.",
+    "removed": "Trip removed from your history",
+    "removeFailed": "Couldn't remove the trip. Try again."
   },
   "theme": {
     "titleA": "App",
@@ -1034,6 +1059,7 @@
     "EMAIL_TAKEN": "An account already uses this email.",
     "SESSION_TAKEN": "Start sharing again.",
     "RUN_ENDED": "This trip has already ended.",
+    "RUN_RUNNING": "End this trip before removing it.",
     "RUN_BUSY": "Could not start the day. Try again.",
     "DAY_EMPTY": "Add places to Day {{day}} before starting it.",
     "ALREADY_IN_PLAN": "{{place}} is already in your plan for {{day}}.",
