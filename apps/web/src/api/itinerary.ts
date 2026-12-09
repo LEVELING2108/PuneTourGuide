@@ -56,6 +56,20 @@ export type DayRun = {
   summary: { placesVisited: number; xpEarned: number; km: number; minutes: number } | null;
 };
 
+/** One place visited on a past trip (frozen when the trip ended). */
+export type TripVisit = {
+  placeId: number | null;
+  name: string;
+  nameMr: string | null;
+  category: string | null;
+  area: string | null;
+  at: string;
+  xp: number;
+};
+
+/** A past trip in the history: an ended run plus the places it visited. */
+export type Trip = DayRun & { summary: NonNullable<DayRun['summary']>; visits: TripVisit[] };
+
 export const itineraryApi = {
   plan: () => api<PlanDay[]>('/itinerary'),
   addStop: (placeId: number, dayId?: number) =>
@@ -72,4 +86,10 @@ export const itineraryApi = {
   run: () => api<DayRun | null>('/itinerary/run'),
   skip: (runId: number, stopId: number, skipped: boolean) => api<DayRun>(`/itinerary/runs/${runId}/skip`, { body: { stopId, skipped } }),
   endRun: (runId: number, reason: 'user' | 'complete') => api<DayRun>(`/itinerary/runs/${runId}/end`, { body: { reason } }),
+
+  // Trip history
+  trips: (cursor?: string) =>
+    api<{ trips: Trip[]; nextCursor: string | null }>(`/itinerary/runs${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`),
+  trip: (runId: number) => api<Trip>(`/itinerary/runs/${runId}`),
+  removeTrip: (runId: number) => api<{ removed: true }>(`/itinerary/runs/${runId}`, { method: 'DELETE' }),
 };

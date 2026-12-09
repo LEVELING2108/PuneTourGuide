@@ -173,6 +173,9 @@ model DayRun {
   placesVisited Int?
   xpEarned      Int?
   km            Float?
+  /// Places visited, frozen when the trip ends so trip history survives plan edits:
+  /// [{ placeId, name, nameMr, category, area, at, xp }] in the order they were visited
+  visits        Json          @default("[]")
   user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   day           ItineraryDay? @relation(fields: [dayId], references: [id], onDelete: SetNull)
 

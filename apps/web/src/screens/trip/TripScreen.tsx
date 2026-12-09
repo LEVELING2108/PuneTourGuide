@@ -278,6 +278,16 @@ export default function TripScreen() {
         <Link to="/plan" className="rise tap" onClick={() => useTripStore.getState().set({ finished: null })} style={outlineBtn}>
           {t('trip.back')}
         </Link>
+        {s.placesVisited > 0 && (
+          <Link
+            to="/profile/trips"
+            className="rise"
+            onClick={() => useTripStore.getState().set({ finished: null })}
+            style={{ alignSelf: 'center', fontSize: '13.5px', fontWeight: 600, color: 'var(--primary)', textDecoration: 'none', padding: '8px' }}
+          >
+            {t('trip.seeAll')}
+          </Link>
+        )}
       </>
     );
   }

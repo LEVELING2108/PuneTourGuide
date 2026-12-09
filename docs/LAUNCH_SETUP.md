@@ -328,6 +328,15 @@ Postgres + PostGIS runs on the same server in Docker (no separate database servi
   - Start sharing with a contact whose number your SMS account can't reach (e.g. not verified on a Twilio trial): the trip screen says **Couldn't text** and offers **Send the link yourself**.
   - End day: the summary shows places, XP, km and time.
 
+### ☐ 17d. Trip history
+**Needed by:** Profile → Trip history and the "See all your trips" link on the day summary. Nothing to set up: the migration `20261209120000_trip_history` runs when the app starts and fills in the places of trips that already ended (from the stops still in the plan; a trip whose stops were deleted keeps its totals but shows no places).
+- **Verify:**
+  - Start a day with 2 places, mark both visited, end the day: the summary shows **See all your trips**; tap it and the trip is at the top, with today's date, "2 places", km, time and XP.
+  - Open the trip: both places in the order you visited them, with times. Then remove one of them from your plan: the trip still lists it.
+  - **Remove from history** → confirm: back on the list, "Trip removed from your history", and your XP and stamps are unchanged.
+  - Logged out, Profile → Trip history goes to the login screen and comes back after.
+  - Server check (optional): `docker compose --env-file .env.production --env-file .env.release exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT count(*) FILTER (WHERE jsonb_array_length(visits) > 0) AS with_places, count(*) AS ended FROM \"DayRun\" WHERE \"endedAt\" IS NOT NULL;"'` shows counts only, no personal data.
+
 ### ☐ 17b. Google Maps: photos, ratings and side quests
 **Needed by:** the real photo, "★ rating · Open now" line, Side quests and Food nearby on each place, and the side-quest pages. Without it, places show as before (no photo, our own food list).
 - Settings (Tour API): `GOOGLE_MAPS_SERVER_KEY`, and optionally `GOOGLE_DAILY_CAPS`. Google's own quotas can't be lowered on a trial account, so these caps (per day, Pune time, counted in Redis) are the hard limit; when one is reached the app hides Google extras until the next day. Details and nearby search stay inside the India free amounts (7,000 a month each). Photos are 400 a day (150 big photos + 250 row thumbnails), so at most about 5,000 paid photos a month (~₹900 at $2.10 per 1,000) on top of the free 7,000. If your server's `.env.production` sets `GOOGLE_DAILY_CAPS` with only `photo=`, thumbnails share that one limit; add `thumb=` to give them their own.

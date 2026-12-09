@@ -103,8 +103,10 @@ export const itineraryRepo = {
   setSkipped: (runId: number, skipped: number[]) => prisma.dayRun.update({ where: { id: runId }, data: { skipped } }),
 
   /** Ends the run only if it is still running (so two ends never overwrite each other's summary). */
-  endRun: (runId: number, data: { endedAt: Date; endReason: string; placesVisited: number; xpEarned: number; km: number }) =>
-    prisma.dayRun.updateMany({ where: { id: runId, endedAt: null }, data }),
+  endRun: (
+    runId: number,
+    data: { endedAt: Date; endReason: string; placesVisited: number; xpEarned: number; km: number; visits: Prisma.InputJsonValue }
+  ) => prisma.dayRun.updateMany({ where: { id: runId, endedAt: null }, data }),
 
   runById: (runId: number) => prisma.dayRun.findUniqueOrThrow({ where: { id: runId } }),
 
@@ -113,8 +115,37 @@ export const itineraryRepo = {
     prisma.itineraryStop.findMany({
       where: { itineraryDay: { userId }, done: true, doneAt: { gte: from, lte: to } },
       orderBy: { doneAt: 'asc' },
-      select: { id: true, xpAwarded: true, place: { select: { latitude: true, longitude: true } } },
+      select: {
+        id: true,
+        name: true,
+        name_mr: true,
+        doneAt: true,
+        xpAwarded: true,
+        placeId: true,
+        place: { select: { name: true, name_mr: true, category: true, area: true, latitude: true, longitude: true } },
+      },
     }),
+
+  /**
+   * Trip history: ended trips that visited at least one place, newest first. Keyset paging after
+   * (startedAt, id) of the last trip shown, so removing a trip never breaks the next page.
+   */
+  history: (userId: number, take: number, after?: { startedAt: Date; id: number }) =>
+    prisma.dayRun.findMany({
+      where: {
+        userId,
+        endedAt: { not: null },
+        placesVisited: { gt: 0 },
+        ...(after
+          ? { OR: [{ startedAt: { lt: after.startedAt } }, { startedAt: after.startedAt, id: { lt: after.id } }] }
+          : {}),
+      },
+      orderBy: [{ startedAt: 'desc' }, { id: 'desc' }],
+      take,
+    }),
+
+  /** Removes an ended trip from history (the plan, XP and stamps stay). Returns how many rows went. */
+  deleteEndedRun: (userId: number, runId: number) => prisma.dayRun.deleteMany({ where: { id: runId, userId, endedAt: { not: null } } }),
 
   reorder: (stops: { id: number; order: number; time?: string }[]) =>
     prisma.$transaction(stops.map((s) => prisma.itineraryStop.update({ where: { id: s.id }, data: { order: s.order, ...(s.time ? { time: s.time } : {}) } }))),

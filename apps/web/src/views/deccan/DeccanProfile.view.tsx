@@ -114,6 +114,20 @@ export default function DeccanProfileView({ v }: ViewProps) {
                 <path d="M9 6l6 6-6 6" />
               </svg>
             </Link>
+            <Link to={v.tripsHref} className="row" style={{ display: "flex", alignItems: "center", gap: "14px", padding: "11px 8px", margin: "0 -8px", borderRadius: "12px", borderBottom: "1px solid var(--line)", textDecoration: "none", color: "var(--ink)" }}>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="5" cy="18" r="2" />
+                <circle cx="19" cy="6" r="2" />
+                <path d="M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6" />
+              </svg>
+              <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "1px" }}>
+                <span style={{ fontSize: "15px", fontWeight: "600" }}>{t('profile.tripHistory')}</span>
+                <span style={{ fontSize: "12.5px", color: "var(--muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{v.tripsText}</span>
+              </span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </Link>
             <Link to="/settings" className="row" style={{ display: "flex", alignItems: "center", gap: "14px", padding: "11px 8px", margin: "0 -8px", borderRadius: "12px", borderBottom: "1px solid var(--line)", textDecoration: "none", color: "var(--ink)" }}>
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0E5B5E" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" />

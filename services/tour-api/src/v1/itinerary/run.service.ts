@@ -1,4 +1,4 @@
-import type { DayRun } from '@prisma/client';
+import type { DayRun, Prisma } from '@prisma/client';
 import { badRequest, conflict, notFound } from '../../lib/errors';
 import { haversineKm } from '../../lib/geo';
 import { itineraryRepo } from './itinerary.repository';
@@ -22,6 +22,53 @@ export const isStale = (startedAt: Date, now = new Date()) =>
   now.getTime() - startedAt.getTime() > MAX_RUN_MS || tripDay(now) !== tripDay(startedAt);
 
 export type EndReason = 'user' | 'complete' | 'replaced' | 'auto';
+
+/** One place visited on a trip, as frozen in DayRun.visits. */
+export type Visit = {
+  placeId: number | null;
+  name: string;
+  nameMr: string | null;
+  category: string | null;
+  area: string | null;
+  at: string;
+  xp: number;
+};
+
+const HISTORY_PAGE = 20;
+
+/** Reads DayRun.visits defensively (it is JSON, so never trust its shape blindly). */
+export function visitsOf(r: DayRun): Visit[] {
+  if (!Array.isArray(r.visits)) return [];
+  return r.visits.flatMap((v) => {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return [];
+    const o = v as Record<string, unknown>;
+    if (typeof o.name !== 'string' || typeof o.at !== 'string') return [];
+    const str = (x: unknown) => (typeof x === 'string' ? x : null);
+    return [
+      {
+        placeId: typeof o.placeId === 'number' ? o.placeId : null,
+        name: o.name,
+        nameMr: str(o.nameMr),
+        category: str(o.category),
+        area: str(o.area),
+        at: o.at,
+        xp: typeof o.xp === 'number' ? o.xp : 0,
+      },
+    ];
+  });
+}
+
+/** A past trip for the history screens: the run's summary plus the places it visited. */
+export const toTripDto = (r: DayRun) => ({ ...toRunDto(r), visits: visitsOf(r) });
+
+/** Paging cursor: "<startedAt ms>.<id>" of the last trip on the previous page. */
+const cursorOf = (r: DayRun) => `${r.startedAt.getTime()}.${r.id}`;
+export const CURSOR = /^\d{1,15}\.\d{1,10}$/;
+function parseCursor(c?: string) {
+  if (!c) return undefined;
+  const [ms, id] = c.split('.').map(Number);
+  return { startedAt: new Date(ms), id };
+}
 
 export function toRunDto(r: DayRun) {
   return {
@@ -50,12 +97,23 @@ async function finish(userId: number, run: DayRun, reason: EndReason, now = new 
   const pts = done.flatMap((s) => (s.place?.latitude != null && s.place.longitude != null ? [{ lat: s.place.latitude, lng: s.place.longitude }] : []));
   let km = 0;
   for (let i = 1; i < pts.length; i++) km += haversineKm(pts[i - 1], pts[i]);
+  // Frozen now, so the history keeps these places even if the plan changes later
+  const visits: Visit[] = done.map((s) => ({
+    placeId: s.placeId,
+    name: s.place?.name ?? s.name,
+    nameMr: s.place?.name_mr ?? s.name_mr,
+    category: s.place?.category ?? null,
+    area: s.place?.area ?? null,
+    at: (s.doneAt ?? endedAt).toISOString(),
+    xp: s.xpAwarded,
+  }));
   await itineraryRepo.endRun(run.id, {
     endedAt,
     endReason: reason,
     placesVisited: done.length,
     xpEarned: done.reduce((n, s) => n + s.xpAwarded, 0),
     km: Math.round(km * 10) / 10,
+    visits: visits as unknown as Prisma.InputJsonValue,
   });
   return itineraryRepo.runById(run.id);
 }
@@ -104,6 +162,29 @@ export const runService = {
     if (skipped) set.add(stopId);
     else set.delete(stopId);
     return toRunDto(await itineraryRepo.setSkipped(run.id, [...set]));
+  },
+
+  /** Trip history, newest first, a page at a time. A forgotten trip is ended first so it shows up. */
+  async history(userId: number, cursor?: string) {
+    await running(userId);
+    const runs = await itineraryRepo.history(userId, HISTORY_PAGE + 1, parseCursor(cursor));
+    const page = runs.slice(0, HISTORY_PAGE);
+    return { trips: page.map(toTripDto), nextCursor: runs.length > HISTORY_PAGE ? cursorOf(page[page.length - 1]) : null };
+  },
+
+  /** One past trip with its places. A trip still running is not history yet. */
+  async trip(userId: number, runId: number) {
+    const run = await owned(userId, runId);
+    if (!run.endedAt) throw notFound('RUN_NOT_FOUND', 'That trip was not found');
+    return toTripDto(run);
+  },
+
+  /** Remove a past trip from history. The plan, XP and stamps are not touched. */
+  async remove(userId: number, runId: number) {
+    const run = await owned(userId, runId);
+    if (!run.endedAt) throw conflict('RUN_RUNNING', 'End this trip before removing it');
+    await itineraryRepo.deleteEndedRun(userId, runId);
+    return { removed: true };
   },
 
   /** End the trip and return its summary. Ending an ended trip returns the same summary. */

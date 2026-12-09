@@ -50,6 +50,8 @@ export default function SettingsScreen() {
     visitedHref: s.loggedIn ? '/profile/visited' : '/login?next=%2Fprofile%2Fvisited',
     savedText: s.savedText,
     savedHref: s.savedHref,
+    tripsText: s.tripsText,
+    tripsHref: s.tripsHref,
     safetyStatus: t(complete ? 'profile.complete' : 'profile.needsSetup'),
     safetyDot: complete ? '#2FA58A' : '#C27A1E',
     contactsText: s.contactsText,

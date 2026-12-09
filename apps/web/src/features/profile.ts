@@ -53,6 +53,8 @@ export function useProfileSummary() {
         ? t('common.loading')
         : t('profile.savedLogin'),
     savedHref: loggedIn ? '/profile/saved' : '/login?next=%2Fprofile%2Fsaved',
+    tripsText: t(loggedIn ? 'profile.tripsText' : 'profile.tripsLogin'),
+    tripsHref: loggedIn ? '/profile/trips' : '/login?next=%2Fprofile%2Ftrips',
     contactsText: contacts.length ? namesText(contacts.map((c) => c.name)) : t(loggedIn ? 'profile.contactsAdd' : 'profile.contactsLogin'),
     contactsCount: contacts.length,
     offlineText: saved.length ? t('profile.offlineSaved', { n: saved.length, names: namesText(saved.map((p) => p.name.replace(/ (Fort|peths)$/, ''))) }) : t('profile.offlineNone'),
