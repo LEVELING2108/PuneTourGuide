@@ -1,8 +1,8 @@
-# 🏰 Pune Explorer
+# Pune Explorer
 
-A travel guide for Pune where help is always one tap or one shake away, even offline. Pune Explorer merges PuneTourGuide (places, day plans, XP) with RoadSoS (SOS, live location, nearby hospitals), in two themes: Classic and Deccan.
+A travel guide for Pune where help is always one tap or one shake away, even offline. Pune Explorer merges PuneTourGuide (places, day plans, XP) with RoadSoS (SOS, live location, nearby hospitals), in two themes (Classic and Deccan) and 18 Indian languages.
 
-**🌐 Website: [puneexplorer.dev](https://puneexplorer.dev)** · **📱 App: [app.puneexplorer.dev](https://app.puneexplorer.dev)** (installs on your phone from the browser; Android app coming, join the waitlist on the website)
+**Website: [puneexplorer.dev](https://puneexplorer.dev)** · **App: [app.puneexplorer.dev](https://app.puneexplorer.dev)** (installs on your phone from the browser; Android app coming, join the waitlist on the website)
 
 ---
 
@@ -22,7 +22,7 @@ A travel guide for Pune where help is always one tap or one shake away, even off
 
 ---
 
-## ✨ What it does
+## What it does
 
 ### Discover Pune
 
@@ -37,6 +37,7 @@ A travel guide for Pune where help is always one tap or one shake away, even off
 * **Optimise** reorders the stops by real travel time and tells you how many minutes it saved.
 * **Trip mode (Start Day)**: next stop, directions (in the app or Google Maps), and an "You've arrived?" prompt only after you've stayed near the stop for 30 seconds. Works with no signal and syncs later.
 * **Share your live trip** with your emergency contacts through a private link that stops when the day ends.
+* **Trip history**: every finished day is kept in your profile, grouped by month, with the places in the order you visited them, the time at each, km, time out and XP. Editing your plan later never changes a past trip, and you can remove any trip from your history.
 
 ### Help, even offline
 
@@ -53,16 +54,16 @@ A travel guide for Pune where help is always one tap or one shake away, even off
 ### Your way
 
 * **Two themes**: *Classic* (plain emerald) and *Deccan* (Paithani plum, haldi gold, Marathi labels).
-* **Languages**: the SOS screens are in English, मराठी, हिंदी and ગુજરાતી; the rest of the app is in English for now.
+* **18 languages**, the whole app: English, मराठी, हिंदी and ગુજરાતી, plus (in Beta) தமிழ், తెలుగు, ಕನ್ನಡ, മലയാളം, বাংলা, ଓଡ଼ିଆ, ਪੰਜਾਬੀ, नेपाली, অসমীয়া, कोंकणी, मैथिली, and right-to-left اردو, سنڌي and کٲشُر. Bodo, Dogri, Manipuri, Santali and Sanskrit are coming. Extra languages and their fonts download only when picked, so the app stays small; emails and SMS stay in English, and digits are always 0-9.
 * **Accounts**: email and password or Sign in with Google; phone login when a server SMS provider is set up. You can delete your account and data from Settings.
 
 ---
 
-## 🧱 How it's built
+## How it's built
 
 | Part | What it is |
 | :--- | :--- |
-| `apps/web/` | The app: React + Vite PWA (installable, works offline with a service worker), Leaflet maps. The same code builds the Android app with Capacitor |
+| `apps/web/` | The app: React + Vite PWA (installable, works offline with a service worker), Leaflet maps, i18next translations in `src/i18n/locales/`. The same code builds the Android app with Capacitor |
 | `apps/landing/` | The website at puneexplorer.dev: static HTML/CSS, served by the API on the main domain |
 | `services/tour-api/` | Express + TypeScript API: places, plans, trip mode, accounts, SOS alerts, waitlist. Prisma on PostgreSQL + PostGIS, Redis for shared rate limits and caches, BullMQ for the SMS queue |
 | `services/safety/` | FastAPI service from RoadSoS: emergency-service lookup and live-location tracking over WebSockets |
@@ -73,7 +74,7 @@ A travel guide for Pune where help is always one tap or one shake away, even off
 
 ---
 
-## 🛠️ Run it on your computer
+## Run it on your computer
 
 ### Prerequisites
 
@@ -142,7 +143,7 @@ Open **<http://localhost:5050>**. On a phone on the same Wi-Fi, open `http://<yo
 
 ---
 
-## 🚀 How it runs in production
+## How it runs in production
 
 * **One server** (Google Cloud, Mumbai) running Docker Compose: the API (which also serves the app and the website), the safety service, PostgreSQL + PostGIS, Redis and Caddy for HTTPS.
 * **Two addresses**: `puneexplorer.dev` shows the website; `app.puneexplorer.dev` is the app. Old app links on the main address forward to the app, and phones that installed the app from the old address keep an offline emergency page.
@@ -154,7 +155,7 @@ The full step-by-step setup, with a real-world check for each service, is in **[
 
 ---
 
-## 🌿 Branches
+## Branches
 
 * Every change goes on its own branch and in through a **pull request into `research`**. Merging into `research` deploys to the live server.
 * **`main` only takes `research`**, through a pull request merged with *Create a merge commit*. Nobody commits to `main` directly.
@@ -162,7 +163,7 @@ The full step-by-step setup, with a real-world check for each service, is in **[
 
 ---
 
-## 🌐 Local ports
+## Local ports
 
 | Component | URL |
 | :--- | :--- |
@@ -176,7 +177,7 @@ These ports avoid the usual ones (5432, 6379, 8000), so a PostgreSQL installed o
 
 ---
 
-## 🤝 Contributors & Special Thanks
+## Contributors & Special Thanks
 
 A huge **thank you** to everyone who has given their time, knowledge and code to **Pune Explorer**.
 
@@ -184,11 +185,11 @@ A huge **thank you** to everyone who has given their time, knowledge and code to
 * **[Aman Kumar (@kmr26-aman)](https://github.com/kmr26-aman)**: team member on Pune Explorer.
 * **[Sanika Darekar (@sanikadarekar)](https://github.com/sanikadarekar)**: the multi-container Docker Compose setup (PostgreSQL + PostGIS and Redis), the developer-first [`CONTRIBUTING.md`](./CONTRIBUTING.md), backend schema and API specifications, and the root environment configuration.
 
-Contributions are welcome: bug reports, Marathi, Hindi or Gujarati reviews of the translations, hidden gems of Pune, or code. Start with the **[Contribution Guidelines](./CONTRIBUTING.md)**.
+Contributions are welcome: bug reports, a native speaker's review of any translation (the Beta languages most of all), hidden gems of Pune, or code. Start with the **[Contribution Guidelines](./CONTRIBUTING.md)**.
 
 ---
 
-## 📜 License & data
+## License & data
 
 * **Project license:** ISC.
 * **Map data:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (help points, routing via OSRM, address search via Nominatim).
