@@ -2,8 +2,9 @@
  * Fonts are served with the app (not from Google Fonts): they work offline, never block the
  * first paint on a third-party server, and visitors' IPs are not sent to Google.
  * Only the subsets the app uses: Latin, plus Devanagari for Marathi and Hindi.
- * Gujarati uses Mukta Vaani (Mukta's Gujarati sibling). Browsers fetch a script's file only when
- * the page shows that script, so English readers never download the Indian-script fonts.
+ * Gujarati uses Mukta Vaani (Mukta's Gujarati sibling). Each file carries its script's unicode-range
+ * (added at build time, see vite.config.ts), so browsers fetch a script's file only when the page shows
+ * that script, and English readers never download the Indian-script fonts.
  */
 // Classic
 import '@fontsource/instrument-serif/latin-400.css';
@@ -60,3 +61,8 @@ import '@fontsource/noto-sans-gurmukhi/gurmukhi-400.css';
 import '@fontsource/noto-sans-gurmukhi/gurmukhi-500.css';
 import '@fontsource/noto-sans-gurmukhi/gurmukhi-600.css';
 import '@fontsource/noto-sans-gurmukhi/gurmukhi-700.css';
+// Urdu, Sindhi, Kashmiri (Arabic script, Naskh style: compact enough for buttons; also in assets/more/)
+import '@fontsource/noto-naskh-arabic/arabic-400.css';
+import '@fontsource/noto-naskh-arabic/arabic-500.css';
+import '@fontsource/noto-naskh-arabic/arabic-600.css';
+import '@fontsource/noto-naskh-arabic/arabic-700.css';

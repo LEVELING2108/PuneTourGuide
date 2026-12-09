@@ -97,7 +97,7 @@ export default function DeccanPlaceView({ v }: ViewProps) {
             <div style={{ fontFamily: "var(--font-accent)", fontSize: "17px", color: "var(--primary)" }}>{v.nameMr}</div>
             {v.ratingLine && <div style={{ fontSize: "13.5px", fontWeight: "600", color: "#86611F" }}>{v.ratingLine}</div>}
           </div>
-          <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.5", color: "#3E342C" }}>
+          <p dir="auto" style={{ margin: "0", fontSize: "15px", lineHeight: "1.5", color: "#3E342C" }}>
             {v.description}
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", borderTop: "1.5px dashed #D8C6A6", paddingTop: "10px" }}>

@@ -85,7 +85,7 @@ export default function PlaceView({ v }: ViewProps) {
         </div>
       </div>
       <div style={{ position: "absolute", top: "calc(var(--sb) + 328px)", insetInlineStart: "0", insetInlineEnd: "0", bottom: "0", background: "var(--bg)", borderRadius: "30px 30px 0 0", padding: "28px 24px 28px", display: "flex", flexDirection: "column", gap: "20px", overflowY: "auto", boxSizing: "border-box" }}>
-        <p className="rise d3" style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#2C3431" }}>
+        <p className="rise d3" dir="auto" style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#2C3431" }}>
           {v.description}
         </p>
         <div className="rise d4" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
