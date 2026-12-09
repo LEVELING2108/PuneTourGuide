@@ -98,7 +98,7 @@ export default function OnboardView({ v }: ViewProps) {
         </label>
         <div className="rise d5" style={{ borderRadius: "16px", background: "var(--surface)", border: "1px solid var(--line)", padding: "12px 14px", display: "flex", flexDirection: "column", gap: "6px" }}>
           <div style={{ fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.14em", color: "var(--muted)" }}>{v.willGet}</div>
-          <div style={{ alignSelf: "flex-start", maxWidth: "92%", padding: "9px 12px", borderRadius: "14px", borderEndStartRadius: "4px", background: "#F0F1EE", fontSize: "12.5px", lineHeight: "1.45", color: "var(--ink)" }}>
+          <div dir="ltr" style={{ alignSelf: "flex-start", maxWidth: "92%", padding: "9px 12px", borderRadius: "14px", borderEndStartRadius: "4px", background: "#F0F1EE", fontSize: "12.5px", lineHeight: "1.45", color: "var(--ink)" }}>
             {v.smsPreview}
           </div>
           <div style={{ fontSize: "11px", color: "var(--muted)" }}>{v.smsNote}</div>

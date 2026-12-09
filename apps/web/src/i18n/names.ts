@@ -16,6 +16,7 @@ export const NATIVE_NAMES: Record<string, string> = {
   en: 'English', mr: 'मराठी', hi: 'हिन्दी', gu: 'ગુજરાતી',
   ta: 'தமிழ்', te: 'తెలుగు', kn: 'ಕನ್ನಡ', ml: 'മലയാളം', bn: 'বাংলা', or: 'ଓଡ଼ିଆ',
   pa: 'ਪੰਜਾਬੀ', ne: 'नेपाली', as: 'অসমীয়া', kok: 'कोंकणी', mai: 'मैथिली',
+  ur: 'اردو', sd: 'سنڌي', ks: 'کٲشُر',
 };
 
 /** English name of a language, or its code if unknown. */

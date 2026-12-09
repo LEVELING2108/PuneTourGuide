@@ -50,7 +50,12 @@ i18n.on('languageChanged', (lang) => {
 });
 
 /** Locale for dates and numbers. Digits stay 0-9 in every language, like the rest of the app. */
-export const dateLocale = () => `${uiLanguage(i18n.language)}-IN-u-nu-latn`;
+// Sindhi in India defaults to Devanagari in Intl; the app writes it in Arabic script
+const SCRIPT: Record<string, string> = { sd: 'sd-Arab' };
+export const dateLocale = () => {
+  const ui = uiLanguage(i18n.language);
+  return `${SCRIPT[ui] ?? ui}-IN-u-nu-latn`;
+};
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 /** The server's English weekday ("Monday" or "Mon") in the chosen language, long or short to match. */
