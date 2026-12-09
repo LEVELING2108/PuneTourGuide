@@ -1,15 +1,16 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 const css = `
 .home-duo{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 0}
 .home-duo>a{flex:1 1 0;min-width:0;min-height:44px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 12px;text-decoration:none}
 .home-duo>a:first-child{flex-grow:1.25}
-.home-duo>a+a{border-left:1px solid var(--line)}
+.home-duo>a+a{border-inline-start:1px solid var(--line)}
 .home-duo svg{flex:none}
 .home-duo b,.home-duo span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .home-duo b{font-size:14px;line-height:20px;font-weight:600;color:var(--ink)}
 .home-duo span{font-size:12px;line-height:16px;color:var(--muted)}
-@media (max-width:359px){.home-duo{flex-direction:column}.home-duo>a{flex:none}.home-duo>a+a{border-left:none;border-top:1px solid var(--line)}}
+@media (max-width:359px){.home-duo{flex-direction:column}.home-duo>a{flex:none}.home-duo>a+a{border-inline-start:none;border-top:1px solid var(--line)}}
 `;
 
 /** Longer days show only the count, not the dots. */
@@ -19,15 +20,16 @@ export type RouteDots = { done: boolean[]; current: number } | null;
 
 /** The day's stops as a route line: gold up to where you are. */
 export function DayRoute({ route }: { route: RouteDots }) {
+  const { t } = useTranslation();
   if (!route) return null;
   const { done, current } = route;
   return (
     <div style={{ display: 'flex', alignItems: 'center', fontSize: '14px', color: 'var(--muted)' }}>
       {done.length > MAX_DOTS && (
         // Too many stops for dots: one gold bar, filled up to the current stop
-        <div aria-hidden="true" data-route="bar" style={{ position: 'relative', flex: '1', maxWidth: '200px', height: '4px', marginRight: '16px', borderRadius: '2px', background: 'var(--line)' }}>
-          <i style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${(current / (done.length - 1)) * 100}%`, borderRadius: '2px', background: 'var(--gold)' }} />
-          <i style={{ position: 'absolute', top: '-3px', left: `calc(${(current / (done.length - 1)) * 100}% - 5px)`, width: '10px', height: '10px', borderRadius: '50%', background: 'var(--gold)' }} />
+        <div aria-hidden="true" data-route="bar" style={{ position: 'relative', flex: '1', maxWidth: '200px', height: '4px', marginInlineEnd: '16px', borderRadius: '2px', background: 'var(--line)' }}>
+          <i style={{ position: 'absolute', insetInlineStart: 0, top: 0, bottom: 0, width: `${(current / (done.length - 1)) * 100}%`, borderRadius: '2px', background: 'var(--gold)' }} />
+          <i style={{ position: 'absolute', top: '-3px', insetInlineStart: `calc(${(current / (done.length - 1)) * 100}% - 5px)`, width: '10px', height: '10px', borderRadius: '50%', background: 'var(--gold)' }} />
         </div>
       )}
       {done.length > 1 && done.length <= MAX_DOTS && (
@@ -40,7 +42,7 @@ export function DayRoute({ route }: { route: RouteDots }) {
           ))}
         </div>
       )}
-      <span style={{ marginLeft: 'auto', fontVariantNumeric: 'tabular-nums' }}>{`Stop ${current + 1} of ${done.length}`}</span>
+      <span style={{ marginInlineStart: 'auto', fontVariantNumeric: 'tabular-nums' }}>{t('home.stopOf', { n: current + 1, total: done.length })}</span>
     </div>
   );
 }
@@ -52,6 +54,7 @@ export type HomeStatus = {
 
 /** Safety (once it is set up) and, when logged in, stamps and XP. "Not set up" keeps its own amber card. */
 export function StatusCard({ status }: { status: HomeStatus }) {
+  const { t } = useTranslation();
   if (!status.safety && !status.progress) return null;
   return (
     <div className="home-duo">
@@ -63,7 +66,7 @@ export function StatusCard({ status }: { status: HomeStatus }) {
             <path d="M9 12l2 2 4-4" />
           </svg>
           <div style={{ minWidth: 0 }}>
-            <b>Safety ready</b>
+            <b>{t('home.safetyReady')}</b>
             <span>{status.safety.detail}</span>
           </div>
         </Link>
@@ -90,7 +93,7 @@ const ART = {
 /** Line drawing for a collection tile. */
 export function CollectionArt({ kind }: { kind: keyof typeof ART }) {
   return (
-    <svg className="home-art" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ position: 'absolute', right: '10px', bottom: '8px' }}>
+    <svg className="home-art" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ position: 'absolute', insetInlineEnd: '10px', bottom: '8px' }}>
       <path d={ART[kind]} />
     </svg>
   );

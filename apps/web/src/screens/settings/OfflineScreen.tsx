@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
+import i18n from '../../i18n';
 import { Themed } from '../../components/Themed';
 import { mb, offlineApi, packBytes, tilesAllowed, useOffline, type PackSummary, type SavedPack } from '../../features/offline';
 import { toggleColors, usePalette } from '../../lib/palette';
@@ -18,12 +20,13 @@ const kindOf = (id: string) => (id === 'old-pune' ? 'city' : id === 'shivajinaga
 
 const ago = (t: number) => {
   const days = Math.floor((Date.now() - t) / 86_400_000);
-  return days <= 0 ? 'saved today' : days === 1 ? 'saved yesterday' : `saved ${days} days ago`;
+  return days <= 0 ? i18n.t('offline.savedToday') : days === 1 ? i18n.t('offline.savedYesterday') : i18n.t('offline.savedAgo', { count: days });
 };
 
 /** Offline packs (TECH_DESIGN §9.9): area data in IndexedDB, map tiles in a named cache. */
 export default function OfflineScreen() {
   const p = usePalette();
+  const { t } = useTranslation();
   const theme = useTheme();
   const loggedIn = useIsLoggedIn();
   const { autoDownloadPacks, set } = useSettingsStore();
@@ -68,8 +71,8 @@ export default function OfflineScreen() {
       warn,
       name: x.name,
       tone: tones[kindOf(x.id)],
-      meta: [mb(x.bytes), `${x.hospitals} hospitals`, x.tilesSaved ? null : 'no map tiles', ago(x.savedAt)].filter(Boolean).join(' · '),
-      removeLabel: `Delete ${x.name} pack`,
+      meta: [mb(x.bytes), t('offline.hospitals', { count: x.hospitals }), x.tilesSaved ? null : t('offline.noTiles'), ago(x.savedAt)].filter(Boolean).join(' · '),
+      removeLabel: t('offline.delete', { name: x.name }),
       remove: () => {
         setPending((m) => ({ ...m, [x.id]: x }));
         timers.current[x.id] = window.setTimeout(() => {
@@ -93,7 +96,7 @@ export default function OfflineScreen() {
         });
         void restore(x);
       },
-      goneText: warn ? `${x.name} removed · it's in your plan and has weak signal` : `${x.name} removed · ${mb(x.bytes)} freed`,
+      goneText: warn ? t('offline.removedWarn', { name: x.name }) : t('offline.removedFreed', { name: x.name, size: mb(x.bytes) }),
     };
   });
 
@@ -107,19 +110,19 @@ export default function OfflineScreen() {
       tone: tones[kindOf(s.id)],
       status: busy
         ? withTiles
-          ? 'Downloading… map, hospitals, numbers'
-          : 'Downloading… hospitals, numbers'
-        : [mb(sizeOf(s)), s.inPlan.length ? `in your Day ${s.planDays.join(' & ')} plan` : `${s.hospitals} hospitals`].join(' · '),
+          ? t('offline.downloadingMap')
+          : t('offline.downloading')
+        : [mb(sizeOf(s)), s.inPlan.length ? t('offline.inPlan', { days: s.planDays.join(' & ') }) : t('offline.hospitals', { count: s.hospitals })].join(' · '),
       busy,
-      btnLabel: busy ? 'Saving' : 'Download',
+      btnLabel: t(busy ? 'offline.saving' : 'offline.download'),
       btnBg: p.ink,
       btnFg: p.onInk,
       showBar: busy,
       prog: `${Math.round((prog ?? 0) * 100)}%`,
-      downloadLabel: `Download ${s.name}`,
+      downloadLabel: t('offline.downloadName', { name: s.name }),
       download: () => {
         setError('');
-        download(s).catch((err) => setError(err instanceof Error ? err.message : 'Download failed'));
+        download(s).catch((err) => setError(err instanceof Error ? err.message : t('offline.downloadFailed')));
       },
     };
   };
@@ -131,21 +134,21 @@ export default function OfflineScreen() {
   const quota = storage?.quota ?? 0;
 
   const v = {
-    usedText: `${mb(used)} used`,
-    quotaText: quota ? `of ${quota >= 1024 ** 3 ? `${Math.round(quota / 1024 ** 3)} GB` : mb(quota)}` : '',
+    usedText: t('offline.used', { size: mb(used) }),
+    quotaText: quota ? t('offline.of', { size: quota >= 1024 ** 3 ? `${Math.round(quota / 1024 ** 3)} GB` : mb(quota) }) : '',
     usedPct: quota ? `${Math.min(100, Math.max(0.5, (used / quota) * 100)).toFixed(1)}%` : '0.5%',
     saved: savedRows,
     noneSaved: loaded && savedRows.length === 0,
     groups: [
-      ...(suggested.length ? [{ key: 'suggested', title: 'SUGGESTED FOR YOUR TRIPS', items: suggested.map(card) }] : []),
-      ...(others.length ? [{ key: 'others', title: suggested.length ? 'MORE AREAS' : 'AREAS AROUND PUNE', items: others.map(card) }] : []),
-      ...(packsQ.isError && !error ? [{ key: 'offline', title: "YOU'RE OFFLINE · SAVED PACKS STILL WORK", items: [] }] : []),
+      ...(suggested.length ? [{ key: 'suggested', title: t('offline.suggested'), items: suggested.map(card) }] : []),
+      ...(others.length ? [{ key: 'others', title: t(suggested.length ? 'offline.moreAreas' : 'offline.areas'), items: others.map(card) }] : []),
+      ...(packsQ.isError && !error ? [{ key: 'offline', title: t('offline.youreOffline'), items: [] }] : []),
       ...(error ? [{ key: 'err', title: error.toUpperCase(), items: [] }] : []),
     ],
     autoPressed: auto.pressed,
     autoTrack: auto.track,
     autoKnob: auto.knob,
-    autoText: 'On Wi-Fi only',
+    autoText: t('offline.wifiOnly'),
     toggleAuto: () => set({ autoDownloadPacks: !autoDownloadPacks }),
   };
   return <Themed classic={OfflineView} deccan={DeccanOfflineView} v={v} />;

@@ -1,3 +1,4 @@
+import i18n from '../i18n';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { renderGoogleButton, type GoogleContext } from '../features/google';
 import { useSettingsStore } from '../stores/settings';
@@ -34,7 +35,7 @@ export function GoogleButton({ context, onToken, onUnavailable, className, style
       onToken: (t) => tokenRef.current(t),
     })
       .then(() => live && setReady(true))
-      .catch((e: unknown) => live && setProblem(e instanceof Error ? e.message : 'Google sign-in could not load.'));
+      .catch((e: unknown) => live && setProblem(e instanceof Error ? e.message : i18n.t('auth.googleLoadFailed')));
     return () => {
       live = false;
     };
@@ -42,7 +43,7 @@ export function GoogleButton({ context, onToken, onUnavailable, className, style
 
   const standIn = (e: React.MouseEvent) => {
     e.preventDefault();
-    onUnavailable(problem || 'Google sign-in is still loading. Try again in a moment.');
+    onUnavailable(problem || i18n.t('auth.googleLoading'));
   };
 
   return (

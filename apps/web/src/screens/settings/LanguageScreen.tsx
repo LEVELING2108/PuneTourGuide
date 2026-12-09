@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { READY_LANGUAGES } from '../../i18n';
+import { ENGLISH_NAMES, englishName, nativeName } from '../../i18n/names';
 import { Themed } from '../../components/Themed';
 import { lastPosition } from '../../features/permissions';
 import { savePrefs } from '../../features/preferences';
@@ -8,18 +11,16 @@ import LanguageView from '../../views/classic/Language.view';
 import DeccanLanguageView from '../../views/deccan/DeccanLanguage.view';
 
 const PRIMARY = [
-  { id: 'en', native: 'English', english: 'Default', preview: 'Where to, today?' },
+  { id: 'en', native: 'English', english: 'Default', preview: 'Where to today?' },
   { id: 'mr', native: 'मराठी', english: 'Marathi', preview: 'आज कुठे जायचं?' },
   { id: 'hi', native: 'हिन्दी', english: 'Hindi', preview: 'आज कहाँ चलें?' },
-  { id: 'gu', native: 'ગુજરાતી', english: 'Gujarati', preview: 'આજે ક્યાં જવું છે?' },
+  { id: 'gu', native: 'ગુજરાતી', english: 'Gujarati', preview: 'આજે ક્યાં જઈએ?' },
 ];
 
-/** Other Indian languages from RoadSoS (ISO code → English name). */
-const MORE_LANGUAGES: [string, string][] = [
-  ['as', 'Assamese'], ['bn', 'Bengali'], ['brx', 'Bodo'], ['doi', 'Dogri'], ['kn', 'Kannada'], ['ks', 'Kashmiri'],
-  ['kok', 'Konkani'], ['mai', 'Maithili'], ['ml', 'Malayalam'], ['mni', 'Manipuri'], ['ne', 'Nepali'], ['or', 'Odia'],
-  ['pa', 'Punjabi'], ['sa', 'Sanskrit'], ['sat', 'Santali'], ['sd', 'Sindhi'], ['ta', 'Tamil'], ['te', 'Telugu'], ['ur', 'Urdu'],
-];
+/** Other Indian languages from RoadSoS (ISO code → English name), in English alphabetical order. */
+const MORE_LANGUAGES: [string, string][] = Object.entries(ENGLISH_NAMES)
+  .filter(([id]) => !PRIMARY.some((l) => l.id === id))
+  .sort((a, b) => a[1].localeCompare(b[1]));
 
 /**
  * The state you are in, from your last known position (rough state boxes; Gujarat is checked
@@ -34,35 +35,43 @@ function stateLanguage(): string | null {
 }
 
 export default function LanguageScreen() {
+  const { t } = useTranslation();
   const p = usePalette();
   const { language, matchState, set } = useSettingsStore();
   const [expanded, setExpanded] = useState(false);
 
   const all: [string, string][] = [['en', 'English'], ['mr', 'Marathi'], ['hi', 'Hindi'], ['gu', 'Gujarati'], ...MORE_LANGUAGES];
-  const moreName = Object.fromEntries(MORE_LANGUAGES)[language];
-  const cur = PRIMARY.find((l) => l.id === language) ?? {
-    id: language,
-    native: moreName ?? language,
-    english: moreName ?? language,
-    preview: `${moreName ?? language} pack downloads when you tap Use`,
-  };
+  const ready = new Set(READY_LANGUAGES);
+  const cur = PRIMARY.find((l) => l.id === language) ??
+    (ready.has(language)
+      ? { id: language, native: nativeName(language), english: englishName(language), preview: t('language.sample') }
+      : { id: language, native: englishName(language), english: englishName(language), preview: t('language.moreSoon', { name: englishName(language) }) });
   const auto = toggleColors(p, matchState);
 
   const v = {
     langs: PRIMARY.map((l) => {
       const on = l.id === language;
-      return { ...l, key: l.id, checked: on ? 'true' : 'false', ring: on ? `7px solid ${p.primary}` : p.ringOff, pick: () => void savePrefs({ language: l.id }).catch(() => undefined) };
+      // Marathi, Hindi and Gujarati are drafts until a native speaker has checked them
+      return { ...l, english: l.id === 'en' ? t('language.default') : `${t(`language.names.${l.id}`)} · ${t('language.beta')}`, key: l.id, checked: on ? 'true' : 'false', ring: on ? `7px solid ${p.primary}` : p.ringOff, pick: () => void savePrefs({ language: l.id }).catch(() => undefined) };
     }),
-    allLangs: all.map(([id, label]) => ({ label, key: id, ...chipColors(p, id === language), pick: () => set({ language: id }) })),
+    // Languages without a translation file yet are shown, but not offered
+    allLangs: all.map(([id, label]) =>
+      ready.has(id)
+        ? { label, key: id, ...chipColors(p, id === language), disabled: false, pick: () => void savePrefs({ language: id }).catch(() => undefined) }
+        : { label, key: id, ...chipColors(p, id === language), disabled: true, pick: undefined }
+    ),
+    moreNote: t('language.comingSoon'),
+    // Every translation is a draft until a native speaker has checked it
+    draftNote: language !== 'en' && ready.has(language) ? t('language.draftNote') : '',
     collapsed: !expanded,
     expanded,
     expandedAttr: expanded ? 'true' : 'false',
-    moreLabel: expanded ? 'Show fewer' : 'All 22 Indian languages',
+    moreLabel: expanded ? t('language.fewer') : t('language.more'),
     chevron: expanded ? '-90deg' : '90deg',
     toggleMore: () => setExpanded(!expanded),
     preview: cur.preview,
     chosen: cur.native,
-    previewFont: language === 'en' ? p.displayFont : "'Mukta', 'Mukta Vaani', sans-serif",
+    previewFont: language === 'en' ? p.displayFont : "'Mukta', 'Mukta Vaani', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', 'Noto Naskh Arabic', sans-serif",
     previewSize: language === 'en' ? '34px' : '30px',
     autoPressed: auto.pressed,
     autoTrack: auto.track,

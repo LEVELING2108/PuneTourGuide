@@ -1,6 +1,8 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import i18n from '../../i18n';
 import type { PlanDay, Stop } from '../../api/itinerary';
 import { miscApi, placesApi } from '../../api/places';
 import { routingApi } from '../../api/routing';
@@ -12,7 +14,7 @@ import { driveMinutes, isMedical, useHelpNearby, type Help } from '../../feature
 import { useLiveStore } from '../../features/live';
 import { useCurrentPosition } from '../../features/location';
 import { PUNE_CENTRE } from '../../features/permissions';
-import { kmText, placeTone, usePlaceCount, usePlaces, usePlan } from '../../features/places';
+import { kmText, placeLabel, placeTone, usePlaceCount, usePlaces, usePlan } from '../../features/places';
 import { puneTodayIso } from '../../features/plan';
 import { distText, durText, metres, midpoint, parseAt, splitLegs, type LatLng, type Pair } from '../../lib/geo';
 import { chipColors, usePalette } from '../../lib/palette';
@@ -47,10 +49,11 @@ const hasCoords = (s: Stop): s is Stop & { place: { lat: number; lng: number } }
 
 /** "8 min walk" for short hops, else "12 min by auto" (from the real route leg). */
 const legText = (leg: { distanceM: number; durationS: number } | undefined) =>
-  !leg ? null : leg.distanceM < 1200 ? `${durText((leg.distanceM / 4.5 / 1000) * 3600)} walk` : `${durText(leg.durationS)} by auto`;
+  !leg ? null : leg.distanceM < 1200 ? i18n.t('map.walkLeg', { d: durText((leg.distanceM / 4.5 / 1000) * 3600) }) : i18n.t('map.autoLeg', { d: durText(leg.durationS) });
 
 export default function MapScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const p = usePalette();
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -141,7 +144,7 @@ export default function MapScreen() {
       const legInfo = route.data?.legs[i];
       if (!done && legInfo && leg.length > 1 && (isNext || to.place.weakSignal)) {
         const [lat, lng] = midpoint(leg);
-        cands.push({ force: true, box: { left: 44, right: 44, up: 12, down: 12 }, key: `lab${i}`, lat, lng, html: legPin(`${durText(legInfo.durationS)}${to.place.weakSignal ? ' · weak signal' : ''}`, to.place.weakSignal), z: 300 });
+        cands.push({ force: true, box: { left: 44, right: 44, up: 12, down: 12 }, key: `lab${i}`, lat, lng, html: legPin(`${durText(legInfo.durationS)}${to.place.weakSignal ? ` · ${i18n.t('map.weakSignal')}` : ''}`, to.place.weakSignal), z: 300 });
       }
     });
     stops.forEach((s, i) => {
@@ -179,7 +182,7 @@ export default function MapScreen() {
       );
   }
 
-  if (me) cands.unshift({ force: true, box: dotBox(18), key: 'me', lat: me.lat, lng: me.lng, html: mePin(18, '0 2px 8px rgba(17,22,20,0.3)'), title: 'You are here', z: 1000 });
+  if (me) cands.unshift({ force: true, box: dotBox(18), key: 'me', lat: me.lat, lng: me.lng, html: mePin(18, '0 2px 8px rgba(17,22,20,0.3)'), title: i18n.t('map.youAreHere'), z: 1000 });
   // You and route stops always; in Places mode labels come next, otherwise help comes first.
   const order = (c: Cand) => (c.force ? 0 : c.key.startsWith('p') ? (mode === 'places' ? 1 : 3) : 2);
   const kept = declutter([...cands].sort((a, b) => order(a) - order(b)), zoom, (c) => c.box, 26);
@@ -205,7 +208,7 @@ export default function MapScreen() {
       dot: isMedical(h) ? '#C8321C' : p.shield,
       phone: h.phone,
       callHref: h.phone ? `tel:${h.phone}` : `/directions?lat=${h.lat.toFixed(5)}&lng=${h.lng.toFixed(5)}&name=${encodeURIComponent(h.name)}`,
-      callLabel: h.phone ? `Call ${h.name}` : `Directions to ${h.name}`,
+      callLabel: t(h.phone ? 'map.callName' : 'map.directionsTo', { name: h.name }),
       isCall: !!h.phone,
       last: i === all.length - 1,
     }));
@@ -215,7 +218,7 @@ export default function MapScreen() {
     key: x.id,
     name: x.name,
     href: `/place/${x.id}`,
-    meta: [x.kind && x.category !== 'Heritage' ? x.kind : x.category, kmText(x.km), x.planStopId ? 'in your plan' : null].filter(Boolean).join(' · '),
+    meta: [placeLabel(x), kmText(x.km), x.planStopId ? t('map.inPlan') : null].filter(Boolean).join(' · '),
     tone: placeTone(x.category, theme),
     last: i === all.length - 1,
   }));
@@ -223,7 +226,7 @@ export default function MapScreen() {
   const nextLeg = next && nextIdx > 0 ? route.data?.legs[nextIdx - 1] : undefined;
   const afterLeg = after ? route.data?.legs[nextIdx] : undefined;
   const nextHospital = next?.place.hospital ? [next.place.hospital.name, kmText(next.place.hospital.km)].filter(Boolean).join(' ') : null;
-  const fromHere = next && me && nextIdx === 0 ? distText(metres(me, { lat: next.place.lat, lng: next.place.lng }) * 1.3) + ' away' : null;
+  const fromHere = next && me && nextIdx === 0 ? t('common.away', { d: distText(metres(me, { lat: next.place.lat, lng: next.place.lng }) * 1.3) }) : null;
 
   const search = async () => {
     const text = q.trim();
@@ -250,7 +253,7 @@ export default function MapScreen() {
           lines={lines}
           view={view}
           attributionTop={168}
-          label="Map of places, your route and help nearby"
+          label={t('map.mapLabel')}
           onMoveEnd={(c, z) => {
             setCentre(c);
             setZoom(z);
@@ -293,7 +296,7 @@ export default function MapScreen() {
 
     // Places sheet
     placeRows,
-    placesCount: placeCount.data === undefined ? '' : `${placeCount.data} within ${RADIUS_KM} km`,
+    placesCount: placeCount.data === undefined ? '' : t('map.within', { n: placeCount.data, km: RADIUS_KM }),
     noPlaces: !places.isLoading && placeList.length === 0,
 
     // Route sheet
@@ -302,9 +305,9 @@ export default function MapScreen() {
     routeEmpty: loggedIn && !plan.isLoading && stops.length === 0,
     routeDone: loggedIn && stops.length > 0 && !next,
     routeReady: loggedIn && !!next,
-    routeCount: stops.length ? `${stops.length} ${stops.length === 1 ? 'stop' : 'stops'} · ${left} left` : '',
+    routeCount: stops.length ? t('plan.left', { stops: t('common.stops', { count: stops.length }), n: left }) : '',
     nextNo: nextIdx + 1,
-    nextKicker: next ? `NEXT · ${next.time.toUpperCase()}` : '',
+    nextKicker: next ? t('map.next', { time: next.time.toUpperCase() }) : '',
     nextName: next?.place.name ?? '',
     nextMeta: [legText(nextLeg) ?? fromHere, nextHospital].filter(Boolean).join(' · '),
     hasAfter: !!after,
@@ -315,7 +318,7 @@ export default function MapScreen() {
     afterNoColor: after?.place.weakSignal ? '#8A4A12' : 'var(--muted)',
     afterColor: after?.place.weakSignal ? '#6E3A0E' : 'var(--muted)',
     afterText: after
-      ? [`Then ${after.place.name}`, afterLeg ? `${durText(afterLeg.durationS)} by auto` : null, after.place.weakSignal ? 'weak signal on the way, check help on the map first' : null]
+      ? [t('map.then', { name: after.place.name }), afterLeg ? t('map.autoLeg', { d: durText(afterLeg.durationS) }) : null, after.place.weakSignal ? t('map.weakOnWay') : null]
           .filter(Boolean)
           .join(' · ')
       : '',

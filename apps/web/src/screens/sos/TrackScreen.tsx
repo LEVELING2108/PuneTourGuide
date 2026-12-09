@@ -131,12 +131,12 @@ export default function TrackScreen() {
         </Suspense>
       )}
       <DeccanOnly>
-        <div aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 6, background: 'var(--gold)', zIndex: 3 }} />
+        <div aria-hidden="true" style={{ position: 'absolute', top: 0, insetInlineStart: 0, insetInlineEnd: 0, height: 6, background: 'var(--gold)', zIndex: 3 }} />
       </DeccanOnly>
       <div
         role="status"
         aria-live="polite"
-        style={{ position: 'absolute', top: 40, left: 16, right: 16, zIndex: 3, background: 'var(--ink)', color: 'var(--bg)', borderRadius: 24, padding: '16px 18px', boxShadow: '0 20px 40px -20px rgba(17,22,20,0.7)' }}
+        style={{ position: 'absolute', top: 40, insetInlineStart: 16, insetInlineEnd: 16, zIndex: 3, background: 'var(--ink)', color: 'var(--bg)', borderRadius: 24, padding: '16px 18px', boxShadow: '0 20px 40px -20px rgba(17,22,20,0.7)' }}
       >
         <div style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: '0.16em', color: state === 'live' && !stale ? '#2FA58A' : '#E0A458' }}>
           {state === 'live' && !stale ? '● LIVE' : state === 'live' ? 'NO RECENT UPDATE' : 'PUNE EXPLORER · SAFETY'}
@@ -147,7 +147,7 @@ export default function TrackScreen() {
         </div>
       </div>
 
-      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 3, background: 'var(--surface)', borderRadius: '30px 30px 0 0', padding: '18px 24px 28px', display: 'flex', flexDirection: 'column', gap: 12, boxShadow: '0 -20px 40px -24px rgba(17,22,20,0.35)' }}>
+      <div style={{ position: 'absolute', insetInlineStart: 0, insetInlineEnd: 0, bottom: 0, zIndex: 3, background: 'var(--surface)', borderRadius: '30px 30px 0 0', padding: '18px 24px 28px', display: 'flex', flexDirection: 'column', gap: 12, boxShadow: '0 -20px 40px -24px rgba(17,22,20,0.35)' }}>
         {hospital && (
           <div style={{ fontSize: 13, color: 'var(--muted)' }}>
             Nearest hospital to them: <b style={{ color: 'var(--ink)' }}>{hospital.name}</b>, {kmText(hospital.km)}

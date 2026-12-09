@@ -138,6 +138,7 @@ describe('itinerary + routes', () => {
     const clash = await api().patch(`/api/v1/itinerary/stops/${again.body.data.stop.id}`).set(auth(u.token)).send({ dayId: day2.id });
     expect(clash.status).toBe(409);
     expect(clash.body.error.code).toBe('ALREADY_IN_PLAN');
+    expect(clash.body.error.details).toMatchObject({ place: 'Shaniwar Wada', weekday: expect.any(String) });
 
     const other = await signUp();
     const [, otherDay2] = (await api().get('/api/v1/itinerary').set(auth(other.token))).body.data;

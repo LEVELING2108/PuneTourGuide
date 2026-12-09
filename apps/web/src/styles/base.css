@@ -124,3 +124,12 @@ body {
 .pe-map .leaflet-top.leaflet-right { top: var(--pe-attr-top, 0px); }
 .pe-map .leaflet-control-attribution { font-size: 9.5px; background: rgba(255, 255, 255, 0.72); border-radius: 8px 0 0 8px; padding: 1px 6px; }
 .pe-map .leaflet-control-attribution a { color: inherit; }
+
+/* Right-to-left languages: icons that point along the reading direction (back, forward, list
+   chevrons, sign out) mirror with the layout. Icons rotated inline (expand chevrons) keep their
+   own transform; map, compass and turn icons are not directional and stay as drawn. Scene art
+   that sits opposite the text (.mirror-rtl) flips with it. */
+[dir='rtl'] .mirror-rtl,
+[dir='rtl'] svg:has(path[d='M15 5l-7 7 7 7'], path[d='M9 6l6 6-6 6'], path[d='M5 12h14M13 6l6 6-6 6'], path[d^='M15 4h4a1 1 0 0 1 1 1v14']) {
+  transform: scaleX(-1);
+}

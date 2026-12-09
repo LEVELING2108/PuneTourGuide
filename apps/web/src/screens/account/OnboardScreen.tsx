@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { Themed } from '../../components/Themed';
@@ -5,6 +6,7 @@ import { useAccountRequired } from '../../features/account';
 import { canPickContacts, pickPhoneContact, useSaveContact } from '../../features/contacts';
 import { safeNext } from '../../features/signin';
 import { chipColors, usePalette } from '../../lib/palette';
+import { useUser } from '../../stores/auth';
 import OnboardView from '../../views/classic/Onboard.view';
 import DeccanOnboardView from '../../views/deccan/DeccanOnboard.view';
 import { RELATIONS } from './shared';
@@ -18,6 +20,7 @@ const formatLocal = (d: string) => (d.length > 5 ? `${d.slice(0, 5)} ${d.slice(5
 /** First emergency contact (new accounts). Skippable; SOS still calls 112 without one. */
 export default function OnboardScreen() {
   const p = usePalette();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const save = useSaveContact();
@@ -29,16 +32,20 @@ export default function OnboardScreen() {
   const next = safeNext(params.get('next'));
   useAccountRequired();
 
-  const who = name.trim() ? name.trim() : 'THEY';
+  const user = useUser();
+  // What the contact will see: the real SOS text (sent in English, like every SMS), with this account's first name
+  const from = user?.name.trim().split(/\s+/)[0] || 'Your contact';
   const valid = !!name.trim() && /^[6-9]\d{9}$/.test(phone);
   const v = {
-    rels: RELATIONS.map((label) => ({ label, key: label, ...chipColors(p, label === rel), pick: () => setRel(label) })),
-    whoUpper: who.toUpperCase(),
+    rels: RELATIONS.map((label) => ({ label: t(`relation.${label}`), key: label, ...chipColors(p, label === rel), pick: () => setRel(label) })),
+    willGet: name.trim() ? t('onboard.willGet', { who: name.trim().toUpperCase() }) : t('onboard.theyWillGet'),
+    smsPreview: `SOS from ${from}: needs help now. Live location: [link] Nearest hospital: [the one closest to you]. Call them, or 112.`,
+    smsNote: t('onboard.smsNote'),
     name,
     phone: formatLocal(phone),
-    pickLabel: picked ? 'Picked from contacts · change' : 'Pick from my contacts',
+    pickLabel: t(picked ? 'contactEdit.picked' : 'onboard.pick'),
     pickContact: async () => {
-      if (!canPickContacts()) return setError("This browser can't open your contacts. Type their number below.");
+      if (!canPickContacts()) return setError(t('onboard.cantPick'));
       const c = await pickPhoneContact();
       if (!c) return;
       setPicked(true);
@@ -53,8 +60,8 @@ export default function OnboardScreen() {
     save: (e: React.MouseEvent) => {
       e.preventDefault();
       if (save.isPending) return;
-      if (!name.trim()) return setError('Enter their name.');
-      if (!/^[6-9]\d{9}$/.test(phone)) return setError('Enter their 10-digit mobile number.');
+      if (!name.trim()) return setError(t('onboard.enterName'));
+      if (!/^[6-9]\d{9}$/.test(phone)) return setError(t('onboard.enterMobile'));
       setError('');
       save.mutate(
         { body: { name: name.trim(), relation: rel, phone: `+91${phone}`, isPrimary: true } },

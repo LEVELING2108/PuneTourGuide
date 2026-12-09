@@ -1,4 +1,5 @@
 // Generated from design-reference/classic/Splash.dc.html by scripts/convert-designs.py, then wired up by hand.
+import { useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 
 const css = `
@@ -22,6 +23,7 @@ const css = `
 `;
 
 export default function SplashView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-classic-Splash" onClick={v.go} style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--primary)", fontFamily: "var(--font-body)", color: "var(--bg)", textDecoration: "none" }}>
       <style href="scr-classic-Splash" precedence="screens">{css}</style>
@@ -36,13 +38,13 @@ export default function SplashView({ v }: ViewProps) {
           Pune{" "}
           <span style={{ fontStyle: "italic", color: "#A9CFC6" }}>Explorer</span>
         </div>
-        <div className="rise r2" style={{ fontSize: "14px", letterSpacing: "0.04em", color: "#CFE3DE", position: "relative" }}>Explore boldly. Help is always near.</div>
+        <div className="rise r2" style={{ fontSize: "14px", letterSpacing: "0.04em", color: "#CFE3DE", position: "relative" }}>{t('splash.tagline')}</div>
       </div>
-      <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0" }} aria-hidden="true">
+      <div style={{ position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", top: "0", bottom: "0" }} aria-hidden="true">
         <span className="wave" />
         <span className="wave w2" />
       </div>
-      <div className="hint" style={{ position: "absolute", left: "0", right: "0", textAlign: "center", bottom: "56px", fontSize: "12px", letterSpacing: "0.16em", color: "#A9CFC6" }}>TAP TO BEGIN</div>
+      <div className="hint" style={{ position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", textAlign: "center", bottom: "56px", fontSize: "12px", letterSpacing: "0.16em", color: "#A9CFC6" }}>{t('splash.tap')}</div>
     </div>
   );
 }

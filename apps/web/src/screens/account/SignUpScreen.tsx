@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { authApi } from '../../api/auth';
@@ -11,10 +12,10 @@ import DeccanSignUpView from '../../views/deccan/DeccanSignUp.view';
 import { agreeBox, errorText, modeTabs, passwordScore } from './shared';
 import { serverSms } from '../../features/phoneSms';
 
-const LABELS = ['', 'Too weak', 'Okay', 'Strong', 'Excellent'];
 
 export default function SignUpScreen() {
   const p = usePalette();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const theme = useTheme();
@@ -36,15 +37,15 @@ export default function SignUpScreen() {
   const submit = async (e: React.MouseEvent) => {
     e.preventDefault();
     if (busy) return;
-    if (!agree) return setError('Please accept the Terms and Privacy Policy.');
+    if (!agree) return setError(t('auth.acceptTerms'));
     setError('');
     if (isEmail) {
-      if (!name.trim()) return setError('Enter your name.');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError('Enter a valid email.');
-      if (pw.length < 8) return setError('Use at least 8 characters for your password.');
-      if (score < 2) return setError('Choose a stronger password: mix letters with numbers or symbols.');
+      if (!name.trim()) return setError(t('auth.enterName'));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError(t('auth.validEmail'));
+      if (pw.length < 8) return setError(t('signUp.min8'));
+      if (score < 2) return setError(t('auth.stronger'));
     } else if (!/^[6-9]\d{9}$/.test(phone.replace(/\D/g, ''))) {
-      return setError('Enter your 10-digit mobile number.');
+      return setError(t('auth.enterMobile'));
     }
     setBusy(true);
     try {
@@ -81,9 +82,9 @@ export default function SignUpScreen() {
     onPw: (e: React.ChangeEvent<HTMLInputElement>) => setPw(e.target.value),
     onPhone: (e: React.ChangeEvent<HTMLInputElement>) => setPhone(e.target.value.replace(/[^\d ]/g, '').slice(0, 11)),
     segs: [0, 1, 2, 3].map((i) => ({ bg: i < score ? colors[score] : p.segOff })),
-    strengthLabel: pw.length === 0 ? '' : LABELS[score],
+    strengthLabel: pw.length === 0 || score === 0 ? '' : t(`auth.strength${score}`),
     strengthColor: score <= 1 ? '#A3281A' : score === 2 ? '#8A4A12' : p.primary,
-    ctaLabel: busy ? (isEmail ? 'Creating…' : 'Sending…') : isEmail ? 'Create account' : 'Send code',
+    ctaLabel: t(busy ? (isEmail ? 'signUp.creating' : 'auth.sending') : isEmail ? 'auth.createAccount' : 'auth.sendCode'),
     ctaHref: isEmail ? '/first-contact' : '/otp',
     submit,
     error,

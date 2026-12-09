@@ -102,7 +102,8 @@ export const itineraryService = {
     if (!place) throw notFound('PLACE_NOT_FOUND', 'Place not found');
     const day = await this.targetDay(userId, input.dayId);
     if (day.stops.some((s) => s.placeId === place.id)) {
-      throw conflict('ALREADY_IN_PLAN', `${place.name} is already in your plan for ${weekday(day.date ?? puneToday())}`);
+      const wd = weekday(day.date ?? puneToday());
+      throw conflict('ALREADY_IN_PLAN', `${place.name} is already in your plan for ${wd}`, { place: place.name, placeMr: place.name_mr, weekday: wd });
     }
     const stop = await itineraryRepo.createStop({
       itineraryDayId: day.id,
@@ -135,7 +136,9 @@ export const itineraryService = {
     if (moving) {
       const day = await this.targetDay(userId, patch.dayId);
       if (stop.placeId && day.stops.some((s) => s.placeId === stop.placeId)) {
-        throw conflict('ALREADY_IN_PLAN', `${stop.place?.name ?? stop.name} is already in your plan for ${weekday(day.date ?? puneToday())}`);
+        const wd = weekday(day.date ?? puneToday());
+        const name = stop.place?.name ?? stop.name;
+        throw conflict('ALREADY_IN_PLAN', `${name} is already in your plan for ${wd}`, { place: name, placeMr: stop.place?.name_mr ?? null, weekday: wd });
       }
       await itineraryRepo.updateStop(stop.id, {
         itineraryDay: { connect: { id: day.id } },

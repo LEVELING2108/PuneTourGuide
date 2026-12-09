@@ -1,6 +1,7 @@
 // Generated from design-reference/classic/Filters.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
 import { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 
 const css = `
@@ -21,19 +22,20 @@ const css = `
 `;
 
 export default function FiltersView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-classic-Filters" style={{ width: "100%", height: "100%", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-classic-Filters" precedence="screens">{css}</style>
       {v.underlay /* dc-import Explore  */}
-      <Link to="/explore" className="scrim" aria-label="Close filters" style={{ position: "absolute", inset: "0", background: "rgba(17,22,20,0.5)" }} />
-      <div className="up" role="dialog" aria-label="Filters" style={{ position: "absolute", left: "0", right: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", padding: "12px 24px 32px", display: "flex", flexDirection: "column", gap: "18px" }}>
+      <Link to="/explore" className="scrim" aria-label={t('filters.close')} style={{ position: "absolute", inset: "0", background: "rgba(17,22,20,0.5)" }} />
+      <div className="up" role="dialog" aria-label={t('filters.title')} style={{ position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", padding: "12px 24px 32px", display: "flex", flexDirection: "column", gap: "18px" }}>
         <div style={{ width: "36px", height: "4px", borderRadius: "2px", background: "#D5DAD6", alignSelf: "center" }} />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-          <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "30px", fontWeight: "400" }}>Filters</h2>
-          <button className="tap" onClick={v.reset} style={{ border: "none", background: "transparent", padding: "0", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", color: "var(--primary)", cursor: "pointer" }}>Reset</button>
+          <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "30px", fontWeight: "400" }}>{t('filters.title')}</h2>
+          <button className="tap" onClick={v.reset} style={{ border: "none", background: "transparent", padding: "0", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "600", color: "var(--primary)", cursor: "pointer" }}>{t('filters.reset')}</button>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>DISTANCE</div>
+          <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('filters.distance')}</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "8px" }}>
             {((v.dists ?? []) as any[]).map((d: any, dIndex: number) => (
               <Fragment key={d?.key ?? dIndex}>
@@ -52,13 +54,13 @@ export default function FiltersView({ v }: ViewProps) {
                 </div>
                 <button onClick={t.flip} aria-label={t.title} aria-pressed={t.pressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
                   <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: t.trackBg }} />
-                  <span className="knob" style={{ position: "absolute", top: "4px", left: t.knob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+                  <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: t.knob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
                 </button>
               </div>
             </Fragment>
           ))}
         </div>
-        <Link to="/explore" className="cta" style={{ height: "56px", borderRadius: "28px", background: "var(--primary)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{"Show "}{v.count}{" places"}</Link>
+        <Link to="/explore" className="cta" style={{ height: "56px", borderRadius: "28px", background: "var(--primary)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{v.showText}</Link>
       </div>
     </div>
   );

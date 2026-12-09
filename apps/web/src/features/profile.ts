@@ -1,4 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { dateLocale } from '../i18n';
 import { usersApi } from '../api/auth';
 import { useContacts } from './contacts';
 import { namesText } from './live';
@@ -7,19 +9,15 @@ import { useIsLoggedIn, useUser } from '../stores/auth';
 import { useSettingsStore } from '../stores/settings';
 import { useTheme } from '../stores/theme';
 import { initials } from '../lib/text';
-
-const LANGUAGE_NAMES: Record<string, string> = {
-  en: 'English', mr: 'मराठी', hi: 'हिन्दी', gu: 'ગુજરાતી', as: 'Assamese', bn: 'Bengali', brx: 'Bodo', doi: 'Dogri', kn: 'Kannada',
-  ks: 'Kashmiri', kok: 'Konkani', mai: 'Maithili', ml: 'Malayalam', mni: 'Manipuri', ne: 'Nepali', or: 'Odia', pa: 'Punjabi',
-  sa: 'Sanskrit', sat: 'Santali', sd: 'Sindhi', ta: 'Tamil', te: 'Telugu', ur: 'Urdu',
-};
-export const languageName = (code: string) => LANGUAGE_NAMES[code] ?? code;
+import { nativeName } from '../i18n/names';
 
 /** Everything the profile / settings / passport screens show about you, from real data. */
 export function useProfileSummary() {
   const user = useUser();
   const loggedIn = useIsLoggedIn();
   const theme = useTheme();
+  const { t, i18n } = useTranslation();
+  const level = (name: string) => (i18n.exists(`levels.${name}`) ? t(`levels.${name}`) : name);
   const language = useSettingsStore((s) => s.language);
   const contactsQ = useContacts();
   const statsQ = useQuery({ queryKey: ['stats'], queryFn: usersApi.stats, enabled: loggedIn, staleTime: 60_000 });
@@ -34,32 +32,32 @@ export function useProfileSummary() {
   return {
     user,
     loggedIn,
-    name: user?.name ?? 'Guest traveller',
+    name: user?.name ?? t('profile.guest'),
     initials: user ? initials(user.name) : 'G',
     avatarUrl: user?.avatarUrl ?? null,
-    since: user ? `Exploring Pune since ${since}` : 'Log in to keep your plan, contacts and medical info',
+    since: user ? t('profile.since', { year: since }) : t('profile.loginToKeep'),
     level: user?.level ?? 1,
-    levelName: user?.levelName ?? 'Newcomer',
+    levelName: level(user?.levelName ?? 'Newcomer'),
     xp: user?.xp ?? 0,
-    xpText: `${(user?.xp ?? 0).toLocaleString('en-IN')} XP`,
+    xpText: `${(user?.xp ?? 0).toLocaleString(dateLocale())} XP`,
     levelPct: `${Math.round((user?.progress ?? 0) * 100)}%`,
-    toNextText: user?.nextLevelName ? `${user.xpToNext} XP to ${user.nextLevelName}` : user ? 'Top level reached' : 'Collect stamps to level up',
+    toNextText: user?.nextLevelName ? t('profile.toNext', { xp: user.xpToNext, name: level(user.nextLevelName) }) : t(user ? 'profile.topLevel' : 'profile.collectToLevel'),
     statsText: stats
-      ? [`${stats.placesVisited} ${stats.placesVisited === 1 ? 'place' : 'places'}`, `${forts} ${forts === 1 ? 'fort' : 'forts'}`, `${stats.savedPlaces} saved`].join(' · ')
-      : 'Tick places in your plan to collect stamps',
+      ? [t('profile.places', { count: stats.placesVisited }), t('profile.forts', { count: forts }), t('profile.savedN', { n: stats.savedPlaces })].join(' · ')
+      : t('profile.tickToCollect'),
     savedText: stats
       ? stats.savedPlaces
-        ? `${stats.savedPlaces} saved · places you bookmarked`
-        : 'None yet · tap the bookmark on a place'
+        ? t('profile.savedBookmarked', { n: stats.savedPlaces })
+        : t('profile.savedNone')
       : loggedIn
-        ? 'Loading…'
-        : 'Log in to keep places for later',
+        ? t('common.loading')
+        : t('profile.savedLogin'),
     savedHref: loggedIn ? '/profile/saved' : '/login?next=%2Fprofile%2Fsaved',
-    contactsText: contacts.length ? namesText(contacts.map((c) => c.name)) : loggedIn ? 'Add someone to alert in an SOS' : 'Log in to add contacts',
+    contactsText: contacts.length ? namesText(contacts.map((c) => c.name)) : t(loggedIn ? 'profile.contactsAdd' : 'profile.contactsLogin'),
     contactsCount: contacts.length,
-    offlineText: saved.length ? `${saved.length} saved · ${namesText(saved.map((p) => p.name.replace(/ (Fort|peths)$/, '')))}` : 'None saved yet',
-    languageText: languageName(language),
-    themeText: theme === 'deccan' ? 'Deccan' : 'Classic',
+    offlineText: saved.length ? t('profile.offlineSaved', { n: saved.length, names: namesText(saved.map((p) => p.name.replace(/ (Fort|peths)$/, ''))) }) : t('profile.offlineNone'),
+    languageText: nativeName(language),
+    themeText: t(theme === 'deccan' ? 'profile.deccan' : 'profile.classic'),
     stamps: stampsQ.data,
   };
 }

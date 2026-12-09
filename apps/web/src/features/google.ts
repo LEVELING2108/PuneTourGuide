@@ -1,3 +1,4 @@
+import i18n from '../i18n';
 /**
  * Google sign-in with Google Identity Services: the official "Sign in with Google" button,
  * which hands back an ID token that the Tour API verifies.
@@ -38,11 +39,11 @@ function loadGsi(): Promise<Gsi> {
     const s = document.createElement('script');
     s.src = 'https://accounts.google.com/gsi/client';
     s.async = true;
-    s.onload = () => (w.google ? resolve(w.google) : reject(new Error('Google sign-in did not load')));
+    s.onload = () => (w.google ? resolve(w.google) : reject(new Error(i18n.t('auth.googleLoadFailed'))));
     s.onerror = () => {
       loading = null;
       s.remove();
-      reject(new Error('Google sign-in could not load. Check your connection.'));
+      reject(new Error(i18n.t('auth.googleLoadFailed')));
     };
     document.head.appendChild(s);
   });
@@ -61,7 +62,7 @@ export async function renderGoogleButton(
   el: HTMLElement,
   o: { context: GoogleContext; width: number; locale?: string; onToken: (idToken: string) => void },
 ): Promise<void> {
-  if (!CLIENT_ID) throw new Error("Google sign-in isn't set up yet. Use email or mobile.");
+  if (!CLIENT_ID) throw new Error(i18n.t('auth.googleNotSetUp'));
   const gsi = await loadGsi();
   onToken = o.onToken;
   if (initialised !== o.context) {

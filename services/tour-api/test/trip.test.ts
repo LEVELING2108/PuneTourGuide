@@ -33,6 +33,7 @@ describe('trip mode (Start Day N)', () => {
     const res = await api().post(`/api/v1/itinerary/days/${day2.id}/start`).set(auth(u.token));
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('DAY_EMPTY');
+    expect(res.body.error.details).toEqual({ day: 2 });
   });
 
   it('starts a day once, survives a reload, and only one day runs at a time', async () => {

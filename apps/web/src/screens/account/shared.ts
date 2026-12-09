@@ -1,3 +1,4 @@
+import i18n, { isRtl } from '../../i18n';
 import { ApiError } from '../../api/client';
 import type { Palette } from '../../lib/palette';
 
@@ -7,7 +8,8 @@ export const modeTabs = (p: Palette, mode: 'email' | 'phone', setMode: (m: 'emai
   return {
     isEmail: email,
     isPhone: !email,
-    segX: email ? '0%' : '100%',
+    // The slider moves toward the reading end (right in LTR, left in RTL)
+    segX: email ? '0%' : isRtl() ? '-100%' : '100%',
     emailSel: email ? 'true' : 'false',
     phoneSel: email ? 'false' : 'true',
     emailColor: email ? p.ink : p.muted,
@@ -47,4 +49,4 @@ export const RELATIONS = ['Parent', 'Partner', 'Sibling', 'Friend', 'Other'] as 
 
 /** A message a person can act on, for any error from the API or the network. */
 export const errorText = (err: unknown) =>
-  err instanceof ApiError ? (err.isOffline ? 'You are offline. Connect and try again.' : err.message) : 'Something went wrong. Try again.';
+  err instanceof ApiError ? (err.isOffline ? i18n.t('auth.offline') : err.message) : i18n.t('auth.genericError');

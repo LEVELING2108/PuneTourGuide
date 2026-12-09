@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { usersApi } from '../../api/auth';
@@ -29,12 +31,15 @@ const haversineKm = (a: { lat: number; lng: number }, b: { lat: number; lng: num
 };
 
 /** Rough door-to-door time: walk under 1.5 km, otherwise auto at city speed. */
-function travelText(pos: Position, stop: Stop) {
+function travelText(pos: Position, stop: Stop, t: TFunction) {
   if (!pos.known || stop.place.lat === null || stop.place.lng === null) return null;
   const km = haversineKm(pos, { lat: stop.place.lat, lng: stop.place.lng }) * 1.3;
   const min = km < 1.5 ? (km / 4.5) * 60 : (km / 18) * 60 + 5;
-  return min < 60 ? `${Math.max(1, Math.round(min))} min` : `${Math.round((min / 60) * 10) / 10} hr`;
+  return min < 60 ? t('units.min', { n: Math.max(1, Math.round(min)) }) : t('units.hr', { n: Math.round((min / 60) * 10) / 10 });
 }
+
+/** Level names come from the server in English; shown in the chosen language when we have it. */
+const levelLabel = (t: TFunction, name: string) => t(`levels.${name}`, { defaultValue: name });
 
 const todayIso = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
 
@@ -45,14 +50,16 @@ function nextStop(plan: PlanDay[] | undefined) {
   return { day, idx, stop: idx >= 0 ? day.stops[idx] : null };
 }
 
+// `cat` is the Explore filter id (not shown), `count` the category key from the API
 const COLLECTIONS = [
-  { label: 'Forts', cat: 'Forts', count: 'Fort' },
-  { label: 'Temples', cat: 'Temples', count: 'Temple' },
-  { label: 'Heritage', cat: 'Heritage', count: 'Heritage' },
-  { label: 'Food', cat: 'Food', deccanCat: 'Food lanes', count: 'Food' },
+  { cat: 'Forts', count: 'Fort' },
+  { cat: 'Temples', count: 'Temple' },
+  { cat: 'Heritage', count: 'Heritage' },
+  { cat: 'Food', deccanCat: 'Food lanes', count: 'Food' },
 ];
 
 export default function HomeScreen() {
+  const { t } = useTranslation();
   const theme = useTheme();
   const navigate = useNavigate();
   const user = useUser();
@@ -76,36 +83,36 @@ export default function HomeScreen() {
 
   const next = nextStop(plan.data);
   const s = next?.stop;
-  const travel = s ? travelText(pos, s) : null;
-  const hospital = s?.place.hospital?.km !== null && s?.place.hospital?.km !== undefined ? `Hospital ${kmText(s.place.hospital.km)}` : null;
+  const travel = s ? travelText(pos, s, t) : null;
+  const hospital = s?.place.hospital?.km !== null && s?.place.hospital?.km !== undefined ? t('home.hospital', { km: kmText(s.place.hospital.km) }) : null;
   const dayXp = next?.day.stops.filter((x) => x.done).reduce((n, x) => n + x.place.xp, 0) ?? 0;
 
-  let nextKicker = 'Start planning';
-  let nextName = 'Plan your day';
-  let nextMeta = ['Add places from Explore', 'or load a route'];
+  let nextKicker = t('home.startKicker');
+  let nextName = t('home.startName');
+  let nextMeta = [t('home.startMeta1'), t('home.startMeta2')];
   let nextHref = '/explore';
   let route: RouteDots = null;
   if (s && next) {
-    nextKicker = `Next stop, ${s.time}`;
+    nextKicker = t('home.nextKicker', { time: s.time });
     nextName = s.place.name;
     nextMeta = [[s.place.area, travel].filter(Boolean).join(', '), hospital ?? ''].filter(Boolean);
     nextHref = '/plan';
     route = { done: next.day.stops.map((x) => x.done), current: next.idx };
   } else if (next && next.day.stops.length) {
-    nextKicker = 'Day complete';
-    nextName = 'Every stop visited';
-    nextMeta = [`+${dayXp} XP today`, 'Plan tomorrow'];
+    nextKicker = t('home.doneKicker');
+    nextName = t('home.doneName');
+    nextMeta = [t('home.doneXp', { xp: dayXp }), t('home.planTomorrow')];
     nextHref = '/plan';
   }
 
   const status: HomeStatus = {
     safety: ready
-      ? { detail: [packs.length ? 'Offline pack' : null, safety.short].filter(Boolean).join(', '), href: theme === 'deccan' ? '/settings' : '/profile' }
+      ? { detail: [packs.length ? t('home.offlinePack') : null, safety.short].filter(Boolean).join(', '), href: theme === 'deccan' ? '/settings' : '/profile' }
       : null,
     progress: user
       ? {
-          title: stamps.data ? `${stamps.data.collected} of ${stamps.data.total} stamps` : user.levelName,
-          detail: user.nextLevelName ? `${user.xpToNext} XP to ${user.nextLevelName}` : 'Top level reached',
+          title: stamps.data ? t('home.stamps', { collected: stamps.data.collected, total: stamps.data.total }) : levelLabel(t, user.levelName),
+          detail: user.nextLevelName ? t('home.xpTo', { xp: user.xpToNext, level: levelLabel(t, user.nextLevelName) }) : t('home.topLevel'),
         }
       : null,
   };
@@ -119,7 +126,7 @@ export default function HomeScreen() {
 
   const v = {
     notReady: !ready,
-    greeting: `नमस्कार, ${first ?? 'traveller'}`,
+    greeting: t('home.greeting', { name: first ?? t('home.traveller') }),
     q,
     onQuery: (e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value),
     onSearch: (e: React.KeyboardEvent) => {
@@ -132,13 +139,13 @@ export default function HomeScreen() {
     nextHref,
     route,
     status,
-    setupText: `${missing === 2 ? '2 steps' : '1 step'} left · location and shake to SOS`,
-    stepsLeft: `· ${missing === 2 ? '2 steps' : '1 step'} left`,
+    setupText: t('home.setupText', { steps: t('home.steps', { count: missing }) }),
+    stepsLeft: `· ${t('home.steps', { count: missing })}`,
     collections: COLLECTIONS.map((c) => {
       const n = counts.data?.[c.count];
       return {
         count: n,
-        countText: n === undefined ? '' : `${n} places`,
+        countText: n === undefined ? '' : t('home.places', { count: n }),
         open: () => explore.set({ cat: theme === 'deccan' && c.deccanCat ? c.deccanCat : c.cat, q: '' }),
       };
     }),

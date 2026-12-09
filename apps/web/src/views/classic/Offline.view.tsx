@@ -1,6 +1,7 @@
 // Generated from design-reference/classic/Offline.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
 import { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 
 const css = `
@@ -27,12 +28,13 @@ const css = `
 `;
 
 export default function OfflineView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-classic-Offline" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-classic-Offline" precedence="screens">{css}</style>
       <div data-scroll="" data-flex="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", padding: "calc(var(--sb) + 12px) 24px 32px", display: "flex", flexDirection: "column", gap: "20px" }}>
         <div className="rise d1" style={{ display: "flex", alignItems: "center" }}>
-          <Link to="/profile" className="tap" aria-label="Back" style={{ width: "44px", height: "44px", borderRadius: "22px", border: "1px solid #E1E4E0", background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Link to="/profile" className="tap" aria-label={t('common.back')} style={{ width: "44px", height: "44px", borderRadius: "22px", border: "1px solid #E1E4E0", background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 5l-7 7 7 7" />
             </svg>
@@ -40,11 +42,11 @@ export default function OfflineView({ v }: ViewProps) {
         </div>
         <div className="rise d2" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "40px", fontWeight: "400", lineHeight: "1" }}>
-            Offline{" "}
-            <span style={{ fontStyle: "italic", color: "var(--primary)" }}>packs</span>
+            {t('offline.title1')}{" "}
+            <span style={{ fontStyle: "italic", color: "var(--primary)" }}>{t('offline.title2')}</span>
           </h1>
           <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.5", color: "var(--muted)" }}>
-            Map, nearby hospitals and emergency numbers for places with weak signal.
+            {t('offline.intro')}
           </p>
         </div>
         <div className="rise d3" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -57,7 +59,7 @@ export default function OfflineView({ v }: ViewProps) {
           </div>
         </div>
         <div className="rise d4" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-          <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>ON THIS PHONE</div>
+          <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{t('offline.onPhone')}</div>
           {((v.saved ?? []) as any[]).map((x: any) => (
             <Fragment key={x.key}>
               {x.kept && (
@@ -75,21 +77,21 @@ export default function OfflineView({ v }: ViewProps) {
               </div>
               )}
               {x.gone && !x.warn && (
-<div className="swap" style={{ height: "52px", borderRadius: "16px", background: "#F0F1EE", padding: "0 8px 0 16px", display: "flex", alignItems: "center", gap: "10px", fontSize: "13.5px", color: "#4A5451" }}>
+<div className="swap" style={{ height: "52px", borderRadius: "16px", background: "#F0F1EE", paddingBlock: "0", paddingInline: "16px 8px", display: "flex", alignItems: "center", gap: "10px", fontSize: "13.5px", color: "#4A5451" }}>
                 <span style={{ flex: "1" }}>{x.goneText}</span>
-                <button className="tap" onClick={x.undo} style={{ height: "40px", padding: "0 14px", border: "none", borderRadius: "20px", background: "transparent", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "700", color: "var(--primary)", cursor: "pointer" }}>Undo</button>
+                <button className="tap" onClick={x.undo} style={{ height: "40px", padding: "0 14px", border: "none", borderRadius: "20px", background: "transparent", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "700", color: "var(--primary)", cursor: "pointer" }}>{t('common.undo')}</button>
               </div>
               )}
               {x.gone && x.warn && (
-<div className="swap" style={{ height: "52px", borderRadius: "16px", background: "#FDF0E1", padding: "0 8px 0 16px", display: "flex", alignItems: "center", gap: "10px", fontSize: "13px", color: "#6E3A0E" }}>
+<div className="swap" style={{ height: "52px", borderRadius: "16px", background: "#FDF0E1", paddingBlock: "0", paddingInline: "16px 8px", display: "flex", alignItems: "center", gap: "10px", fontSize: "13px", color: "#6E3A0E" }}>
                 <span style={{ flex: "1" }}>{x.goneText}</span>
-                <button className="tap" onClick={x.undo} style={{ height: "40px", padding: "0 14px", border: "none", borderRadius: "20px", background: "transparent", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "700", color: "#8A4A12", cursor: "pointer" }}>Undo</button>
+                <button className="tap" onClick={x.undo} style={{ height: "40px", padding: "0 14px", border: "none", borderRadius: "20px", background: "transparent", fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: "700", color: "#8A4A12", cursor: "pointer" }}>{t('common.undo')}</button>
               </div>
               )}
             </Fragment>
           ))}
           {v.noneSaved && (
-            <div style={{ fontSize: "13px", color: "var(--muted)" }}>Nothing saved yet. Save an area before you head somewhere with weak signal.</div>
+            <div style={{ fontSize: "13px", color: "var(--muted)" }}>{t('offline.none')}</div>
           )}
         </div>
         {((v.groups ?? []) as any[]).map((g: any) => (
@@ -120,12 +122,12 @@ export default function OfflineView({ v }: ViewProps) {
         ))}
         <div className="rise d6" style={{ display: "flex", alignItems: "center", gap: "14px", marginTop: "auto", borderTop: "1px solid var(--line)", paddingTop: "16px" }}>
           <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-            <div style={{ fontSize: "14.5px", fontWeight: "600" }}>Auto-download for planned trips</div>
+            <div style={{ fontSize: "14.5px", fontWeight: "600" }}>{t('offline.auto')}</div>
             <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>{v.autoText}</div>
           </div>
-          <button onClick={v.toggleAuto} aria-label="Auto-download" aria-pressed={v.autoPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
+          <button onClick={v.toggleAuto} aria-label={t('offline.autoShort')} aria-pressed={v.autoPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
             <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.autoTrack }} />
-            <span className="knob" style={{ position: "absolute", top: "4px", left: v.autoKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+            <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: v.autoKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
           </button>
         </div>
       </div>

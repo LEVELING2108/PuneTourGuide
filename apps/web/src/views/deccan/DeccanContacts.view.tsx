@@ -1,6 +1,7 @@
 // Generated from design-reference/deccan/DeccanContacts.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
 import { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 
 const css = `
@@ -28,11 +29,12 @@ const css = `
 `;
 
 export default function DeccanContactsView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-deccan-DeccanContacts" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-deccan-DeccanContacts" precedence="screens">{css}</style>
       <div data-scroll="" data-flex="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", padding: "calc(var(--sb) + 12px) 24px 32px", display: "flex", flexDirection: "column", gap: "20px" }}>
-        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", left: "0", zIndex: "6", pointerEvents: "none" }}>
+        <svg width="390" height="10" viewBox="0 0 390 10" aria-hidden="true" style={{ position: "absolute", top: "0", insetInlineStart: "0", zIndex: "6", pointerEvents: "none" }}>
           <defs>
             <pattern id="zz" width="10" height="10" patternUnits="userSpaceOnUse">
               <rect width="10" height="10" fill="var(--gold)" />
@@ -42,7 +44,7 @@ export default function DeccanContactsView({ v }: ViewProps) {
           <rect width="390" height="10" fill="url(#zz)" />
         </svg>
         <div className="rise d1" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <Link to="/settings" className="tap" aria-label="Back" style={{ width: "44px", height: "44px", borderRadius: "22px", border: "1px solid #DCCDB6", background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Link to="/settings" className="tap" aria-label={t('common.back')} style={{ width: "44px", height: "44px", borderRadius: "22px", border: "1px solid #DCCDB6", background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 5l-7 7 7 7" />
             </svg>
@@ -51,15 +53,15 @@ export default function DeccanContactsView({ v }: ViewProps) {
         </div>
         <div className="rise d2" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontFamily: "var(--font-accent)", fontSize: "19px", lineHeight: "1.25", color: "#A4462B" }}>आपत्कालीन संपर्क</div>
+            <div style={{ fontFamily: "var(--font-accent)", fontSize: "19px", lineHeight: "1.25", color: "#A4462B" }}>{t('deccan.contacts')}</div>
             <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "40px", fontWeight: "400", lineHeight: "1" }}>
-              Emergency
+              {t('contacts.title1')}
               <br />
-              <span style={{ fontStyle: "italic", color: "var(--primary)" }}>contacts</span>
+              <span style={{ fontStyle: "italic", color: "var(--primary)" }}>{t('contacts.title2')}</span>
             </h1>
           </div>
           <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.5", color: "var(--muted)" }}>
-            When an SOS starts, they get your live location and an alert, before 112 is called.
+            {t('contacts.intro')}
           </p>
         </div>
         <div className="rise d3" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -70,7 +72,7 @@ export default function DeccanContactsView({ v }: ViewProps) {
               <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "2px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                   <span style={{ fontSize: "15.5px", fontWeight: "600" }}>{c.name}</span>
-                  {c.isPrimary && <span style={{ fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.1em", color: "var(--primary)", border: "1px solid #E3B9CE", borderRadius: "8px", padding: "2px 6px" }}>PRIMARY</span>}
+                  {c.isPrimary && <span style={{ fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.1em", color: "var(--primary)", border: "1px solid #E3B9CE", borderRadius: "8px", padding: "2px 6px" }}>{t('contacts.primary')}</span>}
                 </div>
                 <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>{c.meta}</div>
               </div>
@@ -88,32 +90,32 @@ export default function DeccanContactsView({ v }: ViewProps) {
             </Fragment>
           ))}
           {v.empty && (
-            <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.5", color: "var(--muted)" }}>No contacts yet. Add someone who should know when you need help.</p>
+            <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.5", color: "var(--muted)" }}>{t('contacts.empty')}</p>
           )}
           {v.canAdd && (
           <Link to="/settings/contacts/new" className="add" style={{ height: "64px", boxSizing: "border-box", borderRadius: "20px", border: "1.5px dashed #C9B79C", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontSize: "14.5px", fontWeight: "600", color: "var(--primary)", textDecoration: "none" }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d="M12 5v14M5 12h14" />
             </svg>
-            Add a contact
+            {t('contacts.add')}
           </Link>
           )}
         </div>
         <div className="rise d4" style={{ display: "flex", flexDirection: "column", borderTop: "1px solid var(--line)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 0", borderBottom: "1px solid var(--line)" }}>
             <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-              <div style={{ fontSize: "14.5px", fontWeight: "600" }}>Text contacts from my phone</div>
+              <div style={{ fontSize: "14.5px", fontWeight: "600" }}>{t('contacts.textFromPhone')}</div>
               <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>{v.smsText}</div>
             </div>
-            <button onClick={v.toggleSms} aria-label="Text contacts from my phone" aria-pressed={v.smsPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
+            <button onClick={v.toggleSms} aria-label={t('contacts.textFromPhone')} aria-pressed={v.smsPressed} style={{ position: "relative", width: "52px", height: "32px", border: "none", padding: "0", background: "transparent", cursor: "pointer", flexShrink: "0" }}>
               <span className="track" style={{ position: "absolute", inset: "0", borderRadius: "16px", background: v.smsTrack }} />
-              <span className="knob" style={{ position: "absolute", top: "4px", left: v.smsKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+              <span className="knob" style={{ position: "absolute", top: "4px", insetInlineStart: v.smsKnob, width: "24px", height: "24px", borderRadius: "12px", background: "var(--surface)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
             </button>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 0" }}>
             <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-              <div style={{ fontSize: "14.5px", fontWeight: "600" }}>Send a test alert</div>
-              <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>Check they receive it, marked as a test</div>
+              <div style={{ fontSize: "14.5px", fontWeight: "600" }}>{t('contacts.testTitle')}</div>
+              <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>{t('contacts.testSub')}</div>
             </div>
             <button className="tap" onClick={v.sendTest} disabled={v.testBusy} style={{ height: "40px", padding: "0 16px", borderRadius: "20px", border: `1px solid ${v.testBd}`, background: v.testBg, fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: "600", color: v.testFg, cursor: "pointer" }}>{v.testLabel}</button>
           </div>
@@ -121,7 +123,7 @@ export default function DeccanContactsView({ v }: ViewProps) {
       </div>
       {v.showToast && (
         <>
-          <div className="toast" role="status" style={{ position: "absolute", left: "24px", right: "24px", bottom: "32px", padding: "14px 16px", borderRadius: "16px", background: "var(--ink)", color: "var(--bg)", fontSize: "13.5px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 16px 30px -14px rgba(35,28,23,0.6)" }}>
+          <div className="toast" role="status" style={{ position: "absolute", insetInlineStart: "24px", insetInlineEnd: "24px", bottom: "32px", padding: "14px 16px", borderRadius: "16px", background: "var(--ink)", color: "var(--bg)", fontSize: "13.5px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 16px 30px -14px rgba(35,28,23,0.6)" }}>
             <span style={{ width: "8px", height: "8px", borderRadius: "4px", background: "#2FA58A", flexShrink: "0" }} />
             {v.toastText}
           </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { useSeen } from '../lib/useSeen';
 
 export type NearbyCard = {
@@ -58,6 +59,7 @@ const css = `
 const heading = { margin: 0, fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 400, lineHeight: 1.1 } as const;
 
 function Card({ c }: { c: NearbyCard }) {
+  const { t } = useTranslation();
   const [photoFailed, setPhotoFailed] = useState(false);
   const photo = c.photoUrl && !photoFailed;
   const [ref, seen] = useSeen<HTMLLIElement>(!!photo);
@@ -73,12 +75,12 @@ function Card({ c }: { c: NearbyCard }) {
         <span aria-hidden="true" style={{ display: 'block', height: '6px', background: c.tone }} />
       )}
       <Link to={c.href} style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '12px 14px 14px', minHeight: '128px', boxSizing: 'border-box', color: 'var(--ink)', textDecoration: 'none' }}>
-        <span style={{ fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.14em', color: 'var(--muted)', paddingRight: c.toggle && !photo ? '36px' : 0 }}>{c.label.toUpperCase()}</span>
-        <span style={{ paddingRight: c.toggle && !photo ? '28px' : 0, fontFamily: 'var(--font-display)', fontSize: '18px', lineHeight: 1.1, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{c.name}</span>
+        <span style={{ fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.14em', color: 'var(--muted)', paddingInlineEnd: c.toggle && !photo ? '36px' : 0 }}>{c.label.toUpperCase()}</span>
+        <span style={{ paddingInlineEnd: c.toggle && !photo ? '28px' : 0, fontFamily: 'var(--font-display)', fontSize: '18px', lineHeight: 1.1, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{c.name}</span>
         {c.rating && <span style={{ fontSize: '12px', fontWeight: 600, color: '#86611F' }}>{c.rating}</span>}
         <span style={{ marginTop: 'auto', fontSize: '12.5px', fontWeight: 600 }}>
           {c.distance}
-          {c.done && <span style={{ color: 'var(--primary)' }}> · ✓ Done</span>}
+          {c.done && <span style={{ color: 'var(--primary)' }}>{` · ✓ ${t('common.done')}`}</span>}
         </span>
         <span style={{ fontSize: '12px', color: 'var(--muted)' }}>
           {c.travel}
@@ -91,7 +93,7 @@ function Card({ c }: { c: NearbyCard }) {
           onClick={c.toggle}
           aria-label={c.addLabel}
           aria-pressed={!!c.added}
-          style={{ position: 'absolute', top: photo ? '100px' : '14px', right: '10px', width: '32px', height: '32px', borderRadius: '16px', border: `1px solid ${c.added ? 'var(--primary)' : 'var(--line)'}`, background: c.added ? 'var(--primary)' : 'var(--surface)', color: c.added ? 'var(--surface)' : 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0, cursor: 'pointer' }}
+          style={{ position: 'absolute', top: photo ? '100px' : '14px', insetInlineEnd: '10px', width: '32px', height: '32px', borderRadius: '16px', border: `1px solid ${c.added ? 'var(--primary)' : 'var(--line)'}`, background: c.added ? 'var(--primary)' : 'var(--surface)', color: c.added ? 'var(--surface)' : 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0, cursor: 'pointer' }}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             {c.added ? <path d="M5 12l5 5 9-10" /> : <path d="M12 5v14M5 12h14" />}
@@ -103,15 +105,16 @@ function Card({ c }: { c: NearbyCard }) {
 }
 
 /** "Also nearby" and "Food nearby" rows on the Place screen (both themes, colours from theme tokens). */
-export function NearbyPlaces({ sections, loading, emptyText, mapHref, loadingTitle = 'Also nearby', attribution, label = 'Nearby places', gutter = 24 }: Props) {
+export function NearbyPlaces({ sections, loading, emptyText, mapHref, loadingTitle, attribution, label, gutter = 24 }: Props) {
+  const { t } = useTranslation();
   const shown = sections.filter((s) => s.items.length);
   if (!loading && !shown.length && !emptyText) return null;
   return (
-    <section aria-label={label} style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+    <section aria-label={label ?? t('place.nearbyLabel')} style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
       <style href="nearby-places" precedence="components">{css}</style>
       {loading && (
         <div aria-busy="true" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <h2 style={heading}>{loadingTitle}</h2>
+          <h2 style={heading}>{loadingTitle ?? t('place.alsoNearby')}</h2>
           <div style={{ display: 'flex', gap: '12px', overflow: 'hidden' }}>
             {[0, 1, 2].map((i) => (
               <div key={i} className="nearby-skel" style={{ flex: '0 0 168px', height: '136px', borderRadius: '18px', background: 'var(--line)' }} />
@@ -121,7 +124,7 @@ export function NearbyPlaces({ sections, loading, emptyText, mapHref, loadingTit
       )}
       {!loading && !shown.length && emptyText && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          <h2 style={heading}>{loadingTitle}</h2>
+          <h2 style={heading}>{loadingTitle ?? t('place.alsoNearby')}</h2>
           <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--muted)' }}>{emptyText}</p>
         </div>
       )}
@@ -132,7 +135,7 @@ export function NearbyPlaces({ sections, loading, emptyText, mapHref, loadingTit
               <h2 style={heading}>{s.title}</h2>
               {i === 0 && mapHref && (
                 <Link to={mapHref} style={{ fontSize: '13px', fontWeight: 600, color: 'var(--primary)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
-                  See on map
+                  {t('common.seeOnMap')}
                 </Link>
               )}
             </div>

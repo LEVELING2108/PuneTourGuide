@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { usersApi } from '../../api/auth';
 import { Themed } from '../../components/Themed';
@@ -13,10 +14,13 @@ import DeccanEditProfileView from '../../views/deccan/DeccanEditProfile.view';
 // Loaded only when a photo is chosen, so the crop library stays out of the rest of the app
 const PhotoCropper = lazy(() => import('./PhotoCropper'));
 
+/** The selfie camera, for a profile photo. */
+const FRONT_CAMERA = 'user' as const;
 const TASTES = ['Heritage', 'Treks', 'Temples', 'Food', 'Museums', 'Nature'] as const;
 
 export default function EditProfileScreen() {
   const p = usePalette();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const user = useUser();
   const setUser = useAuthStore((s) => s.setUser);
@@ -43,9 +47,9 @@ export default function EditProfileScreen() {
     setStatus(null);
     try {
       setUser(await usersApi.uploadAvatar(photo));
-      setStatus({ text: 'Photo updated', ok: true });
+      setStatus({ text: t('editProfile.photoUpdated'), ok: true });
     } catch (err) {
-      setStatus({ text: err instanceof Error ? err.message : 'Could not upload the photo', ok: false });
+      setStatus({ text: err instanceof Error ? err.message : t('editProfile.uploadFailed'), ok: false });
     } finally {
       setBusy(null);
     }
@@ -60,7 +64,7 @@ export default function EditProfileScreen() {
       if (src) setCropSrc(src);
       else await send(await shrinkPhoto(file));
     } catch (err) {
-      setStatus({ text: err instanceof Error ? err.message : 'Could not read this photo', ok: false });
+      setStatus({ text: err instanceof Error ? err.message : t('editProfile.readFailed'), ok: false });
     }
   };
 
@@ -75,7 +79,7 @@ export default function EditProfileScreen() {
       ref={ref}
       type="file"
       accept="image/*"
-      {...(capture ? { capture: 'user' as const } : {})}
+      {...(capture ? { capture: FRONT_CAMERA } : {})}
       hidden
       onChange={(e) => {
         void pick(e.target.files?.[0]);
@@ -93,7 +97,7 @@ export default function EditProfileScreen() {
     tastes: TASTES.map((label) => {
       const sel = form.interests.includes(label);
       return {
-        label,
+        label: t(`taste.${label}`),
         key: label,
         ...chipColors(p, sel),
         pick: () => setForm({ ...form, interests: sel ? form.interests.filter((x) => x !== label) : [...form.interests, label] }),
@@ -120,7 +124,7 @@ export default function EditProfileScreen() {
       try {
         setUser(await usersApi.removeAvatar());
       } catch (err) {
-        setStatus({ text: err instanceof Error ? err.message : 'Could not remove the photo', ok: false });
+        setStatus({ text: err instanceof Error ? err.message : t('editProfile.removeFailed'), ok: false });
       }
     },
     fileInputs: (
@@ -132,18 +136,18 @@ export default function EditProfileScreen() {
     status: status?.text ?? '',
     statusColor: status?.ok ? p.primary : '#A3281A',
     saving: busy !== null,
-    saveLabel: busy === 'save' ? 'Saving…' : 'Save changes',
+    saveLabel: t(busy === 'save' ? 'common.saving' : 'common.saveChanges'),
     save: async () => {
       const name = form.name.trim();
       const email = form.email.trim();
-      if (!name) return setStatus({ text: 'Enter your name', ok: false });
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setStatus({ text: 'Enter a valid email', ok: false });
+      if (!name) return setStatus({ text: t('editProfile.enterName'), ok: false });
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setStatus({ text: t('editProfile.validEmail'), ok: false });
       setBusy('save');
       try {
         setUser(await usersApi.update({ name, email: email || null, interests: form.interests as (typeof TASTES)[number][] }));
         navigate('/profile');
       } catch (err) {
-        setStatus({ text: err instanceof Error ? err.message : 'Could not save', ok: false });
+        setStatus({ text: err instanceof Error ? err.message : t('editProfile.saveFailed'), ok: false });
       } finally {
         setBusy(null);
       }

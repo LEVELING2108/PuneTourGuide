@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom/vitest';
+import '../i18n';
 import { vi } from 'vitest';
 
 // Unit tests never touch the network: every request behaves as if the device were offline,

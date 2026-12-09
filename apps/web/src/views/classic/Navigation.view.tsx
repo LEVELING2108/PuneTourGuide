@@ -1,5 +1,6 @@
 // Generated from design-reference/classic/Navigation.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { Fragment } from 'react';
 import type { ViewProps } from '../types';
 
@@ -23,12 +24,13 @@ const css = `
 `;
 
 export default function NavigationView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-classic-Navigation" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "#ECEDE8", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-classic-Navigation" precedence="screens">{css}</style>
       {v.mapNode}
       <div data-scroll="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", pointerEvents: "none", zIndex: "2" }}>
-        <div className="down" role="status" aria-live="polite" style={{ position: "absolute", top: "calc(var(--sb) + 12px)", left: "16px", right: "16px", background: "var(--ink)", color: "var(--bg)", borderRadius: "24px", padding: "16px 18px", display: "flex", gap: "16px", alignItems: "center", boxShadow: "0 20px 40px -20px rgba(17,22,20,0.7)" }}>
+        <div className="down" role="status" aria-live="polite" style={{ position: "absolute", top: "calc(var(--sb) + 12px)", insetInlineStart: "16px", insetInlineEnd: "16px", background: "var(--ink)", color: "var(--bg)", borderRadius: "24px", padding: "16px 18px", display: "flex", gap: "16px", alignItems: "center", boxShadow: "0 20px 40px -20px rgba(17,22,20,0.7)" }}>
           <div style={{ width: "52px", height: "52px", borderRadius: "16px", background: "var(--primary)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}>
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               {((v.arrow ?? []) as string[]).map((d) => (
@@ -41,15 +43,15 @@ export default function NavigationView({ v }: ViewProps) {
             <div style={{ fontSize: "14px", color: "#CFD6D3" }}>{v.instruction}</div>
           </div>
         </div>
-        {v.hasThen && <div className="down" style={{ position: "absolute", top: "calc(var(--sb) + 108px)", left: "30px", padding: "8px 14px", borderRadius: "0 0 16px 16px", background: "#2A322F", color: "#CFD6D3", fontSize: "12.5px" }}>{v.thenText}</div>}
-        <button className="tap" onClick={v.recenter} aria-label="Re-centre map" style={{ pointerEvents: "auto", position: "absolute", right: "20px", top: "calc(var(--sb) + 426px)", width: "48px", height: "48px", borderRadius: "24px", border: "none", background: "var(--surface)", boxShadow: "0 10px 24px -12px rgba(17,22,20,0.5)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+        {v.hasThen && <div className="down" style={{ position: "absolute", top: "calc(var(--sb) + 108px)", insetInlineStart: "30px", padding: "8px 14px", borderRadius: "0 0 16px 16px", background: "#2A322F", color: "#CFD6D3", fontSize: "12.5px" }}>{v.thenText}</div>}
+        <button className="tap" onClick={v.recenter} aria-label={t('directions.recentre')} style={{ pointerEvents: "auto", position: "absolute", insetInlineEnd: "20px", top: "calc(var(--sb) + 426px)", width: "48px", height: "48px", borderRadius: "24px", border: "none", background: "var(--surface)", boxShadow: "0 10px 24px -12px rgba(17,22,20,0.5)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="3" />
             <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
           </svg>
         </button>
       </div>
-      <div className="sheet" style={{ zIndex: "3", position: "absolute", left: "0", right: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", boxShadow: "0 -20px 40px -24px rgba(17,22,20,0.35)", padding: "12px 24px 32px", display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="sheet" style={{ zIndex: "3", position: "absolute", insetInlineStart: "0", insetInlineEnd: "0", bottom: "0", background: "var(--surface)", borderRadius: "30px 30px 0 0", boxShadow: "0 -20px 40px -24px rgba(17,22,20,0.35)", padding: "12px 24px 32px", display: "flex", flexDirection: "column", gap: "16px" }}>
         <div style={{ width: "36px", height: "4px", borderRadius: "2px", background: "#D5DAD6", alignSelf: "center" }} />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
@@ -70,12 +72,12 @@ export default function NavigationView({ v }: ViewProps) {
         </div>
         {v.googleHref && (
           <a href={v.googleHref} target="_blank" rel="noreferrer" style={{ alignSelf: "center", display: "flex", alignItems: "center", gap: "6px", padding: "8px 12px", color: "var(--muted)", fontSize: "13px", textDecoration: "none" }}>
-            Open in Google Maps · voice and live traffic
+            {t('directions.openGoogle')}
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
           </a>
         )}
         <div style={{ display: "flex", gap: "10px" }}>
-          <Link to="/sos" className="tap sos" aria-label="Emergency SOS" style={{ position: "relative", width: "56px", height: "56px", borderRadius: "28px", background: "#C8321C", color: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12.5px", fontWeight: "700", letterSpacing: "0.08em", textDecoration: "none", flexShrink: "0" }}>SOS</Link>
+          <Link to="/sos" className="tap sos" aria-label={t('directions.emergencySos')} style={{ position: "relative", width: "56px", height: "56px", borderRadius: "28px", background: "#C8321C", color: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12.5px", fontWeight: "700", letterSpacing: "0.08em", textDecoration: "none", flexShrink: "0" }}>SOS</Link>
           <Link to={v.endHref} className="tap" style={{ flex: "1", height: "56px", borderRadius: "28px", background: "var(--ink)", color: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{v.endLabel}</Link>
         </div>
       </div>

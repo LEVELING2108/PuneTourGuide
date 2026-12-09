@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Themed } from '../../components/Themed';
 import { usePlaceCount } from '../../features/places';
 import { chipColors, toggleColors, usePalette } from '../../lib/palette';
@@ -7,29 +8,26 @@ import DeccanFiltersView from '../../views/deccan/DeccanFilters.view';
 import ExploreScreen, { useExploreQuery } from './ExploreScreen';
 
 const DISTANCES: Distance[] = ['1 km', '5 km', '10 km', 'Any'];
-const DEFS = [
-  { key: 'open', title: 'Open now', sub: 'Hide places that are closed right now' },
-  { key: 'free', title: 'Free entry', sub: 'No ticket needed' },
-  { key: 'access', title: 'Wheelchair friendly', sub: 'Step-free entry reported' },
-  { key: 'help', title: 'Hospital within 2 km', sub: 'Only places close to medical help' },
-] as const;
+const TOGGLES = ['open', 'free', 'access', 'help'] as const;
 
 /** Filters sheet over Explore; "Show N places" uses GET /places/count with the same filters. */
 export default function FiltersScreen() {
   const p = usePalette();
+  const { t } = useTranslation();
   const s = useExploreStore();
   const query = useExploreQuery();
   const count = usePlaceCount({ ...query, limit: undefined });
 
   const v = {
     underlay: <ExploreScreen />,
-    dists: DISTANCES.map((label) => ({ label, key: label, ...chipColors(p, label === s.dist), pick: () => s.set({ dist: label }) })),
-    toggles: DEFS.map((d) => {
-      const on = s[d.key];
-      const t = toggleColors(p, on);
-      return { ...d, pressed: t.pressed, trackBg: t.track, knob: t.knob, flip: () => s.set({ [d.key]: !on }) };
+    dists: DISTANCES.map((d) => ({ label: d === 'Any' ? t('filters.any') : d, key: d, ...chipColors(p, d === s.dist), pick: () => s.set({ dist: d }) })),
+    toggles: TOGGLES.map((key) => {
+      const on = s[key];
+      const c = toggleColors(p, on);
+      return { key, title: t(`filters.${key}`), sub: t(`filters.${key}Sub`), pressed: c.pressed, trackBg: c.track, knob: c.knob, flip: () => s.set({ [key]: !on }) };
     }),
     count: count.data ?? '…',
+    showText: count.data === undefined ? t('filters.showAny') : t('filters.show', { count: count.data }),
     reset: () => s.reset(),
   };
   return <Themed classic={FiltersView} deccan={DeccanFiltersView} v={v} />;

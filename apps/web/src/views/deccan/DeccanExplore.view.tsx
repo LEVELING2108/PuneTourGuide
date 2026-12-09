@@ -1,6 +1,7 @@
 // Generated from design-reference/deccan/DeccanExplore.dc.html by scripts/convert-designs.py, then wired up by hand.
 import { Link } from 'react-router';
 import { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ViewProps } from '../types';
 
 const css = `
@@ -32,16 +33,17 @@ const css = `
 `;
 
 export default function DeccanExploreView({ v }: ViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="scr scr-deccan-DeccanExplore" style={{ width: "100%", height: "100%", boxSizing: "border-box", position: "relative", overflow: "hidden", background: "var(--bg)", fontFamily: "var(--font-body)", color: "var(--ink)" }}>
       <style href="scr-deccan-DeccanExplore" precedence="screens">{css}</style>
       <div data-scroll="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", paddingBottom: "calc(var(--sab) + 112px)" }}>
         <div style={{ padding: "calc(var(--sb) + 12px) 22px 0", display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="rise d1" style={{ display: "flex", flexDirection: "column", gap: "0" }}>
-            <div style={{ fontFamily: "var(--font-accent)", fontSize: "20px", color: "#A4462B", lineHeight: "1.2" }}>शोधा</div>
+            <div style={{ fontFamily: "var(--font-accent)", fontSize: "20px", color: "#A4462B", lineHeight: "1.2" }}>{t('deccan.explore')}</div>
             <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "40px", fontWeight: "400", lineHeight: "1" }}>
-              Explore{" "}
-              <span style={{ fontStyle: "italic", color: "var(--primary)" }}>Pune</span>
+              {t('explore.deccanTitle')}{" "}
+              <span style={{ fontStyle: "italic", color: "var(--primary)" }}>{t('explore.deccanCity')}</span>
             </h1>
           </div>
           <div className="rise d2" style={{ display: "flex", gap: "10px" }}>
@@ -50,9 +52,9 @@ export default function DeccanExploreView({ v }: ViewProps) {
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20l-3.5-3.5" />
               </svg>
-              <input type="search" enterKeyHint="search" aria-label="Search places" placeholder="Forts, wadas, misal spots" value={v.q} onChange={v.onQuery} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15.5px", background: "transparent", color: "var(--ink)" }} />
+              <input type="search" enterKeyHint="search" aria-label={t('explore.search')} placeholder={t('explore.deccanSearch')} value={v.q} onChange={v.onQuery} style={{ border: "none", outline: "none", flex: "1", minWidth: "0", fontFamily: "var(--font-body)", fontSize: "15.5px", background: "transparent", color: "var(--ink)" }} />
             </label>
-            <Link to="/explore/filters" className="tap" aria-label="Filters" style={{ width: "50px", height: "50px", flexShrink: "0", borderRadius: "25px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Link to="/explore/filters" className="tap" aria-label={t('explore.filters')} style={{ width: "50px", height: "50px", flexShrink: "0", borderRadius: "25px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" strokeWidth="1.6" strokeLinecap="round">
                 <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
                 <circle cx="16" cy="7" r="2" />
@@ -70,35 +72,35 @@ export default function DeccanExploreView({ v }: ViewProps) {
           <div className="rise d4 slide" style={{ display: "flex", gap: "12px", margin: "0 -22px", padding: "0 22px", scrollPaddingInline: "22px" }}>
             <Link to="/plan" className="lift" onClick={v.routes?.[0]?.load} style={{ flex: "0 0 300px", height: "118px", display: "flex", textDecoration: "none", color: "var(--surface)", borderRadius: "18px", overflow: "hidden", position: "relative" }}>
               <div style={{ flex: "1", background: "var(--primary)", padding: "14px 16px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#F2C9DC" }}>YATRA · ON FOOT</div>
+                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#F2C9DC" }}>{t('explore.yatraOnFoot')}</div>
                 <div>
                   <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "1.05" }}>{v.routes?.[0]?.deccanTitle}</div>
                   <div style={{ fontSize: "12.5px", color: "#F2D5E3" }}>{v.routes?.[0]?.deccanSummary}</div>
                 </div>
               </div>
-              <div style={{ width: "0", borderLeft: "2px dashed var(--bg)", opacity: "0.7" }} />
+              <div style={{ width: "0", borderInlineStart: "2px dashed var(--bg)", opacity: "0.7" }} />
               <div style={{ width: "72px", background: "var(--primary-strong)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: "26px", lineHeight: "1" }}>5</div>
-                <div style={{ fontSize: "11px", color: "#F2C9DC", letterSpacing: "0.1em" }}>STOPS</div>
+                <div style={{ fontSize: "11px", color: "#F2C9DC", letterSpacing: "0.1em" }}>{t('explore.stopsLabel')}</div>
               </div>
-              <span style={{ position: "absolute", left: "218px", top: "-9px", width: "18px", height: "18px", borderRadius: "9px", background: "var(--bg)" }} />
-              <span style={{ position: "absolute", left: "218px", bottom: "-9px", width: "18px", height: "18px", borderRadius: "9px", background: "var(--bg)" }} />
+              <span style={{ position: "absolute", insetInlineStart: "218px", top: "-9px", width: "18px", height: "18px", borderRadius: "9px", background: "var(--bg)" }} />
+              <span style={{ position: "absolute", insetInlineStart: "218px", bottom: "-9px", width: "18px", height: "18px", borderRadius: "9px", background: "var(--bg)" }} />
             </Link>
             <Link to="/plan" className="lift" onClick={v.routes?.[1]?.load} style={{ flex: "0 0 300px", height: "118px", display: "flex", textDecoration: "none", color: "var(--surface)", borderRadius: "18px", overflow: "hidden", position: "relative" }}>
               <div style={{ flex: "1", background: "#0E5B5E", padding: "14px 16px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#B9DAD6" }}>YATRA · SAHYADRI</div>
+                <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#B9DAD6" }}>{t('explore.yatraSahyadri')}</div>
                 <div>
                   <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "1.05" }}>{v.routes?.[1]?.deccanTitle}</div>
                   <div style={{ fontSize: "12.5px", color: "#D4E8E5" }}>{v.routes?.[1]?.deccanSummary}</div>
                 </div>
               </div>
-              <div style={{ width: "0", borderLeft: "2px dashed var(--bg)", opacity: "0.7" }} />
+              <div style={{ width: "0", borderInlineStart: "2px dashed var(--bg)", opacity: "0.7" }} />
               <div style={{ width: "72px", background: "#073638", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: "26px", lineHeight: "1" }}>2</div>
-                <div style={{ fontSize: "11px", color: "#B9DAD6", letterSpacing: "0.1em" }}>DAYS</div>
+                <div style={{ fontSize: "11px", color: "#B9DAD6", letterSpacing: "0.1em" }}>{t('explore.daysLabel')}</div>
               </div>
-              <span style={{ position: "absolute", left: "218px", top: "-9px", width: "18px", height: "18px", borderRadius: "9px", background: "var(--bg)" }} />
-              <span style={{ position: "absolute", left: "218px", bottom: "-9px", width: "18px", height: "18px", borderRadius: "9px", background: "var(--bg)" }} />
+              <span style={{ position: "absolute", insetInlineStart: "218px", top: "-9px", width: "18px", height: "18px", borderRadius: "9px", background: "var(--bg)" }} />
+              <span style={{ position: "absolute", insetInlineStart: "218px", bottom: "-9px", width: "18px", height: "18px", borderRadius: "9px", background: "var(--bg)" }} />
             </Link>
           </div>
           <div className="rise d5" style={{ display: "flex", flexDirection: "column" }}>
@@ -139,13 +141,13 @@ export default function DeccanExploreView({ v }: ViewProps) {
         </div>
       </div>
       {v.showToast && (
-        <div className="toast" role="status" style={{ position: "absolute", left: "22px", right: "100px", bottom: "calc(var(--sab) + 104px)", padding: "13px 16px", borderRadius: "14px", background: "var(--ink)", color: "var(--bg)", fontSize: "13.5px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 16px 30px -14px rgba(35,28,23,0.6)", borderLeft: "3px solid var(--gold)", zIndex: "3" }}>
+        <div className="toast" role="status" style={{ position: "absolute", insetInlineStart: "22px", insetInlineEnd: "100px", bottom: "calc(var(--sab) + 104px)", padding: "13px 16px", borderRadius: "14px", background: "var(--ink)", color: "var(--bg)", fontSize: "13.5px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 16px 30px -14px rgba(35,28,23,0.6)", borderInlineStart: "3px solid var(--gold)", zIndex: "3" }}>
           {v.toastText}
         </div>
       )}
-      <Link to="/sos" className="tap sos" aria-label="Emergency SOS" style={{ position: "absolute", right: "22px", bottom: "calc(var(--sab) + 100px)", width: "60px", height: "60px", borderRadius: "30px", background: "#C8321C", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textDecoration: "none", boxShadow: "0 14px 30px -12px rgba(200,50,28,0.75)" }}>SOS</Link>
-      <nav className="rise d6" aria-label="Main" style={{ position: "absolute", left: "16px", right: "16px", bottom: "calc(var(--sab) + 20px)", height: "64px", borderRadius: "32px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", boxSizing: "border-box", boxShadow: "0 20px 40px -18px rgba(35,28,23,0.6)", borderTop: "2px solid var(--gold)" }}>
-        <Link to="/" className="tap navi" aria-label="Home" style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#B5A795", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <Link to="/sos" className="tap sos" aria-label={t('nav.sos')} style={{ position: "absolute", insetInlineEnd: "22px", bottom: "calc(var(--sab) + 100px)", width: "60px", height: "60px", borderRadius: "30px", background: "#C8321C", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textDecoration: "none", boxShadow: "0 14px 30px -12px rgba(200,50,28,0.75)" }}>SOS</Link>
+      <nav className="rise d6" aria-label={t('nav.main')} style={{ position: "absolute", insetInlineStart: "16px", insetInlineEnd: "16px", bottom: "calc(var(--sab) + 20px)", height: "64px", borderRadius: "32px", background: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", boxSizing: "border-box", boxShadow: "0 20px 40px -18px rgba(35,28,23,0.6)", borderTop: "2px solid var(--gold)" }}>
+        <Link to="/" className="tap navi" aria-label={t('nav.home')} style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#B5A795", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
           </svg>
@@ -155,20 +157,20 @@ export default function DeccanExploreView({ v }: ViewProps) {
             <circle cx="12" cy="12" r="9" />
             <path d="M15.5 8.5l-2 5-5 2 2-5z" />
           </svg>
-          Explore
+          {t('nav.explore')}
         </Link>
-        <Link to="/map" className="tap navi" aria-label="Map" style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#B5A795", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Link to="/map" className="tap navi" aria-label={t('nav.map')} style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#B5A795", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
           </svg>
         </Link>
-        <Link to="/plan" className="tap navi" aria-label="Plan" style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#B5A795", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Link to="/plan" className="tap navi" aria-label={t('nav.plan')} style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#B5A795", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="5" width="18" height="16" rx="2" />
             <path d="M3 10h18M8 3v4M16 3v4" />
           </svg>
         </Link>
-        <Link to="/profile" className="tap navi" aria-label="Profile" style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#B5A795", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Link to="/profile" className="tap navi" aria-label={t('nav.profile')} style={{ width: "48px", height: "48px", borderRadius: "24px", color: "#B5A795", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="8" r="4" />
             <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />
