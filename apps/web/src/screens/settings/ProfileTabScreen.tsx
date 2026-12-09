@@ -72,6 +72,8 @@ export default function ProfileTabScreen() {
     visitedHref: s.loggedIn ? '/profile/visited' : '/login?next=%2Fprofile%2Fvisited',
     savedText: s.savedText,
     savedHref: s.savedHref,
+    tripsText: s.tripsText,
+    tripsHref: s.tripsHref,
   };
   return <DeccanProfileView v={v} />;
 }

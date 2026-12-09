@@ -522,6 +522,7 @@ After planning, the Plan tab's **Start Day N** button (Continue Day N while it r
 - **Forgotten trips:** a run ends itself (`auto`) after 14 hours or once the trip day rolls over at 4 AM Pune time; the live share that Start Day turned on ends with the day.
 - **Live share, honestly:** starting the day offers to share the live trip with the emergency contacts. `GET /share-trip/:sessionId/delivery` reports each text as sent / failed / sending (`TripShare.smsLogIds`), and **Send the link yourself** opens the phone's share sheet with the follow link, so nobody is told "shared" when a text did not go.
 - **Google Maps hand-off:** per stop, and "Open the whole day" (remaining stops in order; Google's link takes 10, so a longer day opens the next 10).
+- **Trip history:** when a run ends, the places visited during it are frozen into `DayRun.visits` (JSON: place id, name, Marathi name, category, area, time ticked, XP), so editing or deleting the plan later never rewrites the past. Migration `20261209120000_trip_history` filled this in for trips that had already ended, from the stops still in the plan. `GET /itinerary/runs?cursor=` lists ended runs that visited at least one place, newest first, 20 per page (keyset cursor `<startedAt ms>.<id>`, so removing a trip never breaks the next page; a forgotten run is ended first so it shows up). `GET /itinerary/runs/:id` returns one trip (404 for a running trip or someone else's). `DELETE /itinerary/runs/:id` removes an ended trip from history only (409 `RUN_RUNNING` while it runs); the plan, XP and stamps stay. Screens: Profile → **Trip history** (`/profile/trips`, grouped by month) → one trip (`/profile/trips/:id`: summary, places in order with the time each was visited, Remove from history). The day summary links to it. Kept until the user removes it or deletes the account.
 
 ## 10. Frontend architecture
 
@@ -538,6 +539,7 @@ React Router with a tab layout and stacked screens:
 | `/place/:id` | Place detail |
 | `/sos` | SOS (also opened by shake from anywhere) |
 | `/profile`, `/settings/*` | Passport / settings list and sub-screens |
+| `/profile/visited`, `/profile/saved`, `/profile/trips`, `/profile/trips/:id` | Places visited, Saved places, Trip history, one past trip |
 | `/welcome`, `/intro`, `/permissions` | First launch |
 | `/login`, `/signup`, `/otp`, `/almost-there`, `/first-contact`, `/forgot`, `/reset` | Account |
 

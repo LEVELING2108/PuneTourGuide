@@ -5,7 +5,7 @@ import { optimiseLimit } from '../../middleware/limits';
 import { requireAuth, userId } from '../../middleware/requireAuth';
 import { idParam, input, validate } from '../../middleware/validate';
 import { itineraryService } from './itinerary.service';
-import { runService } from './run.service';
+import { CURSOR, runService } from './run.service';
 
 const router = Router();
 
@@ -26,7 +26,9 @@ const skipSchema = z.object({ stopId: z.number().int().positive(), skipped: z.bo
 
 const endSchema = z.object({ reason: z.enum(['user', 'complete']).default('user') }).strict();
 
-const fromRouteSchema =z.object({ dayId: z.number().int().positive().optional() }).strict();
+const fromRouteSchema = z.object({ dayId: z.number().int().positive().optional() }).strict();
+
+const historyQuery = z.object({ cursor: z.string().regex(CURSOR, 'Invalid cursor').optional() }).strict();
 
 router.use(requireAuth);
 
@@ -77,6 +79,25 @@ router.post(
 );
 
 router.get('/run', handle(async (_req, res) => ok(res, await runService.current(userId(res)))));
+
+// ── Trip history ─────────────────────────────────────────────────────
+router.get(
+  '/runs',
+  validate({ query: historyQuery }),
+  handle(async (_req, res) => ok(res, await runService.history(userId(res), input<unknown, { cursor?: string }>(res).query.cursor)))
+);
+
+router.get(
+  '/runs/:id',
+  validate({ params: idParam }),
+  handle(async (_req, res) => ok(res, await runService.trip(userId(res), input<unknown, unknown, { id: number }>(res).params.id)))
+);
+
+router.delete(
+  '/runs/:id',
+  validate({ params: idParam }),
+  handle(async (_req, res) => ok(res, await runService.remove(userId(res), input<unknown, unknown, { id: number }>(res).params.id)))
+);
 
 router.post(
   '/runs/:id/skip',

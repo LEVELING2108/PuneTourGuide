@@ -114,6 +114,7 @@ Medical info is sensitive: store encrypted at rest, only return it to the owner,
 | ✅ Place: Add to plan / Directions / nearest hospital | | EXISTS / OSRM / emergency-services |
 | ✅ Place: Also nearby / Food nearby | Cards open the place, “+” adds to a chosen day, “See on map” opens Map at the place | **NEW** `GET /api/places/:id/nearby`; Map `?at=lat,lng` |
 | ✅ Place: Been here? / Mark as visited | Confirm sheet → stamp + XP once, ticked in the plan; shows “Visited · date” after | **NEW** `POST /api/places/:id/visit` |
+| ✅ Profile: Trip history | Finished "Start Day" trips by month (date, places, km, time, XP, route); a trip shows its places in order with times, links to each place, and **Remove from history** (plan, XP and stamps stay); Classic row + Deccan row; the day summary links here | **NEW** `GET /itinerary/runs`, `GET /itinerary/runs/:id`, `DELETE /itinerary/runs/:id` |
 | ✅ Profile: Places visited | Every stamp by month with date, area, XP; summary (n of N stamps, XP, categories); Classic row + Deccan “See all” | EXISTS `GET /api/users/me/stamps` (EXTEND with area, xp) |
 | ✅ Place: Google photo, rating, open now | Real photo with credit; “★ 4.6 · 71,181 reviews · Open now”; Google Maps link | **NEW** `GET /api/google/places/:id` |
 | ✅ Place: Side quests + Food nearby (Google) | Photo cards with rating, distance, open now; tap → side quest page | **NEW** `GET /api/google/places/:id/nearby` |
