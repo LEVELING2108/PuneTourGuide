@@ -47,6 +47,13 @@
     })
     .catch(function () { /* offline: the web app link still works */ });
 
+  // The hero's download starts the file and brings the install steps into view.
+  var heroApk = document.querySelector('.apk-dl');
+  if (heroApk) heroApk.addEventListener('click', function () {
+    var steps = document.getElementById('apk');
+    if (steps && !steps.hidden) setTimeout(function () { steps.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300);
+  });
+
   // Android waitlist: the API is served on this origin under /api (Caddy), so no CORS is involved.
   var form = document.getElementById('waitlist');
   var status = document.getElementById('waitlist-status');
