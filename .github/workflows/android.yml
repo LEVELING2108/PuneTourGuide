@@ -27,12 +27,15 @@ jobs:
   apk:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    env:
-      # Each published build must have a higher versionCode than the last, or Android refuses the update
-      VERSION_CODE: ${{ 1000 + github.run_number }}
-      VERSION_NAME: 1.0.${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
+
+      # Each published build must have a higher versionCode than the last, or Android refuses the update.
+      # (Workflow expressions can't add numbers, so the shell does it.)
+      - name: Version
+        run: |
+          echo "VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "VERSION_NAME=1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@v4
         with:
