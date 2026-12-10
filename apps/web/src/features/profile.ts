@@ -10,6 +10,7 @@ import { useSettingsStore } from '../stores/settings';
 import { useTheme } from '../stores/theme';
 import { initials } from '../lib/text';
 import { nativeName } from '../i18n/names';
+import { isAndroidBrowser } from './appUpdate';
 
 /** Everything the profile / settings / passport screens show about you, from real data. */
 export function useProfileSummary() {
@@ -55,6 +56,8 @@ export function useProfileSummary() {
     savedHref: loggedIn ? '/profile/saved' : '/login?next=%2Fprofile%2Fsaved',
     tripsText: t(loggedIn ? 'profile.tripsText' : 'profile.tripsLogin'),
     tripsHref: loggedIn ? '/profile/trips' : '/login?next=%2Fprofile%2Ftrips',
+    // Android phone browsers only: the app (served by the API at /android, never by the service worker)
+    androidHref: isAndroidBrowser() ? '/android' : undefined,
     contactsText: contacts.length ? namesText(contacts.map((c) => c.name)) : t(loggedIn ? 'profile.contactsAdd' : 'profile.contactsLogin'),
     contactsCount: contacts.length,
     offlineText: saved.length ? t('profile.offlineSaved', { n: saved.length, names: namesText(saved.map((p) => p.name.replace(/ (Fort|peths)$/, ''))) }) : t('profile.offlineNone'),

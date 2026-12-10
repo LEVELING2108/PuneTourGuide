@@ -610,7 +610,9 @@
     "stampsCollected": "Stamps collected",
     "seeAll": "See all",
     "safetySettings": "Safety, contacts & settings",
-    "nOfTotal": "{{n}} of {{total}}"
+    "nOfTotal": "{{n}} of {{total}}",
+    "getApp": "Get the Android app",
+    "getAppText": "Live location keeps going with the screen off"
   },
   "savedPage": {
     "kicker": "YOUR PLACES",
@@ -1077,5 +1079,14 @@
     "IMAGE_INVALID": "Choose a JPEG, PNG, WebP or HEIC photo.",
     "IMAGE_REQUIRED": "Upload a JPEG, PNG, WebP or HEIC photo up to 5 MB.",
     "ROUTING_UNAVAILABLE": "Directions are unavailable right now. Try again in a minute."
+  },
+  "update": {
+    "title": "Update available",
+    "detail": "Version {{version}} ({{size}} MB) is ready. It downloads in your browser; open the file to install it over this one. Your data stays.",
+    "now": "Update",
+    "later": "Later",
+    "required": "Please update the app",
+    "requiredText": "This version is too old to keep working. Download the new one: it installs over this one and keeps your data.",
+    "sos": "Open SOS"
   }
 }

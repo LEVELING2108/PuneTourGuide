@@ -34,6 +34,19 @@
     });
   });
 
+  // Android download: shown once a signed APK is published (the API reads its details from the release)
+  fetch('/api/v1/app-config')
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (body) {
+      var latest = body && body.data && body.data.android && body.data.android.latest;
+      if (!latest) return;
+      document.getElementById('apk-meta').textContent =
+        'Version ' + latest.name + ' · ' + Math.max(1, Math.round(latest.size / 1e6)) + ' MB · Android 7 or newer';
+      document.getElementById('apk-sha').textContent = latest.sha256;
+      document.getElementById('apk').hidden = false;
+    })
+    .catch(function () { /* offline: the web app link still works */ });
+
   // Android waitlist: the API is served on this origin under /api (Caddy), so no CORS is involved.
   var form = document.getElementById('waitlist');
   var status = document.getElementById('waitlist-status');
@@ -54,7 +67,7 @@
       .then(function (res) {
         if (res.ok) {
           form.reset();
-          say('ok', 'You’re on the list. We’ll email you once, on launch day.');
+          say('ok', 'You’re on the list. We’ll email you once, when the app is on Google Play.');
         } else if (res.status === 429) {
           say('error', 'Too many tries. Please wait a few minutes and try again.');
         } else if (res.status === 400) {

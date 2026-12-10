@@ -5,7 +5,7 @@
  *
  * The contact address comes from VITE_CONTACT_EMAIL (build setting), so it is never hard-coded.
  */
-export const LAST_UPDATED = '10 November 2026';
+export const LAST_UPDATED = '10 December 2026';
 
 export const CONTACT_EMAIL = (import.meta.env.VITE_CONTACT_EMAIL as string | undefined) || '';
 
@@ -29,7 +29,7 @@ export const privacy = (): LegalDoc => ({
         'Medical information (optional): blood group, allergies, medicines and notes. It is encrypted on our server and included only in the SOS text sent to your emergency contacts.',
         'Profile photo (optional): re-encoded on upload, which removes location and camera details from the file.',
         'Plans, trip history, saved places, stamps and XP: to provide those features.',
-        'Android waitlist (on our website, no account needed): only your email address, to send you one email when the Android app launches. Nothing else is sent to it.',
+        'Android waitlist (on our website, no account needed): only your email address, to send you one email when the Android app is on Google Play. Nothing else is sent to it.',
         'Technical logs: time, request id, page path and result of each request, kept 14 to 30 days for security and fixing faults. They never contain passwords, codes, tokens, medical information or message text, and phone numbers are masked.',
       ],
     },
@@ -45,8 +45,9 @@ export const privacy = (): LegalDoc => ({
       body: [
         'We do not sell personal data or use it for advertising. We share only what each service needs to do its job:',
         'SMS provider (Twilio or MSG91): your contacts’ numbers and the message text, to deliver SOS and other messages, and your number to send login codes.',
-        'Email provider (Resend): your email address, to send password-reset emails and the one Android launch email if you joined the waitlist.',
+        'Email provider (Resend): your email address, to send password-reset emails and the one Google Play launch email if you joined the waitlist.',
         'Google: only if you choose “Continue with Google”.',
+        'GitHub: the Android app file is downloaded from GitHub, so GitHub sees your IP address when you download it or an update. The app’s update check goes to our server and sends no personal data.',
         'Google Maps: place photos, ratings, opening hours and side quests come from Google Maps. Our server asks Google about a place without your identity; your device loads the photos directly from Google, so Google sees your IP address. Google’s Privacy Policy (policies.google.com/privacy) applies to that.',
         'Map tile provider: your device loads map images directly from it, so it sees your IP address and the map area on screen.',
         'Routing and address search (OpenStreetMap-based services): our server sends them the start and end points of a route or the text you search, without your identity.',

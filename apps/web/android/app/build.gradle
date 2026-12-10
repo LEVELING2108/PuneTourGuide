@@ -12,8 +12,9 @@ android {
         applicationId "com.puneexplorer.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // Set by .github/workflows/android.yml for published builds; local builds stay 1 / 1.0-dev
+        versionCode((project.findProperty('peVersionCode') ?: '1') as Integer)
+        versionName((project.findProperty('peVersionName') ?: '1.0-dev') as String)
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

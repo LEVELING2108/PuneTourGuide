@@ -52,6 +52,7 @@ export default function SettingsScreen() {
     savedHref: s.savedHref,
     tripsText: s.tripsText,
     tripsHref: s.tripsHref,
+    androidHref: s.androidHref,
     safetyStatus: t(complete ? 'profile.complete' : 'profile.needsSetup'),
     safetyDot: complete ? '#2FA58A' : '#C27A1E',
     contactsText: s.contactsText,

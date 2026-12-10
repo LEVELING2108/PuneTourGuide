@@ -74,6 +74,7 @@ export default function ProfileTabScreen() {
     savedHref: s.savedHref,
     tripsText: s.tripsText,
     tripsHref: s.tripsHref,
+    androidHref: s.androidHref,
   };
   return <DeccanProfileView v={v} />;
 }

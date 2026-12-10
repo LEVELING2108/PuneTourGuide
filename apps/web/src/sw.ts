@@ -17,7 +17,7 @@ precacheAndRoute(self.__WB_MANIFEST);
 cleanupOutdatedCaches();
 
 // Client-side routes load the app shell (works offline); API and safety calls are not pages.
-registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/api\//, /^\/safety\//] }));
+registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/api\//, /^\/safety\//, /^\/android$/] }));
 
 // Map tiles: a saved offline pack wins, then tiles seen recently.
 const tileRuntime = new CacheFirst({
