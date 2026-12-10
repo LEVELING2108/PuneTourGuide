@@ -450,12 +450,23 @@ One server with Docker serves the app and API from one domain and keeps SOS work
    - Declare location use in the Data safety form.
 5. Before the first upload, decide the package name in `apps/web/capacitor.config.ts` and `android/app/build.gradle` (now `com.puneexplorer.app`). **It can never change afterwards.**
 6. Not in the app yet: Google sign-in. Google blocks its web sign-in inside apps, so the app offers email and mobile, and `VITE_GOOGLE_CLIENT_ID` stays empty in `.env.android`. Adding it needs a native Google sign-in plugin.
+7. Live location keeps going with the screen off (SOS and live trip):
+   - The app runs a small location service with an ongoing "Live location shared" notification and a Stop button. The browser's location stops when the phone locks, so the app no longer relies on it.
+   - Permissions it asks for: location while the app is in use (as before) and, on Android 13 and newer, notifications. It does **not** ask for "Allow all the time".
+   - If location or notifications are refused, sharing still runs as before, but only while the app is on screen.
+   - Play Console: declare a foreground service of type "location" (Policy → App content → Foreground service permissions). Give the reason "the person shares their live location with their emergency contacts during an SOS or a trip they started", plus a short video of starting and stopping it.
+   - Sharing from the app (track link) opens Android's own share sheet.
 - **Verify** (all were checked on an Android 14 emulator against a local production build):
   - Log in, close the app completely, reopen: still signed in.
   - Profile → Sign out → reopen: signed out.
   - Hardware back walks back through screens.
   - SOS → after the countdown the dialer opens with 112.
   - Allow location: Home and Help nearby use the phone's position.
+  - Trip → share live trip, then lock the phone for a minute: the person following the link keeps seeing it move. The notification shows "Live trip" with Stop.
+  - Turn mobile data off for 20 s and back on: the dot catches up within a few seconds.
+  - Swipe the app away from Recents: the notification stays and sharing continues.
+  - Tap Stop in the notification: the notification goes and the follower's map stops moving. In the app the live trip shows as off (if the app was swiped away, this happens when it is next opened).
+  - SOS (on a test contact) with the screen locked after the dialer opens: the contact's map keeps moving.
 
 ---
 

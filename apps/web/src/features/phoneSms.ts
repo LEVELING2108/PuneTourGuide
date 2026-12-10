@@ -1,4 +1,5 @@
 import { API_BASE } from '../api/client';
+import { isNative } from '../lib/native';
 
 /**
  * Texts sent from the traveller's own phone (TECH_DESIGN §9.5): the app opens the messaging app with
@@ -72,6 +73,16 @@ export const tripText = () => "I'm sharing my live location with you on Pune Exp
 export async function shareTrackLink(sessionId: string): Promise<'shared' | 'copied' | 'cancelled'> {
   const url = trackLink(sessionId);
   const text = tripText();
+  if (isNative()) {
+    // The Android web view has no navigator.share: use the phone's own share sheet
+    try {
+      const { plugin } = await import('@capacitor/share').then((m) => ({ plugin: m.Share }));
+      await plugin.share({ title: 'Follow my trip', text, url, dialogTitle: 'Follow my trip' });
+      return 'shared';
+    } catch (err) {
+      if (/cancel/i.test((err as Error).message ?? '')) return 'cancelled';
+    }
+  }
   if (navigator.share) {
     try {
       await navigator.share({ title: 'Follow my trip', text, url });
