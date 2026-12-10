@@ -158,7 +158,7 @@ export default function PlanScreen() {
       share
         .toggle()
         .then((r) => {
-          const note = !r.on ? t('trip.stoppedSharing') : r.texted ? t('plan.sharedWith', { names: namesText(r.sharedWith ?? []) }) : r.handed === 'copied' ? t('trip.linkCopied') : null;
+          const note = !r.on ? t('trip.stoppedSharing') : r.texted ? t('plan.sharedWith', { names: namesText(r.sharedWith ?? []) }) : r.handed === 'copied' ? t('trip.linkCopied') : r.handed === 'failed' ? t('trip.shareFailed') : null;
           if (note) toast.flash(note);
         })
         .catch((err) => {
@@ -204,6 +204,7 @@ export default function PlanScreen() {
               .then((r) => {
                 useTripStore.getState().set({ shareSession: r.on ? useLiveStore.getState().trip?.sessionId ?? null : null });
                 if (r.handed === 'copied') notice = t('trip.linkCopied');
+                if (r.handed === 'failed') notice = t('trip.shareFailed');
               })
               .catch(() => (notice = t('plan.shareDidntStart')));
           }

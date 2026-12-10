@@ -461,6 +461,7 @@
     "statusQueued": "Sending…",
     "sendingTo": "Sending your live link to {{names}}…",
     "linkCopied": "Link copied · paste it in WhatsApp or a text",
+    "shareFailed": "Couldn't share the link. Try again.",
     "sharingOnTap": "Sharing is on · tap Share link to send it",
     "stoppedSharing": "Stopped sharing your location",
     "couldNotShare": "Could not start sharing",
@@ -876,7 +877,9 @@
     "genericError": "Something went wrong. Try again.",
     "googleLoadFailed": "Google sign-in could not load.",
     "googleLoading": "Google sign-in is still loading. Try again in a moment.",
-    "googleNotSetUp": "Google sign-in isn't set up yet. Use email or mobile."
+    "googleNotSetUp": "Google sign-in isn't set up yet. Use email or mobile.",
+    "googleNoAccount": "No Google account on this phone. Add one in Settings, or use email or mobile.",
+    "googleFailed": "Google sign-in didn't work. Try again, or use email or mobile."
   },
   "login": {
     "title1": "Welcome",

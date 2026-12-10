@@ -63,6 +63,8 @@ router.get(
     const { name, w } = input<unknown, { name: string; w: number }>(res).query;
     const url = await googleService.photoUrl(name, w);
     if (!url) return res.status(404).end();
+    // The Android app loads this as an <img> from https://localhost, another origin.
+    res.set('Cross-Origin-Resource-Policy', 'cross-origin');
     return res.redirect(302, url);
   })
 );
