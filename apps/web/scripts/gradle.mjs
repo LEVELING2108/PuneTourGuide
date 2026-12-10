@@ -73,6 +73,7 @@ if (java) {
 }
 
 // Windows runs .bat files through cmd; quote the path (the project folder has spaces)
-const cmd = win ? `"${path.join(dir, 'gradlew.bat')}"` : './gradlew';
-const r = spawnSync(cmd, process.argv.slice(2), { cwd: dir, stdio: 'inherit', shell: win, env });
+// Elsewhere run gradlew through sh: a checkout made on Windows can lose its executable flag
+const [cmd, args] = win ? [`"${path.join(dir, 'gradlew.bat')}"`, process.argv.slice(2)] : ['sh', ['./gradlew', ...process.argv.slice(2)]];
+const r = spawnSync(cmd, args, { cwd: dir, stdio: 'inherit', shell: win, env });
 process.exit(r.status ?? 1);
