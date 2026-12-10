@@ -3,6 +3,7 @@ import { ApiError } from '../api/client';
 import { trackingApi } from '../api/safety';
 import { sosApi } from '../api/sos';
 import { useIsLoggedIn } from '../stores/auth';
+import { askLiveNotifications, onNativeLiveStopped } from '../lib/nativeLive';
 import { getTripPublisher, LivePublisher, setTripPublisher, useLiveStore } from './live';
 import { lastPosition } from './permissions';
 import { autoDownloadPacks } from './offline';
@@ -30,11 +31,12 @@ export function useTripShare() {
   const [busy, setBusy] = useState(false);
 
   const start = async () => {
+    await askLiveNotifications(); // Android app: the "Sharing your live location" notification
     const session = await trackingApi.create();
     const texted = serverSms();
     try {
       const r = await sosApi.startTrip(session.session_id, texted);
-      const pub = new LivePublisher(session, (s) => useLiveStore.getState().set({ status: s }));
+      const pub = new LivePublisher(session, (s) => useLiveStore.getState().set({ status: s }), 'trip');
       setTripPublisher(pub);
       useLiveStore.getState().set({ trip: { sessionId: session.session_id, sharedWith: r.sharedWith, texted } });
       const last = lastPosition();
@@ -91,6 +93,16 @@ export function useTripGuard() {
   useEffect(() => {
     void autoDownloadPacks(autoPacks, loggedIn);
   }, [autoPacks, loggedIn]);
+
+  // Android app: Stop in the "Sharing your live location" notification ends the share here too
+  useEffect(
+    () =>
+      onNativeLiveStopped((ids) => {
+        const trip = useLiveStore.getState().trip;
+        if (trip && ids.includes(trip.sessionId)) void stopTripShare();
+      }),
+    []
+  );
 
   useEffect(() => {
     const onHide = (e: PageTransitionEvent) => {

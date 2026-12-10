@@ -1,5 +1,8 @@
 import { create } from 'zustand';
+import type { PluginListenerHandle } from '@capacitor/core';
 import { trackingApi, type TrackingSession } from '../api/safety';
+import { isNative } from '../lib/native';
+import { LiveLocation, liveTexts, type LiveKind } from '../lib/nativeLive';
 import { rememberPosition } from './permissions';
 import i18n from '../i18n';
 
@@ -12,6 +15,9 @@ const HEARTBEAT_MS = 15000; // resend the last fix so watchers know we are still
  * Publishes this phone's location to a tracking session: authenticates with its first message
  * (the token never goes in a URL), sends GPS fixes at most every 3 s, and reconnects with
  * backoff when the network drops. Stops the GPS when stopped.
+ *
+ * In the Android app the native service does all of this instead, so it keeps going with the
+ * screen off; if Android refuses it, this falls back to the browser way.
  */
 export class LivePublisher {
   private ws: WebSocket | null = null;
@@ -21,14 +27,66 @@ export class LivePublisher {
   private heartbeat: number | null = null;
   private retry = 0;
   private stopped = false;
+  private native = false;
+  private fellBack = false;
+  private handles: Promise<PluginListenerHandle>[] = [];
 
   constructor(
     readonly session: TrackingSession,
-    private readonly onStatus: (s: LiveStatus) => void = () => undefined
+    private readonly onStatus: (s: LiveStatus) => void = () => undefined,
+    private readonly kind: LiveKind = 'sos'
   ) {}
 
   start(initial?: { lat: number; lng: number }) {
     if (initial) this.last = initial;
+    if (isNative()) void this.startNative();
+    else this.startWeb();
+  }
+
+  private async startNative() {
+    const id = this.session.session_id;
+    this.handles = [
+      LiveLocation.addListener('status', (e) => {
+        if (e.sessionId !== id || this.stopped) return;
+        if (e.state === 'failed') this.fallBack();
+        else if (e.state === 'connecting' || e.state === 'live' || e.state === 'reconnecting') this.onStatus(e.state);
+      }),
+      LiveLocation.addListener('location', (e) => {
+        this.last = { lat: e.lat, lng: e.lng, acc: e.acc };
+        rememberPosition(e.lat, e.lng);
+      }),
+    ];
+    try {
+      await LiveLocation.publish({
+        ...liveTexts(this.kind),
+        sessionId: id,
+        socketUrl: trackingApi.socketUrl(id),
+        token: this.session.publish_token,
+        ...(this.last ? { lat: this.last.lat, lng: this.last.lng } : {}),
+      });
+      if (this.fellBack) return; // the service reported "failed" while this call was on its way
+      this.native = !this.stopped;
+      if (this.stopped) void LiveLocation.unpublish({ sessionId: id }).catch(() => undefined);
+    } catch {
+      this.fallBack();
+    }
+  }
+
+  /** Android refused the service (no permission, or started from the background): publish from here. */
+  private fallBack() {
+    this.fellBack = true;
+    this.dropHandles();
+    if (this.native) void LiveLocation.unpublish({ sessionId: this.session.session_id }).catch(() => undefined);
+    this.native = false;
+    if (!this.stopped && !this.ws) this.startWeb();
+  }
+
+  private dropHandles() {
+    this.handles.forEach((h) => void h.then((x) => x.remove()).catch(() => undefined));
+    this.handles = [];
+  }
+
+  private startWeb() {
     this.connect();
     if ('geolocation' in navigator) {
       this.watchId = navigator.geolocation.watchPosition(
@@ -73,6 +131,9 @@ export class LivePublisher {
   /** Stop publishing; `close` also ends the session so watchers see "sharing ended". */
   stop(close = true) {
     this.stopped = true;
+    this.dropHandles();
+    if (this.native) void LiveLocation.unpublish({ sessionId: this.session.session_id }).catch(() => undefined);
+    this.native = false;
     if (this.watchId !== null) navigator.geolocation.clearWatch(this.watchId);
     if (this.heartbeat !== null) window.clearInterval(this.heartbeat);
     this.ws?.close();
