@@ -55,6 +55,10 @@ dependencies {
     implementation project(':capacitor-android')
     // WebSocket client for live location with the screen off (live/LiveLocationService)
     implementation "com.squareup.okhttp3:okhttp:4.12.0"
+    // Sign in with Google in the app (Credential Manager; Google blocks its web sign-in in web views)
+    implementation "androidx.credentials:credentials:1.5.0"
+    implementation "androidx.credentials:credentials-play-services-auth:1.5.0"
+    implementation "com.google.android.libraries.identity.googleid:googleid:1.1.1"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

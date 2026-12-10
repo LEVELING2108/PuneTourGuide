@@ -58,6 +58,9 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- SOS countdown haptics -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Edit profile → Take a photo: the web view opens the camera only when the app may use it (asked on first use) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
 
     <!-- SOS opens the dialer (tel:112) and the SMS app (offline fallback) -->

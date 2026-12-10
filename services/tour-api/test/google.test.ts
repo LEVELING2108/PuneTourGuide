@@ -123,6 +123,8 @@ describe('google places', () => {
     expect(res.status).toBe(302);
     expect(res.headers.location).toBe('https://lh3.googleusercontent.com/photo-abc');
     expect(res.headers['cache-control']).toBe('no-store');
+    // The Android app (https://localhost) shows it too
+    expect(res.headers['cross-origin-resource-policy']).toBe('cross-origin');
     expect(g.photoUri).toHaveBeenCalledWith(name, 400);
     // A row thumbnail and the big photo draw on separate daily shares
     expect(budget).toHaveBeenLastCalledWith('thumb');

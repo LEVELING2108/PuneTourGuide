@@ -1,6 +1,7 @@
 import i18n from '../i18n';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { renderGoogleButton, type GoogleContext } from '../features/google';
+import { nativeGoogleToken, renderGoogleButton, type GoogleContext } from '../features/google';
+import { isNative } from '../lib/native';
 import { useSettingsStore } from '../stores/settings';
 
 type Props = {
@@ -26,7 +27,8 @@ export function GoogleButton({ context, onToken, onUnavailable, className, style
 
   useEffect(() => {
     let live = true;
-    if (!wrap.current || !slot.current) return;
+    // In the Android app the themed button stays and opens the phone's account picker instead.
+    if (isNative() || !wrap.current || !slot.current) return;
     setReady(false);
     renderGoogleButton(slot.current, {
       context,
@@ -43,6 +45,12 @@ export function GoogleButton({ context, onToken, onUnavailable, className, style
 
   const standIn = (e: React.MouseEvent) => {
     e.preventDefault();
+    if (isNative()) {
+      nativeGoogleToken()
+        .then((t) => t && tokenRef.current(t))
+        .catch((err: unknown) => onUnavailable(err instanceof Error ? err.message : i18n.t('auth.googleFailed')));
+      return;
+    }
     onUnavailable(problem || i18n.t('auth.googleLoading'));
   };
 

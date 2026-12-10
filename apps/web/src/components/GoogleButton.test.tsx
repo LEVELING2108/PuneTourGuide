@@ -1,10 +1,13 @@
 import { fireEvent, render, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderGoogleButton } from '../features/google';
+import { nativeGoogleToken, renderGoogleButton } from '../features/google';
 import { GoogleButton } from './GoogleButton';
 
-vi.mock('../features/google', () => ({ renderGoogleButton: vi.fn() }));
+const native = vi.hoisted(() => ({ on: false }));
+vi.mock('../lib/native', () => ({ isNative: () => native.on }));
+vi.mock('../features/google', () => ({ renderGoogleButton: vi.fn(), nativeGoogleToken: vi.fn() }));
 const renderMock = vi.mocked(renderGoogleButton);
+const nativeMock = vi.mocked(nativeGoogleToken);
 
 const setup = () => {
   const onToken = vi.fn();
@@ -19,7 +22,9 @@ const setup = () => {
 
 describe('GoogleButton', () => {
   beforeEach(() => {
+    native.on = false;
     renderMock.mockReset();
+    nativeMock.mockReset();
   });
 
   it('explains why when Google sign-in is unavailable', async () => {
@@ -37,5 +42,26 @@ describe('GoogleButton', () => {
     await waitFor(() => expect(queryByText('Continue with Google')).toBeNull());
     expect(onToken).toHaveBeenCalledWith('id-token');
     expect(renderMock.mock.calls[0][1]).toMatchObject({ context: 'signin' });
+  });
+
+  it("in the Android app, keeps the screen's button and signs in with the phone's Google account", async () => {
+    native.on = true;
+    nativeMock.mockResolvedValue('id-token');
+    const { getByText, onToken } = setup();
+    fireEvent.click(getByText('Continue with Google'));
+    await waitFor(() => expect(onToken).toHaveBeenCalledWith('id-token'));
+    expect(renderMock).not.toHaveBeenCalled();
+  });
+
+  it('in the Android app, says nothing when the picker is closed and explains failures', async () => {
+    native.on = true;
+    nativeMock.mockResolvedValueOnce(null).mockRejectedValueOnce(new Error('No Google account on this phone.'));
+    const { getByText, onToken, onUnavailable } = setup();
+    fireEvent.click(getByText('Continue with Google'));
+    await waitFor(() => expect(nativeMock).toHaveBeenCalledTimes(1));
+    expect(onToken).not.toHaveBeenCalled();
+    expect(onUnavailable).not.toHaveBeenCalled();
+    fireEvent.click(getByText('Continue with Google'));
+    await waitFor(() => expect(onUnavailable).toHaveBeenCalledWith('No Google account on this phone.'));
   });
 });

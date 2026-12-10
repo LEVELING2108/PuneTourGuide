@@ -1,4 +1,5 @@
 import i18n from '../i18n';
+import { GoogleSignIn } from '../lib/phoneTools';
 /**
  * Google sign-in with Google Identity Services: the official "Sign in with Google" button,
  * which hands back an ID token that the Tour API verifies.
@@ -30,6 +31,24 @@ type Gsi = {
 };
 
 export const googleConfigured = () => !!CLIENT_ID;
+
+/**
+ * Android app: Google's script can't sign in inside the app's web view, so the phone's own
+ * Google account picker (Credential Manager) supplies the same ID token for the same web client.
+ * Resolves null when the user closes the picker; rejects with a message the screen can show.
+ */
+export async function nativeGoogleToken(): Promise<string | null> {
+  if (!CLIENT_ID) throw new Error(i18n.t('auth.googleNotSetUp'));
+  try {
+    const { idToken } = await GoogleSignIn.signIn({ clientId: CLIENT_ID });
+    return idToken;
+  } catch (e) {
+    const code = (e as { code?: string }).code;
+    if (code === 'CANCELLED') return null;
+    if (code === 'NO_ACCOUNT') throw new Error(i18n.t('auth.googleNoAccount'));
+    throw new Error(i18n.t('auth.googleFailed'));
+  }
+}
 
 let loading: Promise<Gsi> | null = null;
 function loadGsi(): Promise<Gsi> {
