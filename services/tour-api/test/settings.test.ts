@@ -72,6 +72,8 @@ describe('avatar', () => {
     expect(img.status).toBe(200);
     expect(img.headers['content-type']).toBe('image/webp');
     expect(img.headers['cache-control']).toContain('immutable');
+    // The Android app (https://localhost) shows it too
+    expect(img.headers['cross-origin-resource-policy']).toBe('cross-origin');
     const meta = await sharp(img.body as Buffer).metadata();
     expect(meta).toMatchObject({ format: 'webp', width: 256, height: 256 });
     expect(meta.exif).toBeUndefined();

@@ -17,7 +17,10 @@ avatarRouter.get(
     const key = String(req.params.key);
     const a = /^[A-Za-z0-9_-]{20,40}$/.test(key) ? await usersService.avatar(key) : null;
     if (!a) return res.status(404).end();
-    res.set({ 'Content-Type': a.mime, 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' });
+    res.set({ 'Content-Type': a.mime, 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff',
+      // Public image the Android app shows from https://localhost, another origin.
+      'Cross-Origin-Resource-Policy': 'cross-origin',
+    });
     return res.send(Buffer.from(a.data));
   })
 );

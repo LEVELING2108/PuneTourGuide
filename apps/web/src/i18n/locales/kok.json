@@ -461,6 +461,7 @@
     "statusQueued": "धाडटात…",
     "sendingTo": "तुमची लायव्ह लिंक {{names}} हांकां धाडटात…",
     "linkCopied": "लिंक कॉपी जाली · WhatsApp वा SMS त पेस्ट करात",
+    "shareFailed": "लिंक शेअर जावंक ना. परत यत्न करात.",
     "sharingOnTap": "वांटप चालू · धाडपाक लिंक वांटात दामात",
     "stoppedSharing": "तुमचें लोकेशन वांटप बंद जालें",
     "couldNotShare": "वांटप सुरू जालें ना",
@@ -876,7 +877,9 @@
     "genericError": "कांय तरी चुकलें. परत यत्न करात.",
     "googleLoadFailed": "Google सायन-इन लोड जालें ना.",
     "googleLoading": "Google सायन-इन अजून लोड जाता. थोड्या वेळान परत यत्न करात.",
-    "googleNotSetUp": "Google सायन-इन अजून सेट ना. ईमेल वा मोबायल वापरात."
+    "googleNotSetUp": "Google सायन-इन अजून सेट ना. ईमेल वा मोबायल वापरात.",
+    "googleNoAccount": "ह्या फोनाचेर Google खातें ना. Settings त जोडात, वा ईमेल वा मोबायल वापरात.",
+    "googleFailed": "Google साइन-इन जालें ना. परत यत्न करात, वा ईमेल वा मोबायल वापरात."
   },
   "login": {
     "title1": "परतून",

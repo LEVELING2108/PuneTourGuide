@@ -477,7 +477,7 @@ Toggle on in Plan → `POST /share-trip {sessionId, text}` records the share for
 
 ### 9.7 Emergency contacts and test alert
 
-CRUD on `/contacts` with max 5 and exactly one primary (setting a new primary clears the old one in the same transaction). “Pick from phone contacts” uses the Contact Picker API on Android Chrome or the Capacitor Contacts plugin, then fills the form. Test alert queues SMS marked “TEST — no action needed”, limited to 3 per day; with `VITE_SERVER_SMS` off it opens the phone's messaging app with the test text to every contact instead.
+CRUD on `/contacts` with max 5 and exactly one primary (setting a new primary clears the old one in the same transaction). “Pick from phone contacts” uses the Contact Picker API on Android Chrome or, in the Android app, Android's own picker (§9.15), then fills the form. Test alert queues SMS marked “TEST — no action needed”, limited to 3 per day; with `VITE_SERVER_SMS` off it opens the phone's messaging app with the test text to every contact instead.
 
 ### 9.8 Medical info
 
@@ -530,6 +530,12 @@ After planning, the Plan tab's **Start Day N** button (Continue Day N while it r
 - **Live location with the screen off:** inside the app, SOS and live trip publish through a native foreground service (type `location`, `LiveLocationService` + Capacitor plugin `LiveLocation`). It reads GPS and network every 3 s and sends to the same safety WebSocket (auth first), keeps a "Live location shared" notification with **Stop**, reconnects with backoff, and ends after 14 h. SOS starts it before the dialer opens (Android 14 refuses to start it from the background). No "Allow all the time" permission; if the service is refused, the in-app publisher runs as on the web.
 - **Download:** `.github/workflows/android.yml` (run by hand on `main`) builds a signed APK and publishes it to GitHub Releases: `android-v1.0.N` for history and the fixed release `android`, which always carries the newest `pune-explorer.apk` and `android.json` (`versionCode`, `versionName`, size, SHA-256). `versionCode` = 1000 + run number, so every build is higher. `GET /android` (API, both hosts) redirects to the newest APK; the landing page shows **Download for Android** with version, size, install steps and the SHA-256 once a release exists. On Android phone browsers, Profile shows **Get the Android app**.
 - **Updates:** `GET /api/v1/app-config` (public, rate limited) returns `{ android: { latest, minCode, url } }`: `latest` from the release's `android.json` (cached 1 h, a failed lookup 5 min), `minCode` from `ANDROID_MIN_VERSION_CODE` (default 0). At each start the app compares its own versionCode: newer → an **Update available** sheet (Later hides that version for a day); below `minCode` → a full **Please update** screen with an **Open SOS** button, never shown over `/sos`. Update opens the APK in the phone's browser and Android installs it over the app, keeping its data. Offline or API down: nothing is shown. The app never asks for "install unknown apps" itself.
+- **What the web view lacks, done natively** (Capacitor plugins in `MainActivity`):
+  - *Google sign-in* (`GoogleSignIn`): Google blocks its web sign-in inside apps, so the button opens the phone's account picker (Credential Manager, `GetSignInWithGoogleOption` for the website's client ID). The ID token goes to the same `POST /auth/google`. Google checks an Android OAuth client with the package name and signing SHA-1 exists.
+  - *Pick from my contacts* (`PhoneTools.pickContact`): the web view reports the Contact Picker API but never opens it. The app uses Android's picker for one phone number, which needs no contacts permission.
+  - *Copy* (`PhoneTools.copyText`): the web view refuses the browser clipboard. When copying fails anywhere, the app says so instead of "copied".
+  - *Take a photo*: the app holds the camera permission, so the profile photo's camera choice opens the camera.
+  - *Images from the API* (Google place photos, avatars) carry `Cross-Origin-Resource-Policy: cross-origin`, because the app's origin `https://localhost` is another site.
 - **One signing key:** every APK is signed with the same key (repository secrets). Android refuses an update signed with another key, and Google Play will use this key as the app signing key so APK users can move to Play without reinstalling.
 
 ## 10. Frontend architecture

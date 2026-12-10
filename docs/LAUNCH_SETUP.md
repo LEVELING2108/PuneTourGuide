@@ -449,7 +449,15 @@ One server with Docker serves the app and API from one domain and keeps SOS work
    - Upload it in the Play Console. That requires a developer account (one-time fee) and a privacy policy URL (step 18).
    - Declare location use in the Data safety form.
 5. Before the first upload, decide the package name in `apps/web/capacitor.config.ts` and `android/app/build.gradle` (now `com.puneexplorer.app`). **It can never change afterwards.**
-6. Not in the app yet: Google sign-in. Google blocks its web sign-in inside apps, so the app offers email and mobile, and `VITE_GOOGLE_CLIENT_ID` stays empty in `.env.android`. Adding it needs a native Google sign-in plugin.
+6. Google sign-in in the app. Google blocks its web sign-in inside apps, so the app opens the phone's own Google account picker. It asks for an ID token for the website's client, so the Tour API needs no change. Do this once:
+   - Get the signing key's SHA-1. In PowerShell, in the folder with the key:
+     `& "C:\Program Files\Java\jdk-21\bin\keytool.exe" -list -v -keystore pune-explorer.jks -alias pune-explorer`
+     and copy the `SHA1:` line.
+   - Google Cloud console → *APIs & Services → Credentials → Create credentials → OAuth client ID → Android*. Package name `com.puneexplorer.app`, SHA-1 from above. Save. Nothing from this client goes into the app or the server: Google only checks it exists.
+   - Test builds (debug APKs) are signed with another key. To test sign-in on them, add a second Android client with the debug SHA-1 (`cd apps/web/android; ./gradlew signingReport`).
+   - The **Android APK** workflow builds with the repository variable `VITE_GOOGLE_CLIENT_ID` (the website's one); for local builds put the same value in `.env.android`.
+   - Google Play (A3) re-signs apps with its own key: add a third Android client with the SHA-1 from Play Console → *App integrity* then.
+   - **Verify:** in the installed app, **Continue with Google** opens the phone's account list and signs you in. "Google sign-in didn't work" means the Android client is missing or its SHA-1 is wrong.
 7. Live location keeps going with the screen off (SOS and live trip):
    - The app runs a small location service with an ongoing "Live location shared" notification and a Stop button. The browser's location stops when the phone locks, so the app no longer relies on it.
    - Permissions it asks for: location while the app is in use (as before) and, on Android 13 and newer, notifications. It does **not** ask for "Allow all the time".

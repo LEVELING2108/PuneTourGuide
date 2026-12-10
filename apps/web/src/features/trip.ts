@@ -7,7 +7,7 @@ import { askLiveNotifications, onNativeLiveStopped } from '../lib/nativeLive';
 import { getTripPublisher, LivePublisher, setTripPublisher, useLiveStore } from './live';
 import { lastPosition } from './permissions';
 import { autoDownloadPacks } from './offline';
-import { serverSms, shareTrackLink } from './phoneSms';
+import { serverSms, shareTrackLink, type Handed } from './phoneSms';
 import { useSettingsStore } from '../stores/settings';
 
 /** Stop the live share (toggle off, sign-out, or the page closing). */
@@ -49,7 +49,7 @@ export function useTripShare() {
   };
 
   /** handed: what happened to the phone's share menu when the phone hands the link over. */
-  const toggle = async (): Promise<{ on: boolean; sharedWith?: string[]; texted?: boolean; handed?: 'shared' | 'copied' | 'cancelled' }> => {
+  const toggle = async (): Promise<{ on: boolean; sharedWith?: string[]; texted?: boolean; handed?: Handed }> => {
     if (busy) return { on: !!trip };
     setBusy(true);
     try {

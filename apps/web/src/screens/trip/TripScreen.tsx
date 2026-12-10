@@ -14,7 +14,7 @@ import { lastPosition } from '../../features/permissions';
 import { placeTone, usePlan } from '../../features/places';
 import { namesText, useLiveStore } from '../../features/live';
 import { closedNote, googleDayUrl, metres, nextStop, progress, stopNumber, travelGuess } from '../../features/tripLogic';
-import { shareTrackLink } from '../../features/phoneSms';
+import { shareTrackLink, type Handed } from '../../features/phoneSms';
 import { useStartDay, useTripActions, useTripRun, useTripStore } from '../../features/tripMode';
 import { isNoContacts, useTripShare } from '../../features/trip';
 import { googleDirectionsUrl } from '../../lib/googleMaps';
@@ -87,12 +87,14 @@ const QUEUED = 'queued' as const;
 const statusColor = { sent: '#2FA58A', failed: 'var(--sos)', queued: 'var(--muted)' } as const;
 
 /** What to say after sharing started: who got texts, or what the phone's share menu did. */
-const sharedNote = (r: { texted?: boolean; sharedWith?: string[]; handed?: 'shared' | 'copied' | 'cancelled' }) =>
+const sharedNote = (r: { texted?: boolean; sharedWith?: string[]; handed?: Handed }) =>
   r.texted
     ? i18n.t('trip.sendingTo', { names: namesText(r.sharedWith ?? []) })
     : r.handed === 'copied'
       ? i18n.t('trip.linkCopied')
-      : r.handed === 'cancelled'
+      : r.handed === 'failed'
+        ? i18n.t('trip.shareFailed')
+        : r.handed === 'cancelled'
         ? i18n.t('trip.sharingOnTap')
         : null;
 
@@ -190,6 +192,7 @@ export default function TripScreen() {
     if (!liveTrip) return;
     const r = await shareTrackLink(liveTrip.sessionId);
     if (r === 'copied') toast.flash(t('trip.linkCopied'));
+    if (r === 'failed') toast.flash(t('trip.shareFailed'));
   };
 
   const shell = (children: ReactNode) => (

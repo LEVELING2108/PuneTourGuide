@@ -1,5 +1,6 @@
 import { API_BASE } from '../api/client';
 import { isNative } from '../lib/native';
+import { PhoneTools } from '../lib/phoneTools';
 
 /**
  * Texts sent from the traveller's own phone (TECH_DESIGN §9.5): the app opens the messaging app with
@@ -69,8 +70,10 @@ export function sosText(o: {
 
 export const tripText = () => "I'm sharing my live location with you on Pune Explorer. It updates while my sharing is on:";
 
+export type Handed = 'shared' | 'copied' | 'cancelled' | 'failed';
+
 /** "Send the link yourself": the phone's share sheet (WhatsApp, SMS…), else copy to the clipboard. */
-export async function shareTrackLink(sessionId: string): Promise<'shared' | 'copied' | 'cancelled'> {
+export async function shareTrackLink(sessionId: string): Promise<Handed> {
   const url = trackLink(sessionId);
   const text = tripText();
   if (isNative()) {
@@ -91,8 +94,19 @@ export async function shareTrackLink(sessionId: string): Promise<'shared' | 'cop
       if ((err as Error).name === 'AbortError') return 'cancelled';
     }
   }
-  await navigator.clipboard?.writeText(`${text} ${url}`).catch(() => undefined);
-  return 'copied';
+  return (await copyText(`${text} ${url}`)) ? 'copied' : 'failed';
+}
+
+/** Copies to the clipboard; false when it didn't (the Android web view refuses the browser clipboard). */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    if (isNative()) await PhoneTools.copyText({ text });
+    else if (navigator.clipboard) await navigator.clipboard.writeText(text);
+    else return false;
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export const testText = () =>

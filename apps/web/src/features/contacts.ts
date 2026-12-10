@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { contactsApi, type Contact, type ContactInput } from '../api/contacts';
 import { useIsLoggedIn } from '../stores/auth';
+import { isNative } from '../lib/native';
+import { PhoneTools } from '../lib/phoneTools';
 
 /**
  * Contacts kept on the device so SOS can still text the primary contact with no network
@@ -67,8 +69,16 @@ export function useRemoveContact() {
   });
 }
 
-/** Contact Picker API (Android Chrome). Returns null where unsupported or cancelled. */
+/** Android app: the phone's own contact picker. Website: the Contact Picker API (Android Chrome). Null when unsupported or cancelled. */
 export async function pickPhoneContact(): Promise<{ name: string; phone: string } | null> {
+  if (isNative()) {
+    try {
+      const c = await PhoneTools.pickContact();
+      return c.cancelled || !c.phone ? null : { name: c.name ?? '', phone: c.phone };
+    } catch {
+      return null;
+    }
+  }
   type Picker = { select: (props: string[], opts: { multiple: boolean }) => Promise<{ name?: string[]; tel?: string[] }[]> };
   const picker = (navigator as unknown as { contacts?: Picker }).contacts;
   if (!picker?.select) return null;
@@ -81,4 +91,5 @@ export async function pickPhoneContact(): Promise<{ name: string; phone: string 
   }
 }
 
-export const canPickContacts = () => typeof navigator !== 'undefined' && 'contacts' in navigator && 'ContactsManager' in window;
+// The Android web view reports the Contact Picker API but never opens it, so the app uses its own picker
+export const canPickContacts = () => isNative() || (typeof navigator !== 'undefined' && 'contacts' in navigator && 'ContactsManager' in window);
