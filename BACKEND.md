@@ -4,7 +4,7 @@
 
 ### Runtime & Framework
 - Runtime: **Node.js 22**
-- Framework: **Express.js**
+- Framework: **Express 5**, Zod validation, helmet, pino logs
 - Language: **TypeScript**
 
 ### Database & Caching
@@ -29,7 +29,7 @@ services/tour-api/
 ├── src/
 │   ├── v1/                 # The API, one folder per area: *.routes.ts → *.service.ts → *.repository.ts
 │   ├── middleware/         # requireAuth, validate (Zod), limits (rate limits on Redis), errorHandler
-│   ├── clients/            # Outside services: SMS, email, Google Places, OSRM, Nominatim, Overpass, weather
+│   ├── clients/            # Outside services: SMS, email, Google Places, OSRM, Nominatim, Overpass, weather, Android release (GitHub)
 │   ├── lib/                # Tokens, logger, errors, landing-page host, Sentry
 │   ├── scripts/            # Nightly jobs and one-off tools (refresh-help, cleanup, waitlist-export)
 │   ├── app.ts              # Express app: security headers, CORS, landing host, /api/v1
@@ -60,6 +60,8 @@ Every response is `{ data, meta? }` or `{ error: { code, message } }`. Protected
 | Contacts & medical | `/contacts` (list, add, edit, delete, test alert), `/medical` (get, save, delete) |
 | Maps | `GET /directions`, `GET /geocode`, `GET /weather`, `/offline-packs` |
 | Waitlist | `POST /waitlist` (landing page) |
+| Android app | `GET /app-config` (latest and minimum app version, download link); `GET /android` on the site root (redirects to the newest APK) |
+| Public images | `GET /avatars/:key.webp` (profile photos), `GET /google/photo` (redirect to Google): both allow the Android app's origin to show them |
 
 The pre-2.0 routes (`/api/places`, `/api/events`, `/api/itinerary`, `/api/user`, `/api/weather`) were
 removed in November 2026: nothing used them, and their login issued 7-day tokens that bypassed
