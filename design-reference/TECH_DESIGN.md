@@ -33,56 +33,61 @@ Payments, reviews and ratings, social features, admin dashboard UI (use Prisma S
 
 ## 2. Tech stack
 
-Everything below is chosen so one person can build, run and demo it on free tiers. Items marked **(have)** already exist in your two repos.
+Everything below is chosen so one person can build, run and demo it on free tiers. This is what the project uses today (December 2026).
 
 ### Frontend (the app)
 
 | Layer | Choice | Why |
 | --- | --- | --- |
-| Framework | React 19 + Vite **(have, upgrade from 18)** | Fast dev server; RoadSoS is already on 19 |
-| Language | JavaScript now, new files in TypeScript | Gradual migration; Vite handles both |
-| Styling | Tailwind CSS **(have)** + CSS variables for themes | Theme switch = swap variables |
+| Framework | React 19 + Vite | Fast dev server |
+| Language | TypeScript (strict) | One language across the app and the Tour API |
+| Styling | Tailwind CSS + CSS variables for themes | Theme switch = swap variables |
 | Routing | React Router 7 | Real URLs for screens, back button, deep links |
 | Server data | TanStack Query (React Query) | Caching, retries, loading states, offline-friendly |
 | UI state | Zustand | Tiny store for theme, auth, SOS state, permissions |
-| Forms | React Hook Form + Zod | Same Zod schemas as the backend |
-| i18n | i18next + react-i18next (RoadSoS has 22 locales) | Replace the custom `translations.js` |
-| Maps | Leaflet + react-leaflet **(have)** | See section 3 |
-| PWA | vite-plugin-pwa + Workbox | Offline packs, cached SOS data |
-| Android | Capacitor **(RoadSoS has it)** | Store build, contacts picker, haptics, background-friendly |
+| Forms | Plain React state + Zod | Same Zod rules as the backend; forms are small |
+| i18n | i18next + react-i18next | 18 languages in `src/i18n/locales/`; extra languages and their fonts (Fontsource) load only when picked |
+| Maps | Leaflet + react-leaflet | See section 3 |
+| PWA | vite-plugin-pwa + Workbox (own service worker `src/sw.ts`) | Offline packs, cached SOS data |
+| Android | Capacitor 8 (same web build) + small Java plugins | APK from GitHub Releases with in-app updates; native Google sign-in (Credential Manager), contact picker, clipboard, background live location service; refresh token in the Android Keystore (secure storage). See §9.15 |
+| Errors | Sentry (`@sentry/browser`) | Optional, set by `VITE_SENTRY_DSN` |
 | Motion | CSS keyframes from the designs; Framer Motion only where needed | Lightweight |
 
 ### Backend — Tour API
 
 | Layer | Choice | Why |
 | --- | --- | --- |
-| Runtime | Node.js 20 + Express 5 + TypeScript **(have)** | Existing code |
-| ORM | Prisma **(have)** + raw SQL for PostGIS | Type-safe models, migrations |
+| Runtime | Node.js 22 + Express 5 + TypeScript | Existing code |
+| ORM | Prisma + tagged raw SQL for PostGIS | Type-safe models, migrations |
 | Validation | Zod | One schema per endpoint, shared with frontend |
-| Auth | jsonwebtoken + bcryptjs **(have)**, google-auth-library | Access + refresh tokens, Google sign-in |
+| Auth | jsonwebtoken + bcryptjs, google-auth-library | Access + refresh tokens, Google sign-in |
 | Jobs | BullMQ on Redis | SOS SMS retries, OTP sending off the request path |
-| Security | helmet, cors, express-rate-limit **(have)** + rate-limit-redis | Shared limits across instances |
-| Logs | pino | Structured, fast |
-| Docs | zod-to-openapi + Swagger UI | API reference for free |
+| Security | helmet, cors, express-rate-limit with a Redis-backed shared store | Shared limits across instances |
+| Logs | pino + pino-http | Structured, fast; tokens, codes and medical data never logged |
+| Images | sharp | Avatars re-encoded to 256 px WebP with no metadata |
+| HTTP clients | axios | Google Maps Platform, OSRM, Open-Meteo, SMS providers |
+| Errors | Sentry (`@sentry/node`) | Optional |
 
 ### Backend — Safety service
 
 | Layer | Choice | Why |
 | --- | --- | --- |
-| Runtime | Python 3.12 + FastAPI + Uvicorn **(have)** | RoadSoS code: emergency services, tracking |
-| Realtime | WebSockets + Redis pub/sub **(have)** | Live location streams |
-| Data | Overpass API with mirror failover **(have)** | Hospitals, police, pharmacies |
-| Limits | SlowAPI **(have)** | Abuse protection without login |
+| Runtime | Python 3.12 + FastAPI + Uvicorn (Gunicorn in production) | RoadSoS code: emergency services, tracking |
+| Realtime | WebSockets + Redis pub/sub | Live location streams |
+| Data | Overpass API with mirror failover (httpx) | Hospitals, police, pharmacies |
+| Limits | SlowAPI | Abuse protection without login |
+| Errors | Sentry (`sentry-sdk[fastapi]`) | Optional |
 
 ### Data and infrastructure
 
 | Need | Choice | Notes |
 | --- | --- | --- |
-| Database | PostgreSQL 16 + PostGIS **(have)** | In Docker on the server (`COMPOSE_PROFILES=db`); a managed PostGIS works too |
-| Cache, queues, pub/sub | Redis **(have)** | In Docker on the server |
+| Database | PostgreSQL 16 + PostGIS | In Docker on the server (`COMPOSE_PROFILES=db`); a managed PostGIS works too |
+| Cache, queues, pub/sub | Redis | In Docker on the server |
 | Hosting | Google Cloud VM (Mumbai, e2-medium) + Docker Compose | Caddy (HTTPS) serves the web app and API from one domain; `deploy/` |
-| Local dev | Docker Compose **(have)** | Postgres+PostGIS, Redis, both APIs |
-| CI/CD | GitHub Actions + GitHub Container Registry | Lint, test, build images, deploy to the server |
+| Local dev | Docker Compose | Postgres+PostGIS (port 5440) and Redis (6390); `npm run setup` |
+| CI/CD | GitHub Actions + GitHub Container Registry | `ci.yml` lint, type-check, tests; `release.yml` builds images and deploys on every merge into `research` or `main`; `android.yml` (run by hand on `main`) builds and signs the APK and publishes it to GitHub Releases |
+| Backups | Nightly `pg_dump` to Cloud Storage | 30-day lifecycle, restore drill (`deploy/`) |
 | Errors | Sentry (free tier) | Frontend + both backends |
 
 ### Third-party services
@@ -90,16 +95,19 @@ Everything below is chosen so one person can build, run and demo it on free tier
 | Purpose | Choice | Fallback |
 | --- | --- | --- |
 | SMS (OTP, SOS alerts) | MSG91 or Twilio | Firebase Phone Auth for OTP only |
-| Google sign-in | Google Identity Services | — |
+| Google sign-in | Google Identity Services (web); Android Credential Manager (app) | Email or mobile sign-in |
 | Email (password reset) | Resend | Nodemailer + Gmail SMTP for dev |
-| Avatars | Cloudinary | Store in Postgres as small URL only |
-| Weather | OpenWeather (or keep your current source) | Cached 15 min |
+| Avatars | Stored in PostgreSQL as a small WebP (sharp), served at `/api/v1/avatars/<random key>.webp` | — |
+| Weather | Open-Meteo (free, no key) | Cached |
+| Places data, photos, ratings | Google Maps Platform (Places API (New)) | Daily request caps; curated places work without it |
+| Map tiles | MapTiler | The OSM public tile server, development only |
+| Android downloads | GitHub Releases (`android` release + `android-v1.0.N`) | — |
 
 Check each provider's current pricing before you rely on it; SMS is the only part likely to cost money, so keep a dev mode that logs OTPs to the console instead of sending them.
 
 ### Tooling
 
-ESLint + Prettier, Vitest (frontend + Node unit tests), Supertest (API tests), pytest (safety service), Playwright (end-to-end), k6 or RoadSoS's `load_test.py` (load), Prisma Studio (admin).
+ESLint (with an i18n rule: no raw English in views), Vitest + Testing Library (app), Vitest + Supertest (API, against a real PostGIS test database), pytest (safety service), Playwright + axe (end-to-end and accessibility), `scripts/load-test.mjs` with autocannon (load), Prisma Studio (admin).
 
 ## 3. Map stack
 

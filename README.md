@@ -2,7 +2,7 @@
 
 A travel guide for Pune where help is always one tap or one shake away, even offline. Pune Explorer merges PuneTourGuide (places, day plans, XP) with RoadSoS (SOS, live location, nearby hospitals), in two themes (Classic and Deccan) and 18 Indian languages.
 
-**Website: [puneexplorer.dev](https://puneexplorer.dev)** · **App: [app.puneexplorer.dev](https://app.puneexplorer.dev)** (installs on your phone from the browser; Android app coming, join the waitlist on the website)
+**Website: [puneexplorer.dev](https://puneexplorer.dev)** · **App: [app.puneexplorer.dev](https://app.puneexplorer.dev)** (installs on your phone from the browser) · **Android app: [puneexplorer.dev/android](https://puneexplorer.dev/android)** (direct download; it tells you when an update is ready)
 
 ---
 
@@ -19,6 +19,7 @@ A travel guide for Pune where help is always one tap or one shake away, even off
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Docker](https://img.shields.io/badge/Docker-%230db7ed.svg?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
 [![PWA](https://img.shields.io/badge/PWA-installable_&_offline-FF6F00?style=flat-square&logo=progressive-web-apps&logoColor=white)](https://web.dev/explore/progressive-web-apps)
+[![Android](https://img.shields.io/badge/Android-Capacitor_8-3DDC84?style=flat-square&logo=android&logoColor=white)](https://capacitorjs.com/)
 
 ---
 
@@ -36,13 +37,13 @@ A travel guide for Pune where help is always one tap or one shake away, even off
 * **Two-day plan**: add places to Day 1 or Day 2, or load a ready-made route.
 * **Optimise** reorders the stops by real travel time and tells you how many minutes it saved.
 * **Trip mode (Start Day)**: next stop, directions (in the app or Google Maps), and an "You've arrived?" prompt only after you've stayed near the stop for 30 seconds. Works with no signal and syncs later.
-* **Share your live trip** with your emergency contacts through a private link that stops when the day ends.
+* **Share your live trip** with your emergency contacts through a private link that stops when the day ends. In the Android app it keeps going with the screen off.
 * **Trip history**: every finished day is kept in your profile, grouped by month, with the places in the order you visited them, the time at each, km, time out and XP. Editing your plan later never changes a past trip, and you can remove any trip from your history.
 
 ### Help, even offline
 
 * **SOS from any screen**, or by shaking the phone: a 5-second countdown to cancel, then the phone dials **112** itself. It works **logged out and offline**.
-* **Your phone texts your emergency contacts** a live-location link, a map pin and the nearest hospital, even without mobile data.
+* **Your phone texts your emergency contacts** a live-location link, a map pin and the nearest hospital, even without mobile data. In the Android app your live location keeps updating with the screen off, with a notification and a Stop button.
 * **Help nearby**: about 2,600 hospitals, clinics, police and fire stations across Pune district from OpenStreetMap, refreshed every night, with one-tap calling (112, 108, 100, 1091).
 * **Medical info** (blood group, allergies, medicines) is encrypted on the server and only shared in an SOS, if you allow it.
 * **Offline packs** keep places, hospitals, police and emergency numbers on the phone for forts with one bar of signal.
@@ -55,7 +56,14 @@ A travel guide for Pune where help is always one tap or one shake away, even off
 
 * **Two themes**: *Classic* (plain emerald) and *Deccan* (Paithani plum, haldi gold, Marathi labels).
 * **18 languages**, the whole app: English, मराठी, हिंदी and ગુજરાતી, plus (in Beta) தமிழ், తెలుగు, ಕನ್ನಡ, മലയാളം, বাংলা, ଓଡ଼ିଆ, ਪੰਜਾਬੀ, नेपाली, অসমীয়া, कोंकणी, मैथिली, and right-to-left اردو, سنڌي and کٲشُر. Bodo, Dogri, Manipuri, Santali and Sanskrit are coming. Extra languages and their fonts download only when picked, so the app stays small; emails and SMS stay in English, and digits are always 0-9.
-* **Accounts**: email and password or Sign in with Google; phone login when a server SMS provider is set up. You can delete your account and data from Settings.
+* **Accounts**: email and password or Sign in with Google (in the Android app, through the phone's own Google account picker); phone login when a server SMS provider is set up. You can delete your account and data from Settings.
+
+### Android app
+
+* **Download from the website**: [puneexplorer.dev/android](https://puneexplorer.dev/android) always serves the newest signed APK (Android 7 or newer). The landing page shows the version, size, install steps and the file's SHA-256.
+* **Updates**: at each start the app checks for a newer version and offers it; an app too old to work shows a full-screen update prompt, which never blocks SOS.
+* **Native extras**: live location with the screen off, Google sign-in through the phone's account, Android's own contact picker (one number, no contacts permission), the phone's share sheet and clipboard, and the camera for your profile photo.
+* Not on Google Play yet.
 
 ---
 
@@ -63,14 +71,18 @@ A travel guide for Pune where help is always one tap or one shake away, even off
 
 | Part | What it is |
 | :--- | :--- |
-| `apps/web/` | The app: React + Vite PWA (installable, works offline with a service worker), Leaflet maps, i18next translations in `src/i18n/locales/`. The same code builds the Android app with Capacitor |
+| `apps/web/` | The app: React 19 + Vite + TypeScript PWA (installable, works offline with a service worker), Tailwind, TanStack Query, Zustand, Leaflet maps, i18next translations in `src/i18n/locales/` |
+| `apps/web/android/` | The Android app: the same web build in Capacitor 8, plus small Java plugins for live location in the background, Google sign-in (Credential Manager), the contact picker and the clipboard |
 | `apps/landing/` | The website at puneexplorer.dev: static HTML/CSS, served by the API on the main domain |
-| `services/tour-api/` | Express + TypeScript API: places, plans, trip mode, accounts, SOS alerts, waitlist. Prisma on PostgreSQL + PostGIS, Redis for shared rate limits and caches, BullMQ for the SMS queue |
+| `services/tour-api/` | Express 5 + TypeScript API: places, plans, trip mode, accounts, SOS alerts, waitlist, Android update check. Zod validation, Prisma on PostgreSQL + PostGIS, Redis for shared rate limits and caches, BullMQ for the SMS queue, sharp for profile photos |
 | `services/safety/` | FastAPI service from RoadSoS: emergency-service lookup and live-location tracking over WebSockets |
 | `deploy/` | Production: Docker Compose, Caddy (HTTPS), server setup, nightly backup and restore drill |
+| `.github/workflows/` | `ci.yml` (lint, type-check, tests), `release.yml` (build images and deploy), `android.yml` (build, sign and publish the APK) |
 | `design-reference/` | Approved UI mockups for every screen in both themes, plus TECH_DESIGN.md and FEATURES.md (the source of truth) |
 
-**Data sources:** OpenStreetMap (help points, routing, address search), Google Maps Platform (place photos, ratings, opening hours, side quests), a map-tile provider such as MapTiler.
+**Data sources:** OpenStreetMap (help points, routing via OSRM, address search via Nominatim), Google Maps Platform (place photos, ratings, opening hours, side quests), MapTiler (map tiles), Open-Meteo (weather).
+
+The full stack, with the reason for each choice, is in [TECH_DESIGN.md section 2](./design-reference/TECH_DESIGN.md).
 
 ---
 
@@ -135,11 +147,12 @@ Open **<http://localhost:5050>**. On a phone on the same Wi-Fi, open `http://<yo
 | `npm run prisma:deploy` | Apply database migrations |
 | `npm run refresh:help` | Import Pune's help points from OpenStreetMap and refresh each place's nearest hospital (a failed or partial download keeps the existing data) |
 | `npm run cleanup -w services/tour-api` | Delete data past its retention period (add `-- --dry-run` to only count) |
-| `npm run waitlist:export -w services/tour-api` | Print the Android waitlist emails not yet notified (launch day) |
+| `npm run waitlist:export -w services/tour-api` | Print the waitlist emails not yet sent the Android app link |
 | `npm run worker -w services/tour-api` | Dedicated SMS worker process (optional; the API runs one by default) |
 | `npm run load-test` | Load test the read paths (Explore, place, help, health) |
 | `npm run icons` | Regenerate every app icon (web, landing, Android) from `apps/web/art/icon.svg` |
 | `npm run android:apk -w apps/web` | Android test APK (see docs/LAUNCH_SETUP.md step 23) |
+| GitHub Actions → **Android APK** → Run workflow (on `main`) | Build, sign and publish a new Android release; installed apps offer it at their next start |
 
 ---
 
@@ -149,7 +162,8 @@ Open **<http://localhost:5050>**. On a phone on the same Wi-Fi, open `http://<yo
 * **Two addresses**: `puneexplorer.dev` shows the website; `app.puneexplorer.dev` is the app. Old app links on the main address forward to the app, and phones that installed the app from the old address keep an offline emergency page.
 * **Automatic deploys** from GitHub Actions on every merge into `research` or `main`.
 * **Every night**: database backup to Cloud Storage (02:00), help-point refresh (03:00), and deletion of data past its retention period (03:30).
-* **Monitoring**: uptime checks, error reports (Sentry), and an alert when a nightly backup or cleanup fails.
+* **Android releases**: the Android APK workflow publishes each signed APK to GitHub Releases; `puneexplorer.dev/android` redirects to the newest one.
+* **Monitoring**: error reports (Sentry). Optional: uptime checks, and a Healthchecks.io alert when a nightly backup or cleanup doesn't run (docs/LAUNCH_SETUP.md steps 20b, 20c and 21).
 
 The full step-by-step setup, with a real-world check for each service, is in **[docs/LAUNCH_SETUP.md](./docs/LAUNCH_SETUP.md)**.
 

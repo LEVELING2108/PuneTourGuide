@@ -438,7 +438,7 @@ One server with Docker serves the app and API from one domain and keeps SOS work
 - Reference: one API instance on a laptop handled about 600 Explore requests a second at p97.5 = 176 ms (50 connections), and about 2,300 a second for Help nearby. Use your staging numbers to choose the instance size and count.
 - **Verify:** the script prints `PASS` and the server logs show no errors during the run.
 
-### ☐ 23. Android app (Google Play)
+### ☐ 23. Android app (APK from the website; Google Play later)
 **Needed by:** people who prefer an installed app. It is the same web build inside Capacitor (`apps/web/android`), with the login token in the Android Keystore.
 1. Install Android Studio (it brings the SDK and Java), then `cp apps/web/.env.android.example apps/web/.env.android` and set your HTTPS domain in it.
 2. Allow the app's origin: add `https://localhost` to `CORS_ORIGINS` (Tour API) and to `ALLOWED_ORIGINS` (safety service).
