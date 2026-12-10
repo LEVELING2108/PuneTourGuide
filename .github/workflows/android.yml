@@ -1,0 +1,130 @@
+name: Android APK
+
+# Builds the signed Android app and publishes it for download (docs/LAUNCH_SETUP.md step 23).
+# Run by hand from main: Actions -> Android APK -> Run workflow. Never runs on push.
+#   - Release "android-v1.0.N": this version, kept for history.
+#   - Release "android": always the newest APK. puneexplorer.dev/android and the app's update check
+#     read from it, so the download link never changes.
+# Needs repository secrets ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
+# ANDROID_KEY_PASSWORD (the one signing key: every update must be signed with it).
+
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: What changed (shown on the release page)
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      # Each published build must have a higher versionCode than the last, or Android refuses the update
+      VERSION_CODE: ${{ 1000 + github.run_number }}
+      VERSION_NAME: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install
+        run: npm ci
+
+      - name: App settings (public values; the app talks to the live server)
+        env:
+          SERVER: ${{ vars.ANDROID_SERVER_URL || 'https://app.puneexplorer.dev' }}
+          VITE_MAP_TILE_URL: ${{ vars.VITE_MAP_TILE_URL }}
+          VITE_MAP_TILES_OFFLINE: ${{ vars.VITE_MAP_TILES_OFFLINE }}
+          VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
+          VITE_CONTACT_EMAIL: ${{ vars.VITE_CONTACT_EMAIL }}
+          VITE_SERVER_SMS: ${{ vars.VITE_SERVER_SMS }}
+        run: |
+          {
+            echo "VITE_API_BASE_URL=${SERVER}/api/v1"
+            echo "VITE_SAFETY_URL=${SERVER}/safety"
+            # Google's web sign-in does not run inside apps (Google blocks embedded browsers)
+            echo "VITE_GOOGLE_CLIENT_ID="
+            echo "VITE_RELEASE=android-${VERSION_NAME}"
+            for k in VITE_MAP_TILE_URL VITE_MAP_TILES_OFFLINE VITE_SENTRY_DSN VITE_CONTACT_EMAIL VITE_SERVER_SMS; do
+              v="$(printf '%s' "${!k}" | tr -d '\r\n')"
+              [ -n "$v" ] && echo "$k=$v"
+            done
+          } > apps/web/.env.android
+          sed 's/=.*/=…/' apps/web/.env.android
+
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          for k in KEYSTORE_B64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            [ -n "${!k}" ] || { echo "::error::Repository secret for $k is missing (docs/LAUNCH_SETUP.md step 23)"; exit 1; }
+          done
+          printf '%s' "$KEYSTORE_B64" | base64 -d > apps/web/android/release.jks
+          {
+            echo "storeFile=release.jks"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > apps/web/android/keystore.properties
+
+      - name: Build the APK
+        working-directory: apps/web
+        run: |
+          npm run android:build
+          node scripts/gradle.mjs assembleRelease -PpeVersionCode="$VERSION_CODE" -PpeVersionName="$VERSION_NAME"
+
+      - name: Check the signature, then package
+        run: |
+          apk=apps/web/android/app/build/outputs/apk/release/app-release.apk
+          [ -f "$apk" ] || { echo "::error::No signed APK was produced"; exit 1; }
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)apksigner"
+          "$apksigner" verify --print-certs "$apk" | grep -E 'Signer #1 certificate (DN|SHA-256)'
+          mkdir -p out
+          cp "$apk" out/pune-explorer.apk
+          sha=$(sha256sum out/pune-explorer.apk | cut -d' ' -f1)
+          size=$(stat -c %s out/pune-explorer.apk)
+          echo "$sha  pune-explorer.apk" > out/pune-explorer.apk.sha256
+          printf '{"versionCode":%s,"versionName":"%s","size":%s,"sha256":"%s"}\n' "$VERSION_CODE" "$VERSION_NAME" "$size" "$sha" > out/android.json
+          cat out/android.json
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          body="Pune Explorer for Android ${VERSION_NAME} (versionCode ${VERSION_CODE}).
+          ${NOTES}
+
+          Install: open https://puneexplorer.dev/android on your phone. SHA-256: $(cut -d' ' -f1 out/pune-explorer.apk.sha256)"
+          gh release create "android-v${VERSION_NAME}" out/* --title "Android ${VERSION_NAME}" --notes "$body" --latest=false --target "$GITHUB_SHA"
+          # The fixed "android" release always carries the newest files (the download link and update check use it)
+          if ! gh release view android >/dev/null 2>&1; then
+            gh release create android --title "Android app (latest)" --latest=false --target "$GITHUB_SHA" \
+              --notes "Always the newest Android build. Download: https://puneexplorer.dev/android"
+          fi
+          gh release upload android out/* --clobber
+          echo "Published ${VERSION_NAME}: https://github.com/${GITHUB_REPOSITORY}/releases/tag/android-v${VERSION_NAME}"
+
+      - name: Remove the key from the runner
+        if: always()
+        run: rm -f apps/web/android/release.jks apps/web/android/keystore.properties

@@ -57,6 +57,10 @@ const EnvSchema = z.object({
   RENDER_GIT_COMMIT: z.string().optional(),
   // Public origin of the safety service when it is not served under /safety on the app's domain
   SAFETY_PUBLIC_URL: z.string().url().optional().or(z.literal('')),
+  // Where the Android APK and its android.json are published (the GitHub release tagged "android", refreshed by every build)
+  ANDROID_RELEASE_URL: z.string().url().default('https://github.com/LEVELING2108/PuneTourGuide/releases/download/android'),
+  // App versions below this versionCode see a "Please update" screen (SOS stays available). 0 = never.
+  ANDROID_MIN_VERSION_CODE: z.coerce.number().int().min(0).default(0),
   // Map tile hosts the page may load from (CSP), comma-separated. Must match VITE_MAP_TILE_URL.
   MAP_TILE_ORIGINS: z
     .string()

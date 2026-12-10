@@ -101,6 +101,18 @@ export default function ProfileView({ v }: ViewProps) {
               <path d="M9 6l6 6-6 6" />
             </svg>
           </Link>
+          {v.androidHref && (
+            <a href={v.androidHref} className="rise d2 row" style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px 16px", marginTop: "-10px", borderRadius: "20px", background: "var(--surface)", border: "1px solid var(--line)", textDecoration: "none", color: "var(--ink)" }}>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+                <path d="M12 7.5v7M9 11.5l3 3 3-3M10.5 18.5h3" />
+              </svg>
+              <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
+                <div style={{ fontSize: "15px", fontWeight: "600" }}>{t('profile.getApp')}</div>
+                <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>{t('profile.getAppText')}</div>
+              </div>
+            </a>
+          )}
           <div className="rise d3" style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: "4px" }}>
               <h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "24px", fontWeight: "400" }}>{t('profile.safetyProfile')}</h2>
