@@ -450,12 +450,38 @@ One server with Docker serves the app and API from one domain and keeps SOS work
    - Declare location use in the Data safety form.
 5. Before the first upload, decide the package name in `apps/web/capacitor.config.ts` and `android/app/build.gradle` (now `com.puneexplorer.app`). **It can never change afterwards.**
 6. Not in the app yet: Google sign-in. Google blocks its web sign-in inside apps, so the app offers email and mobile, and `VITE_GOOGLE_CLIENT_ID` stays empty in `.env.android`. Adding it needs a native Google sign-in plugin.
+7. Live location keeps going with the screen off (SOS and live trip):
+   - The app runs a small location service with an ongoing "Live location shared" notification and a Stop button. The browser's location stops when the phone locks, so the app no longer relies on it.
+   - Permissions it asks for: location while the app is in use (as before) and, on Android 13 and newer, notifications. It does **not** ask for "Allow all the time".
+   - If location or notifications are refused, sharing still runs as before, but only while the app is on screen.
+   - Play Console: declare a foreground service of type "location" (Policy → App content → Foreground service permissions). Give the reason "the person shares their live location with their emergency contacts during an SOS or a trip they started", plus a short video of starting and stopping it.
+   - Sharing from the app (track link) opens Android's own share sheet.
+8. Download from the website (no Play account needed). Do this once, then release whenever you like:
+   - **Create the signing key, once.** In PowerShell:
+     `& "C:\Program Files\Java\jdk-21\bin\keytool.exe" -genkeypair -v -keystore pune-explorer.jks -alias pune-explorer -keyalg RSA -keysize 4096 -validity 10000`
+     Pick a strong password and give the same one when asked for the key password. Answer the name questions as you like (they are shown in the certificate).
+   - **Back it up now.** Put `pune-explorer.jks` and the password in your password manager. Every update must be signed with this key: if it is lost, every installed app has to be uninstalled before a new one fits, and it is also the key Google Play will use (A3). Never commit it.
+   - **Add 4 repository secrets** (GitHub → Settings → Secrets and variables → Actions → New repository secret):
+     - `ANDROID_KEYSTORE_B64`: run `[Convert]::ToBase64String([IO.File]::ReadAllBytes("pune-explorer.jks")) | Set-Clipboard` in the folder with the key, then paste.
+     - `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_PASSWORD`: the password.
+     - `ANDROID_KEY_ALIAS`: `pune-explorer`.
+   - **Release:** GitHub → Actions → **Android APK** → Run workflow, branch `main`, optional notes. It builds, checks the signature and publishes `android-v1.0.N` plus the fixed `android` release. `https://puneexplorer.dev/android` then serves the new APK, the landing page shows **Download for Android**, and installed apps offer the update on their next start (within an hour).
+   - **Force an update** (only when an old app would break, e.g. a removed API): set `ANDROID_MIN_VERSION_CODE` in `.env.production` to the oldest versionCode that still works (shown on each release page) and restart the app container. Older apps then show **Please update** with **Open SOS**; SOS keeps working.
+   - Test builds you installed yourself (debug APKs) are signed with another key: uninstall them once before installing a downloaded APK.
 - **Verify** (all were checked on an Android 14 emulator against a local production build):
   - Log in, close the app completely, reopen: still signed in.
   - Profile → Sign out → reopen: signed out.
   - Hardware back walks back through screens.
   - SOS → after the countdown the dialer opens with 112.
   - Allow location: Home and Help nearby use the phone's position.
+  - Trip → share live trip, then lock the phone for a minute: the person following the link keeps seeing it move. The notification shows "Live trip" with Stop.
+  - Turn mobile data off for 20 s and back on: the dot catches up within a few seconds.
+  - Swipe the app away from Recents: the notification stays and sharing continues.
+  - Tap Stop in the notification: the notification goes and the follower's map stops moving. In the app the live trip shows as off (if the app was swiped away, this happens when it is next opened).
+  - SOS (on a test contact) with the screen locked after the dialer opens: the contact's map keeps moving.
+  - After a release: `https://puneexplorer.dev/android` downloads `pune-explorer.apk`, and the landing page shows its version, size and SHA-256.
+  - Install it on a phone, then release again: on the next start the app shows **Update available**; Update downloads it and it installs over the old one, still signed in.
+  - `curl https://app.puneexplorer.dev/api/v1/app-config` shows the newest version under `data.android.latest`.
 
 ---
 

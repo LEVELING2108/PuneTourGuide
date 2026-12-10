@@ -14,6 +14,8 @@ import { medicalSummary, smsHref, sosText, trackLink } from '../../features/phon
 import { getPosition, lastPosition, rememberPosition } from '../../features/permissions';
 import { kmText } from '../../features/places';
 import { metres } from '../../lib/geo';
+import { isNative } from '../../lib/native';
+import { onNativeLiveStopped, prepareNativeLive } from '../../lib/nativeLive';
 import { useIsLoggedIn } from '../../stores/auth';
 import { useSettingsStore } from '../../stores/settings';
 import SOSView from '../../views/classic/SOS.view';
@@ -114,6 +116,18 @@ export default function SosScreen() {
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Android app: Stop in the notification ends the live link (the alert and the call stay as they are)
+  useEffect(
+    () =>
+      onNativeLiveStopped((ids) => {
+        if (publisher && ids.includes(publisher.session.session_id)) {
+          publisher.stop(true);
+          publisher = null;
+        }
+      }),
+    []
+  );
+
   /** At zero (TECH_DESIGN §9.5): the phone dials 112 itself; everything else is best-effort on top. */
   const fire = useCallback(() => {
     if (fired.current) return;
@@ -124,8 +138,10 @@ export default function SosScreen() {
     setActive(a);
     setCount(0);
 
-    // 1. Dial. Works offline, needs no server.
-    window.location.href = 'tel:112';
+    // 1. Dial. Works offline, needs no server. In the Android app, live location starts first
+    //    (at most 0.4 s): Android won't start it once the dialler has taken the screen.
+    if (isNative()) void prepareNativeLive('sos').then(() => (window.location.href = 'tel:112'));
+    else window.location.href = 'tel:112';
 
     // 2. Live location + alert to contacts, in parallel with the call.
     void (async () => {

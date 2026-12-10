@@ -63,6 +63,8 @@ export const googleReadLimit = make('google-read', 10 * 60_000, 300, (req, res) 
 export const visitLimit = make('visit', 60 * 60_000, 60, (req, res) => `u:${res.locals.userId ?? ipKey(req)}`);
 
 /** Landing-page waitlist sign-ups per IP: stops scripted floods; a shared carrier IP still fits a crowd. */
+/** App update check: once per app start, so generous. */
+export const appConfigLimit = make('app-config', 10 * 60_000, 60);
 export const waitlistLimit = make('waitlist', 60 * 60_000, 20);
 
 /** "Stop trip reminders" links from emails (no login): stops guessing at tokens. */

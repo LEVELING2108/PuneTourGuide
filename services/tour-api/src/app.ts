@@ -96,6 +96,12 @@ app.use(cookieParser());
 // Request log: id, method, path and status only. Bodies can hold passwords, OTPs or medical data.
 app.use(httpLogger);
 
+// Stable download link for the Android app (QR codes, the landing page): the latest published APK
+app.get('/android', (_req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.redirect(302, `${env.ANDROID_RELEASE_URL}/pune-explorer.apk`);
+});
+
 // Landing page on its own host; old app links there move to the app host (docs/LAUNCH_SETUP.md step 24)
 const landingDir = path.resolve(__dirname, '../../../apps/landing');
 if (env.LANDING_HOST && fs.existsSync(landingDir)) {
