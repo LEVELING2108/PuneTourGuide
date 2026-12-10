@@ -100,8 +100,15 @@ jobs:
         run: |
           apk=apps/web/android/app/build/outputs/apk/release/app-release.apk
           [ -f "$apk" ] || { echo "::error::No signed APK was produced"; exit 1; }
-          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)apksigner"
-          "$apksigner" verify --print-certs "$apk" | grep -E 'Signer #1 certificate (DN|SHA-256)'
+          apksigner="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          [ -n "$apksigner" ] || { echo "::error::apksigner not found in $ANDROID_HOME/build-tools"; exit 1; }
+          echo "Checking with $apksigner"
+          # apksigner's exit code decides; its wording differs between versions, so print it rather than match it
+          if ! certs="$("$apksigner" verify --print-certs "$apk" 2>&1)"; then
+            printf '%s\n' "$certs"
+            echo "::error::The APK signature does not verify"; exit 1
+          fi
+          printf '%s\n' "$certs" | grep -iE 'certificate (DN|SHA-256)' || printf '%s\n' "$certs"
           mkdir -p out
           cp "$apk" out/pune-explorer.apk
           sha=$(sha256sum out/pune-explorer.apk | cut -d' ' -f1)
