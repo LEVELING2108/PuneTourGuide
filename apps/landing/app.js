@@ -67,7 +67,7 @@
       .then(function (res) {
         if (res.ok) {
           form.reset();
-          say('ok', 'You’re on the list. We’ll email you once, when the app is on Google Play.');
+          say('ok', 'You’re on the list. We’ll email you the Android app link, once.');
         } else if (res.status === 429) {
           say('error', 'Too many tries. Please wait a few minutes and try again.');
         } else if (res.status === 400) {
