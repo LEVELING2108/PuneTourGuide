@@ -465,7 +465,8 @@ async def get_emergency_services(
         await kv_set(geo_key, json.dumps(top_services), ex=6 * 3600)
     return {"services": top_services, "status": "ok" if complete else "partial"}
 
-@app.get("/health")
+# HEAD too: uptime monitors (UptimeRobot) check with HEAD and would report a 405 as down.
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health_check():
     return {"status": "healthy"}
 

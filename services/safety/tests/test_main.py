@@ -35,6 +35,8 @@ def new_session(client):
 def test_health():
     with TestClient(main.app) as client:
         assert client.get("/health").json() == {"status": "healthy"}
+        # Uptime monitors check with HEAD
+        assert client.head("/health").status_code == 200
 
 
 def test_create_session_returns_id_and_publish_token():
