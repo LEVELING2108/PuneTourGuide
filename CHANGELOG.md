@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.0.0-alpha] - 2026-12-11
+
+Pune Explorer: PuneTourGuide merged with RoadSoS, rebuilt in TypeScript. Details are in the merged pull requests on GitHub.
+
+### Added
+- New app (React 19 + Vite + TypeScript PWA) in two themes, Classic and Deccan, from the approved designs.
+- 18 languages across the whole app, including right-to-left Urdu, Sindhi and Kashmiri.
+- SOS from any screen or by shaking the phone: dials 112 itself, works logged out and offline, and texts emergency contacts a live-location link.
+- Help nearby: about 2,600 hospitals, clinics, police and fire stations across Pune district from OpenStreetMap, refreshed nightly.
+- 52 curated places with Google Maps photos, ratings and opening hours, side quests and food nearby.
+- Two-day plans with route optimisation, trip mode with arrival check-ins, live trip sharing and trip history.
+- Stamps, XP, levels and a travel passport.
+- Accounts: email and password, Google sign-in, mobile OTP, password reset, account deletion.
+- Encrypted medical info, shared only in an SOS.
+- Landing page at puneexplorer.dev; the app moved to app.puneexplorer.dev.
+- Android app (Capacitor): APK download from the website with in-app updates; live location with the screen off; native Google sign-in, contact picker, clipboard and camera.
+
+### Infrastructure
+- Tour API: Express 5, Zod, Prisma on PostgreSQL + PostGIS, Redis, BullMQ.
+- Production on one Google Cloud server with Docker Compose and Caddy; automatic deploys from GitHub Actions; nightly backups, help-point refresh and data cleanup.
+- Branch rules: changes go through `research`; `main` only takes `research`.
+
+---
+
 ## [1.1.0] - 2026-10-06
 
 ### 🙏 Special Thanks & Contributor Acknowledgements
