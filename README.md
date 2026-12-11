@@ -23,6 +23,29 @@ A travel guide for Pune where help is always one tap or one shake away, even off
 
 ---
 
+## See it
+
+<p align="center">
+  <img src="./docs/media/demo.gif" width="300" alt="Walkthrough of the Android app: Home, Explore forts, the map with help nearby, switching the language to Marathi, Home and Profile in Marathi">
+  <br>
+  <sub>The Android app (version 1.0.6): Home, Explore, the map with help nearby, then the whole app in Marathi.</sub>
+</p>
+
+<table>
+  <tr>
+    <td align="center"><img src="./apps/landing/img/screens/classic.jpg" width="220" alt="Home screen in the Classic theme"><br><sub>Home, Classic theme</sub></td>
+    <td align="center"><img src="./apps/landing/img/screens/home.jpg" width="220" alt="Home screen in the Deccan theme with Marathi labels"><br><sub>Home, Deccan theme</sub></td>
+    <td align="center"><img src="./apps/landing/img/screens/plan.jpg" width="220" alt="A day plan with five stops, times and XP"><br><sub>Day plan</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="./apps/landing/img/screens/trip.jpg" width="220" alt="Trip mode showing the next stop and live trip sharing"><br><sub>Trip mode</sub></td>
+    <td align="center"><img src="./apps/landing/img/screens/sos.jpg" width="220" alt="SOS countdown before the phone dials 112"><br><sub>SOS countdown, then the phone dials 112</sub></td>
+    <td align="center"><img src="./apps/landing/img/screens/passport.jpg" width="220" alt="Travel passport with collected stamps and XP"><br><sub>Travel passport</sub></td>
+  </tr>
+</table>
+
+---
+
 ## What it does
 
 ### Discover Pune
