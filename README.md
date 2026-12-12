@@ -115,7 +115,7 @@ The full stack, with the reason for each choice, is in [TECH_DESIGN.md section 2
 
 Install these once:
 
-* **Node.js 20+** (with npm): <https://nodejs.org>
+* **Node.js 22** (with npm; the same version CI and the server use): <https://nodejs.org>
 * **Python 3.12+**: <https://www.python.org/downloads/> (on Windows, tick "Add python.exe to PATH")
 * **Docker Desktop**, running: <https://www.docker.com/products/docker-desktop/>
 
@@ -186,7 +186,7 @@ Open **<http://localhost:5050>**. On a phone on the same Wi-Fi, open `http://<yo
 * **Automatic deploys** from GitHub Actions on every merge into `research` or `main`.
 * **Every night**: database backup to Cloud Storage (02:00), help-point refresh (03:00), and deletion of data past its retention period (03:30).
 * **Android releases**: the Android APK workflow publishes each signed APK to GitHub Releases; `puneexplorer.dev/android` redirects to the newest one.
-* **Monitoring**: error reports (Sentry). Optional: uptime checks, and a Healthchecks.io alert when a nightly backup or cleanup doesn't run (docs/LAUNCH_SETUP.md steps 20b, 20c and 21).
+* **Monitoring**: error reports (Sentry), and uptime checks (UptimeRobot) on the website, the API's readiness check and the SOS service, with an email alert when any of them goes down. Optional: a Healthchecks.io alert when a nightly backup or cleanup doesn't run (docs/LAUNCH_SETUP.md steps 20b, 20c and 21).
 
 The full step-by-step setup, with a real-world check for each service, is in **[docs/LAUNCH_SETUP.md](./docs/LAUNCH_SETUP.md)**.
 
