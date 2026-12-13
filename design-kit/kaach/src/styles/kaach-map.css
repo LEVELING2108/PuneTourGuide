@@ -1,0 +1,31 @@
+/* Pune Explorer · Kaach dark map for Leaflet (components/map/MapCanvas.tsx)
+ * Keeps the existing OpenStreetMap tiles and their attribution; darkens them with a CSS filter on the tile pane only,
+ * so markers, the route line and controls keep their real colours.
+ * If VITE_MAP_TILE_URL points at a provider that already serves dark tiles, add data-dark-tiles to the map container
+ * and the filter is skipped.
+ * Blue (--k-act) appears ONLY here: the "you are here" dot and the route line.
+ */
+
+:where([data-theme="kaach"]) .leaflet-container { background: var(--k-night); font-family: var(--k-font); }
+:where([data-theme="kaach"]) .leaflet-container:not([data-dark-tiles]) .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(.82) contrast(.92) saturate(.35);
+}
+
+/* Route line: give the Polyline className="k-route" (and "k-route--walked" for the part already done) */
+:where([data-theme="kaach"]) .k-route { stroke: var(--k-act); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+:where([data-theme="kaach"]) .k-route--walked { stroke: var(--k-paper-3); stroke-dasharray: 2 8; }
+
+/* "You are here": a divIcon with className="k-me" */
+:where([data-theme="kaach"]) .k-me { width: 18px !important; height: 18px !important; margin: -9px 0 0 -9px !important; border-radius: 50%;
+  background: var(--k-act); border: 3px solid var(--k-paper); box-shadow: 0 0 0 8px var(--k-act-halo); }
+
+/* Place pins: divIcon with className="k-pin"; stop numbers go inside */
+:where([data-theme="kaach"]) .k-pin { display: grid !important; place-items: center; width: 32px !important; height: 32px !important; margin: -16px 0 0 -16px !important;
+  border-radius: 50%; background: var(--k-paper); color: var(--k-ink); font: 800 13px/1 var(--k-font); box-shadow: 0 4px 12px var(--k-shadow); }
+:where([data-theme="kaach"]) .k-pin--help { background: var(--k-ok); color: var(--k-ink); }
+
+/* Zoom and attribution controls as glass, still readable */
+:where([data-theme="kaach"]) .leaflet-bar { border: 1px solid var(--k-glass-edge) !important; border-radius: var(--k-r-control) !important; overflow: hidden; box-shadow: 0 12px 32px -12px var(--k-shadow) !important; }
+:where([data-theme="kaach"]) .leaflet-bar a { width: 44px !important; height: 44px !important; line-height: 44px !important; background: var(--k-smoke-2) !important; color: var(--k-paper) !important; border-bottom-color: var(--k-glass-edge) !important; }
+:where([data-theme="kaach"]) .leaflet-control-attribution { background: var(--k-smoke-2) !important; color: var(--k-paper-2) !important; font-size: 11px; border-radius: 8px 0 0 0; }
+:where([data-theme="kaach"]) .leaflet-control-attribution a { color: var(--k-paper) !important; }

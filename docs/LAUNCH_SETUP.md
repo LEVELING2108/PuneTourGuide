@@ -520,6 +520,16 @@ One server with Docker serves the app and API from one domain and keeps SOS work
   2. Next morning after 8:00: the email arrives, subject "Today: …". Server log: `docker compose --env-file .env.production --env-file .env.release logs app --since 2h | grep "trip reminders"` shows `sent: 1`.
   3. Tap *Stop trip reminders* in the email, then the button: the page says "Trip reminders are off", and the toggle in Settings is off.
 
+### ☐ 26. Admin console (admin.DOMAIN)
+**Needed by:** the admin console (design-kit/kaach/admin/docs/ADMIN.md), built in steps A1 to A6. **How it works:** admins have their own accounts (password + a 2-step code from an authenticator app), their own tokens (`ADMIN_JWT_SECRET`, 30 minutes, at most 12 hours per sign-in) and four roles (Owner, Admin, Support, Viewer). Every sign-in, profile view and action is written to an audit log that the database refuses to edit or delete. No admin page can see live locations, emergency contacts or medical details. Without `ADMIN_JWT_SECRET` every admin route answers 503.
+- **Do this once the admin website is live (A3); until then nothing is needed:**
+  1. `.env.production`: add `ADMIN_JWT_SECRET` (new random value, different from `JWT_SECRET`; command in the example file) and `ADMIN_URL=https://admin.DOMAIN`. Store the secret in your password manager.
+  2. DNS: an `A` record `admin` pointing at the server IP (same as `app`).
+  3. Restart the API: `docker compose --env-file .env.production --env-file .env.release up -d app`
+  4. Create the Owner (you): `docker compose --env-file .env.production --env-file .env.release run --rm app node dist/scripts/admin-owner.js --email YOU@EXAMPLE.COM --name "Your Name"`. It prints a setup link valid 24 hours. Open it on your computer, scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, Aegis), choose a password of 12+ characters and enter the first code. Never paste the link anywhere.
+- **Lost phone or password:** run the same command with `--new-link` instead of `--name`. The old password and 2-step code stop working and every admin session ends.
+- **Verify:** `curl -s -o /dev/null -w "%{http_code}\n" https://app.DOMAIN/api/v1/admin/me` prints `401` (before step 1 it prints `503`). After setup, signing in asks for the password, then the code; the same code a second time is refused.
+
 ## 4. Settings not used yet
 `CLOUDINARY_URL` (avatars are stored in Postgres instead) can stay empty. `WEATHER_API_KEY` and `GEMINI_API_KEY` belonged to the pre-2.0 API and are no longer read; remove them from `.env.production` if they are there.
 

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Added
+- Admin console groundwork (A1): admin accounts with password and 2-step code, Owner/Admin/Support/Viewer roles, an append-only audit log, and a guard that refuses any admin response containing locations, emergency contacts or medical details. Switched off until `ADMIN_JWT_SECRET` is set.
+- Kaach design kit in `design-kit/kaach/` (app theme, landing page and admin console designs).
+
 ## [2.0.0-alpha] - 2026-12-11
 
 Pune Explorer: PuneTourGuide merged with RoadSoS, rebuilt in TypeScript. Details are in the merged pull requests on GitHub.

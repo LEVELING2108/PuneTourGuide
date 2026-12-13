@@ -1,0 +1,110 @@
+[
+ {
+  "file": "01-Overview",
+  "title": "Admin \u00b7 Overview"
+ },
+ {
+  "file": "02-Users",
+  "title": "Admin \u00b7 Users"
+ },
+ {
+  "file": "03-UserDetail",
+  "title": "Admin \u00b7 User detail"
+ },
+ {
+  "file": "04-Safety",
+  "title": "Admin \u00b7 Safety & SOS"
+ },
+ {
+  "file": "05-Server",
+  "title": "Admin \u00b7 System"
+ },
+ {
+  "file": "06-Places",
+  "title": "Admin \u00b7 Places & data"
+ },
+ {
+  "file": "07-Audit",
+  "title": "Admin \u00b7 Audit & roles"
+ },
+ {
+  "file": "08-Filters",
+  "title": "Users \u00b7 Filters panel"
+ },
+ {
+  "file": "09-Export",
+  "title": "Users \u00b7 Export CSV"
+ },
+ {
+  "file": "10-RowMenu",
+  "title": "Users \u00b7 Row menu"
+ },
+ {
+  "file": "11-Invite",
+  "title": "Users \u00b7 Invite admin"
+ },
+ {
+  "file": "12-Reveal",
+  "title": "Profile \u00b7 Reveal contact"
+ },
+ {
+  "file": "13-Reset",
+  "title": "Profile \u00b7 Password reset"
+ },
+ {
+  "file": "14-Suspend",
+  "title": "Profile \u00b7 Suspend"
+ },
+ {
+  "file": "15-Delete",
+  "title": "Profile \u00b7 Delete account"
+ },
+ {
+  "file": "16-SignOut",
+  "title": "Profile \u00b7 Sign out sessions"
+ },
+ {
+  "file": "17-SosEvent",
+  "title": "Safety \u00b7 SOS event detail"
+ },
+ {
+  "file": "18-LiveTrack",
+  "title": "Safety \u00b7 Live track detail"
+ },
+ {
+  "file": "19-Incident",
+  "title": "System \u00b7 Incident detail"
+ },
+ {
+  "file": "20-JobRun",
+  "title": "System \u00b7 Job run detail"
+ },
+ {
+  "file": "21-Notifications",
+  "title": "Notifications panel"
+ },
+ {
+  "file": "22-Search",
+  "title": "Global search"
+ },
+ {
+  "file": "23-AddPlace",
+  "title": "Places \u00b7 Add place"
+ },
+ {
+  "file": "24-EditPlace",
+  "title": "Places \u00b7 Edit place"
+ },
+ {
+  "file": "25-FixReport",
+  "title": "Places \u00b7 Fix a report"
+ },
+ {
+  "file": "26-RoleEditor",
+  "title": "Audit \u00b7 Role editor"
+ },
+ {
+  "file": "27-AuditEntry",
+  "title": "Audit \u00b7 Entry detail"
+ }
+]

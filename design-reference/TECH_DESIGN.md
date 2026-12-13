@@ -422,6 +422,17 @@ Generate an OpenAPI spec from the Zod schemas and serve Swagger UI at `/api/docs
 - Every query for user-owned data filters by `userId` taken from the token, never from the request body or URL.
 - Guest mode: places, map, emergency services and SOS work without a token. Saving, planning and contacts require login; the app shows a log-in prompt instead of an error.
 
+### Admin console (admin.puneexplorer.dev)
+
+Spec: `design-kit/kaach/admin/docs/ADMIN.md`. Code: `services/tour-api/src/v1/admin/`, mounted at `/api/v1/admin`.
+
+- **Separate accounts and tokens.** `AdminUser`, not `User`. Access token: 30 minutes, signed with `ADMIN_JWT_SECRET` (must differ from `JWT_SECRET`, checked at startup), audience `pune-explorer-admin`, `typ: admin`. Refresh token: hashed in `AdminSession`, `httpOnly; SameSite=Strict` cookie on `/api/v1/admin/auth`, rotated on use, at most 12 hours from sign-in; a reused one ends every session of that admin. App tokens are refused on admin routes and admin tokens on app routes.
+- **Sign-in:** password (bcrypt, 12+ characters) returns a 5-minute ticket; the ticket plus a 6-digit TOTP code (RFC 6238, secret AES-256-GCM encrypted, each 30-second step usable once) returns the session. First sign-in and lost phones go through a one-time setup link (24 hours, token in the URL fragment), made by `npm run admin:owner` on the server; later admins are invited by the Owner.
+- **Roles:** Owner, Admin, Support, Viewer (`permissions.ts`); the role is re-read from the database on every request. `users.delete` and `admins.manage` are Owner-only. There is no permission for locations, emergency contacts or medical details.
+- **Audit log:** every sign-in, profile view and action (`AuditLog`). A database trigger refuses `UPDATE`, `DELETE` and `TRUNCATE` on it, whichever role asks. Admins are disabled, never deleted.
+- **Private-field guard:** every admin response is scanned; a key like `lat`, `lng`, `contacts`, `medical`, `bloodGroup` or an unmasked phone number turns it into a 500 that names only the field paths.
+- **Rate limits:** password 10 per 15 min per IP + email, codes 10 per 15 min per IP, setup links 20 per hour per IP, everything else 300 per minute per admin.
+
 ### Security checklist
 
 - `helmet`, CORS allowlist (your domain + Capacitor origin), HTTPS only, `compression`.

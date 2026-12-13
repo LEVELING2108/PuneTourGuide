@@ -19,6 +19,11 @@ const EnvSchema = z.object({
   REDIS_URL: z.string().default('redis://127.0.0.1:6379'),
   JWT_SECRET: prodRequired(z.string().min(32, 'JWT_SECRET must be at least 32 characters')),
   REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().positive().default(30),
+  // Admin console tokens (admin.puneexplorer.dev). Unset = every /api/v1/admin route answers 503.
+  // Must differ from JWT_SECRET, so an app token can never pass as an admin token or the other way round.
+  ADMIN_JWT_SECRET: z.string().min(32, 'ADMIN_JWT_SECRET must be at least 32 characters').optional(),
+  // Where the admin console is served; used for setup links
+  ADMIN_URL: z.string().url().default('http://localhost:5060'),
   CORS_ORIGINS: z.string().optional(),
   COOKIE_SAMESITE: z.enum(['lax', 'strict', 'none']).default('lax'),
   APP_URL: z.string().url().default('http://localhost:5050'),
@@ -104,6 +109,10 @@ if (isProd) {
 
 const DEV_JWT_SECRET = 'pune_explorer_dev_secret_insecure_local_only_0000';
 const DEV_MEDICAL_KEY = '0'.repeat(64);
+
+if (parsed.data.ADMIN_JWT_SECRET && parsed.data.ADMIN_JWT_SECRET === (parsed.data.JWT_SECRET ?? DEV_JWT_SECRET)) {
+  throw new Error('Invalid environment configuration:\n  - ADMIN_JWT_SECRET: must be different from JWT_SECRET');
+}
 
 if (!parsed.data.JWT_SECRET && !isTest) {
   console.warn('[env] JWT_SECRET not set; using an insecure development secret.');

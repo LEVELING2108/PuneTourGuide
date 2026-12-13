@@ -1,0 +1,70 @@
+// Pune Explorer · admin console models. Merge into the API's schema.prisma (Prisma, PostgreSQL).
+// Nothing here touches existing app models. Suspension fields on the existing User model are listed at the bottom
+// as a suggestion: ask before changing that model.
+
+enum AdminRole {
+  OWNER
+  ADMIN
+  SUPPORT
+  VIEWER
+}
+
+model AdminUser {
+  id          String     @id @default(cuid())
+  email       String     @unique
+  name        String
+  role        AdminRole
+  totpSecret  String?    // encrypted at rest; 2-step sign-in is required before first use
+  totpEnabled Boolean    @default(false)
+  invitedBy   String?
+  createdAt   DateTime   @default(now())
+  lastSeenAt  DateTime?
+  disabledAt  DateTime?
+  auditLogs   AuditLog[]
+}
+
+// Append-only. Grant the API's database role INSERT and SELECT on this table, never UPDATE or DELETE.
+model AuditLog {
+  id         String    @id @default(cuid())
+  at         DateTime  @default(now())
+  adminId    String
+  admin      AdminUser @relation(fields: [adminId], references: [id])
+  action     String    // e.g. "user.view", "user.reveal", "user.suspend", "place.edit", "job.run"
+  targetType String    // "user" | "place" | "job" | "role" | "admin" | "export"
+  targetId   String?
+  field      String?   // for reveals: "email" or "phone". Never the value itself.
+  reason     String?   // required for reveal, suspend, delete, export
+  ip         String?
+  userAgent  String?
+  meta       Json?
+
+  @@index([targetType, targetId])
+  @@index([adminId, at])
+  @@index([at])
+}
+
+enum JobStatus {
+  RUNNING
+  OK
+  PARTIAL
+  FAILED
+}
+
+// One row per run of a cron job; the System page reads the latest runs per job.
+model JobRun {
+  id         String    @id @default(cuid())
+  job        String    // "help-points-refresh" | "overpass-sync" | "db-backup" | "xp-rollup" | "live-track-cleanup"
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  status     JobStatus @default(RUNNING)
+  rows       Int?
+  note       String?
+  log        String?   // last ~200 lines; no personal data
+
+  @@index([job, startedAt])
+}
+
+// Suggested additions to the EXISTING User model (ask first):
+//   suspendedUntil DateTime?
+//   suspendReason  String?
+//   deletionRequestedAt DateTime?
