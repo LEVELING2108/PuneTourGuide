@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Admin · Places & data</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../design/admin.css">
+<style>:root{--p-temple:url('../../../assets/photos/05-kasba-ganpati.jpg');}</style>
+</head>
+<body style="margin:0">
+<div class="app">
+<aside class="side">
+  <div class="brand"><span class="logo">PE</span><span><b>Pune Explorer</b><small>Admin console</small></span></div>
+  <nav aria-label="Admin"><a href="#" class="nav-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></a><a href="#" class="nav-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg><span>Users</span></a><a href="#" class="nav-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/></svg><span>Safety & SOS</span><b class="count sos-c">1</b></a><a href="#" class="nav-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span>System</span><b class="count">2</b></a><a href="#" class="nav-i on" aria-current=page><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Places & data</span></a><a href="#" class="nav-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Audit & roles</span></a></nav>
+  <div class="side-foot">
+    <div class="env"><span>Production</span><small>api v1.8.3</small></div>
+    <div class="me"><span class="av">SS</span><span><b>Sourav Suman</b><small>Owner</small></span></div>
+  </div>
+</aside>
+<div class="main">
+  <div class="band" style="background-image:var(--p-temple)" aria-hidden="true"></div>
+  <header class="top">
+    <div><h1>Places & data</h1><p>The 52 curated places, side quests from OpenStreetMap, and what users report.</p></div>
+    <div class="top-r">
+      <label class="search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search users, trips, logs</span><kbd>/</kbd></label>
+      
+      <span class="sample">Sample data</span>
+      <button class="icon-b" aria-label="Notifications"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="ping"></i></button>
+    </div>
+  </header>
+  <div class="content">
+<div class="grid">
+  <div class="card kpi w3"><span class="lbl">Curated places</span><b class="val">52</b>
+<div class="kpi-b"><span class="mut sm">+ 1,940 side quests from OSM</span></div></div>
+  <div class="card kpi w3"><span class="lbl">Missing Marathi name</span><b class="val">6</b>
+<div class="kpi-b"><span class="mut sm">showing the kind label</span></div></div>
+  <div class="card kpi w3"><span class="lbl">Using a fallback photo</span><b class="val">52</b>
+<div class="kpi-b"><span class="mut sm">no licensed photo per place yet</span></div></div>
+  <div class="card kpi w3"><span class="lbl">Open user reports</span><b class="val">6</b>
+<div class="kpi-b"><span class="mut sm">3 new today</span></div></div>
+  <section class="card c12 "><div class="card-h"><h2>Data quality</h2><button class="btn ghost sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add place</button></div><div class="tbl "><table><thead><tr><th>Place</th><th>Marathi name</th><th>Photo</th><th>Hours</th><th class=num>Check-ins, 7 d</th><th class=num>Reports</th></tr></thead><tbody><tr><td><span class="who"><span class="av a2">SW</span><span><b>Shaniwar Wada</b><small>Heritage, Shaniwar Peth</small></span></span></td><td><span class="pill ok"><i></i>Has Marathi name</span></td><td><span class="pill warn"><i></i>Fallback photo</span></td><td>till 6:30 PM</td><td class=num>214</td><td class=num>0</td></tr><tr><td><span class="who"><span class="av a1">LM</span><span><b>Lal Mahal</b><small>Heritage, Kasba Peth</small></span></span></td><td><span class="pill ok"><i></i>Has Marathi name</span></td><td><span class="pill warn"><i></i>Fallback photo</span></td><td>till 6 PM</td><td class=num>96</td><td class=num>1</td></tr><tr><td><span class="who"><span class="av a0">DG</span><span><b>Dagdusheth Ganpati</b><small>Temple, Budhwar Peth</small></span></span></td><td><span class="pill warn"><i></i>Missing</span></td><td><span class="pill warn"><i></i>Fallback photo</span></td><td>till 10:30 PM</td><td class=num>188</td><td class=num>0</td></tr><tr><td><span class="who"><span class="av a2">SF</span><span><b>Sinhagad Fort</b><small>Fort, Haveli</small></span></span></td><td><span class="pill ok"><i></i>Has Marathi name</span></td><td><span class="pill warn"><i></i>Fallback photo</span></td><td>till 6 PM</td><td class=num>162</td><td class=num>2</td></tr><tr><td><span class="who"><span class="av a3">PC</span><span><b>Pataleshwar Caves</b><small>Cave temple, Shivajinagar</small></span></span></td><td><span class="pill warn"><i></i>Missing</span></td><td><span class="pill warn"><i></i>Fallback photo</span></td><td>till 6 PM</td><td class=num>58</td><td class=num>0</td></tr><tr><td><span class="who"><span class="av a0">BM</span><span><b>Bedekar Misal</b><small>Food, Narayan Peth</small></span></span></td><td><span class="pill warn"><i></i>Missing</span></td><td><span class="pill warn"><i></i>Fallback photo</span></td><td><span class="pill mute"><i></i>Closed now</span></td><td class=num>71</td><td class=num>3</td></tr></tbody></table></div></section>
+  <section class="card c12 "><div class="card-h"><h2>User reports</h2><span class="pill warn"><i></i>6 open</span></div><ul class="timeline reports"><li><span class="tl-ic warn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span class="tl-b"><b>Bedekar Misal: wrong closing time</b><small>3 users say it closes at 1:30 PM on weekdays</small></span><span class="rep-act"><button class="btn ghost sm">Dismiss</button><button class="btn main sm">Fix</button></span></li><li><span class="tl-ic warn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span class="tl-b"><b>Sinhagad Fort: road closed for repairs</b><small>2 users, reported this morning</small></span><span class="rep-act"><button class="btn ghost sm">Dismiss</button><button class="btn main sm">Fix</button></span></li><li><span class="tl-ic warn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span class="tl-b"><b>Lal Mahal: entry fee changed</b><small>1 user, with a photo of the board</small></span><span class="rep-act"><button class="btn ghost sm">Dismiss</button><button class="btn main sm">Fix</button></span></li></ul></section>
+</div></div>
+</div>
+</div>
+</body>
+</html>

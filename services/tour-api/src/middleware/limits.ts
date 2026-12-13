@@ -70,6 +70,14 @@ export const waitlistLimit = make('waitlist', 60 * 60_000, 20);
 /** "Stop trip reminders" links from emails (no login): stops guessing at tokens. */
 export const unsubscribeLimit = make('unsubscribe', 15 * 60_000, 30);
 
+/** Admin console sign-in: password per IP + email, codes and setup links per IP. */
+export const adminLoginLimit = make('admin-login', 15 * 60_000, 10, field('email'));
+export const adminCodeLimit = make('admin-2fa', 15 * 60_000, 10);
+export const adminSetupLimit = make('admin-setup', 60 * 60_000, 20);
+export const adminRefreshLimit = make('admin-refresh', 60_000, 30);
+/** Everything else in the console, per signed-in admin (mount after requireAdmin). */
+export const adminApiLimit = make('admin-api', 60_000, 300, (req, res) => `a:${(res.locals.admin as { id: number } | undefined)?.id ?? ipKey(req)}`);
+
 /** Avatar uploads are CPU work (image re-encode). */
 export const avatarLimit = make('avatar', 60 * 60_000, 20);
 

@@ -1,0 +1,237 @@
+[
+ {
+  "key": "wada",
+  "jpg": "01-shaniwar-wada.jpg",
+  "webp": "01-shaniwar-wada.webp",
+  "kb": 87,
+  "webp_kb": 49,
+  "screens": [
+   "Splash",
+   "Intro",
+   "Home",
+   "Explore",
+   "MapPlaces",
+   "Plan",
+   "Offline",
+   "Profile",
+   "Visited",
+   "Settings",
+   "Theme",
+   "Legal",
+   "Loading",
+   "NoStamps"
+  ],
+  "subject": "Shaniwar Wada, Delhi Gate at dusk",
+  "size": [
+   583,
+   941
+  ]
+ },
+ {
+  "key": "fort",
+  "jpg": "02-sinhagad.jpg",
+  "webp": "02-sinhagad.webp",
+  "kb": 98,
+  "webp_kb": 67,
+  "screens": [
+   "Intro",
+   "Home",
+   "Explore",
+   "Place",
+   "Offline",
+   "Visited",
+   "Saved",
+   "WeakSignal"
+  ],
+  "subject": "Sinhagad fort gate",
+  "size": [
+   583,
+   941
+  ]
+ },
+ {
+  "key": "mist",
+  "jpg": "02b-sinhagad-mist.jpg",
+  "webp": "02b-sinhagad-mist.webp",
+  "kb": 74,
+  "webp_kb": 47,
+  "screens": [
+   "Spot"
+  ],
+  "subject": "Sinhagad ridge in mist",
+  "size": [
+   583,
+   941
+  ]
+ },
+ {
+  "key": "parvati",
+  "jpg": "03-parvati.jpg",
+  "webp": "03-parvati.webp",
+  "kb": 132,
+  "webp_kb": 102,
+  "screens": [
+   "AlmostThere",
+   "Plan",
+   "ShareTrip",
+   "DayDone",
+   "Visited",
+   "NothingPlanned"
+  ],
+  "subject": "Parvati Hill steps and temple",
+  "size": [
+   583,
+   941
+  ]
+ },
+ {
+  "key": "lal",
+  "jpg": "04-lal-mahal.jpg",
+  "webp": "04-lal-mahal.webp",
+  "kb": 81,
+  "webp_kb": 50,
+  "screens": [
+   "Home",
+   "Plan",
+   "Navigation",
+   "Trip",
+   "Arrived",
+   "Visited"
+  ],
+  "subject": "Lal Mahal facade",
+  "size": [
+   583,
+   941
+  ]
+ },
+ {
+  "key": "temple",
+  "jpg": "05-kasba-ganpati.jpg",
+  "webp": "05-kasba-ganpati.webp",
+  "kb": 115,
+  "webp_kb": 80,
+  "screens": [
+   "Home",
+   "Explore",
+   "MapPlaces",
+   "Plan",
+   "Language"
+  ],
+  "subject": "Kasba Ganpati shikhara",
+  "size": [
+   583,
+   941
+  ]
+ },
+ {
+  "key": "food",
+  "jpg": "06-misal.jpg",
+  "webp": "06-misal.webp",
+  "kb": 64,
+  "webp_kb": 46,
+  "screens": [
+   "Explore",
+   "Plan",
+   "Saved"
+  ],
+  "subject": "Misal pav, top down",
+  "size": [
+   480,
+   480
+  ]
+ },
+ {
+  "key": "night",
+  "jpg": "07-peth-night.jpg",
+  "webp": "07-peth-night.webp",
+  "kb": 73,
+  "webp_kb": 45,
+  "screens": [
+   "Login",
+   "SignUp",
+   "Otp",
+   "ForgotPassword",
+   "ResetPassword",
+   "EditProfile",
+   "SignOut",
+   "DeleteAccount"
+  ],
+  "subject": "Laxmi Road and the peths at night",
+  "size": [
+   583,
+   941
+  ]
+ },
+ {
+  "key": "garden",
+  "jpg": "08-sarasbaug.jpg",
+  "webp": "08-sarasbaug.webp",
+  "kb": 138,
+  "webp_kb": 108,
+  "screens": [
+   "Explore",
+   "Filters",
+   "Medical",
+   "Saved",
+   "NoResults",
+   "NothingSaved"
+  ],
+  "subject": "Sarasbaug garden and temple",
+  "size": [
+   583,
+   941
+  ]
+ },
+ {
+  "key": "lake",
+  "jpg": "09-katraj-lake.jpg",
+  "webp": "09-katraj-lake.webp",
+  "kb": 53,
+  "webp_kb": 27,
+  "screens": [
+   "FirstContact",
+   "Contacts",
+   "ContactEdit",
+   "Saved"
+  ],
+  "subject": "Katraj lake at sunset",
+  "size": [
+   583,
+   941
+  ]
+ },
+ {
+  "key": "monsoon",
+  "jpg": "10-monsoon-ghat.jpg",
+  "webp": "10-monsoon-ghat.webp",
+  "kb": 120,
+  "webp_kb": 91,
+  "screens": [
+   "Permissions",
+   "Offline",
+   "AppError"
+  ],
+  "subject": "Monsoon ghat road and waterfall",
+  "size": [
+   583,
+   941
+  ]
+ },
+ {
+  "key": "caves",
+  "jpg": "11-pataleshwar.jpg",
+  "webp": "11-pataleshwar.webp",
+  "kb": 114,
+  "webp_kb": 83,
+  "screens": [
+   "Intro",
+   "Visited",
+   "PlaceNotFound"
+  ],
+  "subject": "Pataleshwar rock-cut caves",
+  "size": [
+   583,
+   941
+  ]
+ }
+]

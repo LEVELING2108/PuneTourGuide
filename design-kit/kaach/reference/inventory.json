@@ -1,0 +1,456 @@
+[
+ {
+  "file": "1-1-Splash",
+  "screen": "Splash",
+  "row": "1 · Get started",
+  "route": "/welcome",
+  "photos": [
+   "wada"
+  ]
+ },
+ {
+  "file": "1-2-Intro",
+  "screen": "Intro",
+  "row": "1 · Get started",
+  "route": "/intro",
+  "photos": [
+   "caves",
+   "fort",
+   "wada"
+  ]
+ },
+ {
+  "file": "1-3-Permissions",
+  "screen": "Permissions",
+  "row": "1 · Get started",
+  "route": "/permissions",
+  "photos": [
+   "monsoon"
+  ]
+ },
+ {
+  "file": "1-4-Login",
+  "screen": "Login",
+  "row": "1 · Get started",
+  "route": "/login",
+  "photos": [
+   "night"
+  ]
+ },
+ {
+  "file": "1-5-SignUp",
+  "screen": "SignUp",
+  "row": "1 · Get started",
+  "route": "/signup",
+  "photos": [
+   "night"
+  ]
+ },
+ {
+  "file": "1-6-Otp",
+  "screen": "Otp",
+  "row": "1 · Get started",
+  "route": "/otp",
+  "photos": [
+   "night"
+  ]
+ },
+ {
+  "file": "1-7-AlmostThere",
+  "screen": "AlmostThere",
+  "row": "1 · Get started",
+  "route": "/almost-there",
+  "photos": [
+   "parvati"
+  ]
+ },
+ {
+  "file": "1-8-FirstContact",
+  "screen": "FirstContact",
+  "row": "1 · Get started",
+  "route": "/first-contact",
+  "photos": [
+   "lake"
+  ]
+ },
+ {
+  "file": "1-9-ForgotPassword",
+  "screen": "ForgotPassword",
+  "row": "1 · Get started",
+  "route": "/forgot",
+  "photos": [
+   "night"
+  ]
+ },
+ {
+  "file": "1-10-ResetPassword",
+  "screen": "ResetPassword",
+  "row": "1 · Get started",
+  "route": "/reset",
+  "photos": [
+   "night"
+  ]
+ },
+ {
+  "file": "2-1-Home",
+  "screen": "Home",
+  "row": "2 · Home, explore & map",
+  "route": "/",
+  "photos": [
+   "fort",
+   "lal",
+   "temple",
+   "wada"
+  ]
+ },
+ {
+  "file": "2-2-Explore",
+  "screen": "Explore",
+  "row": "2 · Home, explore & map",
+  "route": "/explore",
+  "photos": [
+   "food",
+   "fort",
+   "garden",
+   "temple",
+   "wada"
+  ]
+ },
+ {
+  "file": "2-3-Filters",
+  "screen": "Filters",
+  "row": "2 · Home, explore & map",
+  "route": "/explore/filters",
+  "photos": [
+   "garden"
+  ]
+ },
+ {
+  "file": "2-4-MapPlaces",
+  "screen": "MapPlaces",
+  "row": "2 · Home, explore & map",
+  "route": "/map",
+  "photos": [
+   "temple",
+   "wada"
+  ]
+ },
+ {
+  "file": "2-5-MapHelp",
+  "screen": "MapHelp",
+  "row": "2 · Home, explore & map",
+  "route": "/map (Help layer)",
+  "photos": []
+ },
+ {
+  "file": "2-6-Place",
+  "screen": "Place",
+  "row": "2 · Home, explore & map",
+  "route": "/place/:id",
+  "photos": [
+   "fort"
+  ]
+ },
+ {
+  "file": "2-7-Spot",
+  "screen": "Spot",
+  "row": "2 · Home, explore & map",
+  "route": "/spot/:googleId",
+  "photos": [
+   "mist"
+  ]
+ },
+ {
+  "file": "3-1-Plan",
+  "screen": "Plan",
+  "row": "3 · Plan & live trip",
+  "route": "/plan",
+  "photos": [
+   "food",
+   "lal",
+   "parvati",
+   "temple",
+   "wada"
+  ]
+ },
+ {
+  "file": "3-2-ShareTrip",
+  "screen": "ShareTrip",
+  "row": "3 · Plan & live trip",
+  "route": "/plan (share sheet)",
+  "photos": [
+   "parvati"
+  ]
+ },
+ {
+  "file": "3-3-Navigation",
+  "screen": "Navigation",
+  "row": "3 · Plan & live trip",
+  "route": "/directions/:stopId?",
+  "photos": [
+   "lal"
+  ]
+ },
+ {
+  "file": "3-4-Trip",
+  "screen": "Trip",
+  "row": "3 · Plan & live trip",
+  "route": "/trip",
+  "photos": [
+   "lal"
+  ]
+ },
+ {
+  "file": "3-5-Arrived",
+  "screen": "Arrived",
+  "row": "3 · Plan & live trip",
+  "route": "/trip (arrival sheet)",
+  "photos": [
+   "lal"
+  ]
+ },
+ {
+  "file": "3-6-DayDone",
+  "screen": "DayDone",
+  "row": "3 · Plan & live trip",
+  "route": "/trip (day done)",
+  "photos": [
+   "parvati"
+  ]
+ },
+ {
+  "file": "4-1-SOS",
+  "screen": "SOS",
+  "row": "4 · Safety",
+  "route": "/sos (countdown)",
+  "photos": []
+ },
+ {
+  "file": "4-2-SOSActive",
+  "screen": "SOSActive",
+  "row": "4 · Safety",
+  "route": "/sos (help on the way)",
+  "photos": []
+ },
+ {
+  "file": "4-3-Track",
+  "screen": "Track",
+  "row": "4 · Safety",
+  "route": "/track/:sessionId",
+  "photos": []
+ },
+ {
+  "file": "4-4-Contacts",
+  "screen": "Contacts",
+  "row": "4 · Safety",
+  "route": "/settings/contacts",
+  "photos": [
+   "lake"
+  ]
+ },
+ {
+  "file": "4-5-ContactEdit",
+  "screen": "ContactEdit",
+  "row": "4 · Safety",
+  "route": "/settings/contacts/new, /settings/contacts/:id",
+  "photos": [
+   "lake"
+  ]
+ },
+ {
+  "file": "4-6-Medical",
+  "screen": "Medical",
+  "row": "4 · Safety",
+  "route": "/settings/medical",
+  "photos": [
+   "garden"
+  ]
+ },
+ {
+  "file": "4-7-Offline",
+  "screen": "Offline",
+  "row": "4 · Safety",
+  "route": "/settings/offline",
+  "photos": [
+   "fort",
+   "monsoon",
+   "wada"
+  ]
+ },
+ {
+  "file": "5-1-Profile",
+  "screen": "Profile",
+  "row": "5 · Profile & settings",
+  "route": "/profile",
+  "photos": [
+   "wada"
+  ]
+ },
+ {
+  "file": "5-2-Visited",
+  "screen": "Visited",
+  "row": "5 · Profile & settings",
+  "route": "/profile/visited",
+  "photos": [
+   "caves",
+   "fort",
+   "lal",
+   "parvati",
+   "wada"
+  ]
+ },
+ {
+  "file": "5-3-Saved",
+  "screen": "Saved",
+  "row": "5 · Profile & settings",
+  "route": "/profile/saved",
+  "photos": [
+   "food",
+   "fort",
+   "garden",
+   "lake"
+  ]
+ },
+ {
+  "file": "5-4-Settings",
+  "screen": "Settings",
+  "row": "5 · Profile & settings",
+  "route": "/settings",
+  "photos": [
+   "wada"
+  ]
+ },
+ {
+  "file": "5-5-EditProfile",
+  "screen": "EditProfile",
+  "row": "5 · Profile & settings",
+  "route": "/settings/profile",
+  "photos": [
+   "night"
+  ]
+ },
+ {
+  "file": "5-6-Language",
+  "screen": "Language",
+  "row": "5 · Profile & settings",
+  "route": "/settings/language",
+  "photos": [
+   "temple"
+  ]
+ },
+ {
+  "file": "5-7-Theme",
+  "screen": "Theme",
+  "row": "5 · Profile & settings",
+  "route": "/settings/theme",
+  "photos": [
+   "wada"
+  ]
+ },
+ {
+  "file": "5-8-SignOut",
+  "screen": "SignOut",
+  "row": "5 · Profile & settings",
+  "route": "/settings/sign-out",
+  "photos": [
+   "night"
+  ]
+ },
+ {
+  "file": "5-9-DeleteAccount",
+  "screen": "DeleteAccount",
+  "row": "5 · Profile & settings",
+  "route": "/settings/delete-account",
+  "photos": [
+   "night"
+  ]
+ },
+ {
+  "file": "5-10-Legal",
+  "screen": "Legal",
+  "row": "5 · Profile & settings",
+  "route": "/terms, /privacy",
+  "photos": [
+   "wada"
+  ]
+ },
+ {
+  "file": "6-1-Loading",
+  "screen": "Loading",
+  "row": "6 · Loading, empty & error states",
+  "route": "route Suspense fallback",
+  "photos": [
+   "wada"
+  ]
+ },
+ {
+  "file": "6-2-AppError",
+  "screen": "AppError",
+  "row": "6 · Loading, empty & error states",
+  "route": "AppErrorScreen",
+  "photos": [
+   "monsoon"
+  ]
+ },
+ {
+  "file": "6-3-NoResults",
+  "screen": "NoResults",
+  "row": "6 · Loading, empty & error states",
+  "route": "/explore (no results)",
+  "photos": [
+   "garden"
+  ]
+ },
+ {
+  "file": "6-4-NothingPlanned",
+  "screen": "NothingPlanned",
+  "row": "6 · Loading, empty & error states",
+  "route": "/plan (empty)",
+  "photos": [
+   "parvati"
+  ]
+ },
+ {
+  "file": "6-5-NothingSaved",
+  "screen": "NothingSaved",
+  "row": "6 · Loading, empty & error states",
+  "route": "/profile/saved (empty)",
+  "photos": [
+   "garden"
+  ]
+ },
+ {
+  "file": "6-6-NoStamps",
+  "screen": "NoStamps",
+  "row": "6 · Loading, empty & error states",
+  "route": "/profile/visited (empty)",
+  "photos": [
+   "wada"
+  ]
+ },
+ {
+  "file": "6-7-TrackEnded",
+  "screen": "TrackEnded",
+  "row": "6 · Loading, empty & error states",
+  "route": "/track/:sessionId (ended)",
+  "photos": []
+ },
+ {
+  "file": "6-8-WeakSignal",
+  "screen": "WeakSignal",
+  "row": "6 · Loading, empty & error states",
+  "route": "offline / weak-signal state",
+  "photos": [
+   "fort"
+  ]
+ },
+ {
+  "file": "6-9-PlaceNotFound",
+  "screen": "PlaceNotFound",
+  "row": "6 · Loading, empty & error states",
+  "route": "/place/:id (not found)",
+  "photos": [
+   "caves"
+  ]
+ }
+]
