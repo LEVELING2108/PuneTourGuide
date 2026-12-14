@@ -23,7 +23,12 @@ const EnvSchema = z.object({
   // Must differ from JWT_SECRET, so an app token can never pass as an admin token or the other way round.
   ADMIN_JWT_SECRET: z.string().min(32, 'ADMIN_JWT_SECRET must be at least 32 characters').optional(),
   // Where the admin console is served; used for setup links
-  ADMIN_URL: z.string().url().default('http://localhost:5060'),
+  ADMIN_URL: z.string().url().default('http://localhost:5070'),
+  // Host that serves the admin console (apps/admin/dist), e.g. admin.puneexplorer.dev. Unset = not served.
+  ADMIN_HOST: z
+    .string()
+    .regex(/^[a-z0-9.-]+$/i, 'ADMIN_HOST is a host name only, e.g. admin.puneexplorer.dev')
+    .optional(),
   // UptimeRobot read-only API key (starts "ur"): the admin System page shows the monitors. Unset = not shown.
   UPTIMEROBOT_API_KEY: z.string().optional(),
   CORS_ORIGINS: z.string().optional(),

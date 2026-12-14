@@ -1,0 +1,76 @@
+/* Admin console motion and states, from design-kit/kaach/admin/design/admin-motion.css (the prototype-only
+   stage, hint and toast positioning are left out). Load after admin.css. All of it is off with reduced motion. */
+/* ── premium motion & polish ── */
+:root{--ease:cubic-bezier(.16,1,.3,1);--ease-in:cubic-bezier(.5,0,.75,0)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fade-out{to{opacity:0}}
+@keyframes dlg-in{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.965)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes dlg-out{to{opacity:0;transform:translateX(-50%) translateY(8px) scale(.98)}}
+@keyframes drawer-in{from{transform:translateX(104%)}to{transform:none}}
+@keyframes drawer-out{to{transform:translateX(104%)}}
+@keyframes pop-in{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes pop-out{to{opacity:0;transform:translateY(-4px) scale(.98)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes flash{0%{background:rgba(47,107,234,.14)}100%{background:transparent}}
+@keyframes rip{from{transform:scale(0);opacity:.35}to{transform:scale(1);opacity:0}}
+@keyframes band-in{from{transform:scale(1.06)}to{transform:scale(1)}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(195,40,44,.45)}100%{box-shadow:0 0 0 10px rgba(195,40,44,0)}}
+/* page enter: header, band, cards rise in a short stagger */
+.view.enter .band{animation:band-in 1.4s var(--ease) backwards}
+.view.enter .top>div:first-child{animation:rise .55s var(--ease) backwards}
+.view.enter .top-r{animation:fade .5s var(--ease) .08s backwards}
+.view.enter .content>.grid>*,.view.enter .content>.banner,.view.enter .content>.svc-grid>*{animation:rise .6s var(--ease) backwards;animation-delay:calc(var(--i,0) * 45ms + 80ms)}
+.view.enter svg[role=img] rect{transform-box:fill-box;transform-origin:bottom;animation:grow .7s var(--ease) backwards;animation-delay:.25s}
+.view.enter svg[role=img] polygon{animation:fade 1s var(--ease) .5s backwards}
+.view.enter tbody tr{animation:fade .5s var(--ease) backwards}
+/* overlays */
+.view:not([hidden]) .ov{animation:fade .28s var(--ease) backwards}
+.view:not([hidden]) .dlg,.view:not([hidden]) .cmdk{animation:dlg-in .38s var(--ease) backwards}
+.view:not([hidden]) .drawer{animation:drawer-in .46s var(--ease) backwards}
+.view:not([hidden]) .menu{transform-origin:top right;animation:pop-in .22s var(--ease) backwards}
+.view:not([hidden]) .notif{transform-origin:top right;animation:pop-in .3s var(--ease) backwards}
+.view:not([hidden]) .dlg>*:not(.dlg-h),.view:not([hidden]) .drawer-b>*{animation:rise .5s var(--ease) backwards}
+.view:not([hidden]) .dlg>*:nth-child(2),.view:not([hidden]) .drawer-b>*:nth-child(1){animation-delay:.06s}
+.view:not([hidden]) .dlg>*:nth-child(3),.view:not([hidden]) .drawer-b>*:nth-child(2){animation-delay:.1s}
+.view:not([hidden]) .dlg>*:nth-child(4),.view:not([hidden]) .drawer-b>*:nth-child(3){animation-delay:.14s}
+.view:not([hidden]) .dlg>*:nth-child(n+5),.view:not([hidden]) .drawer-b>*:nth-child(n+4){animation-delay:.18s}
+.view.closing .ov{animation:fade-out .19s var(--ease-in) both}
+.view.closing .dlg,.view.closing .cmdk{animation:dlg-out .19s var(--ease-in) both}
+.view.closing .drawer{animation:drawer-out .22s var(--ease-in) both}
+.view.closing .menu,.view.closing .notif{animation:pop-out .16s var(--ease-in) both}
+/* sidebar: one pill that slides between items */
+.side nav{position:relative;isolation:isolate}
+.nav-pill{position:absolute;left:0;right:0;top:0;height:44px;border-radius:10px;background:#10151C;box-shadow:0 10px 24px -12px rgba(16,21,28,.6),inset 0 1px 0 rgba(255,255,255,.12);z-index:-1;pointer-events:none}
+.view .nav-i.on{background:transparent}
+.nav-i{transition:color .2s var(--ease),background .2s var(--ease)}
+.nav-i svg{transition:transform .35s var(--ease)}
+.nav-i:hover svg{transform:translateX(2px)}
+/* buttons: lift, press, ripple, shine */
+.btn,.chip,.seg button,.nav-i,.icon-b,.reveal,.x-btn{position:relative;overflow:hidden;transition:transform .18s var(--ease),box-shadow .25s var(--ease),background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.card{transition:transform .3s var(--ease)}
+.btn:active,.chip:active,.seg button:active,.icon-b:active,.x-btn:active,.reveal:active{transform:scale(.965);transition-duration:.08s}
+.btn.main::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn.main:hover::after{transform:translateX(120%)}
+.btn.danger-solid:hover{box-shadow:0 14px 28px -12px rgba(217,48,54,.6)}
+.rip{position:absolute;border-radius:50%;background:currentColor;pointer-events:none;animation:rip .65s var(--ease) forwards}
+.x-btn:hover{background:var(--panel-2);transform:rotate(90deg)}
+.icon-b:hover{transform:translateY(-1px)}
+/* cards and rows */
+.kpi.live .val::after{animation:pulse-ring 1.6s ease-out infinite}
+.view tbody tr td{transition:background .18s var(--ease)}
+.view tbody tr.flash td,.cmdk-r.flash,.notif li.flash,.alerts li.flash{animation:flash .5s var(--ease)}
+.view tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 #10151C}
+.svc-c:hover,.wire>div:hover{transform:translateY(-2px)}
+.pill{transition:transform .2s var(--ease)}
+.dlg,.drawer,.cmdk,.notif,.menu{will-change:transform,opacity}
+/* toast */
+#toast{display:flex;align-items:center;gap:12px;padding:12px 20px 12px 12px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(16,21,28,.92)}
+#toast .t-ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#34C76E;color:#0A0C0F}
+#toast.on{animation:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.btn.main::after,.rip{display:none}}
+
+/* rows and links in the live console */
+.view tbody tr:hover td{background:rgba(47,107,234,.05);cursor:pointer}
+.view .nav-i,.view button,.view a,.view .reveal{cursor:pointer}
