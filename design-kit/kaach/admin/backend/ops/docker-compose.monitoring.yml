@@ -1,0 +1,18 @@
+# Uptime Kuma next to the API. Start with:  docker compose -f docker-compose.monitoring.yml up -d
+# Then open http://<server>:3001, create the admin account, and add monitors (see docs/ADMIN.md §6):
+#   API health  → https://api.puneexplorer.dev/health  (HTTP, every 60 s, expect 200)
+#   Web app     → https://puneexplorer.dev
+#   OSRM        → covered by /health, or its own HTTP monitor
+# Put it behind your reverse proxy with HTTPS before exposing it; the status page can be public, the dashboard should not.
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - uptime-kuma-data:/app/data
+
+volumes:
+  uptime-kuma-data:

@@ -391,3 +391,79 @@ model WaitlistEntry {
   createdAt  DateTime  @default(now())
   notifiedAt DateTime?
 }
+
+// ── Admin console (admin.puneexplorer.dev, design-kit/kaach/admin/docs/ADMIN.md) ──────────────
+// Admins are separate from app users: their own table, tokens signed with ADMIN_JWT_SECRET, and
+// no admin route ever reads live locations, emergency contacts or medical details.
+
+enum AdminRole {
+  OWNER
+  ADMIN
+  SUPPORT
+  VIEWER
+}
+
+/// An admin console account. Created by the Owner (invite) or the admin:owner script; the first
+/// sign-in goes through a one-time setup link that sets the password and the 2-step code.
+model AdminUser {
+  id             Int            @id @default(autoincrement())
+  /// Lower-cased
+  email          String         @unique
+  name           String
+  role           AdminRole
+  /// bcrypt; null until the setup link is used
+  passwordHash   String?
+  /// TOTP secret, AES-256-GCM encrypted
+  totpSecretEnc  String?
+  totpEnabled    Boolean        @default(false)
+  /// Last accepted 30-second step, so a code can't be used twice
+  totpLastStep   Int            @default(0)
+  /// One-time setup link (SHA-256 of the token)
+  setupTokenHash String?        @unique
+  setupExpiresAt DateTime?
+  invitedById    Int?
+  createdAt      DateTime       @default(now())
+  lastSeenAt     DateTime?
+  /// Admins are disabled, never deleted (their audit rows must keep pointing at them)
+  disabledAt     DateTime?
+  sessions       AdminSession[]
+  auditLogs      AuditLog[]
+}
+
+/// Admin refresh tokens (hashed, rotated on use, 12 hours at most from sign-in)
+model AdminSession {
+  id        String    @id @default(uuid())
+  adminId   Int
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  admin     AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId])
+}
+
+/// Every admin sign-in, profile view and action. Append-only: a database trigger refuses
+/// UPDATE, DELETE and TRUNCATE (migration 20261214120000_admin_console).
+model AuditLog {
+  id         Int       @id @default(autoincrement())
+  at         DateTime  @default(now())
+  adminId    Int
+  /// e.g. admin.login, user.view, user.reveal, user.suspend, place.edit, job.run
+  action     String
+  /// admin | user | place | job | role | export
+  targetType String
+  targetId   String?
+  /// For reveals: "email" or "phone". Never the value itself.
+  field      String?
+  /// Required for reveal, suspend, delete and export
+  reason     String?
+  ip         String?
+  userAgent  String?
+  meta       Json?
+  admin      AdminUser @relation(fields: [adminId], references: [id], onDelete: Restrict)
+
+  @@index([targetType, targetId])
+  @@index([adminId, at])
+  @@index([at])
+}
