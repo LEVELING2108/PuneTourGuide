@@ -2,6 +2,7 @@ import IORedis from 'ioredis';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { env } from '../src/config/env';
 import { prisma } from '../src/lib/prisma';
+import { seedCatalogue } from '../src/seed/run';
 import { pastPuneDays, runDailyStats } from '../src/v1/admin/dailyStats.service';
 import { withJobRun } from '../src/v1/admin/jobRun';
 import { setTrafficRedisForTests } from '../src/v1/admin/traffic';
@@ -26,6 +27,8 @@ const expectNothingPrivate = (body: unknown) => {
 const get = (a: Admin, path: string) => api().get(`/api/v1/admin${path}`).set(auth(a.token));
 
 beforeAll(async () => {
+  // A fresh test database (CI) has no places yet
+  await seedCatalogue();
   await resetUsers();
   await prisma.dailyStat.deleteMany();
   await prisma.jobRun.deleteMany();
