@@ -7,12 +7,14 @@ import { prisma } from './lib/prisma';
 import { closeCache } from './services/cacheService';
 import { closeReminders, startReminders } from './v1/notify/reminders.queue';
 import { closeSmsQueue, startSmsWorker } from './v1/notify/sms.queue';
+import { closeAdminJobs, startAdminJobs } from './v1/admin/adminJobs.queue';
 
-// SMS and 8 AM trip-reminder workers run in the API unless a dedicated worker process does them
+// SMS, 8 AM trip-reminder and nightly admin-stats workers run in the API unless a dedicated worker process does them
 // (RUN_WORKERS=false here).
 if (process.env.RUN_WORKERS !== 'false') {
   startSmsWorker();
   void startReminders();
+  void startAdminJobs();
 }
 
 const server = app.listen(env.PORT, () => {
@@ -43,7 +45,7 @@ const shutdown = (signal: string) => {
   logger.info({ signal }, 'draining connections');
   setTimeout(() => process.exit(1), 15_000).unref();
   server.close(async () => {
-    await Promise.allSettled([closeSmsQueue(), closeReminders(), prisma.$disconnect(), closeCache(), flushSentry()]);
+    await Promise.allSettled([closeSmsQueue(), closeReminders(), closeAdminJobs(), prisma.$disconnect(), closeCache(), flushSentry()]);
     process.exit(0);
   });
   server.closeIdleConnections();

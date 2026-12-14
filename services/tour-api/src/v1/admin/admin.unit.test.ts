@@ -3,6 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { AppError } from '../../lib/errors';
 import { guardAdminResponses, requirePermission, sensitivePaths } from './middleware';
 import { ADMIN_ROLES, can, maskEmail, maskPhone, PERMISSIONS, type AdminRole, type Permission } from './permissions';
+import { bucketFor, LATENCY_BUCKETS, percentile, routeLabel } from './traffic';
+import { shortName } from './dashboard.service';
+import { pastPuneDays, puneDayRange } from './dailyStats.service';
 import { base32Decode, base32Encode, codeAt, newTotpSecret, otpauthUrl, stepAt, verifyCode } from './totp';
 
 describe('2-step codes (RFC 6238)', () => {
@@ -128,5 +131,42 @@ describe('private-field guard', () => {
     expect(res.status).toHaveBeenCalledWith(500);
     expect(JSON.stringify(sent)).toContain('ADMIN_RESPONSE_BLOCKED');
     expect(JSON.stringify(sent)).not.toContain('73.8');
+  });
+});
+
+describe('traffic helpers', () => {
+  it('labels a request by the route Express matched, never the real URL', () => {
+    const req = (route: unknown, baseUrl: string) => ({ method: 'GET', baseUrl, route }) as unknown as Request;
+    expect(routeLabel(req({ path: '/:id' }, '/api/v1/places'), 200)).toBe('GET /api/v1/places/:id');
+    expect(routeLabel(req(undefined, ''), 404)).toBe('GET (not found)');
+    expect(routeLabel(req(undefined, '/api/v1/users'), 401)).toBe('GET (other)');
+  });
+
+  it('buckets response times and reads percentiles from the buckets', () => {
+    expect(bucketFor(10)).toBe(0);
+    expect(bucketFor(25)).toBe(0);
+    expect(bucketFor(26)).toBe(1);
+    expect(bucketFor(99_999)).toBe(LATENCY_BUCKETS.length);
+    const buckets = Array(LATENCY_BUCKETS.length + 1).fill(0);
+    buckets[1] = 90; // 90 requests ≤ 50 ms
+    buckets[4] = 10; // 10 requests ≤ 500 ms
+    expect(percentile(buckets, 0.5)).toBe(50);
+    expect(percentile(buckets, 0.95)).toBe(500);
+    expect(percentile(Array(9).fill(0), 0.95)).toBeNull();
+  });
+});
+
+describe('dashboard helpers', () => {
+  it('shortens names for pages every role can see', () => {
+    expect(shortName('Riya Kulkarni')).toBe('Riya K.');
+    expect(shortName('Riya Anil Kulkarni')).toBe('Riya K.');
+    expect(shortName('Riya')).toBe('Riya');
+    expect(shortName('  ')).toBe('Someone');
+  });
+
+  it('works in Pune calendar days', () => {
+    expect(puneDayRange('2026-12-14')).toEqual({ from: new Date('2026-12-13T18:30:00Z'), to: new Date('2026-12-14T18:30:00Z') });
+    // 20:00 UTC on the 14th is already the 15th in Pune
+    expect(pastPuneDays(2, new Date('2026-12-14T20:00:00Z'))).toEqual(['2026-12-13', '2026-12-14']);
   });
 });

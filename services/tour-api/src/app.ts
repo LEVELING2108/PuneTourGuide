@@ -13,6 +13,7 @@ import { apiLimit } from './middleware/limits';
 import { httpLogger } from './lib/logger';
 import { landingSite } from './lib/landingSite';
 import { forbidden } from './lib/errors';
+import { trafficCounter } from './v1/admin/traffic';
 
 const app = express();
 
@@ -108,8 +109,8 @@ if (env.LANDING_HOST && fs.existsSync(landingDir)) {
   app.use(landingSite({ host: env.LANDING_HOST, appUrl: env.APP_URL, dir: landingDir }));
 }
 
-// Pune Explorer API
-app.use('/api/v1', apiLimit, v1);
+// Pune Explorer API. Traffic is counted by route pattern for the admin console (no IPs kept).
+app.use('/api/v1', trafficCounter, apiLimit, v1);
 
 app.get('/api/health', (_req: Request, res: Response) => {
   res.json({ status: 'ok', message: 'Pune Explorer Tour API is running' });

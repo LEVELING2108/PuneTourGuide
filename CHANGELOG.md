@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Admin console groundwork (A1): admin accounts with password and 2-step code, Owner/Admin/Support/Viewer roles, an append-only audit log, and a guard that refuses any admin response containing locations, emergency contacts or medical details. Switched off until `ADMIN_JWT_SECRET` is set.
+- Admin console data (A2): overview, users (masked), user profiles, safety events and counts, system health, nightly job runs, traffic per route and an audit log viewer, as read-only API routes. Nightly chart totals per day; requests counted per route pattern in Redis with no IPs stored.
 - Kaach design kit in `design-kit/kaach/` (app theme, landing page and admin console designs).
 
 ## [2.0.0-alpha] - 2026-12-11

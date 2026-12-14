@@ -7,6 +7,7 @@ import { adminLoginSchema, adminSetupFinishSchema, adminSetupStartSchema, adminT
 import { adminAuthService, toAdminDto, type AdminSession, type RequestCtx } from './adminAuth.service';
 import { ADMIN_REFRESH_COOKIE, clearAdminRefreshCookie, setAdminRefreshCookie } from './adminTokens';
 import { adminEnabled, currentAdmin, guardAdminResponses, requireAdmin } from './middleware';
+import dataRoutes from './data.routes';
 
 /**
  * /api/v1/admin: the admin console's API (design-kit/kaach/admin/docs/ADMIN.md §6).
@@ -96,5 +97,8 @@ router.get(
   adminApiLimit,
   handle(async (_req, res) => ok(res, toAdminDto(currentAdmin(res))))
 );
+
+// Read-only pages (Overview, Users, Safety, System, Audit)
+router.use(dataRoutes);
 
 export default router;

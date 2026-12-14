@@ -9,9 +9,14 @@ import { prisma } from '../lib/prisma';
 import { closeCache } from '../services/cacheService';
 import { helpService } from '../v1/help/help.service';
 import { logger } from '../lib/logger';
+import { withJobRun } from '../v1/admin/jobRun';
 
-helpService
-  .refresh((m) => logger.info(`[refresh:help] ${m}`))
+withJobRun('help-refresh', async (log) => {
+  await helpService.refresh((m) => {
+    logger.info(`[refresh:help] ${m}`);
+    log(m);
+  });
+})
   .then(() => (process.exitCode = 0))
   .catch((err: Error) => {
     logger.error(`[refresh:help] Failed, existing data kept.\n${err.message}`);

@@ -527,6 +527,8 @@ One server with Docker serves the app and API from one domain and keeps SOS work
   2. DNS: an `A` record `admin` pointing at the server IP (same as `app`).
   3. Restart the API: `docker compose --env-file .env.production --env-file .env.release up -d app`
   4. Create the Owner (you): `docker compose --env-file .env.production --env-file .env.release run --rm app node dist/scripts/admin-owner.js --email YOU@EXAMPLE.COM --name "Your Name"`. It prints a setup link valid 24 hours. Open it on your computer, scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, Aegis), choose a password of 12+ characters and enter the first code. Never paste the link anywhere.
+- **Optional, monitors on the System page:** in UptimeRobot, *My Settings → API Settings → Read-Only API Key → Create*. Put it in `.env.production` as `UPTIMEROBOT_API_KEY=` and restart the API. It can only read monitors, never change them. Without it the System page shows the server's own checks only.
+- **Charts:** the admin charts are filled by a job at 00:30 Pune time inside the API (nothing to schedule). The first run also fills the 30 days before it from what the database still holds; sign-ins older than 30 days and texts older than 90 days are already deleted by the nightly cleanup, so early days show fewer active users and texts.
 - **Lost phone or password:** run the same command with `--new-link` instead of `--name`. The old password and 2-step code stop working and every admin session ends.
 - **Verify:** `curl -s -o /dev/null -w "%{http_code}\n" https://app.DOMAIN/api/v1/admin/me` prints `401` (before step 1 it prints `503`). After setup, signing in asks for the password, then the code; the same code a second time is refused.
 
