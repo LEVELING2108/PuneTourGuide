@@ -467,3 +467,47 @@ model AuditLog {
   @@index([adminId, at])
   @@index([at])
 }
+
+enum JobStatus {
+  RUNNING
+  OK
+  PARTIAL
+  FAILED
+}
+
+/// One row per run of a nightly job (help-refresh, cleanup, daily-stats), for the admin System page.
+/// No personal data: counts and a short log only. Kept 90 days.
+model JobRun {
+  id         Int       @id @default(autoincrement())
+  job        String
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  status     JobStatus @default(RUNNING)
+  rows       Int?
+  note       String?
+  /// Last 200 lines at most
+  log        String?
+
+  @@index([job, startedAt])
+  @@index([startedAt])
+}
+
+/// Daily totals for the admin charts, one row per Pune calendar day, computed after midnight.
+/// Counts only: no user ids, so a chart can never point at a person.
+model DailyStat {
+  day           DateTime @id @db.Date
+  signups       Int      @default(0)
+  /// People who opened the app signed in (a session was issued or refreshed that day)
+  activeUsers   Int      @default(0)
+  tripsStarted  Int      @default(0)
+  tripsFinished Int      @default(0)
+  /// Passport stamps collected (places marked visited)
+  checkIns      Int      @default(0)
+  spotVisits    Int      @default(0)
+  sosAlerts     Int      @default(0)
+  sosMarkedSafe Int      @default(0)
+  tripShares    Int      @default(0)
+  smsSent       Int      @default(0)
+  smsFailed     Int      @default(0)
+  computedAt    DateTime @default(now()) @updatedAt
+}

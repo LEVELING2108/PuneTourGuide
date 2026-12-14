@@ -61,6 +61,13 @@ async function seed() {
     ],
   });
   await prisma.sosEvent.create({ data: { userId, sessionId: randomUUID(), idempotencyKey: randomUUID(), startedAt: daysAgo(400) } });
+  await prisma.jobRun.deleteMany();
+  await prisma.jobRun.createMany({
+    data: [
+      { job: 'cleanup', status: 'OK', startedAt: daysAgo(91) },
+      { job: 'cleanup', status: 'OK', startedAt: daysAgo(89) },
+    ],
+  });
 }
 
 const counts = async () => ({
@@ -71,6 +78,7 @@ const counts = async () => ({
   sms: await prisma.smsMessage.count(),
   waitlist: await prisma.waitlistEntry.count(),
   sos: await prisma.sosEvent.count(),
+  jobRuns: await prisma.jobRun.count(),
 });
 
 describe('nightly cleanup', () => {
@@ -85,8 +93,9 @@ describe('nightly cleanup', () => {
       'trip shares': 2,
       'text delivery records': 1,
       'waitlist emails': 1,
+      'job runs': 1,
     });
-    expect(await counts()).toEqual({ otp: 1, resets: 1, sessions: 2, trips: 2, sms: 1, waitlist: 2, sos: 1 });
+    expect(await counts()).toEqual({ otp: 1, resets: 1, sessions: 2, trips: 2, sms: 1, waitlist: 2, sos: 1, jobRuns: 1 });
     expect((await prisma.waitlistEntry.findMany({ orderBy: { email: 'asc' }, select: { email: true } })).map((r) => r.email)).toEqual([
       'notified-recently@example.com',
       'waiting@example.com',
@@ -97,7 +106,7 @@ describe('nightly cleanup', () => {
     await seed();
     const before = await counts();
     const results = await runCleanup({ dryRun: true });
-    expect(results.reduce((n, r) => n + (r.rows ?? 0), 0)).toBe(9);
+    expect(results.reduce((n, r) => n + (r.rows ?? 0), 0)).toBe(10);
     expect(await counts()).toEqual(before);
   });
 
