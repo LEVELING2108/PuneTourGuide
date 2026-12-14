@@ -52,5 +52,15 @@ export async function takeGoogleBudget(kind: GoogleKind, now = new Date()): Prom
   return used <= cap;
 }
 
+/** Today's use of each cap, for the admin System page (shared count when Redis is up). */
+export async function googleUsageToday(now = new Date()) {
+  const kinds = Object.keys(caps) as GoogleKind[];
+  const keys = kinds.map((k) => `tour:google:cap:${k}:${puneDay(now)}`);
+  const redis = sharedRedis();
+  let used: (string | null)[] = keys.map((k) => (memory.has(k) ? String(memory.get(k)) : null));
+  if (redis) used = await redis.mget(...keys).catch(() => used);
+  return kinds.map((kind, i) => ({ kind, used: Math.min(Number(used[i] ?? 0), caps[kind]), cap: caps[kind] }));
+}
+
 /** Test helper: forget in-memory counts. */
 export const resetGoogleBudgetMemory = () => memory.clear();

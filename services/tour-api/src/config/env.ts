@@ -24,6 +24,8 @@ const EnvSchema = z.object({
   ADMIN_JWT_SECRET: z.string().min(32, 'ADMIN_JWT_SECRET must be at least 32 characters').optional(),
   // Where the admin console is served; used for setup links
   ADMIN_URL: z.string().url().default('http://localhost:5060'),
+  // UptimeRobot read-only API key (starts "ur"): the admin System page shows the monitors. Unset = not shown.
+  UPTIMEROBOT_API_KEY: z.string().optional(),
   CORS_ORIGINS: z.string().optional(),
   COOKIE_SAMESITE: z.enum(['lax', 'strict', 'none']).default('lax'),
   APP_URL: z.string().url().default('http://localhost:5050'),
