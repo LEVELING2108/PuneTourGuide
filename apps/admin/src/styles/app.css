@@ -1,0 +1,110 @@
+/* The kit draws fixed 1440 × 900 frames. These rules turn them into a real page: full height, overlays
+   pinned to the window, real form controls, and a narrower layout below 1280 px. Tokens stay in admin.css. */
+
+html,body{margin:0;background:var(--bg)}
+body{font-family:var(--font);color:var(--text)}
+.app{min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto}
+.app>.main{min-height:100vh}
+.nav-pill{transition:transform .45s var(--ease)}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;padding:8px 12px;border-radius:var(--r);background:var(--text);color:var(--surface);font-weight:600}
+.skip:focus{left:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header search is a real input */
+.search input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:13px;color:var(--text);outline:none}
+.search input::placeholder{color:var(--text-3)}
+.search input::-webkit-search-cancel-button{display:none}
+.search:focus-within{outline:3px solid var(--text);outline-offset:2px}
+.top .search{width:320px}
+
+/* the signed-in admin and sign out */
+.me{align-items:center}
+.me>span:nth-child(2){flex:1;min-width:0}
+.me b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.signout{margin-left:auto}
+.signout:hover{color:var(--text);background:var(--panel-2)}
+
+/* overlays sit over the window, not the kit's 900 px frame */
+.overlay .ov{position:fixed}
+.overlay .drawer{position:fixed;height:100vh;height:100dvh;max-width:100vw}
+.overlay .drawer-b{overflow-y:auto}
+.drawer-h>div{flex:1;min-width:0}
+
+/* tables */
+.tbl{overflow-x:auto}
+.flush .pad{padding:16px 20px 0}
+.flush .pad-y{padding-top:8px}
+.flush .pad-y>p,.flush .pad-y>.lockcard{margin:8px 20px 16px}
+.flush .pad-y>.pad{padding-bottom:16px}
+td a,dd a,.who b a,.health b a{text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+td a:hover,dd a:hover{text-decoration-color:currentColor}
+td code,dd code{font:13px ui-monospace,monospace;color:var(--text)}
+.clip{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.no{color:var(--text-3)}
+
+/* chips with a select inside */
+.chip.select{padding:0 8px}
+.chip select{border:0;background:none;font:inherit;color:inherit;height:100%;cursor:pointer;outline:none}
+.chip.select:focus-within{outline:3px solid var(--text);outline-offset:2px}
+
+/* cards */
+.card-h>div{flex-wrap:wrap;justify-content:flex-end}
+.card-h .legend>span{display:inline-flex;align-items:center;gap:8px}
+.chart{width:100%;min-height:40px}
+.chart svg{display:block}
+.empty{padding:8px 0}
+.lockcard .btn{margin-top:8px}
+.mini4{grid-template-columns:repeat(4,1fr)}
+.mini3 b .sm{font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:16px}
+.sub-h{margin:0 0 12px;font-size:16px;font-weight:600}
+.split>div>.sub-h~.sub-h{margin-top:20px}
+.bars li>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plain li>span:first-child>span{display:inline}
+.row-t{font-weight:600;color:var(--text)}
+.logbox{white-space:pre-wrap;overflow:auto;max-height:420px;margin:0}
+.health small{display:block}
+
+/* forms: real inputs with the kit's look */
+input.inp,code.inp{width:100%;font:inherit;font-size:16px;color:var(--text);outline:none}
+input.inp:focus{border-color:var(--text);box-shadow:0 0 0 3px var(--tone-53)}
+input.inp.code{font-size:23px;letter-spacing:.3em;font-variant-numeric:tabular-nums}
+code.inp.secret{user-select:all;word-spacing:.2em;padding:8px 12px}
+
+/* sign-in and first setup */
+.auth{min-height:100vh;display:grid;place-items:center;padding:32px 16px;background-size:cover;background-position:center 42%;position:relative;isolation:isolate}
+.auth::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--tone-13),var(--tone-15) 60%,var(--tone-16))}
+.auth-card{width:min(460px,100%);display:grid;gap:20px;padding:28px;border-radius:var(--r2);background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid var(--glass-edge);box-shadow:var(--sh2)}
+.auth-card .brand{padding:0}
+.auth-card h1{font-size:28px;line-height:1.15;font-weight:700}
+.auth-card h1+p{margin-top:4px}
+.auth-card .note{margin-top:0}
+.auth-card .btn.full{margin-top:4px}
+.auth-card>.btn{justify-self:start}
+.auth.view.enter .auth-card,.auth-card.view.enter{animation:rise .6s var(--ease) backwards}
+.qr-row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;align-items:center}
+.qr{width:160px;height:160px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:block}
+.boot{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:12px;color:var(--text-2)}
+
+/* narrower windows: fewer columns, same order */
+@media (max-width:1280px){
+  .grid>.kpi{grid-column:span 4}
+  .grid>.kpi.w3{grid-column:span 6}
+  .c4,.c5,.c6,.c7,.c8{grid-column:span 12}
+  .top{flex-wrap:wrap}
+  .top .search{width:260px}
+}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 16px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}
+  .side nav{display:flex;flex-wrap:wrap}
+  .nav-pill{display:none}
+  .view .nav-i.on{background:var(--text)}
+  .side-foot{margin-top:0;margin-left:auto;display:flex}
+  .env{display:none}
+  .grid>.kpi,.grid>.kpi.w3{grid-column:span 6}
+  .content,.top{padding-left:16px;padding-right:16px}
+  .split,.mini4{grid-template-columns:minmax(0,1fr)}
+  .qr-row{grid-template-columns:minmax(0,1fr);justify-items:start}
+}
