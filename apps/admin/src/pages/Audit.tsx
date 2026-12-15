@@ -12,15 +12,24 @@ const ACTIONS: Record<string, string> = {
   'admin.login.failed': 'Sign-in failed',
   'admin.logout': 'Signed out',
   'admin.setup': 'Set up their account',
+  'admin.created': 'Account created',
+  'admin.setup.relinked': 'Got a new setup link',
   'user.search': 'Searched users by contact',
   'user.view': 'Opened a profile',
+  'user.reveal': 'Revealed a contact detail',
+  'user.password.reset': 'Sent a password reset',
+  'user.signout': 'Signed a user out everywhere',
+  'user.suspend': 'Suspended an account',
+  'user.restore': 'Restored an account',
+  'user.export': 'Exported users as CSV',
+  'user.delete': 'Deleted an account',
   'sos.view': 'Opened an SOS alert',
   'share.view': 'Opened a live share',
 };
 
 const FILTERS = [
   { value: '', label: 'Everything' },
-  { value: 'admin', label: 'Sign-ins' },
+  { value: 'admin', label: 'Admins' },
   { value: 'user', label: 'Users' },
   { value: 'sos', label: 'SOS' },
   { value: 'share', label: 'Live shares' },
@@ -33,7 +42,7 @@ const actionText = (r: Pick<AuditRow, 'action' | 'meta'>) => {
 };
 
 function Target({ r }: { r: AuditRow }) {
-  if (!r.targetId) return <span className="mut">{r.targetType}</span>;
+  if (!r.targetId) return <span className="mut">{r.targetType === 'user' ? 'Users list' : r.targetType}</span>;
   if (r.targetType === 'user') return <Link to={`/users/${r.targetId}`}>User #{r.targetId}</Link>;
   if (r.targetType === 'sos') return <Link to={`/safety/sos/${r.targetId}`}>SOS #{r.targetId}</Link>;
   if (r.targetType === 'share') return <Link to={`/safety/shares/${r.targetId}`}>Share #{r.targetId}</Link>;
@@ -179,7 +188,8 @@ export function Audit() {
           </Card>
           <Card title="What is recorded">
             <Note icon="lock">
-              Every sign-in, failed sign-in, profile opened, SOS alert or live share opened, and search by email or phone. Searches record the field, never the value typed.
+              Every sign-in, failed sign-in, profile opened, SOS alert or live share opened, search by email or phone, and every action on an account with its reason. Searches and
+              reveals record the field, never the value.
             </Note>
           </Card>
         </div>

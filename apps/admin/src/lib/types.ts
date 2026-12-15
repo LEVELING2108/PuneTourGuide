@@ -71,12 +71,15 @@ export type UserRow = {
   level: number;
   createdAt: string;
   lastActiveAt: string | null;
+  status: 'active' | 'suspended';
 };
 
 export type UsersPage = { items: UserRow[]; total: number; nextCursor: number | null };
 
 export type UserDetail = UserRow & {
   levelName: string;
+  /** `until` null: until an admin restores it. */
+  suspension: { since: string; until: string | null; reason: string | null } | null;
   activity: {
     planDays: number;
     plannedStops: number;

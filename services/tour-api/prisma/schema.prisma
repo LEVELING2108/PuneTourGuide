@@ -93,6 +93,12 @@ model User {
   smsWhenOffline  Boolean            @default(true)
   tripReminders   Boolean            @default(false)
   xp              Int                @default(0)
+  /// Suspended from the admin console: no sign-in or session renewal. SOS on the phone is never affected.
+  suspendedAt     DateTime?
+  /// When the suspension ends by itself; null with suspendedAt set = until an admin restores it
+  suspendedUntil  DateTime?
+  /// Why (for admins only, never shown to the user)
+  suspendReason   String?
   createdAt       DateTime           @default(now())
   updatedAt       DateTime           @updatedAt
   itineraryDays   ItineraryDay[]

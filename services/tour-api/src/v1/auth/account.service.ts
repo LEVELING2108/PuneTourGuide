@@ -12,7 +12,7 @@ import { otpSms } from '../notify/messages';
 import { enqueueSms } from '../notify/sms.queue';
 import { usersRepo } from '../users/users.repository';
 import { otpRepo, resetRepo } from './auth.repository';
-import { authService, BCRYPT_COST } from './auth.service';
+import { assertNotSuspended, authService, BCRYPT_COST } from './auth.service';
 
 const OTP_TTL_MS = 5 * 60_000;
 const OTP_COOLDOWN_S = 30;
@@ -32,7 +32,7 @@ const phoneOrThrow = (raw: string) => {
   return p;
 };
 
-const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+export const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 /** Per-phone counter shared by every instance (Redis); memory cache when Redis is down. */
 async function bump(key: string, ttlS: number) {
@@ -69,6 +69,23 @@ async function takeCooldown(key: string, ttlS: number) {
 let google: OAuth2Client | null = null;
 
 export const accountService = {
+  /**
+   * Email a password-reset link valid for 30 minutes; older links stop working. Rejects when the
+   * email can't be sent. The link is a secret: only forgotPassword's development echo may use it.
+   */
+  async sendResetLink(user: { id: number; name: string; email: string }): Promise<string> {
+    const token = randomToken(32);
+    await resetRepo.replace(user.id, sha256(token), new Date(Date.now() + RESET_TTL_MS));
+    const link = `${env.APP_URL.replace(/\/$/, '')}/reset?token=${token}`;
+    await sendEmail({
+      to: user.email,
+      subject: 'Reset your Pune Explorer password',
+      text: `Hi ${user.name || 'there'},\n\nReset your password with this link (valid for 30 minutes):\n${link}\n\nIf you did not ask for this, ignore this email; your password stays the same.`,
+      html: `<p>Hi ${escapeHtml(user.name || 'there')},</p><p><a href="${link}">Reset your password</a> (valid for 30 minutes).</p><p>If you did not ask for this, ignore this email; your password stays the same.</p>`,
+    });
+    return link;
+  },
+
   /** Send a 6-digit login code by SMS (or a voice call). Same answer whether or not the number has an account. */
   async sendOtp(rawPhone: string, channel: 'sms' | 'voice') {
     const phone = phoneOrThrow(rawPhone);
@@ -137,6 +154,7 @@ export const accountService = {
     if (email) {
       const byEmail = await usersRepo.findByEmail(email);
       if (byEmail) {
+        assertNotSuspended(byEmail); // before the link is saved: a paused account does not change
         await usersRepo.update(byEmail.id, { googleId: payload.sub });
         return authService.issueSession(byEmail.id);
       }
@@ -157,17 +175,7 @@ export const accountService = {
   async forgotPassword(email: string) {
     const work = async () => {
       const user = await usersRepo.findByEmail(email);
-      if (!user) return null;
-      const token = randomToken(32);
-      await resetRepo.replace(user.id, sha256(token), new Date(Date.now() + RESET_TTL_MS));
-      const link = `${env.APP_URL.replace(/\/$/, '')}/reset?token=${token}`;
-      await sendEmail({
-        to: email,
-        subject: 'Reset your Pune Explorer password',
-        text: `Hi ${user.name || 'there'},\n\nReset your password with this link (valid for 30 minutes):\n${link}\n\nIf you did not ask for this, ignore this email; your password stays the same.`,
-        html: `<p>Hi ${escapeHtml(user.name || 'there')},</p><p><a href="${link}">Reset your password</a> (valid for 30 minutes).</p><p>If you did not ask for this, ignore this email; your password stays the same.</p>`,
-      });
-      return link;
+      return user ? this.sendResetLink({ id: user.id, name: user.name, email }) : null;
     };
     if (devEcho(emailProvider()) || env.isTest) {
       const link = await work();

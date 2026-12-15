@@ -18,7 +18,11 @@ export const adminUsersRepo = {
       data: { setupTokenHash, setupExpiresAt, passwordHash: null, totpSecretEnc: null, totpEnabled: false, totpLastStep: 0 },
     }),
 
-  setPendingTotp: (id: number, totpSecretEnc: string) => prisma.adminUser.update({ where: { id }, data: { totpSecretEnc } }),
+  /** Saves the secret unless one is there already (the link opened twice at once); returns the one that counts. */
+  setPendingTotp: async (id: number, totpSecretEnc: string) => {
+    await prisma.adminUser.updateMany({ where: { id, totpSecretEnc: null }, data: { totpSecretEnc } });
+    return (await prisma.adminUser.findUniqueOrThrow({ where: { id }, select: { totpSecretEnc: true } })).totpSecretEnc!;
+  },
 
   /** Finishes setup once: false if the link was already used (double submit). */
   completeSetup: async (id: number, setupTokenHash: string, passwordHash: string, totpLastStep: number) =>

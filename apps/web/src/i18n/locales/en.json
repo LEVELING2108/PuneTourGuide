@@ -1043,6 +1043,7 @@
     "UNAUTHORIZED": "Please log in to continue.",
     "SESSION_EXPIRED": "Session expired, please log in again.",
     "INVALID_CREDENTIALS": "Email or password is incorrect.",
+    "ACCOUNT_SUSPENDED": "Your account is paused. SOS works without an account.",
     "FORBIDDEN": "Not allowed.",
     "NOT_FOUND": "Not found.",
     "PLACE_NOT_FOUND": "Place not found.",

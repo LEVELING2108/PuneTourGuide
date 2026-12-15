@@ -77,6 +77,8 @@ export const adminSetupLimit = make('admin-setup', 60 * 60_000, 20);
 export const adminRefreshLimit = make('admin-refresh', 60_000, 30);
 /** Everything else in the console, per signed-in admin (mount after requireAdmin). */
 export const adminApiLimit = make('admin-api', 60_000, 300, (req, res) => `a:${(res.locals.admin as { id: number } | undefined)?.id ?? ipKey(req)}`);
+/** Unmasked emails and phone numbers: 10 an hour per admin (mount after requireAdmin). */
+export const adminRevealLimit = make('admin-reveal', 60 * 60_000, 10, (req, res) => `a:${(res.locals.admin as { id: number } | undefined)?.id ?? ipKey(req)}`);
 
 /** Avatar uploads are CPU work (image re-encode). */
 export const avatarLimit = make('avatar', 60 * 60_000, 20);

@@ -1043,6 +1043,7 @@
     "UNAUTHORIZED": "जारी राख्न लगइन गर्नुहोस्।",
     "SESSION_EXPIRED": "सत्र सकियो, फेरि लगइन गर्नुहोस्।",
     "INVALID_CREDENTIALS": "इमेल वा पासवर्ड गलत छ।",
+    "ACCOUNT_SUSPENDED": "तपाईंको खाता रोकिएको छ। खाताबिना पनि SOS काम गर्छ।",
     "FORBIDDEN": "यसको अनुमति छैन।",
     "NOT_FOUND": "भेटिएन।",
     "PLACE_NOT_FOUND": "ठाउँ भेटिएन।",

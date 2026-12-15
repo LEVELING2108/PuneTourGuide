@@ -1043,6 +1043,7 @@
     "UNAUTHORIZED": "আগবাঢ়িবলৈ লগ ইন কৰক।",
     "SESSION_EXPIRED": "ছেছন শেষ হ'ল, পুনৰ লগ ইন কৰক।",
     "INVALID_CREDENTIALS": "ইমেইল বা পাছৱৰ্ড ভুল।",
+    "ACCOUNT_SUSPENDED": "আপোনাৰ একাউণ্ট বন্ধ ৰখা হৈছে। একাউণ্ট নাথাকিলেও SOS এ কাম কৰে।",
     "FORBIDDEN": "ইয়াৰ অনুমতি নাই।",
     "NOT_FOUND": "পোৱা নগ'ল।",
     "PLACE_NOT_FOUND": "ঠাই পোৱা নগ'ল।",

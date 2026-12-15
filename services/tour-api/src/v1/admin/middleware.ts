@@ -3,7 +3,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { env } from '../../config/env';
 import { AppError, badRequest, forbidden, unauthorized } from '../../lib/errors';
 import { logger } from '../../lib/logger';
-import { adminUsersRepo, auditRepo } from './admin.repository';
+import { adminUsersRepo, auditRepo, type AuditEntry } from './admin.repository';
 import { verifyAdminAccess } from './adminTokens';
 import { can, NEEDS_REASON, type Permission } from './permissions';
 
@@ -46,14 +46,15 @@ export const requirePermission = (perm: Permission) => (req: Request, res: Respo
   next();
 };
 
+type AuditInput = { action: string; targetType: string; targetId?: string | number; field?: string; meta?: Record<string, string | number | boolean | null> };
+
 /** One audit row for the signed-in admin. Call after the action (or profile view) succeeds. */
-export function audit(
-  req: Request,
-  res: Response,
-  entry: { action: string; targetType: string; targetId?: string | number; field?: string; meta?: Record<string, string | number | boolean | null> }
-) {
+export const audit = (req: Request, res: Response, entry: AuditInput) => auditRepo.add(auditEntry(req, res, entry));
+
+/** The same row unsaved, for changes that write it in their own transaction: no change without its entry. */
+export function auditEntry(req: Request, res: Response, entry: AuditInput): AuditEntry {
   const admin = currentAdmin(res);
-  return auditRepo.add({
+  return {
     adminId: admin.id,
     action: entry.action,
     targetType: entry.targetType,
@@ -63,7 +64,7 @@ export function audit(
     ip: req.ip ?? null,
     userAgent: req.get('user-agent')?.slice(0, 200) ?? null,
     meta: entry.meta,
-  });
+  };
 }
 
 /**

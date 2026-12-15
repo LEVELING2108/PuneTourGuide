@@ -13,6 +13,7 @@ import { notFound } from '../../lib/errors';
 import { googleUsageToday, puneDay } from '../../lib/googleBudget';
 import { levelFor } from '../../lib/levels';
 import { toE164 } from '../../lib/phone';
+import { isSuspended, suspendedWhere } from '../users/suspension';
 import { sharedRedis } from '../../services/cacheService';
 import { countsFor, puneDayRange } from './dailyStats.service';
 import { jobRunsRepo } from './jobs.repository';
@@ -49,7 +50,34 @@ function userRow(u: UserListRow, lastActiveAt: Date | null) {
     level: levelFor(u.xp).level,
     createdAt: u.createdAt,
     lastActiveAt,
+    status: isSuspended(u) ? ('suspended' as const) : ('active' as const),
   };
+}
+
+export type UsersFilter = { q?: string; method?: 'email' | 'phone' | 'google'; language?: string; status?: 'suspended' };
+
+/** The Users list's filters as a query; the CSV export uses the same one. */
+export function usersWhere(params: UsersFilter): { where: Prisma.UserWhereInput; searchedBy: 'email' | 'phone' | null } {
+  const and: Prisma.UserWhereInput[] = [];
+  let searchedBy: 'email' | 'phone' | null = null;
+  const q = params.q?.trim();
+  if (q) {
+    const phone = /^[+\d][\d\s-]{6,}$/.test(q) ? toE164(q) : null;
+    if (/^\d{1,9}$/.test(q)) and.push({ OR: [{ id: Number(q) }, { name: { contains: q, mode: 'insensitive' } }] });
+    else if (q.includes('@')) {
+      and.push({ email: q.toLowerCase() });
+      searchedBy = 'email';
+    } else if (phone) {
+      and.push({ phone });
+      searchedBy = 'phone';
+    } else and.push({ name: { contains: q, mode: 'insensitive' } });
+  }
+  if (params.method === 'email') and.push({ password: { not: null } });
+  if (params.method === 'phone') and.push({ phone: { not: null } });
+  if (params.method === 'google') and.push({ googleId: { not: null } });
+  if (params.language) and.push({ language: params.language });
+  if (params.status === 'suspended') and.push(suspendedWhere());
+  return { where: and.length ? { AND: and } : {}, searchedBy };
 }
 
 const smsSummary = (rows: { kind: string; status: string; _count: { _all: number } }[]) => {
@@ -170,26 +198,8 @@ export const dashboardService = {
    * Users list. `q` is a name (contains), a user id, an exact email or an exact phone number.
    * Looking someone up by email or phone is written to the audit log (field only, never the value).
    */
-  async users(params: { q?: string; method?: 'email' | 'phone' | 'google'; language?: string; cursor?: number; limit: number }) {
-    const and: Prisma.UserWhereInput[] = [];
-    let searchedBy: 'email' | 'phone' | null = null;
-    const q = params.q?.trim();
-    if (q) {
-      const phone = /^[+\d][\d\s-]{6,}$/.test(q) ? toE164(q) : null;
-      if (/^\d{1,9}$/.test(q)) and.push({ OR: [{ id: Number(q) }, { name: { contains: q, mode: 'insensitive' } }] });
-      else if (q.includes('@')) {
-        and.push({ email: q.toLowerCase() });
-        searchedBy = 'email';
-      } else if (phone) {
-        and.push({ phone });
-        searchedBy = 'phone';
-      } else and.push({ name: { contains: q, mode: 'insensitive' } });
-    }
-    if (params.method === 'email') and.push({ password: { not: null } });
-    if (params.method === 'phone') and.push({ phone: { not: null } });
-    if (params.method === 'google') and.push({ googleId: { not: null } });
-    if (params.language) and.push({ language: params.language });
-    const where: Prisma.UserWhereInput = and.length ? { AND: and } : {};
+  async users(params: UsersFilter & { cursor?: number; limit: number }) {
+    const { where, searchedBy } = usersWhere(params);
 
     const [rows, total] = await Promise.all([adminUsersDataRepo.list(where, params.limit + 1, params.cursor), adminUsersDataRepo.count(where)]);
     const page = rows.slice(0, params.limit);
@@ -210,6 +220,7 @@ export const dashboardService = {
     return {
       ...userRow(u, active.get(id) ?? null),
       levelName: level.levelName,
+      suspension: isSuspended(u) ? { since: u.suspendedAt, until: u.suspendedUntil, reason: u.suspendReason } : null,
       activity,
       recentTrips: trips,
     };

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Admin console groundwork (A1): admin accounts with password and 2-step code, Owner/Admin/Support/Viewer roles, an append-only audit log, and a guard that refuses any admin response containing locations, emergency contacts or medical details. Switched off until `ADMIN_JWT_SECRET` is set.
 - Admin console data (A2): overview, users (masked), user profiles, safety events and counts, system health, nightly job runs, traffic per route and an audit log viewer, as read-only API routes. Nightly chart totals per day; requests counted per route pattern in Redis with no IPs stored.
 - Admin website (A3), `apps/admin`, served at admin.puneexplorer.dev when `ADMIN_HOST` is set: sign-in with password and 2-step code, first-time setup with a QR code, and read-only Overview, Users, User profile, Safety & SOS, System and Audit pages in the Kaach admin design. Website only, never in the Android app.
+- Admin user actions (A4): reveal one email or phone for 60 seconds, send a password reset, sign out all sessions, suspend or restore, export a CSV without contact details, and (Owner only) delete an account. Each needs a reason and is written to the audit log. A suspended account can't sign in by any method and sees "Your account is paused"; SOS on the phone keeps working.
 - Kaach design kit in `design-kit/kaach/` (app theme, landing page and admin console designs).
 
 ## [2.0.0-alpha] - 2026-12-11

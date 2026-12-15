@@ -7,9 +7,11 @@ export const usersRepo = {
    * contacts, medical info, photo, sessions and trip shares go with the user (onDelete: Cascade).
    * SOS events would otherwise be kept with their location, so they are removed here, and so are
    * pending login codes for the number. The SMS log keeps only masked numbers and loses the user link.
+   * `also` runs in the same transaction (the admin console's audit entry).
    */
-  deleteAccount: (userId: number, phone: string | null) =>
+  deleteAccount: (userId: number, phone: string | null, also: Prisma.PrismaPromise<unknown>[] = []) =>
     prisma.$transaction([
+      ...also,
       prisma.sosEvent.deleteMany({ where: { userId } }),
       ...(phone ? [prisma.otpCode.deleteMany({ where: { phone } })] : []),
       prisma.user.delete({ where: { id: userId } }),
@@ -62,6 +64,12 @@ export const usersRepo = {
   avatarByKey: (key: string) => prisma.avatar.findUnique({ where: { key }, select: { data: true, mime: true } }),
 };
 
+/** Queries that end every session of a user, for use inside a transaction. */
+export const revokeAllOps = (userId: number): Prisma.PrismaPromise<unknown>[] => [
+  prisma.refreshToken.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: new Date() } }),
+  prisma.refreshToken.updateMany({ where: { userId, rotatedAt: { not: null } }, data: { rotatedAt: null } }),
+];
+
 export const refreshTokensRepo = {
   create: (data: { userId: number; tokenHash: string; expiresAt: Date }) => prisma.refreshToken.create({ data }),
   findByHash: (tokenHash: string) => prisma.refreshToken.findUnique({ where: { tokenHash } }),
@@ -73,9 +81,5 @@ export const refreshTokensRepo = {
     return count === 1;
   },
   /** Sign out everywhere (password reset, stolen token): also closes the rotation grace window. */
-  revokeAllForUser: (userId: number) =>
-    prisma.$transaction([
-      prisma.refreshToken.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: new Date() } }),
-      prisma.refreshToken.updateMany({ where: { userId, rotatedAt: { not: null } }, data: { rotatedAt: null } }),
-    ]),
+  revokeAllForUser: (userId: number) => prisma.$transaction(revokeAllOps(userId)),
 };
