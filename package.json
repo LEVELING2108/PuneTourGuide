@@ -5,6 +5,7 @@
   "type": "module",
   "workspaces": [
     "apps/web",
+    "apps/admin",
     "services/tour-api"
   ],
   "scripts": {
@@ -13,14 +14,16 @@
     "db:down": "docker compose stop postgres redis",
     "dev": "concurrently -n web,api,safety -c cyan,magenta,yellow \"npm run dev -w apps/web\" \"npm run dev -w services/tour-api\" \"npm run dev:safety\"",
     "dev:web": "npm run dev -w apps/web",
+    "dev:admin": "npm run dev -w apps/admin",
     "dev:api": "npm run dev -w services/tour-api",
     "dev:safety": "node scripts/run-safety.mjs",
-    "build": "npm run build -w apps/web",
+    "build": "npm run build -w apps/web && npm run build -w apps/admin",
+    "build:admin": "npm run build -w apps/admin",
     "build:api": "npm run build -w services/tour-api",
     "build:all": "npm run prisma:generate && npm run build:api && npm run build",
-    "lint": "npm run lint -w apps/web && npm run lint -w services/tour-api",
-    "typecheck": "npm run typecheck -w apps/web && npm run typecheck -w services/tour-api",
-    "test": "npm run test -w apps/web && npm run test -w services/tour-api",
+    "lint": "npm run lint -w apps/web && npm run lint -w apps/admin && npm run lint -w services/tour-api",
+    "typecheck": "npm run typecheck -w apps/web && npm run typecheck -w apps/admin && npm run typecheck -w services/tour-api",
+    "test": "npm run test -w apps/web && npm run test -w apps/admin && npm run test -w services/tour-api",
     "prisma:generate": "npm run prisma:generate -w services/tour-api",
     "prisma:deploy": "npm run prisma:deploy -w services/tour-api",
     "start": "npm run prisma:deploy && node services/tour-api/dist/server.js",

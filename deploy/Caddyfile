@@ -2,6 +2,7 @@
 #
 #   https://DOMAIN/            landing page when LANDING_HOST is set (else the web app), Tour API (/api/...)
 #   https://app.DOMAIN/        web app + Tour API (step 24; needs an "app" DNS record)
+#   https://admin.DOMAIN/      admin console + its API (step 26; needs an "admin" DNS record and ADMIN_HOST)
 #   https://<either>/safety/   safety service, incl. WebSockets
 # Both hosts go to the same app instances; the app decides by host what to show.
 {
@@ -38,6 +39,10 @@
 }
 
 app.{$DOMAIN} {
+	import site
+}
+
+admin.{$DOMAIN} {
 	import site
 }
 

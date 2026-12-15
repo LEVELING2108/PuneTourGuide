@@ -97,6 +97,7 @@ A travel guide for Pune where help is always one tap or one shake away, even off
 | `apps/web/` | The app: React 19 + Vite + TypeScript PWA (installable, works offline with a service worker), Tailwind, TanStack Query, Zustand, Leaflet maps, i18next translations in `src/i18n/locales/` |
 | `apps/web/android/` | The Android app: the same web build in Capacitor 8, plus small Java plugins for live location in the background, Google sign-in (Credential Manager), the contact picker and the clipboard |
 | `apps/landing/` | The website at puneexplorer.dev: static HTML/CSS, served by the API on the main domain |
+| `apps/admin/` | The admin console at admin.puneexplorer.dev (website only): React 19 + Vite, served by the API on its own host |
 | `services/tour-api/` | Express 5 + TypeScript API: places, plans, trip mode, accounts, SOS alerts, waitlist, Android update check. Zod validation, Prisma on PostgreSQL + PostGIS, Redis for shared rate limits and caches, BullMQ for the SMS queue, sharp for profile photos |
 | `services/safety/` | FastAPI service from RoadSoS: emergency-service lookup and live-location tracking over WebSockets |
 | `deploy/` | Production: Docker Compose, Caddy (HTTPS), server setup, nightly backup and restore drill |
@@ -145,6 +146,7 @@ Open **<http://localhost:5050>**. On a phone on the same Wi-Fi, open `http://<yo
 * **Stop:** press `Ctrl+C` to stop the apps. `npm run db:down` stops the database and Redis; `npm run db:up` starts them again (no setup needed).
 * **No real texts are sent locally:** login codes, SOS alerts and reset links are printed in the terminal (phone numbers masked), even if your `.env` has live SMS keys. Set `SMS_DEV_SEND=true` only to test one real text.
 * **The landing page** is plain files: `python -m http.server 5180` inside `apps/landing`, then open <http://localhost:5180>.
+* **The admin console:** set `ADMIN_JWT_SECRET` in `services/tour-api/.env`, make yourself the Owner with `npm run admin:owner -w services/tour-api -- --email you@example.com --name "Your Name"`, run `npm run dev:admin` next to `npm run dev`, then open the setup link it printed (port 5070).
 
 ### Something not working?
 

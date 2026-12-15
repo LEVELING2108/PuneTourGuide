@@ -13,10 +13,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -
 
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/
+COPY apps/admin/package.json apps/admin/
 COPY services/tour-api/package.json services/tour-api/
 RUN npm ci --include-workspace-root
 
 COPY apps/web apps/web
+COPY apps/admin apps/admin
 COPY services/tour-api services/tour-api
 
 ARG VITE_MAP_TILE_URL
@@ -34,6 +36,7 @@ ARG VITE_RELEASE
 # production builds. Settings passed one by one above (local docker compose builds) still win.
 ARG VITE_SETTINGS_B64
 RUN if [ -n "$VITE_SETTINGS_B64" ]; then printf '%s' "$VITE_SETTINGS_B64" | base64 -d > apps/web/.env.production.local; fi  && npm run build -w apps/web \
+ && npm run build -w apps/admin \
  && npm run prisma:generate -w services/tour-api \
  && npm run build -w services/tour-api \
  && npm prune --omit=dev
@@ -46,6 +49,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-cert
 COPY --from=build --chown=node:node /repo/package.json /repo/package-lock.json ./
 COPY --from=build --chown=node:node /repo/node_modules node_modules
 COPY --from=build --chown=node:node /repo/apps/web/dist apps/web/dist
+# Admin console, served on ADMIN_HOST when that is set (docs/LAUNCH_SETUP.md step 26)
+COPY --from=build --chown=node:node /repo/apps/admin/dist apps/admin/dist
 # Landing page, served on LANDING_HOST when that is set (static files, no build step)
 COPY --chown=node:node apps/landing apps/landing
 # The API folder: compiled dist/, prisma/ (schema + migrations) and any non-hoisted packages

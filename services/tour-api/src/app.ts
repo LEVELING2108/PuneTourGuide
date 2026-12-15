@@ -11,6 +11,7 @@ import { errorHandler } from './middleware/errorHandler';
 import v1 from './v1';
 import { apiLimit } from './middleware/limits';
 import { httpLogger } from './lib/logger';
+import { adminSite } from './lib/adminSite';
 import { landingSite } from './lib/landingSite';
 import { forbidden } from './lib/errors';
 import { trafficCounter } from './v1/admin/traffic';
@@ -77,9 +78,16 @@ app.use(
   })
 );
 
-const allowedOrigins = env.CORS_ORIGINS
-  ? env.CORS_ORIGINS.split(',').map((o) => o.trim())
-  : ['http://localhost:5050', 'http://127.0.0.1:5050', 'http://localhost:5173', 'http://127.0.0.1:5173'];
+/** The admin console calls the API from its own host; browsers send that Origin even on same-origin POSTs. */
+export const withAdminOrigin = (origins: string[], adminHost?: string) =>
+  adminHost && !origins.includes(`https://${adminHost}`) ? [...origins, `https://${adminHost}`] : origins;
+
+const allowedOrigins = withAdminOrigin(
+  env.CORS_ORIGINS
+    ? env.CORS_ORIGINS.split(',').map((o) => o.trim())
+    : ['http://localhost:5050', 'http://127.0.0.1:5050', 'http://localhost:5173', 'http://127.0.0.1:5173'],
+  env.ADMIN_HOST
+);
 
 /**
  * Browser calls from other sites are refused in production. Any site or bot can send a foreign
@@ -107,6 +115,15 @@ app.get('/android', (_req: Request, res: Response) => {
 const landingDir = path.resolve(__dirname, '../../../apps/landing');
 if (env.LANDING_HOST && fs.existsSync(landingDir)) {
   app.use(landingSite({ host: env.LANDING_HOST, appUrl: env.APP_URL, dir: landingDir }));
+}
+
+// Admin console on its own host (docs/LAUNCH_SETUP.md step 26); never served on the app or landing host
+const adminDir = path.resolve(__dirname, '../../../apps/admin/dist');
+if (env.ADMIN_HOST && fs.existsSync(adminDir)) {
+  if (env.ADMIN_HOST === env.LANDING_HOST || env.ADMIN_HOST === new URL(env.APP_URL).hostname) {
+    throw new Error('ADMIN_HOST must be a host of its own, not the app or landing host');
+  }
+  app.use(adminSite({ host: env.ADMIN_HOST, dir: adminDir }));
 }
 
 // Pune Explorer API. Traffic is counted by route pattern for the admin console (no IPs kept).
