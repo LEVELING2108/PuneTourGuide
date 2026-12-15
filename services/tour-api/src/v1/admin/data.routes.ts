@@ -1,19 +1,16 @@
 import { Router } from 'express';
 import type { z } from 'zod';
 import { handle, ok } from '../../lib/http';
-import { adminApiLimit } from '../../middleware/limits';
 import { idParam, input, validate } from '../../middleware/validate';
 import { auditQuery, overviewQuery, safetyQuery, trafficQuery, usersQuery } from './admin.schemas';
 import { dashboardService } from './dashboard.service';
-import { audit, requireAdmin, requirePermission } from './middleware';
+import { audit, requirePermission } from './middleware';
 
 /**
  * Read-only admin pages (A2): Overview, Users, User detail, Safety, System, traffic, Audit.
- * Mounted under /api/v1/admin after adminEnabled + guardAdminResponses.
+ * Mounted by admin.routes.ts after adminEnabled, guardAdminResponses and requireAdmin.
  */
 const router = Router();
-
-router.use(requireAdmin, adminApiLimit);
 
 type Id = { id: number };
 

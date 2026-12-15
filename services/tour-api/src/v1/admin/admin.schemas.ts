@@ -37,10 +37,24 @@ export const usersQuery = z
     q: z.string().trim().max(120).optional(),
     method: z.enum(['email', 'phone', 'google']).optional(),
     language: z.string().trim().regex(/^[a-z]{2,3}$/).optional(),
+    status: z.enum(['suspended']).optional(),
     cursor,
     limit,
   })
   .strict();
+
+// ── User actions (A4). requirePermission has already checked the reason is there ────────
+const reason = z.string().trim().min(4).max(500);
+/** Optional words to the user, sent by email with the suspension or restore. */
+const message = z.string().trim().max(1000).optional();
+
+export const revealBody = z.object({ field: z.enum(['email', 'phone']), reason }).strict();
+export const passwordResetBody = z.object({ signOutAll: z.boolean().default(false), reason }).strict();
+export const reasonBody = z.object({ reason }).strict();
+export const suspendBody = z.object({ duration: z.enum(['24h', '7d', 'until_restored']), message, reason }).strict();
+export const restoreBody = z.object({ message, reason }).strict();
+export const deleteUserBody = z.object({ confirmId: z.number().int().positive(), reason }).strict();
+export const exportBody = usersQuery.omit({ cursor: true, limit: true }).extend({ reason }).strict();
 
 export const auditQuery = z
   .object({

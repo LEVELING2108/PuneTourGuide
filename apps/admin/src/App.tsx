@@ -11,6 +11,7 @@ import { Safety, ShareDrawer, SosDrawer } from './pages/Safety';
 import { Setup } from './pages/Setup';
 import { SignIn } from './pages/SignIn';
 import { JobDrawer, System } from './pages/System';
+import { DeleteDialog, ExportDialog, ResetDialog, RestoreDialog, RevealDialog, SignOutDialog, SuspendDialog } from './pages/UserActions';
 import { UserDetail } from './pages/UserDetail';
 import { Users } from './pages/Users';
 
@@ -64,6 +65,11 @@ function Need({ perm, children }: { perm: Permission; children: ReactNode }) {
   );
 }
 
+/** A dialog opened by address without the permission: only the page behind it shows. The API refuses anyway. */
+function Can({ perm, children }: { perm: Permission; children: ReactNode }) {
+  return useCan()(perm) ? <>{children}</> : null;
+}
+
 function NotFound() {
   return (
     <Page photo="wada" title="Page not found">
@@ -93,8 +99,17 @@ export function AppRoutes() {
         }
       >
         <Route index element={<Need perm="dashboards.view"><Overview /></Need>} />
-        <Route path="users" element={<Need perm="users.view"><Users /></Need>} />
-        <Route path="users/:id" element={<Need perm="users.view"><UserDetail /></Need>} />
+        <Route path="users" element={<Need perm="users.view"><Users /></Need>}>
+          <Route path="export" element={<Can perm="users.export"><ExportDialog /></Can>} />
+        </Route>
+        <Route path="users/:id" element={<Need perm="users.view"><UserDetail /></Need>}>
+          <Route path="reveal/:field" element={<Can perm="users.reveal"><RevealDialog /></Can>} />
+          <Route path="reset" element={<Can perm="users.suspend"><ResetDialog /></Can>} />
+          <Route path="sign-out" element={<Can perm="users.suspend"><SignOutDialog /></Can>} />
+          <Route path="suspend" element={<Can perm="users.suspend"><SuspendDialog /></Can>} />
+          <Route path="restore" element={<Can perm="users.suspend"><RestoreDialog /></Can>} />
+          <Route path="delete" element={<Can perm="users.delete"><DeleteDialog /></Can>} />
+        </Route>
         <Route path="safety" element={<Need perm="dashboards.view"><Safety /></Need>}>
           <Route path="sos/:id" element={<SosDrawer />} />
           <Route path="shares/:id" element={<ShareDrawer />} />

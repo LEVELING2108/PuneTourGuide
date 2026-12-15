@@ -1,10 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router';
+import { Link, Outlet, useNavigate, useSearchParams } from 'react-router';
 import { Icon } from '../components/Icons';
 import { Page } from '../components/Layout';
-import { Avatar, Empty, Loadable, Note } from '../components/ui';
+import { RowMenu } from '../components/RowMenu';
+import { Avatar, Empty, Loadable, Note, Pill } from '../components/ui';
 import { ago, date, languageName, num } from '../lib/format';
-import { useApi } from '../lib/hooks';
+import { useApi, useCan } from '../lib/hooks';
 import type { UserRow, UsersPage } from '../lib/types';
 
 const METHODS = [
@@ -23,10 +24,13 @@ const signInWords = (m: UserRow['signIn']) => (m.length ? m.map((x) => ({ email:
 /** Search and filters live in the address, so Back and shared links keep them. */
 export function Users() {
   const navigate = useNavigate();
+  const can = useCan();
   const [params, setParams] = useSearchParams();
   const q = params.get('q') ?? '';
   const method = params.get('method') ?? '';
   const language = params.get('language') ?? '';
+  const suspended = params.get('status') === 'suspended';
+  const filtered = !!(q || method || language || suspended);
   const [cursors, setCursors] = useState<number[]>([]);
   const [text, setText] = useState(q);
 
@@ -34,12 +38,13 @@ export function Users() {
   useEffect(() => {
     setCursors([]);
     setText(q);
-  }, [q, method, language]);
+  }, [q, method, language, suspended]);
 
   const query = new URLSearchParams({ limit: String(PAGE) });
   if (q) query.set('q', q);
   if (method) query.set('method', method);
   if (language) query.set('language', language);
+  if (suspended) query.set('status', 'suspended');
   if (cursors.length) query.set('cursor', String(cursors[cursors.length - 1]));
   const { data, error, loading, reload } = useApi<UsersPage>(`/users?${query}`);
 
@@ -59,10 +64,10 @@ export function Users() {
   const start = cursors.length * PAGE;
 
   return (
-    <Page photo="lal" title="Users" sub={data ? `${num(data.total)} ${q || method || language ? 'matching accounts' : 'accounts'}. Contact details are masked.` : 'Contact details are masked.'}>
+    <Page photo="lal" title="Users" sub={`${data ? `${num(data.total)} ${filtered ? 'matching ' : ''}${data.total === 1 ? 'account' : 'accounts'}. ` : ''}Contact details are masked.`}>
       <section className="card c12 flush">
         <div className="toolbar">
-          <div className="chips" role="group" aria-label="Signed in with">
+          <div className="chips" role="group" aria-label="Filters">
             {METHODS.map((m) => (
               <button key={m.value} type="button" className={`chip${method === m.value ? ' on' : ''}`} aria-pressed={method === m.value} onClick={() => setParam('method', m.value)}>
                 {m.label}
@@ -79,6 +84,9 @@ export function Users() {
                 ))}
               </select>
             </label>
+            <button type="button" className={`chip${suspended ? ' on' : ''}`} aria-pressed={suspended} onClick={() => setParam('status', suspended ? '' : 'suspended')}>
+              Suspended
+            </button>
           </div>
           <form className="tb-r" role="search" onSubmit={search}>
             <label className="search sm">
@@ -88,6 +96,12 @@ export function Users() {
             <button className="btn ghost" type="submit">
               Search
             </button>
+            {can('users.export') && (
+              <Link className="btn ghost" to={{ pathname: '/users/export', search: params.toString() }}>
+                <Icon name="export" size={16} />
+                Export CSV
+              </Link>
+            )}
           </form>
         </div>
         {contactSearch && (
@@ -109,6 +123,10 @@ export function Users() {
                       <th>Last active</th>
                       <th>Language</th>
                       <th className="num">Level</th>
+                      <th>Status</th>
+                      <th>
+                        <span className="sr-only">Actions</span>
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -138,6 +156,10 @@ export function Users() {
                         <td className="num">
                           {u.level} <span className="mut">({num(u.xp)} XP)</span>
                         </td>
+                        <td>{u.status === 'suspended' ? <Pill tone="bad">Suspended</Pill> : <Pill tone="ok">Active</Pill>}</td>
+                        <td className="acts" onClick={(e) => e.stopPropagation()}>
+                          <RowMenu user={u} />
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -166,6 +188,7 @@ export function Users() {
           </div>
         )}
       </section>
+      <Outlet context={{ total: data?.total ?? null }} />
     </Page>
   );
 }

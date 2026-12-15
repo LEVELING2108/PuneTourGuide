@@ -1043,6 +1043,7 @@
     "UNAUTHORIZED": "फुडें वचपाक लॉग इन करात.",
     "SESSION_EXPIRED": "सेशन सोंपलें, परत लॉग इन करात.",
     "INVALID_CREDENTIALS": "ईमेल वा पासवर्ड चुकीचें.",
+    "ACCOUNT_SUSPENDED": "तुमचें खातें थांबयलां. खात्या बगरूय SOS चलता.",
     "FORBIDDEN": "हाका परवानगी ना.",
     "NOT_FOUND": "मेळ्ळें ना.",
     "PLACE_NOT_FOUND": "जागो मेळ्ळो ना.",

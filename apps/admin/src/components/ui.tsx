@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { ApiError } from '../lib/api';
 import { initials, num } from '../lib/format';
 import { useCountUp } from '../lib/hooks';
+import { clearToast, getToast, onToast } from '../lib/toast';
 import { Sparkline } from './Charts';
-import { Icon } from './Icons';
+import { Icon, type IconName } from './Icons';
 
 /** Status always in words; the dot only repeats it (ADMIN.md §8). */
 export function Pill({ tone = 'mute', children }: { tone?: 'ok' | 'warn' | 'bad' | 'sos' | 'blue' | 'mute'; children: ReactNode }) {
@@ -131,10 +133,10 @@ export function Loadable({ loading, error, onRetry, children }: { loading: boole
 export const Empty = ({ children }: { children: ReactNode }) => <p className="mut sm empty">{children}</p>;
 
 /**
- * Right-hand drawer (SOS event, live share, job run, audit entry). Esc or the backdrop closes it,
- * focus moves in on open and back to where it was on close; the close animation plays first.
+ * What every overlay does: Esc closes it, Tab stays inside, focus moves in on open and back to where
+ * it was on close, and the close animation plays before `onClose`.
  */
-export function Drawer({ title, sub, onClose, footer, wide, children }: { title: ReactNode; sub?: ReactNode; onClose: () => void; footer?: ReactNode; wide?: boolean; children: ReactNode }) {
+function useOverlay(onClose: () => void, firstFocus: string) {
   const [closing, setClosing] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const close = useRef(() => {});
@@ -148,11 +150,10 @@ export function Drawer({ title, sub, onClose, footer, wide, children }: { title:
 
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null;
-    panel.current?.querySelector<HTMLElement>('.x-btn')?.focus();
+    panel.current?.querySelector<HTMLElement>(firstFocus)?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close.current();
       if (e.key === 'Tab' && panel.current) {
-        // Keep Tab inside the drawer while it is open
         const items = [...panel.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')];
         if (!items.length) return;
         const first = items[0];
@@ -171,25 +172,33 @@ export function Drawer({ title, sub, onClose, footer, wide, children }: { title:
       document.removeEventListener('keydown', onKey);
       before?.focus?.();
     };
-  }, []);
+  }, [firstFocus]);
 
-  return (
+  return { closing, panel, close: () => close.current() };
+}
+
+/** Right-hand drawer (SOS event, live share, job run, audit entry). The backdrop closes it too. */
+export function Drawer({ title, sub, onClose, footer, wide, children }: { title: ReactNode; sub?: ReactNode; onClose: () => void; footer?: ReactNode; wide?: boolean; children: ReactNode }) {
+  const { closing, panel, close } = useOverlay(onClose, '.x-btn');
+
+  return createPortal(
     <div className={`view overlay${closing ? ' closing' : ''}`}>
-      <div className="ov" onClick={() => close.current()} />
+      <div className="ov" onClick={close} />
       <div ref={panel} className={`drawer${wide ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-labelledby="drawer-title">
         <div className="drawer-h">
           <div>
             <h2 id="drawer-title">{title}</h2>
             {sub && <p>{sub}</p>}
           </div>
-          <button type="button" className="x-btn" aria-label="Close" onClick={() => close.current()}>
+          <button type="button" className="x-btn" aria-label="Close" onClick={close}>
             <Icon name="close" size={16} />
           </button>
         </div>
         <div className="drawer-b">{children}</div>
         {footer && <div className="drawer-f">{footer}</div>}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -199,6 +208,108 @@ export function Section({ title, hint, children }: { title: string; hint?: strin
       <h4>{title}</h4>
       {hint && <p className="hint">{hint}</p>}
       {children}
+    </div>
+  );
+}
+
+/**
+ * Centred dialog for an action. Focus starts on the first field. The backdrop does not close it,
+ * so a stray click can't lose a half-written reason.
+ */
+export function Dialog({
+  title,
+  sub,
+  icon,
+  tone = '',
+  size = '',
+  onClose,
+  onSubmit,
+  error,
+  busy,
+  submit,
+  danger,
+  ready = true,
+  children,
+}: {
+  title: string;
+  sub?: ReactNode;
+  icon: IconName;
+  tone?: '' | 'bad' | 'warn' | 'blue';
+  size?: '' | 'sm';
+  onClose: () => void;
+  onSubmit: () => void;
+  error?: string | null;
+  busy?: boolean;
+  submit: string;
+  danger?: boolean;
+  ready?: boolean;
+  children: ReactNode;
+}) {
+  const { closing, panel, close } = useOverlay(onClose, 'select, input, textarea');
+  // The last action's message would sit on top of this one's buttons
+  useEffect(clearToast, []);
+  return createPortal(
+    <div className={`view overlay${closing ? ' closing' : ''}`}>
+      <div className="ov" />
+      <div ref={panel} className="dlg-wrap" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+        <form
+          className={`dlg ${size}`}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (ready && !busy) onSubmit();
+          }}
+        >
+          <div className="dlg-h">
+            <span className={`dlg-ic ${tone}`}>
+              <Icon name={icon} size={22} />
+            </span>
+            <div>
+              <h2 id="dlg-title">{title}</h2>
+              {sub && <p>{sub}</p>}
+            </div>
+            <button type="button" className="x-btn" aria-label="Close" onClick={close}>
+              <Icon name="close" size={16} />
+            </button>
+          </div>
+          {children}
+          {error && (
+            <p className="note bad" role="alert">
+              <Icon name="warn" size={16} />
+              <span>{error}</span>
+            </p>
+          )}
+          <div className="dlg-f">
+            <button type="button" className="btn ghost" onClick={close}>
+              Cancel
+            </button>
+            <button type="submit" className={`btn ${danger ? 'danger-solid' : 'main'}`} disabled={!ready || busy}>
+              <Icon name={icon} size={16} />
+              {busy ? 'Working…' : submit}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
+/** Shows the latest showToast() message; a warning stays longer. */
+export function Toaster() {
+  const t = useSyncExternalStore(onToast, getToast);
+  useEffect(() => {
+    if (!t) return;
+    const timer = window.setTimeout(clearToast, t.warn ? 12_000 : 6000);
+    return () => window.clearTimeout(timer);
+  }, [t]);
+  return (
+    <div role="status" aria-live="polite">
+      {t && (
+        <div className="toast" key={t.id}>
+          <Icon name={t.warn ? 'warn' : 'check'} size={16} />
+          {t.text}
+        </div>
+      )}
     </div>
   );
 }

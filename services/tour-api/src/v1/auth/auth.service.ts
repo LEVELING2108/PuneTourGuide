@@ -1,10 +1,11 @@
 import bcrypt from 'bcryptjs';
 import { env } from '../../config/env';
 import { randomToken, sha256 } from '../../lib/crypto';
-import { conflict, unauthorized } from '../../lib/errors';
+import { conflict, forbidden, unauthorized } from '../../lib/errors';
 import { signAccessToken } from '../../lib/tokens';
 import { toUserDto, type UserDto } from '../users/users.dto';
 import { refreshTokensRepo, usersRepo } from '../users/users.repository';
+import { isSuspended, type SuspensionFields } from '../users/suspension';
 import type { LoginInput, RegisterInput } from './auth.schemas';
 
 /** How long an exchanged refresh token still yields a session (concurrent tabs, network retries). */
@@ -23,11 +24,20 @@ export type Session = {
 // Compared against when the email is unknown, so timing doesn't reveal which emails exist
 const DUMMY_HASH = bcrypt.hashSync('pune-explorer-timing-guard', 4);
 
+/** A suspended account gets no session, however it signs in. SOS needs no session, so it is unaffected. */
+export function assertNotSuspended(user: SuspensionFields) {
+  if (isSuspended(user)) throw forbidden('ACCOUNT_SUSPENDED', 'Your account is paused. SOS works without an account.');
+}
+
 export const authService = {
-  /** Access token (15 min) + rotating refresh token (stored hashed). */
+  /**
+   * Access token (15 min) + rotating refresh token (stored hashed). Every sign-in method and every
+   * renewal ends here, so this is where a suspended account is refused.
+   */
   async issueSession(userId: number, isNewUser = false): Promise<Session> {
     const user = await usersRepo.findById(userId);
     if (!user) throw unauthorized();
+    assertNotSuspended(user);
     const refreshToken = randomToken(32);
     const refreshExpires = new Date(Date.now() + env.REFRESH_TOKEN_TTL_DAYS * 24 * 60 * 60 * 1000);
     await refreshTokensRepo.create({ userId, tokenHash: sha256(refreshToken), expiresAt: refreshExpires });
