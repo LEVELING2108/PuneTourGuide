@@ -5,7 +5,7 @@ import { ROLE_NAMES } from '../lib/format';
 import { useCan, useSession } from '../lib/hooks';
 import type { Permission } from '../lib/types';
 import { Icon, type IconName } from './Icons';
-import { Avatar } from './ui';
+import { Avatar, Toaster } from './ui';
 import wada from '../assets/photos/01-shaniwar-wada.webp';
 import lal from '../assets/photos/04-lal-mahal.webp';
 import parvati from '../assets/photos/03-parvati.webp';
@@ -158,6 +158,7 @@ export function Layout() {
       <main id="main" className="main view enter" key={page}>
         <Outlet />
       </main>
+      <Toaster />
     </div>
   );
 }

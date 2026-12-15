@@ -1,18 +1,70 @@
-import { Link, useParams } from 'react-router';
+import { useCallback, useEffect, useState } from 'react';
+import { Link, Outlet, useParams } from 'react-router';
+import { Icon } from '../components/Icons';
 import { Page } from '../components/Layout';
 import { Avatar, Card, Empty, Kpi, Kv, Loadable, Note, Pill } from '../components/ui';
 import { ago, date, languageName, num, when } from '../lib/format';
-import { useApi } from '../lib/hooks';
+import { useApi, useCan } from '../lib/hooks';
 import type { UserDetail as Detail } from '../lib/types';
+import type { UserOutlet } from './UserActions';
 
 const METHOD_WORDS = { email: 'Email and password', phone: 'Phone (OTP)', google: 'Google' } as const;
 const END_WORDS: Record<string, string> = { complete: 'Finished', user: 'Ended by user', replaced: 'Another trip started', auto: 'Ended automatically' };
+
+type Revealed = { field: 'email' | 'phone'; value: string; until: number };
+
+/** A revealed email or phone: only in this page's memory, gone after its 60 seconds or on leaving. */
+function useRevealed(userId: string | undefined) {
+  const [shown, setShown] = useState<Revealed | null>(null);
+  const [left, setLeft] = useState(0);
+  useEffect(() => setShown(null), [userId]);
+  useEffect(() => {
+    if (!shown) return;
+    const tick = () => {
+      const s = Math.ceil((shown.until - Date.now()) / 1000);
+      if (s <= 0) setShown(null);
+      else setLeft(s);
+    };
+    tick();
+    const timer = window.setInterval(tick, 500);
+    return () => window.clearInterval(timer);
+  }, [shown]);
+  const reveal = useCallback((field: Revealed['field'], value: string, seconds: number) => setShown({ field, value, until: Date.now() + seconds * 1000 }), []);
+  return { shown, left, reveal, hide: () => setShown(null) };
+}
 
 /** One profile, masked. Opening it is written to the audit log by the API. */
 export function UserDetail() {
   const { id } = useParams();
   const valid = /^\d+$/.test(id ?? '');
   const { data: u, error, loading, reload } = useApi<Detail>(valid ? `/users/${id}` : null);
+  const can = useCan();
+  const { shown, left, reveal, hide } = useRevealed(id);
+
+  const contact = (field: 'email' | 'phone', masked: string | null) => {
+    if (!masked) return <span className="no">None</span>;
+    if (shown?.field === field) {
+      return (
+        <span className="contact">
+          <span className="plain-v">{shown.value}</span>
+          <small className="mut">{left} s</small>
+          <button type="button" className="reveal on" aria-label={`Hide ${field}`} title="Hide now" onClick={hide}>
+            <Icon name="eye" size={14} />
+          </button>
+        </span>
+      );
+    }
+    return (
+      <span className="contact">
+        <span className="mask">{masked}</span>
+        {can('users.reveal') && (
+          <Link className="reveal" to={`reveal/${field}`} aria-label={`Reveal ${field}`} title="Reveal for 60 seconds">
+            <Icon name="eye" size={14} />
+          </Link>
+        )}
+      </span>
+    );
+  };
 
   return (
     <Page photo="parvati" title="User profile" sub={u ? `User #${u.id}, joined ${date(u.createdAt)}` : valid ? 'Loading…' : 'Not a user id'}>
@@ -39,26 +91,82 @@ export function UserDetail() {
                   </span>
                 </div>
                 <div className="hero-act">
-                  <Pill tone={u.activity.activeSessions ? 'ok' : 'mute'}>{u.activity.activeSessions ? 'Signed in' : 'Signed out'}</Pill>
+                  {u.suspension ? (
+                    <Pill tone="bad">Suspended</Pill>
+                  ) : (
+                    <Pill tone={u.activity.activeSessions ? 'ok' : 'mute'}>{u.activity.activeSessions ? 'Signed in' : 'Signed out'}</Pill>
+                  )}
                   <Link className="btn ghost" to="/users">
                     All users
                   </Link>
+                  {can('users.suspend') && u.email && (
+                    <Link className="btn ghost" to="reset">
+                      <Icon name="mail" size={16} />
+                      Reset password
+                    </Link>
+                  )}
+                  {can('users.suspend') &&
+                    (u.suspension ? (
+                      <Link className="btn main" to="restore">
+                        <Icon name="check" size={16} />
+                        Restore
+                      </Link>
+                    ) : (
+                      <Link className="btn ghost" to="suspend">
+                        <Icon name="ban" size={16} />
+                        Suspend
+                      </Link>
+                    ))}
+                  {can('users.delete') && (
+                    <Link className="btn danger" to="delete">
+                      <Icon name="trash" size={16} />
+                      Delete account
+                    </Link>
+                  )}
                 </div>
               </section>
+
+              {u.suspension && (
+                <section className="card c12">
+                  <dl className="facts">
+                    <div>
+                      <dt>Suspended</dt>
+                      <dd>{when(u.suspension.since)}</dd>
+                    </div>
+                    <div>
+                      <dt>Ends</dt>
+                      <dd>{u.suspension.until ? `${when(u.suspension.until)}, by itself` : 'When an admin restores it'}</dd>
+                    </div>
+                    <div>
+                      <dt>Reason</dt>
+                      <dd>{u.suspension.reason ?? '–'}</dd>
+                    </div>
+                  </dl>
+                  <Note tone="warn" icon="warn">
+                    Signing in is blocked. SOS on their phone still works.
+                  </Note>
+                </section>
+              )}
 
               <div className="c4 stack">
                 <Card title="Profile">
                   <Kv
                     rows={[
-                      ['Email', u.email ? <span className="mask">{u.email}</span> : <span className="no">None</span>],
-                      ['Phone', u.phone ? <span className="mask">{u.phone}</span> : <span className="no">None</span>],
+                      ['Email', contact('email', u.email)],
+                      ['Phone', contact('phone', u.phone)],
                       ['Signed in with', u.signIn.length ? u.signIn.map((m) => METHOD_WORDS[m]).join(', ') : 'None'],
                       ['Joined', date(u.createdAt)],
                       ['Last active', ago(u.lastActiveAt)],
                       ['Open sessions', num(u.activity.activeSessions)],
                     ]}
                   />
-                  <Note>Contact details stay masked. Revealing one (with a reason, written to the audit log) comes with the user actions.</Note>
+                  {can('users.suspend') && u.activity.activeSessions > 0 && (
+                    <Link className="btn ghost full" to="sign-out">
+                      <Icon name="out" size={16} />
+                      Sign out all sessions
+                    </Link>
+                  )}
+                  <Note icon="lock">{can('users.reveal') ? 'Revealing an email or phone needs a reason and is written to the audit log.' : 'Contact details stay masked for your role.'}</Note>
                 </Card>
                 <Card title="Safety setup">
                   <ul className="plain">
@@ -124,6 +232,7 @@ export function UserDetail() {
           )}
         </Loadable>
       )}
+      {u && <Outlet context={{ user: u, reload, reveal } satisfies UserOutlet} />}
     </Page>
   );
 }

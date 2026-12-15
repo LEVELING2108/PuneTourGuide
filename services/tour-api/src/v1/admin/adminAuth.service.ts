@@ -104,11 +104,7 @@ export const adminAuthService = {
   /** Setup link opened: the 2-step secret to scan (the same one if the page is reloaded). */
   async startSetup(token: string) {
     const admin = await adminForSetup(token);
-    let secret = admin.totpSecretEnc ? decrypt(admin.totpSecretEnc) : null;
-    if (!secret) {
-      secret = newTotpSecret();
-      await adminUsersRepo.setPendingTotp(admin.id, encrypt(secret));
-    }
+    const secret = decrypt(admin.totpSecretEnc ?? (await adminUsersRepo.setPendingTotp(admin.id, encrypt(newTotpSecret()))));
     return { name: admin.name, email: admin.email, role: admin.role, secret, otpauthUrl: otpauthUrl(secret, admin.email) };
   },
 

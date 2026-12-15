@@ -79,6 +79,21 @@ const userListSelect = {
   theme: true,
   xp: true,
   createdAt: true,
+  suspendedAt: true,
+  suspendedUntil: true,
+} satisfies Prisma.UserSelect;
+
+/** The CSV's columns and nothing else: no email, phone or sign-in fields are even read. */
+const exportSelect = {
+  id: true,
+  name: true,
+  createdAt: true,
+  language: true,
+  theme: true,
+  xp: true,
+  suspendedAt: true,
+  suspendedUntil: true,
+  _count: { select: { dayRuns: true, contacts: true } },
 } satisfies Prisma.UserSelect;
 
 export type UserListRow = Prisma.UserGetPayload<{ select: typeof userListSelect }>;
@@ -92,7 +107,9 @@ export const adminUsersDataRepo = {
       take,
     }),
   count: (where: Prisma.UserWhereInput) => prisma.user.count({ where }),
-  byId: (id: number) => prisma.user.findUnique({ where: { id }, select: userListSelect }),
+  byId: (id: number) => prisma.user.findUnique({ where: { id }, select: { ...userListSelect, suspendReason: true } }),
+  exportPage: (where: Prisma.UserWhereInput, take: number, cursor?: number) =>
+    prisma.user.findMany({ where: cursor ? { AND: [where, { id: { lt: cursor } }] } : where, select: exportSelect, orderBy: { id: 'desc' }, take }),
 
   /** Newest session per user: when they last opened the app signed in. */
   lastActive: async (userIds: number[]) => {

@@ -47,15 +47,21 @@ function setSession(reply: SessionReply | null) {
 /** Forget the session in memory (after sign-out, or when the server says it ended). */
 export const endSession = () => setSession(null);
 
-async function send<T>(path: string, init: RequestInit = {}): Promise<T> {
+async function request(path: string, init: RequestInit = {}): Promise<Response> {
   const headers = new Headers(init.headers);
   if (init.body) headers.set('Content-Type', 'application/json');
   if (accessToken) headers.set('Authorization', `Bearer ${accessToken}`);
   const res = await fetch(`${API_BASE}${path}`, { ...init, headers, credentials: 'same-origin', cache: 'no-store' });
-  const body = (await res.json().catch(() => null)) as { data?: T; error?: { code?: string; message?: string } } | null;
   if (!res.ok) {
+    const body = (await res.json().catch(() => null)) as { error?: { code?: string; message?: string } } | null;
     throw new ApiError(res.status, body?.error?.code ?? `HTTP_${res.status}`, body?.error?.message ?? 'Something went wrong. Try again.');
   }
+  return res;
+}
+
+async function send<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await request(path, init);
+  const body = (await res.json().catch(() => null)) as { data?: T } | null;
   return body?.data as T;
 }
 
@@ -95,15 +101,34 @@ export function refreshSession(): Promise<Session | null> {
   return refreshing;
 }
 
-/** A signed-in request. An expired access token is renewed once, then the request is repeated. */
-export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+/** An expired access token is renewed once, then the request is repeated. */
+async function signedIn<T>(run: () => Promise<T>): Promise<T> {
   try {
-    return await send<T>(path, init);
+    return await run();
   } catch (err) {
     if (!(err instanceof ApiError) || err.status !== 401 || err.code !== 'ADMIN_AUTH_REQUIRED') throw err;
     if (!(await refreshSession())) throw err;
-    return send<T>(path, init);
+    return run();
   }
+}
+
+/** A signed-in request. */
+export const api = <T,>(path: string, init?: RequestInit): Promise<T> => signedIn(() => send<T>(path, init));
+
+/** A signed-in change. */
+export const post = <T,>(path: string, body: object) => api<T>(path, { method: 'POST', body: JSON.stringify(body) });
+
+/** A signed-in request whose answer is a file; saved under the name the server gives. */
+export async function download(path: string, body: object): Promise<{ rows: number }> {
+  const res = await signedIn(() => request(path, { method: 'POST', body: JSON.stringify(body) }));
+  const name = /filename="([^"]+)"/.exec(res.headers.get('Content-Disposition') ?? '')?.[1] ?? 'export.csv';
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  return { rows: Number(res.headers.get('X-Row-Count') ?? 0) };
 }
 
 // ── Sign-in, setup, sign-out ────────────────────────────────────
