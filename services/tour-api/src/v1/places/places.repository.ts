@@ -43,8 +43,13 @@ export const puneMinutesNow = (date = new Date()) => {
   return Number(parts.hour) * 60 + Number(parts.minute);
 };
 
+/** Who sees a place in the app (PlaceStatus): drafts never, hidden ones only where a user already has them. */
+const PUBLISHED = Prisma.sql`p.status = 'PUBLISHED'`;
+const NOT_DRAFT = Prisma.sql`p.status <> 'DRAFT'`;
+
 function whereClause(q: PlaceQuery, userId: number | null) {
-  const conds: Prisma.Sql[] = [Prisma.sql`p.latitude IS NOT NULL`];
+  // A hidden place stays on the saved list of whoever saved it; everywhere else only published ones
+  const conds: Prisma.Sql[] = [Prisma.sql`p.latitude IS NOT NULL`, q.saved && userId ? NOT_DRAFT : PUBLISHED];
   if (q.q) {
     const like = `%${q.q.replace(/[%_\\]/g, (c) => `\\${c}`)}%`;
     conds.push(Prisma.sql`(p.name ILIKE ${like} OR p.name_mr ILIKE ${like} OR p.area ILIKE ${like} OR p.category ILIKE ${like} OR p.kind ILIKE ${like})`);
@@ -99,7 +104,7 @@ export const placesRepo = {
     const km = near
       ? Prisma.sql`ST_Distance(p.location::geography, ST_SetSRID(ST_MakePoint(${near.lng}, ${near.lat}), 4326)::geography) / 1000`
       : Prisma.sql`NULL::float`;
-    const rows = await prisma.$queryRaw<PlaceRow[]>`SELECT ${COLUMNS}, ${km} AS km FROM "Place" p WHERE p.id = ${id}`;
+    const rows = await prisma.$queryRaw<PlaceRow[]>`SELECT ${COLUMNS}, ${km} AS km FROM "Place" p WHERE p.id = ${id} AND ${NOT_DRAFT}`;
     return rows[0] ?? null;
   },
 
@@ -112,7 +117,7 @@ export const placesRepo = {
     return prisma.$queryRaw<PlaceRow[]>`
       SELECT ${COLUMNS}, ST_Distance(p.location::geography, ${point}::geography) / 1000 AS km
       FROM "Place" p
-      WHERE p.latitude IS NOT NULL AND p.id <> ${id}
+      WHERE p.latitude IS NOT NULL AND p.id <> ${id} AND ${PUBLISHED}
         AND ${food ? Prisma.sql`p.category = 'Food'` : Prisma.sql`p.category <> 'Food'`}
         AND ST_DWithin(p.location::geography, ${point}::geography, ${radiusKm * 1000})
       ORDER BY p.location <-> ${point}
@@ -121,9 +126,9 @@ export const placesRepo = {
 
   async countsByCategory(): Promise<Record<string, number>> {
     const rows = await prisma.$queryRaw<{ key: string; n: number }[]>`
-      SELECT category AS key, count(*)::int AS n FROM "Place" WHERE latitude IS NOT NULL GROUP BY category
+      SELECT category AS key, count(*)::int AS n FROM "Place" WHERE latitude IS NOT NULL AND status = 'PUBLISHED' GROUP BY category
       UNION ALL
-      SELECT 'kind:' || kind AS key, count(*)::int AS n FROM "Place" WHERE latitude IS NOT NULL AND kind IS NOT NULL GROUP BY kind`;
+      SELECT 'kind:' || kind AS key, count(*)::int AS n FROM "Place" WHERE latitude IS NOT NULL AND kind IS NOT NULL AND status = 'PUBLISHED' GROUP BY kind`;
     return Object.fromEntries(rows.map((r) => [r.key, r.n]));
   },
 
@@ -160,7 +165,8 @@ export const placesRepo = {
       return { stampCollected: count === 1, xpAwarded: count === 1 ? xp : 0, totalXp: user.xp, visitedAt: stamp.collectedAt };
     }),
 
-  exists: async (id: number) => !!(await prisma.place.findUnique({ where: { id }, select: { id: true } })),
+  /** Only a published place can be newly saved. */
+  exists: async (id: number) => !!(await prisma.place.findFirst({ where: { id, status: 'PUBLISHED' }, select: { id: true } })),
   save: (userId: number, placeId: number) =>
     prisma.userSavedPlace.upsert({ where: { userId_placeId: { userId, placeId } }, update: {}, create: { userId, placeId } }),
   unsave: (userId: number, placeId: number) => prisma.userSavedPlace.deleteMany({ where: { userId, placeId } }),

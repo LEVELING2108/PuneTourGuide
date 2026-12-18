@@ -25,6 +25,12 @@ const ACTIONS: Record<string, string> = {
   'user.delete': 'Deleted an account',
   'sos.view': 'Opened an SOS alert',
   'share.view': 'Opened a live share',
+  'place.create': 'Added a place (draft)',
+  'place.edit': 'Edited a place',
+  'place.publish': 'Published a place',
+  'place.hide': 'Hid a place',
+  'place.show': 'Showed a place again',
+  'place.discard': 'Deleted a draft place',
 };
 
 const FILTERS = [
@@ -33,6 +39,7 @@ const FILTERS = [
   { value: 'user', label: 'Users' },
   { value: 'sos', label: 'SOS' },
   { value: 'share', label: 'Live shares' },
+  { value: 'place', label: 'Places' },
 ];
 
 const actionText = (r: Pick<AuditRow, 'action' | 'meta'>) => {
@@ -47,6 +54,7 @@ function Target({ r }: { r: AuditRow }) {
   if (r.targetType === 'sos') return <Link to={`/safety/sos/${r.targetId}`}>SOS #{r.targetId}</Link>;
   if (r.targetType === 'share') return <Link to={`/safety/shares/${r.targetId}`}>Share #{r.targetId}</Link>;
   if (r.targetType === 'admin') return <span>Admin #{r.targetId}</span>;
+  if (r.targetType === 'place') return <Link to={`/places/${r.targetId}`}>Place #{r.targetId}</Link>;
   return (
     <span>
       {r.targetType} #{r.targetId}
@@ -188,8 +196,8 @@ export function Audit() {
           </Card>
           <Card title="What is recorded">
             <Note icon="lock">
-              Every sign-in, failed sign-in, profile opened, SOS alert or live share opened, search by email or phone, and every action on an account with its reason. Searches and
-              reveals record the field, never the value.
+              Every sign-in, failed sign-in, profile opened, SOS alert or live share opened, search by email or phone, every action on an account with its reason, and every change to a place with its old and new
+              values. Searches and reveals record the field, never the value.
             </Note>
           </Card>
         </div>

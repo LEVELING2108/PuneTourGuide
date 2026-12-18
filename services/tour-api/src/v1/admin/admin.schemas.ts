@@ -68,3 +68,61 @@ export const auditQuery = z
     limit,
   })
   .strict();
+
+// ── Places (A5a) ────────────────────────────────────────────────
+export const PLACE_CATEGORIES = ['Heritage', 'Temple', 'Fort', 'Museum', 'Nature', 'Food'] as const;
+export const PLACE_FILTERS = ['curated', 'drafts', 'hidden', 'missing-marathi', 'side-quests'] as const;
+
+export const placesQuery = z
+  .object({
+    q: z.string().trim().max(80).optional(),
+    filter: z.enum(PLACE_FILTERS).default('curated'),
+    cursor: z.coerce.number().int().min(0).optional(),
+    limit,
+  })
+  .strict();
+
+/** Empty text means "none" for the optional names and descriptions. */
+const optionalText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .nullable()
+    .transform((v) => v || null);
+/** Minutes after midnight (the app's "Open now"). */
+const minutes = z.number().int().min(0).max(1440).nullable();
+/** In or near Pune district: catches swapped or mistyped coordinates. */
+const pin = z.tuple([
+  z.number().min(17.5, 'Pick a spot in or near Pune').max(19.8, 'Pick a spot in or near Pune'),
+  z.number().min(73, 'Pick a spot in or near Pune').max(75.5, 'Pick a spot in or near Pune'),
+]);
+
+const placeFields = {
+  name: z.string().trim().min(2).max(80),
+  nameMr: optionalText(80),
+  category: z.enum(PLACE_CATEGORIES),
+  kind: optionalText(40),
+  area: z.string().trim().min(2).max(60),
+  description: z.string().trim().min(10).max(1000),
+  descriptionMr: optionalText(1000),
+  /** What the app shows, e.g. "9:00 AM - 1:00 PM, 4:00 PM - 8:00 PM" */
+  hours: z.string().trim().max(80),
+  opensAt: minutes,
+  closesAt: minutes,
+  entryFee: z.string().trim().max(40),
+  free: z.boolean(),
+  visitMinutes: z.number().int().min(5).max(720).nullable(),
+  accessible: z.boolean(),
+  weakSignal: z.boolean(),
+  pin,
+};
+
+export const placeCreateBody = z.object(placeFields).strict();
+/** Only the fields that changed, plus when the admin loaded the place (two people editing at once). */
+export const placePatchBody = z
+  .object(placeFields)
+  .partial()
+  .extend({ expectedUpdatedAt: z.string().datetime() })
+  .strict();
+export const placeStatusBody = z.object({ note: z.string().trim().max(300).optional() }).strict();

@@ -33,11 +33,19 @@ async function seedPlaces() {
       nearestHospitalKm: hospital.km,
       curated: true,
     };
-    const existing = await prisma.place.findFirst({ where: { name: p.name }, orderBy: { id: 'asc' } });
-    const saved = existing
-      ? await prisma.place.update({ where: { id: existing.id }, data })
-      : await prisma.place.create({ data });
-    ids.set(p.name, saved.id);
+    // Matched by the catalogue name it was seeded from, so a rename in the admin console still matches
+    const existing = await prisma.place.findFirst({
+      where: { OR: [{ catalogueName: p.name }, { catalogueName: null, name: p.name }] },
+      orderBy: { id: 'asc' },
+      select: { id: true, adminEditedAt: true },
+    });
+    // An admin's edits win: a place changed in the admin console is never overwritten here
+    const id = !existing
+      ? (await prisma.place.create({ data: { ...data, catalogueName: p.name } })).id
+      : existing.adminEditedAt
+        ? existing.id
+        : (await prisma.place.update({ where: { id: existing.id }, data: { ...data, catalogueName: p.name } })).id;
+    ids.set(p.name, id);
   }
   return ids;
 }
@@ -57,7 +65,10 @@ async function seedRoutes(placeIds: Map<string, number>) {
   }
 }
 
-/** Idempotent: upserts curated places by name and routes by slug. No events: those come from a real source later. */
+/**
+ * Idempotent: upserts curated places by catalogue name and routes by slug. Places an admin has edited
+ * (adminEditedAt) are left as they are, and the seed never changes a place's status (draft, hidden).
+ */
 export async function seedCatalogue() {
   const ids = await seedPlaces();
   await seedRoutes(ids);

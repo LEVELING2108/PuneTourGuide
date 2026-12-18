@@ -45,7 +45,7 @@ export const usersRepo = {
         orderBy: { collectedAt: 'desc' },
         select: { collectedAt: true, place: { select: { id: true, name: true, name_mr: true, category: true, kind: true, area: true, xp: true, estYear: true } } },
       }),
-      prisma.place.count({ where: { curated: true } }),
+      prisma.place.count({ where: { curated: true, status: 'PUBLISHED' } }),
       prisma.stamp.count({ where: { userId, place: { category: 'Fort' } } }),
       prisma.spotVisit.count({ where: { userId } }),
     ]);

@@ -41,7 +41,8 @@ export const itineraryRepo = {
   stop: (userId: number, stopId: number) =>
     prisma.itineraryStop.findFirst({ where: { id: stopId, itineraryDay: { userId } }, include: { place: { select: placeSelect }, itineraryDay: true } }),
 
-  place: (placeId: number) => prisma.place.findUnique({ where: { id: placeId } }),
+  /** Only a published place can be added to a plan. */
+  place: (placeId: number) => prisma.place.findFirst({ where: { id: placeId, status: 'PUBLISHED' } }),
 
   createStop: (data: Prisma.ItineraryStopUncheckedCreateInput) => prisma.itineraryStop.create({ data }),
 
@@ -50,12 +51,13 @@ export const itineraryRepo = {
   deleteStop: (id: number) => prisma.itineraryStop.delete({ where: { id } }),
 
   route: (routeId: number) =>
-    prisma.route.findUnique({ where: { id: routeId }, include: { stops: { orderBy: { order: 'asc' }, include: { place: true } } } }),
+    prisma.route.findUnique({ where: { id: routeId }, include: { stops: { where: { place: { status: 'PUBLISHED' } }, orderBy: { order: 'asc' }, include: { place: true } } } }),
 
   routes: () =>
     prisma.route.findMany({
       orderBy: { sort: 'asc' },
-      include: { stops: { orderBy: { order: 'asc' }, include: { place: { select: { id: true, name: true, name_mr: true, nearestHospitalKm: true, weakSignal: true, latitude: true, longitude: true } } } } },
+      // A hidden place drops out of the ready-made routes
+      include: { stops: { where: { place: { status: 'PUBLISHED' } }, orderBy: { order: 'asc' }, include: { place: { select: { id: true, name: true, name_mr: true, nearestHospitalKm: true, weakSignal: true, latitude: true, longitude: true } } } } },
     }),
 
   /**

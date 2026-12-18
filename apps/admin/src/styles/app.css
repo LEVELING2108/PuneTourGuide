@@ -115,6 +115,31 @@ select.inp:focus,textarea.inp:focus{border-color:var(--text);box-shadow:0 0 0 3p
 .qr{width:160px;height:160px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:block}
 .boot{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:12px;color:var(--text-2)}
 
+/* places: list and editor */
+.places .who .av{color:var(--text-2)}
+.place-ed{align-items:start}
+.stack{display:grid;gap:16px;align-content:start}
+.form2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}
+.form1{display:grid;gap:16px}
+.form2+.form1,.form1+.form2{margin-top:16px}
+.pad-chk{min-height:40px}
+.chk input{width:18px;height:18px;accent-color:var(--text);flex:none}
+.map-check{margin:12px 0 0}
+.map-check a{display:inline-flex;align-items:center;gap:4px}
+.changes,.hist,.hist ul{list-style:none;margin:0;padding:0}
+.changes li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.changes li:first-child{border-top:0;padding-top:0}
+.changes li span{text-align:right;overflow-wrap:anywhere}
+.hist>li{padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+.hist>li:first-child{border-top:0;padding-top:0}
+.hist>li>div{display:flex;justify-content:space-between;gap:12px}
+.hist ul{margin-top:4px;color:var(--text-2)}
+.hist p{margin:4px 0 0}
+.status-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.status-acts p{flex-basis:100%;margin:0}
+.btn.off{opacity:.4;pointer-events:none}
+.linkish{border:0;background:none;padding:0;font:inherit;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+
 /* narrower windows: fewer columns, same order */
 @media (max-width:1280px){
   .grid>.kpi{grid-column:span 4}
@@ -133,6 +158,6 @@ select.inp:focus,textarea.inp:focus{border-color:var(--text);box-shadow:0 0 0 3p
   .env{display:none}
   .grid>.kpi,.grid>.kpi.w3{grid-column:span 6}
   .content,.top{padding-left:16px;padding-right:16px}
-  .split,.mini4{grid-template-columns:minmax(0,1fr)}
+  .split,.mini4,.form2{grid-template-columns:minmax(0,1fr)}
   .qr-row{grid-template-columns:minmax(0,1fr);justify-items:start}
 }
