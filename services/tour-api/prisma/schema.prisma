@@ -55,12 +55,28 @@ model Place {
   popularity          Int                                   @default(0)
   /// Google Maps place id (the only Google data we may store indefinitely); live photos, rating, hours
   googlePlaceId       String?                               @unique
+  /// Who sees it: DRAFT (admins only), PUBLISHED, or HIDDEN (gone from Explore, the map, search and new
+  /// offline packs; kept in plans already made and in past visits)
+  status              PlaceStatus                           @default(PUBLISHED)
+  /// Set when an admin changes the place in the admin console: re-running the seed then leaves it alone
+  adminEditedAt       DateTime?
+  /// The catalogue entry (seed/catalogue.ts) it came from, so a rename in the admin console doesn't
+  /// make the seed add it a second time. Null for places added in the admin console or from OSM.
+  catalogueName       String?
   savedBy             UserSavedPlace[]
   stops               ItineraryStop[]
   stamps              Stamp[]
   routeStops          RouteStop[]
 
   @@index([category])
+  @@index([status])
+  @@index([catalogueName])
+}
+
+enum PlaceStatus {
+  DRAFT
+  PUBLISHED
+  HIDDEN
 }
 
 model Event {

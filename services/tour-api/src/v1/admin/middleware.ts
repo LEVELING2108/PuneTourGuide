@@ -70,6 +70,8 @@ export function auditEntry(req: Request, res: Response, entry: AuditInput): Audi
 /**
  * Keys that must never appear in an admin response: positions, emergency contacts and medical
  * details (ADMIN.md §2, rule 1). Matched case-insensitively at any depth.
+ * A place's map pin is sent as `pin: [lat, lng]`: it is public catalogue data (GET /places has it
+ * too), never a person's position, so it doesn't use these keys.
  */
 const FORBIDDEN_KEYS = new Set(
   [

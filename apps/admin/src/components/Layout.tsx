@@ -16,12 +16,13 @@ import garden from '../assets/photos/08-sarasbaug.webp';
 /** Photo band per page, as in the kit (photos owned by the project). */
 export const PHOTOS = { wada, lal, parvati, lake, caves, garden } as const;
 
-/** Places & data arrives with A5; hidden until then rather than shown disabled (ADMIN.md §4). */
+/** Items a role can't use are hidden rather than shown disabled (ADMIN.md §4). */
 const NAV: { to: string; label: string; icon: IconName; perm: Permission; end?: boolean }[] = [
   { to: '/', label: 'Overview', icon: 'overview', perm: 'dashboards.view', end: true },
   { to: '/users', label: 'Users', icon: 'users', perm: 'users.view' },
   { to: '/safety', label: 'Safety & SOS', icon: 'shield', perm: 'dashboards.view' },
   { to: '/system', label: 'System', icon: 'server', perm: 'dashboards.view' },
+  { to: '/places', label: 'Places & data', icon: 'pin', perm: 'places.edit' },
   { to: '/audit', label: 'Audit & roles', icon: 'list', perm: 'dashboards.view' },
 ];
 

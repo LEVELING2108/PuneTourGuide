@@ -202,3 +202,67 @@ export type AuditPage = {
   nextCursor: number | null;
   admins: (AuditAdmin & { disabledAt: string | null; lastSeenAt: string | null })[];
 };
+
+// ── Places & data (A5a) ─────────────────────────────────────────
+export type PlaceStatus = 'draft' | 'published' | 'hidden';
+export type PlaceCategory = 'Heritage' | 'Temple' | 'Fort' | 'Museum' | 'Nature' | 'Food';
+export type PlaceFilter = 'curated' | 'drafts' | 'hidden' | 'missing-marathi' | 'side-quests';
+
+export type PlaceRow = {
+  id: number;
+  name: string;
+  nameMr: string | null;
+  category: string;
+  kind: string | null;
+  area: string | null;
+  status: PlaceStatus;
+  curated: boolean;
+  hours: string | null;
+  opensAt: number | null;
+  closesAt: number | null;
+  checkIns7d: number;
+  updatedAt: string;
+  editedAt: string | null;
+};
+
+export type PlacesPage = {
+  items: PlaceRow[];
+  total: number;
+  nextCursor: number | null;
+  totals: { published: number; drafts: number; hidden: number; sideQuests: number; missingMarathi: number };
+};
+
+/** What an admin edits. `pin` is [latitude, longitude]: public catalogue data, not a person's position. */
+export type PlaceFields = {
+  name: string;
+  nameMr: string | null;
+  category: PlaceCategory;
+  kind: string | null;
+  area: string;
+  description: string;
+  descriptionMr: string | null;
+  hours: string;
+  opensAt: number | null;
+  closesAt: number | null;
+  entryFee: string;
+  free: boolean;
+  visitMinutes: number | null;
+  accessible: boolean;
+  weakSignal: boolean;
+  pin: [number, number];
+};
+
+export type PlaceDetail = Omit<PlaceFields, 'pin'> & {
+  id: number;
+  pin: [number, number] | null;
+  status: PlaceStatus;
+  curated: boolean;
+  xp: number;
+  googleLinked: boolean;
+  hospital: { name: string; km: number | null } | null;
+  usage: { checkIns7d: number; checkIns: number; saves: number; planStops: number };
+  createdAt: string;
+  updatedAt: string;
+  editedAt: string | null;
+  history: { id: number; at: string; action: string; admin: string; changes: Record<string, string> }[];
+};

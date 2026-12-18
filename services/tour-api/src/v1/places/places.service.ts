@@ -147,9 +147,11 @@ export const placesService = {
   },
 
   async setSaved(userId: number, placeId: number, saved: boolean) {
-    if (!(await placesRepo.exists(placeId))) throw notFound('PLACE_NOT_FOUND', 'Place not found');
-    if (saved) await placesRepo.save(userId, placeId);
-    else await placesRepo.unsave(userId, placeId);
+    // Unsaving always works, also for a place that has since been hidden
+    if (saved) {
+      if (!(await placesRepo.exists(placeId))) throw notFound('PLACE_NOT_FOUND', 'Place not found');
+      await placesRepo.save(userId, placeId);
+    } else await placesRepo.unsave(userId, placeId);
     return { placeId, isSaved: saved };
   },
 };
