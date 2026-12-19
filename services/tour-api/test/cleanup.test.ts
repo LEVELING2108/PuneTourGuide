@@ -93,6 +93,7 @@ describe('nightly cleanup', () => {
       'trip shares': 2,
       'text delivery records': 1,
       'waitlist emails': 1,
+      'closed place reports': 0,
       'job runs': 1,
     });
     expect(await counts()).toEqual({ otp: 1, resets: 1, sessions: 2, trips: 2, sms: 1, waitlist: 2, sos: 1, jobRuns: 1 });

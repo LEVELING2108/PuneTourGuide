@@ -9,8 +9,9 @@ import { useConfirm } from '../../components/Confirm';
 import { useDayPicker } from '../../components/DayPicker';
 import { Themed } from '../../components/Themed';
 import { nearParam, useCurrentPosition } from '../../features/location';
-import { kmText, placeLabel, placeTone, shortKmText, travelText, useMarkVisited, useNearby, usePlace, useRequireLogin, useTogglePlan, useToggleSave } from '../../features/places';
-import type { PlaceSummary } from '../../api/places';
+import { kmText, placeLabel, placeTone, shortKmText, travelText, useMarkVisited, useNearby, usePlace, useReportPlace, useRequireLogin, useTogglePlan, useToggleSave } from '../../features/places';
+import { ReportSheet } from '../../components/ReportSheet';
+import type { MyReport, PlaceSummary } from '../../api/places';
 import type { NearbyCard } from '../../components/NearbyPlaces';
 import { usePalette } from '../../lib/palette';
 import { useFlash } from '../../lib/useFlash';
@@ -27,6 +28,14 @@ const compactHours = (h: string) =>
     .replace(/ [-–] /g, '–')
     .replace(/ (?=[AP]M)/g, ' ')
     .replace(/–/g, '–​');
+
+/** What happened to your own report on this place, in a line under "Report a problem". */
+const reportLine = (r: MyReport | null | undefined, t: TFunction) => {
+  if (!r) return null;
+  if (r.status === 'open') return t('place.reportOpen', { kind: t(`place.reportKind.${r.kind}`) });
+  if (r.status === 'fixed') return r.xp ? t('place.reportFixedXp', { xp: r.xp }) : t('place.reportFixed');
+  return t('place.reportDismissed');
+};
 
 const visitText = (min: number | null, t: TFunction) =>
   !min ? t('common.checkLocally') : min < 60 ? t('units.min', { n: min }) : t('units.hr', { n: Math.round((min / 60) * 10) / 10 });
@@ -52,6 +61,8 @@ export default function PlaceScreen() {
   const google = useGooglePlace(placeId);
   const gNearby = useGoogleNearby(placeId);
   const [heroFailed, setHeroFailed] = useState<string | null>(null);
+  const reportPlace = useReportPlace();
+  const [reporting, setReporting] = useState(false);
 
   const d = place.data;
   const saved = !!d?.isSaved;
@@ -196,6 +207,15 @@ export default function PlaceScreen() {
     saveBg: saved ? (deccanSaved ? p.surface : p.onInk) : deccanSaved ? 'rgba(255,251,243,0.18)' : 'rgba(246,246,243,0.16)',
     saveFill: saved ? p.primary : 'none',
     saveStroke: saved ? p.primary : deccanSaved ? p.surface : p.onInk,
+    reportLabel: t('place.reportProblem'),
+    reportNote: reportLine(d?.myReport, t),
+    // Stays while a report is open: another problem can be reported; a repeat of the same one keeps the first
+    canReport: !!d,
+    openReport: () => {
+      if (!d || !requireLogin()) return;
+      reportPlace.reset();
+      setReporting(true);
+    },
     showToast: toast.show,
     toastText: toast.text,
     toggleSave: () => {
@@ -214,6 +234,25 @@ export default function PlaceScreen() {
       <Themed classic={PlaceView} deccan={DeccanPlaceView} v={v} />
       {picker.sheet}
       {confirm.sheet}
+      {reporting && d && (
+        <ReportSheet
+          placeName={d.name}
+          busy={reportPlace.isPending}
+          error={reportPlace.error?.message ?? null}
+          onClose={() => setReporting(false)}
+          onSend={(kind, note) =>
+            reportPlace.mutate(
+              { placeId: d.id, kind, note },
+              {
+                onSuccess: () => {
+                  setReporting(false);
+                  toast.flash(t('place.reportThanks'));
+                },
+              }
+            )
+          }
+        />
+      )}
     </>
   );
 }

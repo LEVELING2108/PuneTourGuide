@@ -144,6 +144,17 @@ export default function PlaceView({ v }: ViewProps) {
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
           </a>
         )}
+        {(v.canReport || v.reportNote) && (
+          <div style={{ alignSelf: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: "2px", textAlign: "center" }}>
+            {v.reportNote && <span role="status" style={{ fontSize: "12.5px", color: "var(--muted)", padding: "0 12px" }}>{v.reportNote}</span>}
+            {v.canReport && (
+              <button type="button" onClick={v.openReport} style={{ display: "flex", alignItems: "center", gap: "6px", padding: "8px 12px", border: "none", background: "transparent", color: "var(--muted)", fontFamily: "var(--font-body)", fontSize: "13px", cursor: "pointer" }}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
+                {v.reportLabel}
+              </button>
+            )}
+          </div>
+        )}
         <div className="rise d6" style={{ display: "flex", gap: "10px", marginTop: "auto" }}>
           <Link to={v.directionsHref} className="ghost" style={{ flex: "1", height: "56px", borderRadius: "28px", border: "1px solid #C9D0CC", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "15px", fontWeight: "600", color: "var(--ink)", textDecoration: "none" }}>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

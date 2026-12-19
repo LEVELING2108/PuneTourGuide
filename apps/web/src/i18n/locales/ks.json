@@ -324,7 +324,26 @@
     "openInGoogle": "Google Maps منٛز کھولِو",
     "googleAttribution": "جایہِ، ریٹنگ تہٕ فوٹو: Google Maps",
     "questsAndFood": "سائیڈ کویسٹ تہٕ کھیٚن",
-    "nearestHospitalInline": "نزدیک ترین ہسپتال"
+    "nearestHospitalInline": "نزدیک ترین ہسپتال",
+    "reportProblem": "مسلہٕ ونِو",
+    "reportTitle": "یتہِ کیا چھُ غلط؟",
+    "reportDetail": "أسۍ چھِ پرٕتھ رپورٹ وُچھان",
+    "reportKind": {
+      "hours": "کھُلنُک وقت چھُ غلط",
+      "fee": "داخلہٕ فیس چھےٚ غلط",
+      "closed": "یہِ چھُ بند گوٚمُت",
+      "location": "پن چھُ غلط جاے",
+      "other": "بیٚیہِ کینہہ"
+    },
+    "reportNote": "زیادٕ ونِو (اختیاری)",
+    "reportNoteNeeded": "ونِو کیا چھُ غلط",
+    "reportSend": "رپورٹ سوزِو",
+    "reportSending": "سوزان…",
+    "reportThanks": "شکریہ! أسۍ وُچھو یہِ۔",
+    "reportOpen": "تۄہہ وونُو: {{kind}}. أسۍ چھِ وُچھان۔",
+    "reportFixed": "تُہنٛزِ رپورٹہِ پتہٕ کوٚر ٹھیک۔ شکریہ!",
+    "reportFixedXp": "تُہنٛزِ رپورٹہِ پتہٕ کوٚر ٹھیک · +{{xp}} XP. شکریہ!",
+    "reportDismissed": "أسۍ وُچھ تُہنٛز رپورٹ تہٕ تفصیل تھٲو ییٚتھۍ پٲٹھۍ۔"
   },
   "spot": {
     "paused": "Google Maps معلومات چھےٚ اَزہٕ خٲطرٕ روکنہٕ آمٕژ۔ پگاہ کٔریو بیٚیہِ کوشش۔",

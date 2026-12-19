@@ -8,11 +8,11 @@ import { Icon } from '../components/Icons';
 import { Page } from '../components/Layout';
 import { Card, Dialog, Empty, Kv, Loadable, Note, Pill } from '../components/ui';
 import { ApiError, errorText, patch, post } from '../lib/api';
-import { num, when } from '../lib/format';
+import { ago, num, when } from '../lib/format';
 import { useApi, useCan } from '../lib/hooks';
 import { showToast } from '../lib/toast';
-import type { PlaceCategory, PlaceDetail, PlaceFields } from '../lib/types';
-import { clock, STATUS_PILL } from '../lib/places';
+import type { PlaceCategory, PlaceDetail, PlaceFields, ReportGroup, ReportKind } from '../lib/types';
+import { clock, peopleText, REPORT_WHERE, REPORT_WORDS, STATUS_PILL } from '../lib/places';
 
 const CATEGORIES: PlaceCategory[] = ['Heritage', 'Temple', 'Fort', 'Museum', 'Nature', 'Food'];
 
@@ -421,6 +421,7 @@ export function PlaceEditor() {
             )}
           </div>
         )}
+        {place && place.reports.length > 0 && <ReportsCard groups={place.reports} />}
         {place && <StatusCard place={place} dirty={dirty} />}
         {place && changed.length > 0 && (
           <Card title="Unsaved changes" aside={<Pill tone="warn">{`${changed.length} ${changed.length === 1 ? 'change' : 'changes'}`}</Pill>}>
@@ -524,13 +525,58 @@ function StatusCard({ place, dirty }: { place: PlaceDetail; dirty: boolean }) {
   );
 }
 
+/** What people said about this place: the admin fixes the fields, saves, then marks it fixed. */
+function ReportsCard({ groups }: { groups: ReportGroup[] }) {
+  const total = groups.reduce((n, g) => n + g.count, 0);
+  return (
+    <Card title="What people reported" aside={<Pill tone="warn">{`${total} open`}</Pill>}>
+      <ul className="reports in-ed">
+        {groups.map((g) => (
+          <li key={g.kind}>
+            <div>
+              <b>
+                {REPORT_WORDS[g.kind][0].toUpperCase() + REPORT_WORDS[g.kind].slice(1)}, {peopleText(g.people)}
+              </b>
+              <small className="mut">Check: {REPORT_WHERE[g.kind]}</small>
+              <ul className="said">
+                {g.reports.map((r) => (
+                  <li key={r.id}>
+                    <span className="mut sm">
+                      User #{r.userId}, {ago(r.createdAt)}
+                    </span>
+                    {r.note ? <span>“{r.note}”</span> : <span className="no">No note</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="acts">
+              <Link className="btn sm" to={`reports/${g.kind}/fix`}>
+                <Icon name="check" size={14} />
+                Mark fixed
+              </Link>
+              <Link className="btn ghost sm" to={`reports/${g.kind}/dismiss`}>
+                Dismiss
+              </Link>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <Note>Change the place and save, then mark it fixed. The app tells each person what happened.</Note>
+    </Card>
+  );
+}
+
 const ACTION_WORDS: Record<string, string> = {
   'place.create': 'Added as a draft',
   'place.edit': 'Changed',
   'place.publish': 'Published',
   'place.hide': 'Hid it',
   'place.show': 'Showed it again',
+  'place.reports.fix': 'Fixed what people reported',
+  'place.reports.dismiss': 'Dismissed user reports',
 };
+
+const KINDS = Object.keys(REPORT_WORDS) as ReportKind[];
 
 function History({ place }: { place: PlaceDetail }) {
   return (
@@ -555,6 +601,12 @@ function History({ place }: { place: PlaceDetail }) {
                       </li>
                     ))}
                 </ul>
+              )}
+              {h.action.startsWith('place.reports.') && KINDS.includes(h.changes.kind as ReportKind) && (
+                <p className="sm mut">
+                  {REPORT_WORDS[h.changes.kind as ReportKind]}, {peopleText(Number(h.changes.people))}
+                  {Number(h.changes.xpEach) > 0 && `, thanked with +${h.changes.xpEach} XP each`}
+                </p>
               )}
               {h.changes.note && <p className="sm mut">“{h.changes.note}”</p>}
             </li>
@@ -688,6 +740,74 @@ export function DiscardDialog() {
       onSubmit={() => run(async () => (await post(`/places/${place.id}/discard`, {}), 'Draft deleted.'), 'list')}
     >
       <Note>The audit log keeps a record that it existed.</Note>
+    </Dialog>
+  );
+}
+
+/** The open reports of :kind on this place, or a way back if they are gone. */
+function useReportGroup() {
+  const action = usePlaceAction();
+  const { kind } = useParams();
+  const group = action.place.reports.find((g) => g.kind === kind);
+  return { ...action, group };
+}
+
+export function FixReportsDialog() {
+  const { place, dirty, group, busy, error, back, run } = useReportGroup();
+  const [thank, setThank] = useState(true);
+  if (!group) return <Navigate to={`/places/${place.id}`} replace />;
+  return (
+    <Dialog
+      size="sm"
+      tone="blue"
+      icon="check"
+      title={`Mark “${REPORT_WORDS[group.kind]}” as fixed?`}
+      sub={`Closes ${group.count === 1 ? 'the report' : `${group.count} reports`} from ${peopleText(group.people)}. The app shows them it was fixed.`}
+      submit="Mark fixed"
+      ready={!dirty}
+      busy={busy}
+      error={error}
+      onClose={back}
+      onSubmit={() =>
+        run(async () => {
+          const r = await post<{ reports: number; people: number; xpEach: number }>(`/places/${place.id}/reports/${group.kind}/fix`, { thank });
+          return r.xpEach ? `Marked fixed. ${peopleText(r.people)} got +${r.xpEach} XP.` : 'Marked fixed.';
+        })
+      }
+    >
+      {dirty && <Note tone="warn">You have unsaved changes. Save them first, so the fix is really in the app.</Note>}
+      <label className="chk">
+        <input type="checkbox" checked={thank} onChange={(e) => setThank(e.target.checked)} />
+        Thank them (+5 XP each)
+        <small>once per person</small>
+      </label>
+    </Dialog>
+  );
+}
+
+export function DismissReportsDialog() {
+  const { place, group, busy, error, back, run } = useReportGroup();
+  const [note, setNote] = useState('');
+  if (!group) return <Navigate to={`/places/${place.id}`} replace />;
+  return (
+    <Dialog
+      size="sm"
+      tone="warn"
+      icon="close"
+      title={`Dismiss “${REPORT_WORDS[group.kind]}”?`}
+      sub={`Closes ${group.count === 1 ? 'the report' : `${group.count} reports`} without changes. The app tells ${peopleText(group.people)} the details were checked and kept.`}
+      submit="Dismiss"
+      busy={busy}
+      error={error}
+      onClose={back}
+      onSubmit={() => run(async () => (await post(`/places/${place.id}/reports/${group.kind}/dismiss`, note.trim() ? { note: note.trim() } : {}), 'Reports dismissed.'))}
+    >
+      <label className="fld">
+        <span>
+          Why <em>optional, saved to the audit log, not shown to them</em>
+        </span>
+        <input className="inp" value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Checked with the temple office: hours are right" />
+      </label>
     </Dialog>
   );
 }

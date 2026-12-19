@@ -324,7 +324,26 @@
     "openInGoogle": "Google Maps ۾ کوليو",
     "googleAttribution": "جڳهون، ريٽنگ ۽ تصويرون: Google Maps",
     "questsAndFood": "سائيڊ ڪويسٽ ۽ کاڌو",
-    "nearestHospitalInline": "ويجهي ۾ ويجهي اسپتال"
+    "nearestHospitalInline": "ويجهي ۾ ويجهي اسپتال",
+    "reportProblem": "مسئلو ٻڌايو",
+    "reportTitle": "هتي ڇا غلط آهي؟",
+    "reportDetail": "اسين هر رپورٽ جاچيندا آهيون",
+    "reportKind": {
+      "hours": "کلڻ جو وقت غلط آهي",
+      "fee": "داخلا في غلط آهي",
+      "closed": "هي بند ٿي ويو آهي",
+      "location": "پن غلط جاءِ تي آهي",
+      "other": "ٻيو ڪجهه"
+    },
+    "reportNote": "وڌيڪ ٻڌايو (اختياري)",
+    "reportNoteNeeded": "ٻڌايو ڇا غلط آهي",
+    "reportSend": "رپورٽ موڪليو",
+    "reportSending": "موڪلي رهيا آهيون…",
+    "reportThanks": "مهرباني! اسين جاچينداسين.",
+    "reportOpen": "توهان ٻڌايو: {{kind}}. اسين جاچي رهيا آهيون.",
+    "reportFixed": "توهان جي رپورٽ کانپوءِ درست ڪيو ويو. مهرباني!",
+    "reportFixedXp": "توهان جي رپورٽ کانپوءِ درست ڪيو ويو · +{{xp}} XP. مهرباني!",
+    "reportDismissed": "اسان توهان جي رپورٽ جاچي ۽ تفصيل ساڳيا رکيا."
   },
   "spot": {
     "paused": "Google Maps جي معلومات اڄ لاءِ روڪي وئي آهي. سڀاڻي ٻيهر ڪوشش ڪريو.",

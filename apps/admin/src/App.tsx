@@ -7,7 +7,7 @@ import { useCan, useSession } from './lib/hooks';
 import type { Permission } from './lib/types';
 import { Audit, AuditDrawer } from './pages/Audit';
 import { Overview } from './pages/Overview';
-import { DiscardDialog, HideDialog, PlaceEditor, PublishDialog, ShowDialog } from './pages/PlaceEditor';
+import { DiscardDialog, DismissReportsDialog, FixReportsDialog, HideDialog, PlaceEditor, PublishDialog, ShowDialog } from './pages/PlaceEditor';
 import { Places } from './pages/Places';
 import { Safety, ShareDrawer, SosDrawer } from './pages/Safety';
 import { Setup } from './pages/Setup';
@@ -126,6 +126,8 @@ export function AppRoutes() {
           <Route path="hide" element={<Can perm="places.manage"><HideDialog /></Can>} />
           <Route path="show" element={<Can perm="places.manage"><ShowDialog /></Can>} />
           <Route path="discard" element={<Can perm="places.manage"><DiscardDialog /></Can>} />
+          <Route path="reports/:kind/fix" element={<FixReportsDialog />} />
+          <Route path="reports/:kind/dismiss" element={<DismissReportsDialog />} />
         </Route>
         <Route path="audit" element={<Need perm="dashboards.view"><Audit /></Need>}>
           <Route path=":id" element={<AuditDrawer />} />

@@ -2,11 +2,11 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Icon } from '../components/Icons';
 import { Page } from '../components/Layout';
-import { Empty, Kpi, Loadable, Pill } from '../components/ui';
+import { Card, Empty, Kpi, Loadable, Pill } from '../components/ui';
 import { ago, num } from '../lib/format';
 import { useApi, useCan } from '../lib/hooks';
-import { clock, STATUS_PILL } from '../lib/places';
-import type { PlaceFilter, PlaceRow, PlacesPage } from '../lib/types';
+import { clock, peopleText, REPORT_WORDS, STATUS_PILL } from '../lib/places';
+import type { PlaceFilter, PlaceRow, PlacesPage, ReportGroup } from '../lib/types';
 
 const PAGE = 25;
 
@@ -21,6 +21,49 @@ const FILTERS: { value: PlaceFilter; label: string }[] = [
 function Hours({ p }: { p: PlaceRow }) {
   if (p.opensAt !== null && p.closesAt !== null) return <>{`${clock(p.opensAt)} to ${clock(p.closesAt)}`}</>;
   return p.hours ? <span title="Shown in the app, but “Open now” can’t be worked out without times">{p.hours}</span> : <span className="no">Not set</span>;
+}
+
+/** Open "Report a problem" reports from the app, one row per place and problem. */
+function UserReports() {
+  const { data, error, loading, reload } = useApi<{ groups: ReportGroup[] }>('/places/reports');
+  const groups = data?.groups ?? [];
+  return (
+    <Card className="c12" title="User reports" aside={data && <span className="mut sm">{groups.length ? `${groups.length} open` : 'All clear'}</span>}>
+      <Loadable loading={loading && !data} error={error} onRetry={reload}>
+        {groups.length ? (
+          <ul className="reports">
+            {groups.map((g) => {
+              const notes = g.reports.filter((r) => r.note);
+              return (
+                <li key={`${g.placeId}:${g.kind}`}>
+                  <div>
+                    <b>
+                      {g.place}: {REPORT_WORDS[g.kind]}, {peopleText(g.people)}
+                    </b>
+                    <small className="mut">
+                      Last {ago(g.lastAt)}
+                      {g.placeStatus !== 'published' && `, place is ${STATUS_PILL[g.placeStatus].text.toLowerCase()}`}
+                    </small>
+                    {notes.length > 0 && <p className="sm">“{notes[0].note}”{notes.length > 1 && <span className="mut"> and {notes.length - 1} more {notes.length === 2 ? 'note' : 'notes'}</span>}</p>}
+                  </div>
+                  <div className="acts">
+                    <Link className="btn sm" to={`/places/${g.placeId}`}>
+                      Fix
+                    </Link>
+                    <Link className="btn ghost sm" to={`/places/${g.placeId}/reports/${g.kind}/dismiss`}>
+                      Dismiss
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <Empty>No open reports. When someone taps “Report a problem” on a place, it shows here.</Empty>
+        )}
+      </Loadable>
+    </Card>
+  );
 }
 
 /** The catalogue: curated places, drafts, hidden ones and side quests. Filters live in the address. */
@@ -76,6 +119,8 @@ export function Places() {
         <Kpi className="w3" label="Drafts" value={t?.drafts ?? null} foot={<span className="mut sm">Only admins see these</span>} />
         <Kpi className="w3" label="Hidden" value={t?.hidden ?? null} foot={<span className="mut sm">Kept in plans already made</span>} />
 
+        <UserReports />
+
         <section className="card c12 flush">
           <div className="toolbar">
             <div className="chips" role="group" aria-label="Show">
@@ -106,6 +151,7 @@ export function Places() {
                         <th>Marathi name</th>
                         <th>Hours</th>
                         <th className="num">Check-ins, 7 d</th>
+                        <th>Reports</th>
                         <th>Last edited</th>
                         <th>Status</th>
                       </tr>
@@ -133,6 +179,7 @@ export function Places() {
                             <Hours p={p} />
                           </td>
                           <td className="num">{num(p.checkIns7d)}</td>
+                          <td>{p.openReports ? <Pill tone="warn">{`${num(p.openReports)} open`}</Pill> : <span className="no">None</span>}</td>
                           <td>{p.editedAt ? ago(p.editedAt) : <span className="no">Never</span>}</td>
                           <td>
                             <Pill tone={STATUS_PILL[p.status].tone}>{STATUS_PILL[p.status].text}</Pill>

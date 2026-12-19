@@ -324,7 +324,26 @@
     "openInGoogle": "Google Maps-এ খুলুন",
     "googleAttribution": "জায়গা, রেটিং ও ছবি: Google Maps",
     "questsAndFood": "সাইড কোয়েস্ট ও খাবার",
-    "nearestHospitalInline": "নিকটতম হাসপাতাল"
+    "nearestHospitalInline": "নিকটতম হাসপাতাল",
+    "reportProblem": "সমস্যা জানান",
+    "reportTitle": "এখানে কী ভুল?",
+    "reportDetail": "আমরা প্রতিটি রিপোর্ট দেখি",
+    "reportKind": {
+      "hours": "খোলার সময় ভুল",
+      "fee": "প্রবেশ মূল্য ভুল",
+      "closed": "এটি বন্ধ হয়ে গেছে",
+      "location": "পিন ভুল জায়গায় আছে",
+      "other": "অন্য কিছু"
+    },
+    "reportNote": "আরও বলুন (ঐচ্ছিক)",
+    "reportNoteNeeded": "কী ভুল তা বলুন",
+    "reportSend": "রিপোর্ট পাঠান",
+    "reportSending": "পাঠানো হচ্ছে…",
+    "reportThanks": "ধন্যবাদ! আমরা দেখব।",
+    "reportOpen": "আপনি জানিয়েছেন: {{kind}}. আমরা দেখছি।",
+    "reportFixed": "আপনার রিপোর্টের পরে ঠিক করা হয়েছে। ধন্যবাদ!",
+    "reportFixedXp": "আপনার রিপোর্টের পরে ঠিক করা হয়েছে · +{{xp}} XP. ধন্যবাদ!",
+    "reportDismissed": "আমরা আপনার রিপোর্ট দেখেছি এবং তথ্য যেমন ছিল তেমনই রেখেছি।"
   },
   "spot": {
     "paused": "Google Maps-এর তথ্য আজকের জন্য বন্ধ। কাল আবার চেষ্টা করুন।",
