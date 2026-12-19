@@ -5,7 +5,7 @@ import { prisma } from '../src/lib/prisma';
 import { seedCatalogue } from '../src/seed/run';
 import { pastPuneDays, runDailyStats } from '../src/v1/admin/dailyStats.service';
 import { withJobRun } from '../src/v1/admin/jobRun';
-import { setTrafficRedisForTests } from '../src/v1/admin/traffic';
+import { readTraffic, setTrafficRedisForTests } from '../src/v1/admin/traffic';
 import { signedInAdmin } from './adminHelpers';
 import { api, auth, resetUsers, signUp } from './helpers';
 
@@ -264,6 +264,25 @@ describe('traffic', () => {
     const keys = await redis.keys('tour:test:traffic:*');
     const fields = (await Promise.all(keys.filter((k) => k.includes(':h:')).map((k) => redis.hkeys(k)))).flat();
     expect(fields.join(' ')).not.toMatch(new RegExp(`/places/${wada.id}\\b|127\\.0\\.0\\.1|::1`));
+  });
+});
+
+describe('traffic just after midnight in Pune', () => {
+  it("includes today's visitors before the first full UTC hour of the day", async () => {
+    const redis = new IORedis(env.REDIS_URL, { lazyConnect: true, maxRetriesPerRequest: 1 });
+    await redis.connect();
+    try {
+      await clearTraffic(redis);
+      setTrafficRedisForTests(redis);
+      await redis.pfadd('tour:test:traffic:v:2026-12-20', 'someone');
+      const d = await readTraffic('24h', Date.parse('2026-12-19T18:34:00Z')); // 00:04 on the 20th in Pune
+      expect(d.recording && d.visitors.at(-1)).toEqual({ day: '2026-12-20', count: 1 });
+      expect(d.recording && d.series).toHaveLength(24);
+    } finally {
+      setTrafficRedisForTests(null);
+      await clearTraffic(redis);
+      redis.disconnect();
+    }
   });
 });
 
