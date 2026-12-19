@@ -131,7 +131,9 @@ export async function readTraffic(range: TrafficRange, now = Date.now()) {
   const hours = HOURS[range];
   const firstHour = Math.floor(now / HOUR_MS) * HOUR_MS - (hours - 1) * HOUR_MS;
   const hourStarts = Array.from({ length: hours }, (_, i) => firstHour + i * HOUR_MS);
-  const days = [...new Set(hourStarts.map((h) => puneDay(new Date(h))))];
+  // Hours are UTC, so they start at half past in Pune: from 00:00 to 00:30 the current hour began
+  // yesterday, and today has to be added by itself
+  const days = [...new Set([...hourStarts, now].map((h) => puneDay(new Date(h))))];
   if (!redis) return { recording: false as const, range };
 
   const p = redis.pipeline();

@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - User reports (A5b): "Report a problem" on every place (wrong hours, fee, closed, pin or something else, with an optional note) for signed-in people, up to 10 a day, in all 18 languages. Admins see open reports grouped by place and problem on Places & data, fix the place beside what people said, mark it fixed (with an optional +5 XP thank-you each) or dismiss it with a reason. The place screen tells each reporter what happened. Reporters appear as a user number only; closed reports are deleted after 180 days.
 - Kaach design kit in `design-kit/kaach/` (app theme, landing page and admin console designs).
 
+### Fixed
+- Admin traffic: today's visitors are no longer missing between 00:00 and 00:30 Pune time.
+
 ## [2.0.0-alpha] - 2026-12-11
 
 Pune Explorer: PuneTourGuide merged with RoadSoS, rebuilt in TypeScript. Details are in the merged pull requests on GitHub.
