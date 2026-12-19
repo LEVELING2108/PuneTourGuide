@@ -1,7 +1,11 @@
 import { getCachedData, setCachedData } from '../../services/cacheService';
 import { notFound } from '../../lib/errors';
 import { placesRepo, puneMinutesNow, type PlaceRow } from './places.repository';
-import type { PlaceQuery } from './places.schemas';
+import type { PlaceReportKind } from '@prisma/client';
+import type { PlaceQuery, ReportKind } from './places.schemas';
+
+/** XP for a report that led to a fix, when the admin chooses to thank the reporters. */
+export const REPORT_THANKS_XP = 5;
 
 const CACHE_TTL = 600; // 10 minutes (TECH_DESIGN §9.1)
 
@@ -10,6 +14,15 @@ const NEARBY_KM = 3;
 const NEARBY_WIDE_KM = 10;
 const NEARBY_MIN = 3;
 const NEARBY_LIMIT = 6;
+
+/** Your own latest report on a place: the app says it is being checked, fixed (with XP) or left as it is. */
+const reportDto = (r: { kind: PlaceReportKind; status: string; thanked: boolean; createdAt: Date; resolvedAt: Date | null }) => ({
+  kind: r.kind.toLowerCase() as ReportKind,
+  status: r.status.toLowerCase() as 'open' | 'fixed' | 'dismissed',
+  xp: r.thanked ? REPORT_THANKS_XP : 0,
+  createdAt: r.createdAt.toISOString(),
+  resolvedAt: r.resolvedAt?.toISOString() ?? null,
+});
 
 const round1 = (n: number | null) => (n === null || n === undefined ? null : Math.round(n * 10) / 10);
 
@@ -96,8 +109,16 @@ export const placesService = {
   async detail(id: number, userId: number | null, near?: { lat: number; lng: number }) {
     const row = await placesRepo.byId(id, near);
     if (!row) throw notFound('PLACE_NOT_FOUND', 'Place not found');
-    const [dto] = await annotate([toDetail(row)], userId);
-    return dto;
+    const [[dto], mine] = await Promise.all([annotate([toDetail(row)], userId), userId ? placesRepo.myReport(userId, id) : null]);
+    return { ...dto, myReport: mine ? reportDto(mine) : null };
+  },
+
+  /** "Report a problem". A second report of the same open problem is accepted but not stored twice. */
+  async report(userId: number, placeId: number, kind: ReportKind, note: string | null) {
+    if (!(await placesRepo.exists(placeId))) throw notFound('PLACE_NOT_FOUND', 'Place not found');
+    const created = await placesRepo.report(userId, placeId, kind.toUpperCase() as PlaceReportKind, note);
+    const mine = await placesRepo.myReport(userId, placeId);
+    return { created, myReport: mine ? reportDto(mine) : null };
   },
 
   /**

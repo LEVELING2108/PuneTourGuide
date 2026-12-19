@@ -137,6 +137,17 @@ select.inp:focus,textarea.inp:focus{border-color:var(--text);box-shadow:0 0 0 3p
 .hist p{margin:4px 0 0}
 .status-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
 .status-acts p{flex-basis:100%;margin:0}
+/* User reports (A5b) */
+.reports,.reports .said{list-style:none;margin:0;padding:0}
+.reports>li{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+.reports>li:first-child{border-top:0;padding-top:0}
+.reports>li>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.reports p{margin:4px 0 0;overflow-wrap:anywhere}
+.reports .acts{display:flex;gap:8px;flex:none}
+.reports.in-ed>li{flex-direction:column}
+.reports.in-ed>li>div:first-child{width:100%}
+.reports .said{margin-top:6px}
+.reports .said li{display:flex;flex-direction:column;padding:6px 0;border-top:1px dashed var(--line);overflow-wrap:anywhere}
 .btn.off{opacity:.4;pointer-events:none}
 .linkish{border:0;background:none;padding:0;font:inherit;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 

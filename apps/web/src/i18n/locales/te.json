@@ -324,7 +324,26 @@
     "openInGoogle": "Google Mapsలో తెరువు",
     "googleAttribution": "ప్రదేశాలు, రేటింగ్‌లు, ఫోటోలు: Google Maps",
     "questsAndFood": "సైడ్ క్వెస్ట్‌లు మరియు ఆహారం",
-    "nearestHospitalInline": "దగ్గరలోని ఆసుపత్రి"
+    "nearestHospitalInline": "దగ్గరలోని ఆసుపత్రి",
+    "reportProblem": "సమస్యను తెలపండి",
+    "reportTitle": "ఇక్కడ ఏమి తప్పు?",
+    "reportDetail": "ప్రతి నివేదికను మేము తనిఖీ చేస్తాము",
+    "reportKind": {
+      "hours": "తెరిచే వేళలు తప్పు",
+      "fee": "ప్రవేశ రుసుము తప్పు",
+      "closed": "ఇది మూసివేయబడింది",
+      "location": "పిన్ తప్పు చోట ఉంది",
+      "other": "ఇంకేదైనా"
+    },
+    "reportNote": "మరింత చెప్పండి (ఐచ్ఛికం)",
+    "reportNoteNeeded": "ఏమి తప్పో చెప్పండి",
+    "reportSend": "నివేదిక పంపండి",
+    "reportSending": "పంపుతోంది…",
+    "reportThanks": "ధన్యవాదాలు! మేము తనిఖీ చేస్తాము.",
+    "reportOpen": "మీరు తెలిపింది: {{kind}}. మేము తనిఖీ చేస్తున్నాము.",
+    "reportFixed": "మీ నివేదిక తర్వాత సరిచేశాము. ధన్యవాదాలు!",
+    "reportFixedXp": "మీ నివేదిక తర్వాత సరిచేశాము · +{{xp}} XP. ధన్యవాదాలు!",
+    "reportDismissed": "మీ నివేదికను తనిఖీ చేశాము; వివరాలు అలాగే ఉంచాము."
   },
   "spot": {
     "paused": "Google Maps వివరాలు ఈరోజుకు నిలిపివేయబడ్డాయి. రేపు మళ్ళీ ప్రయత్నించండి.",

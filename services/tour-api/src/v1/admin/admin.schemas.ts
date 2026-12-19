@@ -126,3 +126,8 @@ export const placePatchBody = z
   .extend({ expectedUpdatedAt: z.string().datetime() })
   .strict();
 export const placeStatusBody = z.object({ note: z.string().trim().max(300).optional() }).strict();
+
+// ── User reports (A5b) ──────────────────────────────────────────
+export const reportParams = z.object({ id: z.coerce.number().int().positive(), kind: z.enum(['hours', 'fee', 'closed', 'location', 'other']) }).strict();
+export const reportFixBody = z.object({ thank: z.boolean().default(false) }).strict();
+export const reportDismissBody = z.object({ note: z.string().trim().max(300).optional() }).strict();

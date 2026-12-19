@@ -324,7 +324,26 @@
     "openInGoogle": "Google Maps त उगडात",
     "googleAttribution": "जाग्यो, रेटिंग आनी फोटो: Google Maps",
     "questsAndFood": "सायड क्वेस्ट आनी जेवण",
-    "nearestHospitalInline": "लागींचें हॉस्पिटल"
+    "nearestHospitalInline": "लागींचें हॉस्पिटल",
+    "reportProblem": "समस्या कळयात",
+    "reportTitle": "हांगा कितें चुकलां?",
+    "reportDetail": "आमी दरेक तक्रार तपासतात",
+    "reportKind": {
+      "hours": "उगडपाचो वेळ चुकीचो",
+      "fee": "प्रवेश शुल्क चुकीचें",
+      "closed": "हें बंद जालां",
+      "location": "पिन चुकीच्या जाग्यार आसा",
+      "other": "आनीक कितें"
+    },
+    "reportNote": "चड सांगात (वैकल्पीक)",
+    "reportNoteNeeded": "कितें चुकलां तें सांगात",
+    "reportSend": "तक्रार धाडात",
+    "reportSending": "धाडटा…",
+    "reportThanks": "देव बरें करूं! आमी तपासतले.",
+    "reportOpen": "तुमी कळयलें: {{kind}}. आमी तपासतात.",
+    "reportFixed": "तुमच्या तक्रारी उपरांत सारकें केलें. देव बरें करूं!",
+    "reportFixedXp": "तुमच्या तक्रारी उपरांत सारकें केलें · +{{xp}} XP. देव बरें करूं!",
+    "reportDismissed": "आमी तुमची तक्रार तपासली आनी माहिती तशीच दवरली."
   },
   "spot": {
     "paused": "Google Maps ची म्हायती आयच्या दिसा खातीर बंद. फाल्यां परत यत्न करात.",

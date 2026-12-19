@@ -60,6 +60,8 @@ export const tripShareLimit = make('trip-share', 60 * 60_000, 10);
 /** Google Maps reads (photos, ratings, side quests) per account, or per IP for guests. Mount after optionalAuth. */
 export const googleReadLimit = make('google-read', 10 * 60_000, 300, (req, res) => (res.locals.userId ? `u:${res.locals.userId}` : `ip:${ipKey(req)}`));
 /** "Mark as visited" from the Place screen, per account (XP is awarded once per place anyway). */
+/** "Report a problem" on a place: 10 a day per account. Mount after requireAuth. */
+export const placeReportLimit = make('place-report', 24 * 60 * 60_000, 10, (_req, res) => `u:${res.locals.userId}`);
 export const visitLimit = make('visit', 60 * 60_000, 60, (req, res) => `u:${res.locals.userId ?? ipKey(req)}`);
 
 /** Landing-page waitlist sign-ups per IP: stops scripted floods; a shared carrier IP still fits a crowd. */

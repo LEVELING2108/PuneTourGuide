@@ -4,12 +4,13 @@
  * Edits go live at once: the place caches are cleared after every change. Offline packs people
  * already downloaded keep the old details until they download again.
  */
-import type { Place, PlaceStatus, Prisma } from '@prisma/client';
+import type { Place, PlaceReportKind, PlaceStatus, Prisma } from '@prisma/client';
 import type { z } from 'zod';
 import { badRequest, conflict, notFound } from '../../lib/errors';
 import { nearestHospital } from '../../seed/catalogue';
 import { invalidateCache } from '../../services/cacheService';
 import { helpRepo } from '../help/help.repository';
+import { REPORT_THANKS_XP } from '../places/places.service';
 import type { AuditEntry } from './admin.repository';
 import type { placeCreateBody, placePatchBody, placesQuery } from './admin.schemas';
 import { adminPlacesRepo, type AdminPlaceListRow } from './adminPlaces.repository';
@@ -137,7 +138,7 @@ function whereFor(q: Query): Prisma.PlaceWhereInput {
   return and.length ? { AND: and } : {};
 }
 
-const listItem = (p: AdminPlaceListRow, checkIns7d: number) => ({
+const listItem = (p: AdminPlaceListRow, checkIns7d: number, openReports: number) => ({
   id: p.id,
   name: p.name,
   nameMr: p.name_mr || null,
@@ -150,22 +151,56 @@ const listItem = (p: AdminPlaceListRow, checkIns7d: number) => ({
   opensAt: p.opensAt,
   closesAt: p.closesAt,
   checkIns7d,
+  openReports,
   updatedAt: p.updatedAt.toISOString(),
   editedAt: p.adminEditedAt?.toISOString() ?? null,
 });
 
+type OpenReport = Awaited<ReturnType<typeof adminPlacesRepo.openReports>>[number];
+const kindOf = (k: PlaceReportKind) => k.toLowerCase() as Lowercase<PlaceReportKind>;
+
+/** Reports grouped by place and problem, the biggest and newest first. Reporters by user id only. */
+function groupReports(rows: OpenReport[]) {
+  const groups = new Map<string, { placeId: number; place: string; placeStatus: string; kind: string; reports: { id: number; userId: number; note: string | null; createdAt: string }[] }>();
+  for (const r of rows) {
+    const key = `${r.placeId}:${r.kind}`;
+    const g = groups.get(key) ?? { placeId: r.placeId, place: r.place.name, placeStatus: status(r.place.status), kind: kindOf(r.kind), reports: [] };
+    g.reports.push({ id: r.id, userId: r.userId, note: r.note, createdAt: r.createdAt.toISOString() });
+    groups.set(key, g);
+  }
+  return [...groups.values()]
+    .map((g) => ({ ...g, count: g.reports.length, people: new Set(g.reports.map((r) => r.userId)).size, lastAt: g.reports[0].createdAt }))
+    .sort((a, b) => b.count - a.count || b.lastAt.localeCompare(a.lastAt));
+}
+
 export const adminPlacesService = {
+  async reports() {
+    return { groups: groupReports(await adminPlacesRepo.openReports()) };
+  },
+
+  /**
+   * Fixed or dismissed: closes every open report of that problem on that place. Fixed can thank
+   * each reporter with XP once; the app shows them the outcome on the place.
+   */
+  async resolveReports(placeId: number, kind: Lowercase<PlaceReportKind>, outcome: 'fixed' | 'dismissed', thank: boolean, adminId: number, entry: (meta: Record<string, string | number | boolean>) => AuditEntry) {
+    if (!(await adminPlacesRepo.byId(placeId))) throw notFound('PLACE_NOT_FOUND', 'No place with that id');
+    const xp = outcome === 'fixed' && thank ? REPORT_THANKS_XP : 0;
+    const counts = await adminPlacesRepo.resolveReports(placeId, kind.toUpperCase() as PlaceReportKind, outcome === 'fixed' ? 'FIXED' : 'DISMISSED', adminId, xp, (c) =>
+      entry({ kind, reports: c.reports, people: c.people, xpEach: xp })
+    );
+    if (!counts.reports) throw conflict('NO_OPEN_REPORTS', 'There are no open reports of this problem any more.');
+    return { ...counts, xpEach: xp };
+  },
+
   async list(q: Query) {
     const where = whereFor(q);
     const skip = q.cursor ?? 0;
     const [rows, total, totals] = await Promise.all([adminPlacesRepo.list(where, q.limit + 1, skip), adminPlacesRepo.count(where), adminPlacesRepo.totals()]);
     const page = rows.slice(0, q.limit);
-    const checkIns = await adminPlacesRepo.checkIns(
-      page.map((p) => p.id),
-      new Date(Date.now() - WEEK_MS)
-    );
+    const ids = page.map((p) => p.id);
+    const [checkIns, reports] = await Promise.all([adminPlacesRepo.checkIns(ids, new Date(Date.now() - WEEK_MS)), adminPlacesRepo.openReportCounts(ids)]);
     return {
-      items: page.map((p) => listItem(p, checkIns.get(p.id) ?? 0)),
+      items: page.map((p) => listItem(p, checkIns.get(p.id) ?? 0, reports.get(p.id) ?? 0)),
       total,
       nextCursor: rows.length > q.limit ? skip + q.limit : null,
       totals,
@@ -175,7 +210,7 @@ export const adminPlacesService = {
   async detail(id: number) {
     const p = await adminPlacesRepo.byId(id);
     if (!p) throw notFound('PLACE_NOT_FOUND', 'No place with that id');
-    const [usage, history] = await Promise.all([adminPlacesRepo.usage(id, new Date(Date.now() - WEEK_MS)), adminPlacesRepo.history(id)]);
+    const [usage, history, reports] = await Promise.all([adminPlacesRepo.usage(id, new Date(Date.now() - WEEK_MS)), adminPlacesRepo.history(id), adminPlacesRepo.openReports(id)]);
     const f = fieldsOf(p);
     return {
       id: p.id,
@@ -191,6 +226,7 @@ export const adminPlacesService = {
       createdAt: p.createdAt.toISOString(),
       updatedAt: p.updatedAt.toISOString(),
       editedAt: p.adminEditedAt?.toISOString() ?? null,
+      reports: groupReports(reports),
       history: history.map((h) => ({ id: h.id, at: h.at.toISOString(), action: h.action, admin: h.admin.name, changes: (h.meta ?? {}) as Record<string, string> })),
     };
   },

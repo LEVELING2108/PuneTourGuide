@@ -324,7 +324,26 @@
     "openInGoogle": "Google Mapsରେ ଖୋଲନ୍ତୁ",
     "googleAttribution": "ସ୍ଥାନ, ରେଟିଂ ଓ ଫଟୋ: Google Maps",
     "questsAndFood": "ସାଇଡ କ୍ୱେଷ୍ଟ ଓ ଖାଦ୍ୟ",
-    "nearestHospitalInline": "ନିକଟତମ ହସ୍ପିଟାଲ"
+    "nearestHospitalInline": "ନିକଟତମ ହସ୍ପିଟାଲ",
+    "reportProblem": "ସମସ୍ୟା ଜଣାନ୍ତୁ",
+    "reportTitle": "ଏଠାରେ କ'ଣ ଭୁଲ?",
+    "reportDetail": "ଆମେ ପ୍ରତ୍ୟେକ ରିପୋର୍ଟ ଯାଞ୍ଚ କରୁ",
+    "reportKind": {
+      "hours": "ଖୋଲିବା ସମୟ ଭୁଲ",
+      "fee": "ପ୍ରବେଶ ଶୁଳ୍କ ଭୁଲ",
+      "closed": "ଏହା ବନ୍ଦ ହୋଇଯାଇଛି",
+      "location": "ପିନ୍ ଭୁଲ ସ୍ଥାନରେ ଅଛି",
+      "other": "ଅନ୍ୟ କିଛି"
+    },
+    "reportNote": "ଅଧିକ କୁହନ୍ତୁ (ଇଚ୍ଛାଧୀନ)",
+    "reportNoteNeeded": "କ'ଣ ଭୁଲ କୁହନ୍ତୁ",
+    "reportSend": "ରିପୋର୍ଟ ପଠାନ୍ତୁ",
+    "reportSending": "ପଠାଯାଉଛି…",
+    "reportThanks": "ଧନ୍ୟବାଦ! ଆମେ ଯାଞ୍ଚ କରିବୁ।",
+    "reportOpen": "ଆପଣ ଜଣାଇଛନ୍ତି: {{kind}}. ଆମେ ଯାଞ୍ଚ କରୁଛୁ।",
+    "reportFixed": "ଆପଣଙ୍କ ରିପୋର୍ଟ ପରେ ଠିକ୍ କରାଗଲା। ଧନ୍ୟବାଦ!",
+    "reportFixedXp": "ଆପଣଙ୍କ ରିପୋର୍ଟ ପରେ ଠିକ୍ କରାଗଲା · +{{xp}} XP. ଧନ୍ୟବାଦ!",
+    "reportDismissed": "ଆମେ ଆପଣଙ୍କ ରିପୋର୍ଟ ଯାଞ୍ଚ କଲୁ ଏବଂ ତଥ୍ୟ ଯେମିତି ଥିଲା ସେମିତି ରଖିଲୁ।"
   },
   "spot": {
     "paused": "Google Maps ତଥ୍ୟ ଆଜି ପାଇଁ ବନ୍ଦ। କାଲି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",

@@ -324,7 +324,26 @@
     "openInGoogle": "Google Mapsમાં ખોલો",
     "googleAttribution": "સ્થળો, રેટિંગ અને ફોટા: Google Maps",
     "questsAndFood": "સાઇડ ક્વેસ્ટ અને ખાવાનું",
-    "nearestHospitalInline": "નજીકની હોસ્પિટલ"
+    "nearestHospitalInline": "નજીકની હોસ્પિટલ",
+    "reportProblem": "સમસ્યા જણાવો",
+    "reportTitle": "અહીં શું ખોટું છે?",
+    "reportDetail": "અમે દરેક રિપોર્ટ તપાસીએ છીએ",
+    "reportKind": {
+      "hours": "ખુલવાનો સમય ખોટો છે",
+      "fee": "પ્રવેશ ફી ખોટી છે",
+      "closed": "આ બંધ થઈ ગયું છે",
+      "location": "પિન ખોટી જગ્યાએ છે",
+      "other": "બીજું કંઈક"
+    },
+    "reportNote": "વધુ જણાવો (વૈકલ્પિક)",
+    "reportNoteNeeded": "શું ખોટું છે તે જણાવો",
+    "reportSend": "રિપોર્ટ મોકલો",
+    "reportSending": "મોકલી રહ્યા છીએ…",
+    "reportThanks": "આભાર! અમે તપાસીશું.",
+    "reportOpen": "તમે જણાવ્યું: {{kind}}. અમે તપાસી રહ્યા છીએ.",
+    "reportFixed": "તમારા રિપોર્ટ પછી સુધાર્યું. આભાર!",
+    "reportFixedXp": "તમારા રિપોર્ટ પછી સુધાર્યું · +{{xp}} XP. આભાર!",
+    "reportDismissed": "અમે તમારો રિપોર્ટ તપાસ્યો અને માહિતી જેમ છે તેમ રાખી."
   },
   "spot": {
     "paused": "Google Mapsની માહિતી આજ માટે અટકાવી છે. કાલે ફરી પ્રયાસ કરો.",
