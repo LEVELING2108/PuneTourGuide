@@ -7,7 +7,7 @@ const inBox = (b: BBox) => ({ latitude: { gte: b.south, lte: b.north }, longitud
 export const offlineRepo = {
   places: (b: BBox) =>
     prisma.place.findMany({
-      where: { curated: true, ...inBox(b) },
+      where: { curated: true, status: 'PUBLISHED', ...inBox(b) },
       orderBy: { popularity: 'desc' },
       select: {
         id: true,

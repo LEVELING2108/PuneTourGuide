@@ -118,6 +118,9 @@ export const api = <T,>(path: string, init?: RequestInit): Promise<T> => signedI
 /** A signed-in change. */
 export const post = <T,>(path: string, body: object) => api<T>(path, { method: 'POST', body: JSON.stringify(body) });
 
+/** A signed-in partial update. */
+export const patch = <T,>(path: string, body: object) => api<T>(path, { method: 'PATCH', body: JSON.stringify(body) });
+
 /** A signed-in request whose answer is a file; saved under the name the server gives. */
 export async function download(path: string, body: object): Promise<{ rows: number }> {
   const res = await signedIn(() => request(path, { method: 'POST', body: JSON.stringify(body) }));

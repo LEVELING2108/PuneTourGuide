@@ -9,6 +9,7 @@ import { ADMIN_REFRESH_COOKIE, clearAdminRefreshCookie, setAdminRefreshCookie } 
 import { adminEnabled, currentAdmin, guardAdminResponses, requireAdmin } from './middleware';
 import dataRoutes from './data.routes';
 import userActionsRoutes from './userActions.routes';
+import placesRoutes from './adminPlaces.routes';
 
 /**
  * /api/v1/admin: the admin console's API (design-kit/kaach/admin/docs/ADMIN.md §6).
@@ -105,5 +106,7 @@ router.use(requireAdmin, adminApiLimit);
 router.use(dataRoutes);
 // Reveal, password reset, sign-out, suspend, restore, export, delete
 router.use(userActionsRoutes);
+// Places & data: list, edit, add, publish, hide, show
+router.use(placesRoutes);
 
 export default router;
