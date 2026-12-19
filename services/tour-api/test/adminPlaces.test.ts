@@ -284,3 +284,126 @@ describe('the seed leaves admin edits alone', () => {
     await prisma.place.update({ where: { id: sinhagad.id }, data: { status: 'PUBLISHED' } });
   });
 });
+
+describe('user reports', () => {
+  const report = (token: string, id: number, body: object) => api().post(`/api/v1/places/${id}/reports`).set(auth(token)).send(body);
+  const xpOf = async (id: number) => (await prisma.user.findUniqueOrThrow({ where: { id }, select: { xp: true } })).xp;
+
+  beforeEach(() => prisma.placeReport.deleteMany());
+
+  it('needs a signed-in user, a published place, and a note for "other"', async () => {
+    const id = await addPlace();
+    expect((await api().post(`/api/v1/places/${id}/reports`).send({ kind: 'hours' })).status).toBe(401);
+    const u = await signUp();
+    const other = await report(u.token, id, { kind: 'other' });
+    expect([other.status, other.body.error.code]).toEqual([400, 'VALIDATION_FAILED']);
+    expect((await report(u.token, id, { kind: 'wrong' })).status).toBe(400);
+    const draft = await addPlace({ name: 'Zz Admin Test Wada draft' }, false);
+    expect((await report(u.token, draft, { kind: 'hours' })).status).toBe(404);
+  });
+
+  it('keeps one open report per person and problem, and shows it on the place', async () => {
+    const id = await addPlace();
+    const u = await signUp();
+    const first = await report(u.token, id, { kind: 'hours', note: 'Closes at 1:30 on weekdays' });
+    expect(first.status).toBe(201);
+    expect(first.body.data).toMatchObject({ created: true, myReport: { kind: 'hours', status: 'open', xp: 0 } });
+    const again = await report(u.token, id, { kind: 'hours', note: 'Still wrong' });
+    expect(again.body.data.created).toBe(false);
+    expect(await prisma.placeReport.count({ where: { placeId: id } })).toBe(1);
+
+    const detail = await api().get(`/api/v1/places/${id}`).set(auth(u.token));
+    expect(detail.body.data.myReport).toMatchObject({ kind: 'hours', status: 'open' });
+    // Nobody else sees it
+    expect((await api().get(`/api/v1/places/${id}`)).body.data.myReport).toBeNull();
+  });
+
+  it('allows 10 reports a day per person', async () => {
+    const u = await signUp();
+    const ids = await prisma.place.findMany({ where: { curated: true, status: 'PUBLISHED' }, take: 11, select: { id: true } });
+    const limited = (id: number) => api().post(`/api/v1/places/${id}/reports`).set(auth(u.token)).set('X-Test-Rate-Limit', 'on').send({ kind: 'fee' });
+    for (const p of ids.slice(0, 10)) expect((await limited(p.id)).status).toBe(201);
+    expect((await limited(ids[10].id)).status).toBe(429);
+    // Per account: someone else can still report
+    const other = await signUp();
+    expect((await api().post(`/api/v1/places/${ids[10].id}/reports`).set(auth(other.token)).set('X-Test-Rate-Limit', 'on').send({ kind: 'fee' })).status).toBe(201);
+  });
+
+  it('groups open reports for admins, by user id only', async () => {
+    const id = await addPlace();
+    const [a, b] = [await signUp(), await signUp()];
+    await report(a.token, id, { kind: 'hours', note: 'Closes at 1:30' });
+    await report(b.token, id, { kind: 'hours' });
+    await report(b.token, id, { kind: 'fee', note: '₹20 now' });
+
+    const res = await as(admins.SUPPORT).get('/places/reports');
+    expect(res.status).toBe(200);
+    const groups = res.body.data.groups.filter((g: { placeId: number }) => g.placeId === id);
+    expect(groups.map((g: { kind: string; count: number }) => [g.kind, g.count])).toEqual([
+      ['hours', 2],
+      ['fee', 1],
+    ]);
+    expect(groups[0].reports[1]).toMatchObject({ userId: a.user.id, note: 'Closes at 1:30' });
+    expect(JSON.stringify(res.body)).not.toContain(a.email);
+
+    expect((await as(admins.VIEWER).get('/places/reports')).status).toBe(403);
+    const list = await as(admins.OWNER).get('/places').query({ q: 'Zz Admin Test' });
+    expect(list.body.data.items[0].openReports).toBe(3);
+    expect(list.body.data.totals.openReports).toBe(3);
+    expect((await detail(id)).reports).toHaveLength(2);
+  });
+
+  it('fixing thanks each reporter once with 5 XP, and the app tells them', async () => {
+    const id = await addPlace();
+    const [a, b] = [await signUp(), await signUp()];
+    await report(a.token, id, { kind: 'hours' });
+    await report(b.token, id, { kind: 'hours' });
+    await report(b.token, id, { kind: 'fee' });
+    const before = [await xpOf(a.user.id), await xpOf(b.user.id)];
+
+    const fix = await as(admins.SUPPORT).post(`/places/${id}/reports/hours/fix`, { thank: true });
+    expect(fix.status).toBe(200);
+    expect(fix.body.data).toEqual({ reports: 2, people: 2, xpEach: 5 });
+    expect([await xpOf(a.user.id), await xpOf(b.user.id)]).toEqual([before[0] + 5, before[1] + 5]);
+    expect(await lastAudit()).toMatchObject({ action: 'place.reports.fix', adminId: admins.SUPPORT.id, targetId: String(id), meta: { kind: 'hours', reports: 2, people: 2, xpEach: 5 } });
+
+    const mine = await api().get(`/api/v1/places/${id}`).set(auth(a.token));
+    expect(mine.body.data.myReport).toMatchObject({ kind: 'hours', status: 'fixed', xp: 5 });
+    // The fee report is still open; fixing hours again finds nothing
+    expect(await prisma.placeReport.count({ where: { placeId: id, status: 'OPEN' } })).toBe(1);
+    const again = await as(admins.SUPPORT).post(`/places/${id}/reports/hours/fix`, { thank: true });
+    expect([again.status, again.body.error.code]).toEqual([409, 'NO_OPEN_REPORTS']);
+    expect(await xpOf(a.user.id)).toBe(before[0] + 5);
+    // A new report of the same problem can be made once the old one is closed
+    expect((await report(a.token, id, { kind: 'hours' })).body.data.created).toBe(true);
+  });
+
+  it('dismissing closes the reports without XP, with the admin’s note in the audit log', async () => {
+    const id = await addPlace();
+    const u = await signUp();
+    await report(u.token, id, { kind: 'closed', note: 'Shut today' });
+    const xp = await xpOf(u.user.id);
+    const res = await as(admins.OWNER).post(`/places/${id}/reports/closed/dismiss`, { note: 'Only closed for a festival' });
+    expect(res.body.data).toEqual({ reports: 1, people: 1, xpEach: 0 });
+    expect(await xpOf(u.user.id)).toBe(xp);
+    expect(await lastAudit()).toMatchObject({ action: 'place.reports.dismiss', meta: { kind: 'closed', note: 'Only closed for a festival' } });
+    expect((await api().get(`/api/v1/places/${id}`).set(auth(u.token))).body.data.myReport).toMatchObject({ status: 'dismissed', xp: 0 });
+  });
+
+  it('goes when the account is deleted, and closed reports go after 180 days', async () => {
+    const id = await addPlace();
+    const u = await signUp();
+    await report(u.token, id, { kind: 'fee' });
+    await prisma.user.delete({ where: { id: u.user.id } });
+    expect(await prisma.placeReport.count({ where: { placeId: id } })).toBe(0);
+
+    const v = await signUp();
+    await report(v.token, id, { kind: 'fee' });
+    await report(v.token, id, { kind: 'hours' });
+    await prisma.placeReport.updateMany({ where: { placeId: id, kind: 'FEE' }, data: { status: 'FIXED', resolvedAt: new Date(Date.now() - 181 * 86_400_000) } });
+    const { runCleanup } = await import('../src/v1/maintenance/cleanup.service');
+    const results = await runCleanup();
+    expect(results.find((r) => r.name === 'closed place reports')?.rows).toBe(1);
+    expect(await prisma.placeReport.findMany({ where: { placeId: id }, select: { kind: true } })).toEqual([{ kind: 'HOURS' }]);
+  });
+});

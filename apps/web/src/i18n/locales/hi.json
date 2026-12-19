@@ -324,7 +324,26 @@
     "openInGoogle": "Google Maps में खोलें",
     "googleAttribution": "जगहें, रेटिंग और फ़ोटो: Google Maps",
     "questsAndFood": "साइड क्वेस्ट और खाना",
-    "nearestHospitalInline": "सबसे पास का अस्पताल"
+    "nearestHospitalInline": "सबसे पास का अस्पताल",
+    "reportProblem": "समस्या बताएँ",
+    "reportTitle": "यहाँ क्या गलत है?",
+    "reportDetail": "हम हर रिपोर्ट जाँचते हैं",
+    "reportKind": {
+      "hours": "खुलने का समय गलत है",
+      "fee": "प्रवेश शुल्क गलत है",
+      "closed": "यह बंद हो गया है",
+      "location": "पिन गलत जगह पर है",
+      "other": "कुछ और"
+    },
+    "reportNote": "और बताएँ (वैकल्पिक)",
+    "reportNoteNeeded": "बताएँ क्या गलत है",
+    "reportSend": "रिपोर्ट भेजें",
+    "reportSending": "भेज रहे हैं…",
+    "reportThanks": "धन्यवाद! हम इसे जाँचेंगे।",
+    "reportOpen": "आपने बताया: {{kind}}. हम जाँच रहे हैं।",
+    "reportFixed": "आपकी रिपोर्ट के बाद ठीक किया गया। धन्यवाद!",
+    "reportFixedXp": "आपकी रिपोर्ट के बाद ठीक किया गया · +{{xp}} XP. धन्यवाद!",
+    "reportDismissed": "हमने आपकी रिपोर्ट जाँची और जानकारी वैसी ही रखी।"
   },
   "spot": {
     "paused": "Google Maps की जानकारी आज के लिए रुकी है। कल फिर कोशिश करें।",

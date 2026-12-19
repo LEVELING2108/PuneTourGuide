@@ -1,4 +1,4 @@
-import { Prisma } from '@prisma/client';
+import { Prisma, type PlaceReportKind } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
 import type { PlaceQuery } from './places.schemas';
 
@@ -163,6 +163,26 @@ export const placesRepo = {
         tx.user.findUniqueOrThrow({ where: { id: userId }, select: { xp: true } }),
       ]);
       return { stampCollected: count === 1, xpAwarded: count === 1 ? xp : 0, totalXp: user.xp, visitedAt: stamp.collectedAt };
+    }),
+
+  /**
+   * A report, unless this person already has an open one for the same place and problem: then
+   * that one is kept as it is. Returns whether a new one was made.
+   */
+  report: (userId: number, placeId: number, kind: PlaceReportKind, note: string | null) =>
+    prisma.$transaction(async (tx) => {
+      const open = await tx.placeReport.findFirst({ where: { userId, placeId, kind, status: 'OPEN' }, select: { id: true } });
+      if (open) return false;
+      await tx.placeReport.create({ data: { userId, placeId, kind, note } });
+      return true;
+    }),
+
+  /** This person's latest report on the place, for the note on the Place screen. */
+  myReport: (userId: number, placeId: number) =>
+    prisma.placeReport.findFirst({
+      where: { userId, placeId },
+      orderBy: { id: 'desc' },
+      select: { kind: true, status: true, thanked: true, createdAt: true, resolvedAt: true },
     }),
 
   /** Only a published place can be newly saved. */

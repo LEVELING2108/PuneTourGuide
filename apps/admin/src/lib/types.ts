@@ -223,13 +223,14 @@ export type PlaceRow = {
   checkIns7d: number;
   updatedAt: string;
   editedAt: string | null;
+  openReports: number;
 };
 
 export type PlacesPage = {
   items: PlaceRow[];
   total: number;
   nextCursor: number | null;
-  totals: { published: number; drafts: number; hidden: number; sideQuests: number; missingMarathi: number };
+  totals: { published: number; drafts: number; hidden: number; sideQuests: number; missingMarathi: number; openReports: number };
 };
 
 /** What an admin edits. `pin` is [latitude, longitude]: public catalogue data, not a person's position. */
@@ -265,4 +266,20 @@ export type PlaceDetail = Omit<PlaceFields, 'pin'> & {
   updatedAt: string;
   editedAt: string | null;
   history: { id: number; at: string; action: string; admin: string; changes: Record<string, string> }[];
+  reports: ReportGroup[];
+};
+
+// ── User reports (A5b) ──────────────────────────────────────────
+export type ReportKind = 'hours' | 'fee' | 'closed' | 'location' | 'other';
+
+/** Open reports of one problem on one place. Reporters are user ids only. */
+export type ReportGroup = {
+  placeId: number;
+  place: string;
+  placeStatus: PlaceStatus;
+  kind: ReportKind;
+  reports: { id: number; userId: number; note: string | null; createdAt: string }[];
+  count: number;
+  people: number;
+  lastAt: string;
 };

@@ -324,7 +324,26 @@
     "openInGoogle": "Google Maps मे खोलू",
     "googleAttribution": "स्थान, रेटिंग आ फोटो: Google Maps",
     "questsAndFood": "साइड क्वेस्ट आ भोजन",
-    "nearestHospitalInline": "सबसँ लगक अस्पताल"
+    "nearestHospitalInline": "सबसँ लगक अस्पताल",
+    "reportProblem": "समस्या बताउ",
+    "reportTitle": "एतय की गलत अछि?",
+    "reportDetail": "हम सभ प्रत्येक रिपोर्ट जाँचैत छी",
+    "reportKind": {
+      "hours": "खुजबाक समय गलत अछि",
+      "fee": "प्रवेश शुल्क गलत अछि",
+      "closed": "ई बंद भ' गेल अछि",
+      "location": "पिन गलत ठाम पर अछि",
+      "other": "किछु आर"
+    },
+    "reportNote": "आर बताउ (वैकल्पिक)",
+    "reportNoteNeeded": "बताउ की गलत अछि",
+    "reportSend": "रिपोर्ट पठाउ",
+    "reportSending": "पठा रहल छी…",
+    "reportThanks": "धन्यवाद! हम सभ जाँचब।",
+    "reportOpen": "अहाँ बतेलहुँ: {{kind}}. हम सभ जाँचि रहल छी।",
+    "reportFixed": "अहाँक रिपोर्टक बाद ठीक कएल गेल। धन्यवाद!",
+    "reportFixedXp": "अहाँक रिपोर्टक बाद ठीक कएल गेल · +{{xp}} XP. धन्यवाद!",
+    "reportDismissed": "हम सभ अहाँक रिपोर्ट जाँचलहुँ आ जानकारी ओहिना रखलहुँ।"
   },
   "spot": {
     "paused": "Google Maps जानकारी आजुक लेल रोकल गेल अछि। काल्हि फेर प्रयास करू।",

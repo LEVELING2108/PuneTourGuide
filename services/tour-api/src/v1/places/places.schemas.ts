@@ -41,3 +41,20 @@ export const placeQuerySchema = z
   .strict();
 
 export type PlaceQuery = z.infer<typeof placeQuerySchema>;
+
+export const REPORT_KINDS = ['hours', 'fee', 'closed', 'location', 'other'] as const;
+export type ReportKind = (typeof REPORT_KINDS)[number];
+
+/** "Report a problem": what is wrong, and optionally what the person saw. "Other" needs the note. */
+export const placeReportSchema = z
+  .object({
+    kind: z.enum(REPORT_KINDS),
+    note: z
+      .string()
+      .trim()
+      .max(500)
+      .optional()
+      .transform((v) => v || null),
+  })
+  .strict()
+  .refine((r) => r.kind !== 'other' || !!r.note, { message: 'Say what is wrong', path: ['note'] });

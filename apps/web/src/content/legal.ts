@@ -29,6 +29,7 @@ export const privacy = (): LegalDoc => ({
         'Medical information (optional): blood group, allergies, medicines and notes. It is encrypted on our server and included only in the SOS text sent to your emergency contacts.',
         'Profile photo (optional): re-encoded on upload, which removes location and camera details from the file.',
         'Plans, trip history, saved places, stamps and XP: to provide those features.',
+        'Place reports (optional): when you report a problem with a place, we keep what was wrong, your note and your account id, so our team can check it and tell you what happened. Our team sees your account number, not your name or contact details. Reports are deleted 180 days after they are closed, or when you delete your account.',
         'Android waitlist (on our website, no account needed): only your email address, to send you one email with the Android app link. Nothing else is sent to it.',
         'Technical logs: time, request id, page path and result of each request, kept 14 to 30 days for security and fixing faults. They never contain passwords, codes, tokens, medical information or message text, and phone numbers are masked.',
       ],

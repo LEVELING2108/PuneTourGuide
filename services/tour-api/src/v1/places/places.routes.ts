@@ -1,10 +1,10 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { handle, ok } from '../../lib/http';
-import { visitLimit } from '../../middleware/limits';
+import { placeReportLimit, visitLimit } from '../../middleware/limits';
 import { maybeUserId, optionalAuth, requireAuth, userId } from '../../middleware/requireAuth';
 import { idParam, input, validate } from '../../middleware/validate';
-import { placeQuerySchema, type PlaceQuery } from './places.schemas';
+import { placeQuerySchema, placeReportSchema, type PlaceQuery } from './places.schemas';
 import { placesService } from './places.service';
 
 const router = Router();
@@ -60,6 +60,18 @@ router.post(
   visitLimit,
   validate({ params: idParam }),
   handle(async (_req, res) => ok(res, await placesService.visit(userId(res), input<unknown, unknown, { id: number }>(res).params.id)))
+);
+
+/** "Report a problem": signed in only, 10 a day. The note is never logged. */
+router.post(
+  '/:id/reports',
+  requireAuth,
+  placeReportLimit,
+  validate({ params: idParam, body: placeReportSchema }),
+  handle(async (_req, res) => {
+    const { body, params } = input<z.infer<typeof placeReportSchema>, unknown, { id: number }>(res);
+    return ok(res, await placesService.report(userId(res), params.id, body.kind, body.note), undefined, 201);
+  })
 );
 
 router.put(
