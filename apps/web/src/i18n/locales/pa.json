@@ -324,7 +324,26 @@
     "openInGoogle": "Google Maps ਵਿੱਚ ਖੋਲ੍ਹੋ",
     "googleAttribution": "ਥਾਵਾਂ, ਰੇਟਿੰਗਾਂ ਅਤੇ ਫ਼ੋਟੋਆਂ: Google Maps",
     "questsAndFood": "ਸਾਈਡ ਕੁਐਸਟ ਅਤੇ ਖਾਣਾ",
-    "nearestHospitalInline": "ਸਭ ਤੋਂ ਨੇੜੇ ਹਸਪਤਾਲ"
+    "nearestHospitalInline": "ਸਭ ਤੋਂ ਨੇੜੇ ਹਸਪਤਾਲ",
+    "reportProblem": "ਸਮੱਸਿਆ ਦੱਸੋ",
+    "reportTitle": "ਇੱਥੇ ਕੀ ਗਲਤ ਹੈ?",
+    "reportDetail": "ਅਸੀਂ ਹਰ ਰਿਪੋਰਟ ਜਾਂਚਦੇ ਹਾਂ",
+    "reportKind": {
+      "hours": "ਖੁੱਲ੍ਹਣ ਦਾ ਸਮਾਂ ਗਲਤ ਹੈ",
+      "fee": "ਦਾਖਲਾ ਫੀਸ ਗਲਤ ਹੈ",
+      "closed": "ਇਹ ਬੰਦ ਹੋ ਗਿਆ ਹੈ",
+      "location": "ਪਿੰਨ ਗਲਤ ਥਾਂ 'ਤੇ ਹੈ",
+      "other": "ਕੁਝ ਹੋਰ"
+    },
+    "reportNote": "ਹੋਰ ਦੱਸੋ (ਵਿਕਲਪਿਕ)",
+    "reportNoteNeeded": "ਦੱਸੋ ਕੀ ਗਲਤ ਹੈ",
+    "reportSend": "ਰਿਪੋਰਟ ਭੇਜੋ",
+    "reportSending": "ਭੇਜ ਰਹੇ ਹਾਂ…",
+    "reportThanks": "ਧੰਨਵਾਦ! ਅਸੀਂ ਜਾਂਚਾਂਗੇ।",
+    "reportOpen": "ਤੁਸੀਂ ਦੱਸਿਆ: {{kind}}. ਅਸੀਂ ਜਾਂਚ ਰਹੇ ਹਾਂ।",
+    "reportFixed": "ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਤੋਂ ਬਾਅਦ ਠੀਕ ਕੀਤਾ। ਧੰਨਵਾਦ!",
+    "reportFixedXp": "ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਤੋਂ ਬਾਅਦ ਠੀਕ ਕੀਤਾ · +{{xp}} XP. ਧੰਨਵਾਦ!",
+    "reportDismissed": "ਅਸੀਂ ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਜਾਂਚੀ ਅਤੇ ਜਾਣਕਾਰੀ ਉਵੇਂ ਹੀ ਰੱਖੀ।"
   },
   "spot": {
     "paused": "Google Maps ਜਾਣਕਾਰੀ ਅੱਜ ਲਈ ਰੁਕੀ ਹੋਈ ਹੈ। ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",

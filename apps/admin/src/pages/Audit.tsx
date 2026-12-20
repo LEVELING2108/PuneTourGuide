@@ -31,6 +31,8 @@ const ACTIONS: Record<string, string> = {
   'place.hide': 'Hid a place',
   'place.show': 'Showed a place again',
   'place.discard': 'Deleted a draft place',
+  'place.reports.fix': 'Fixed what people reported',
+  'place.reports.dismiss': 'Dismissed user reports',
 };
 
 const FILTERS = [

@@ -2,7 +2,7 @@
  * Places as the admin console reads and changes them (A5a). Every change saves its audit entry in
  * the same transaction: if the entry can't be written, the place doesn't change.
  */
-import type { PlaceStatus, Prisma } from '@prisma/client';
+import type { PlaceReportKind, PlaceStatus, Prisma } from '@prisma/client';
 import { conflict } from '../../lib/errors';
 import { prisma } from '../../lib/prisma';
 import type { AuditEntry } from './admin.repository';
@@ -35,14 +35,15 @@ export const adminPlacesRepo = {
 
   /** The numbers at the top of the Places page. */
   async totals() {
-    const [published, drafts, hidden, sideQuests, noMarathi] = await Promise.all([
+    const [published, drafts, hidden, sideQuests, noMarathi, openReports] = await Promise.all([
       prisma.place.count({ where: { curated: true, status: 'PUBLISHED' } }),
       prisma.place.count({ where: { status: 'DRAFT' } }),
       prisma.place.count({ where: { status: 'HIDDEN' } }),
       prisma.place.count({ where: { curated: false } }),
       prisma.place.count({ where: { curated: true, status: { not: 'HIDDEN' }, ...missingMarathi } }),
+      prisma.placeReport.count({ where: { status: 'OPEN' } }),
     ]);
-    return { published, drafts, hidden, sideQuests, missingMarathi: noMarathi };
+    return { published, drafts, hidden, sideQuests, missingMarathi: noMarathi, openReports };
   },
 
   missingMarathi,
@@ -53,6 +54,42 @@ export const adminPlacesRepo = {
     const rows = await prisma.stamp.groupBy({ by: ['placeId'], where: { placeId: { in: placeIds }, collectedAt: { gte: since } }, _count: { _all: true } });
     return new Map(rows.map((r) => [r.placeId, r._count._all]));
   },
+
+  /** Open reports per place, for the list's Reports column. */
+  async openReportCounts(placeIds: number[]) {
+    if (!placeIds.length) return new Map<number, number>();
+    const rows = await prisma.placeReport.groupBy({ by: ['placeId'], where: { placeId: { in: placeIds }, status: 'OPEN' }, _count: { _all: true } });
+    return new Map(rows.map((r) => [r.placeId, r._count._all]));
+  },
+
+  /** Open reports, newest first: one place's, or everyone's (at most 500). Reporters by id only. */
+  openReports: (placeId?: number) =>
+    prisma.placeReport.findMany({
+      where: { status: 'OPEN', ...(placeId ? { placeId } : {}) },
+      orderBy: { id: 'desc' },
+      take: 500,
+      select: { id: true, placeId: true, userId: true, kind: true, note: true, createdAt: true, place: { select: { name: true, status: true } } },
+    }),
+
+  /**
+   * Closes every open report of one problem on one place, with its audit entry, in one transaction.
+   * `thankXp` > 0 gives each reporter that much XP once. Returns how many reports and people.
+   */
+  resolveReports: (placeId: number, kind: PlaceReportKind, outcome: 'FIXED' | 'DISMISSED', adminId: number, thankXp: number, entry: (counts: { reports: number; people: number }) => AuditEntry) =>
+    prisma.$transaction(async (tx) => {
+      const open = await tx.placeReport.findMany({ where: { placeId, kind, status: 'OPEN' }, select: { id: true, userId: true } });
+      if (!open.length) return { reports: 0, people: 0 };
+      const people = [...new Set(open.map((r) => r.userId))];
+      const { count } = await tx.placeReport.updateMany({
+        where: { id: { in: open.map((r) => r.id) }, status: 'OPEN' },
+        data: { status: outcome, resolvedAt: new Date(), resolvedById: adminId, thanked: thankXp > 0 },
+      });
+      if (count !== open.length) throw conflict('REPORTS_CHANGED', 'Someone else closed some of these reports. Reload and try again.');
+      if (thankXp > 0) await tx.user.updateMany({ where: { id: { in: people } }, data: { xp: { increment: thankXp } } });
+      const counts = { reports: open.length, people: people.length };
+      await tx.auditLog.create({ data: entry(counts) });
+      return counts;
+    }),
 
   byId: (id: number) => prisma.place.findUnique({ where: { id } }),
 

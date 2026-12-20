@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { AppRoutes } from '../App';
 import { resetApiForTests } from '../lib/api';
-import type { Permission, PlaceDetail, PlacesPage, Role } from '../lib/types';
+import type { Permission, PlaceDetail, PlacesPage, ReportGroup, Role } from '../lib/types';
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
@@ -17,20 +17,30 @@ const lal: PlaceDetail = {
   status: 'published', curated: true, xp: 30, googleLinked: true, hospital: { name: 'KEM Hospital', km: 1.1 },
   usage: { checkIns7d: 4, checkIns: 96, saves: 12, planStops: 3 }, createdAt: '2026-10-03T06:00:00Z', updatedAt: '2026-12-01T06:00:00Z', editedAt: null,
   history: [{ id: 3, at: '2026-12-02T06:00:00Z', action: 'place.edit', admin: 'Aman Kumar', changes: { changed: 'closesAt', closesAt: '5:30 PM → 6:00 PM' } }],
+  reports: [],
+};
+
+const hoursReports: ReportGroup = {
+  placeId: 7, place: 'Lal Mahal', placeStatus: 'published', kind: 'hours', count: 2, people: 2, lastAt: '2026-12-18T06:00:00Z',
+  reports: [
+    { id: 41, userId: 1234, note: 'Closes at 5:30 PM on weekdays', createdAt: '2026-12-18T06:00:00Z' },
+    { id: 40, userId: 88, note: null, createdAt: '2026-12-17T06:00:00Z' },
+  ],
 };
 
 const page: PlacesPage = {
   items: [
-    { id: 7, name: 'Lal Mahal', nameMr: 'लाल महाल', category: 'Heritage', kind: 'Wada', area: 'Kasba Peth', status: 'published', curated: true, hours: '9:00 AM - 6:00 PM', opensAt: 540, closesAt: 1080, checkIns7d: 4, updatedAt: lal.updatedAt, editedAt: null },
-    { id: 9, name: 'Bedekar Misal', nameMr: null, category: 'Food', kind: 'Food lane', area: 'Narayan Peth', status: 'hidden', curated: true, hours: null, opensAt: null, closesAt: null, checkIns7d: 0, updatedAt: lal.updatedAt, editedAt: '2026-12-10T06:00:00Z' },
+    { id: 7, name: 'Lal Mahal', nameMr: 'लाल महाल', category: 'Heritage', kind: 'Wada', area: 'Kasba Peth', status: 'published', curated: true, hours: '9:00 AM - 6:00 PM', opensAt: 540, closesAt: 1080, checkIns7d: 4, updatedAt: lal.updatedAt, editedAt: null, openReports: 2 },
+    { id: 9, name: 'Bedekar Misal', nameMr: null, category: 'Food', kind: 'Food lane', area: 'Narayan Peth', status: 'hidden', curated: true, hours: null, opensAt: null, closesAt: null, checkIns7d: 0, updatedAt: lal.updatedAt, editedAt: '2026-12-10T06:00:00Z', openReports: 0 },
   ],
   total: 2,
   nextCursor: null,
-  totals: { published: 51, drafts: 0, hidden: 1, sideQuests: 1940, missingMarathi: 6 },
+  totals: { published: 51, drafts: 0, hidden: 1, sideQuests: 1940, missingMarathi: 6, openReports: 2 },
 };
 
 let sent: { method: string; path: string; body: Record<string, unknown> }[];
 let place: PlaceDetail;
+let groups: ReportGroup[];
 
 function server(role: Role, answers: Record<string, () => Response> = {}) {
   vi.mocked(fetch).mockImplementation(async (url, init) => {
@@ -43,6 +53,7 @@ function server(role: Role, answers: Record<string, () => Response> = {}) {
       return answers[path]?.() ?? json(200, { data: { id: 7 } });
     }
     if (path.startsWith('/places?')) return json(200, { data: page });
+    if (path === '/places/reports') return json(200, { data: { groups } });
     if (path.startsWith('/places/')) return json(200, { data: place });
     return json(404, { error: { code: 'NOT_FOUND', message: 'Not found' } });
   });
@@ -62,6 +73,7 @@ beforeEach(() => {
   vi.mocked(fetch).mockReset();
   sent = [];
   place = structuredClone(lal);
+  groups = [];
 });
 
 describe('places', () => {
@@ -153,5 +165,48 @@ describe('places', () => {
       path: '/places',
       body: { name: 'Vishrambaug Wada', area: 'Sadashiv Peth', pin: [18.5106, 73.8521], opensAt: 540, closesAt: 1080, entryFee: '₹15', nameMr: null, category: 'Heritage' },
     });
+  });
+
+  it('lists open user reports by place and problem, with reporters as user ids only', async () => {
+    groups = [hoursReports];
+    server('SUPPORT');
+    renderAt('/places');
+    const card = (await screen.findByText('Lal Mahal: wrong hours, 2 people')).closest('li')!;
+    expect(within(card).getByText(/Closes at 5:30 PM on weekdays/)).toBeInTheDocument();
+    expect(within(card).getByRole('link', { name: 'Fix' })).toHaveAttribute('href', '/places/7');
+    expect(within(card).getByRole('link', { name: 'Dismiss' })).toHaveAttribute('href', '/places/7/reports/hours/dismiss');
+    expect(within(screen.getByRole('link', { name: 'Lal Mahal' }).closest('tr')!).getByText('2 open')).toBeInTheDocument();
+  });
+
+  it('marks reports fixed with thanks, but not while changes are unsaved', async () => {
+    place.reports = [hoursReports];
+    server('SUPPORT', { '/places/7/reports/hours/fix': () => json(200, { data: { reports: 2, people: 2, xpEach: 5 } }) });
+    renderAt('/places/7');
+    expect(await screen.findByText(/^User #1234,/)).toBeInTheDocument();
+    expect(screen.getByText('What people reported').closest('section')!.textContent).not.toMatch(/@|email|phone/i);
+
+    type(/^Closes/, '17:30');
+    fireEvent.click(screen.getByRole('link', { name: 'Mark fixed' }));
+    let dialog = await screen.findByRole('dialog', { name: 'Mark “wrong hours” as fixed?' });
+    expect(within(dialog).getByText(/Save them first/)).toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: 'Mark fixed' })).toBeDisabled();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Discard changes' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Mark fixed' }));
+    dialog = await screen.findByRole('dialog', { name: 'Mark “wrong hours” as fixed?' });
+    expect(within(dialog).getByRole('checkbox', { name: /Thank them \(\+5 XP each\)/ })).toBeChecked();
+    await act(async () => void fireEvent.click(within(dialog).getByRole('button', { name: 'Mark fixed' })));
+    expect(sent).toEqual([{ method: 'POST', path: '/places/7/reports/hours/fix', body: { thank: true } }]);
+  });
+
+  it('dismisses reports with a reason from the list', async () => {
+    place.reports = [hoursReports];
+    server('SUPPORT');
+    renderAt('/places/7/reports/hours/dismiss');
+    const dialog = await screen.findByRole('dialog', { name: 'Dismiss “wrong hours”?' });
+    fireEvent.change(within(dialog).getByRole('textbox'), { target: { value: 'Checked with the office' } });
+    await act(async () => void fireEvent.click(within(dialog).getByRole('button', { name: 'Dismiss' })));
+    expect(sent).toEqual([{ method: 'POST', path: '/places/7/reports/hours/dismiss', body: { note: 'Checked with the office' } }]);
   });
 });

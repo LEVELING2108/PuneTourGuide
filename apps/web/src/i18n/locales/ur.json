@@ -324,7 +324,26 @@
     "openInGoogle": "Google Maps میں کھولیں",
     "googleAttribution": "جگہیں، ریٹنگ اور تصاویر: Google Maps",
     "questsAndFood": "سائیڈ کویسٹ اور کھانا",
-    "nearestHospitalInline": "قریب ترین اسپتال"
+    "nearestHospitalInline": "قریب ترین اسپتال",
+    "reportProblem": "مسئلہ بتائیں",
+    "reportTitle": "یہاں کیا غلط ہے؟",
+    "reportDetail": "ہم ہر رپورٹ دیکھتے ہیں",
+    "reportKind": {
+      "hours": "کھلنے کا وقت غلط ہے",
+      "fee": "داخلہ فیس غلط ہے",
+      "closed": "یہ بند ہو گیا ہے",
+      "location": "پن غلط جگہ پر ہے",
+      "other": "کچھ اور"
+    },
+    "reportNote": "مزید بتائیں (اختیاری)",
+    "reportNoteNeeded": "بتائیں کیا غلط ہے",
+    "reportSend": "رپورٹ بھیجیں",
+    "reportSending": "بھیجا جا رہا ہے…",
+    "reportThanks": "شکریہ! ہم اسے دیکھیں گے۔",
+    "reportOpen": "آپ نے بتایا: {{kind}}. ہم دیکھ رہے ہیں۔",
+    "reportFixed": "آپ کی رپورٹ کے بعد درست کیا گیا۔ شکریہ!",
+    "reportFixedXp": "آپ کی رپورٹ کے بعد درست کیا گیا · +{{xp}} XP. شکریہ!",
+    "reportDismissed": "ہم نے آپ کی رپورٹ دیکھی اور تفصیلات ویسی ہی رکھیں۔"
   },
   "spot": {
     "paused": "Google Maps کی معلومات آج کے لیے روک دی گئی ہیں۔ کل دوبارہ کوشش کریں۔",

@@ -67,6 +67,7 @@ model Place {
   stops               ItineraryStop[]
   stamps              Stamp[]
   routeStops          RouteStop[]
+  reports             PlaceReport[]
 
   @@index([category])
   @@index([status])
@@ -130,6 +131,7 @@ model User {
   dayRuns         DayRun[]
   smsMessages     SmsMessage[]
   avatar          Avatar?
+  placeReports    PlaceReport[]
 }
 
 model UserSavedPlace {
@@ -532,4 +534,42 @@ model DailyStat {
   smsSent       Int      @default(0)
   smsFailed     Int      @default(0)
   computedAt    DateTime @default(now()) @updatedAt
+}
+
+enum PlaceReportKind {
+  HOURS
+  FEE
+  CLOSED
+  LOCATION
+  OTHER
+}
+
+enum PlaceReportStatus {
+  OPEN
+  FIXED
+  DISMISSED
+}
+
+/// "Report a problem" on a place, from a signed-in user. Closed reports are deleted after 180 days
+/// (nightly cleanup); deleting the account deletes its reports.
+model PlaceReport {
+  id           Int               @id @default(autoincrement())
+  placeId      Int
+  userId       Int
+  kind         PlaceReportKind
+  /// What the user wrote, at most 500 characters. Never logged.
+  note         String?
+  status       PlaceReportStatus @default(OPEN)
+  createdAt    DateTime          @default(now())
+  resolvedAt   DateTime?
+  /// The admin who closed it (no relation: admin accounts are never deleted, only disabled)
+  resolvedById Int?
+  /// +5 XP was given for it
+  thanked      Boolean           @default(false)
+  place        Place             @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, placeId])
+  @@index([userId, placeId, kind])
+  @@index([resolvedAt])
 }

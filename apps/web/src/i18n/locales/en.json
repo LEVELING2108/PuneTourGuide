@@ -324,7 +324,26 @@
     "openInGoogle": "Open in Google Maps",
     "googleAttribution": "Places, ratings and photos: Google Maps",
     "questsAndFood": "Side quests and food",
-    "nearestHospitalInline": "nearest hospital"
+    "nearestHospitalInline": "nearest hospital",
+    "reportProblem": "Report a problem",
+    "reportTitle": "What's wrong here?",
+    "reportDetail": "We check every report",
+    "reportKind": {
+      "hours": "Opening hours are wrong",
+      "fee": "Entry fee is wrong",
+      "closed": "It has closed",
+      "location": "The pin is in the wrong spot",
+      "other": "Something else"
+    },
+    "reportNote": "Tell us more (optional)",
+    "reportNoteNeeded": "Tell us what's wrong",
+    "reportSend": "Send report",
+    "reportSending": "Sending…",
+    "reportThanks": "Thanks! We'll check it.",
+    "reportOpen": "You reported: {{kind}}. We're checking it.",
+    "reportFixed": "Fixed after your report. Thank you!",
+    "reportFixedXp": "Fixed after your report · +{{xp}} XP. Thank you!",
+    "reportDismissed": "We checked your report and kept the details as they are."
   },
   "spot": {
     "paused": "Google Maps details are paused for today. Try again tomorrow.",

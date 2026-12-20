@@ -2,8 +2,8 @@ import { Router } from 'express';
 import type { z } from 'zod';
 import { created, handle, ok } from '../../lib/http';
 import { idParam, input, validate } from '../../middleware/validate';
-import { placeCreateBody, placePatchBody, placesQuery, placeStatusBody } from './admin.schemas';
-import { auditEntry, requirePermission } from './middleware';
+import { placeCreateBody, placePatchBody, placesQuery, placeStatusBody, reportDismissBody, reportFixBody, reportParams } from './admin.schemas';
+import { auditEntry, currentAdmin, requirePermission } from './middleware';
 import { adminPlacesService } from './adminPlaces.service';
 
 /**
@@ -21,6 +21,38 @@ router.get(
   requirePermission('places.edit'),
   validate({ query: placesQuery }),
   handle(async (_req, res) => ok(res, await adminPlacesService.list(input<unknown, z.infer<typeof placesQuery>>(res).query)))
+);
+
+// ── User reports (A5b): before /places/:id, so "reports" isn't read as an id ──
+router.get(
+  '/places/reports',
+  requirePermission('places.edit'),
+  handle(async (_req, res) => ok(res, await adminPlacesService.reports()))
+);
+
+type ReportParams = z.infer<typeof reportParams>;
+
+router.post(
+  '/places/:id/reports/:kind/fix',
+  requirePermission('places.edit'),
+  validate({ params: reportParams, body: reportFixBody }),
+  handle(async (req, res) => {
+    const { body, params } = input<z.infer<typeof reportFixBody>, unknown, ReportParams>(res);
+    const entry = (meta: Record<string, string | number | boolean>) => auditEntry(req, res, { action: 'place.reports.fix', targetType: 'place', targetId: params.id, meta });
+    return ok(res, await adminPlacesService.resolveReports(params.id, params.kind, 'fixed', body.thank, currentAdmin(res).id, entry));
+  })
+);
+
+router.post(
+  '/places/:id/reports/:kind/dismiss',
+  requirePermission('places.edit'),
+  validate({ params: reportParams, body: reportDismissBody }),
+  handle(async (req, res) => {
+    const { body, params } = input<z.infer<typeof reportDismissBody>, unknown, ReportParams>(res);
+    const entry = (meta: Record<string, string | number | boolean>) =>
+      auditEntry(req, res, { action: 'place.reports.dismiss', targetType: 'place', targetId: params.id, meta: { ...meta, ...(body.note ? { note: body.note } : {}) } });
+    return ok(res, await adminPlacesService.resolveReports(params.id, params.kind, 'dismissed', false, currentAdmin(res).id, entry));
+  })
 );
 
 router.get(

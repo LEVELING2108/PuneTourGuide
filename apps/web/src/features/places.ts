@@ -1,7 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocation, useNavigate } from 'react-router';
 import { itineraryApi } from '../api/itinerary';
-import { placesApi, type PlaceQuery, type PlaceSummary } from '../api/places';
+import { placesApi, type PlaceDetail, type PlaceQuery, type PlaceSummary, type ReportKind } from '../api/places';
 import { useAuthStore, useIsLoggedIn } from '../stores/auth';
 import { usersApi } from '../api/auth';
 import type { ThemeName } from '../stores/theme';
@@ -157,6 +157,15 @@ export function useTogglePlan() {
 }
 
 /** "Mark as visited": stamp + XP once per place, and the place is ticked in the plan. */
+/** "Report a problem": the place then shows that it is being checked. */
+export function useReportPlace() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (r: { placeId: number; kind: ReportKind; note: string }) => placesApi.report(r.placeId, r.kind, r.note),
+    onSuccess: (r, vars) => qc.setQueriesData<PlaceDetail>({ queryKey: ['place', vars.placeId] }, (old) => (old ? { ...old, myReport: r.myReport } : old)),
+  });
+}
+
 export function useMarkVisited() {
   const qc = useQueryClient();
   return useMutation({

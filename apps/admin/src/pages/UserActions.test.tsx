@@ -161,6 +161,7 @@ describe('user actions', () => {
     server('ADMIN', { '/users/export': () => new Response('Name\r\n', { headers: { 'X-Row-Count': '1', 'Content-Disposition': 'attachment; filename="users.csv"' } }) });
     renderAt('/users/export?language=mr&status=suspended');
     await screen.findByRole('dialog', { name: 'Export users as CSV' });
+    await screen.findByRole('button', { name: 'Export 1 row' }); // the count loads after the dialog opens
     await click('Export 1 row');
     expect(sent[0]).toEqual({ path: '/users/export', body: { reason: 'Growth report', language: 'mr', status: 'suspended' } });
     expect(save).toHaveBeenCalledTimes(1);

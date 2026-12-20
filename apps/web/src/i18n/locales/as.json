@@ -324,7 +324,26 @@
     "openInGoogle": "Google Maps ত খোলক",
     "googleAttribution": "ঠাই, ৰেটিং আৰু ফটো: Google Maps",
     "questsAndFood": "চাইড কুৱেষ্ট আৰু খাদ্য",
-    "nearestHospitalInline": "আটাইতকৈ ওচৰৰ হাস্পতাল"
+    "nearestHospitalInline": "আটাইতকৈ ওচৰৰ হাস্পতাল",
+    "reportProblem": "সমস্যা জনাওক",
+    "reportTitle": "ইয়াত কি ভুল?",
+    "reportDetail": "আমি প্ৰতিটো ৰিপ'ৰ্ট পৰীক্ষা কৰোঁ",
+    "reportKind": {
+      "hours": "খোলাৰ সময় ভুল",
+      "fee": "প্ৰৱেশ মাচুল ভুল",
+      "closed": "এইটো বন্ধ হৈ গৈছে",
+      "location": "পিন ভুল ঠাইত আছে",
+      "other": "আন কিবা"
+    },
+    "reportNote": "অধিক কওক (ঐচ্ছিক)",
+    "reportNoteNeeded": "কি ভুল কওক",
+    "reportSend": "ৰিপ'ৰ্ট পঠিয়াওক",
+    "reportSending": "পঠিয়াই আছে…",
+    "reportThanks": "ধন্যবাদ! আমি পৰীক্ষা কৰিম।",
+    "reportOpen": "আপুনি জনালে: {{kind}}. আমি পৰীক্ষা কৰি আছোঁ।",
+    "reportFixed": "আপোনাৰ ৰিপ'ৰ্টৰ পিছত শুধৰোৱা হ'ল। ধন্যবাদ!",
+    "reportFixedXp": "আপোনাৰ ৰিপ'ৰ্টৰ পিছত শুধৰোৱা হ'ল · +{{xp}} XP. ধন্যবাদ!",
+    "reportDismissed": "আমি আপোনাৰ ৰিপ'ৰ্ট পৰীক্ষা কৰিলোঁ আৰু তথ্য যিদৰে আছিল তেনেদৰেই ৰাখিলোঁ।"
   },
   "spot": {
     "paused": "Google Maps ৰ তথ্য আজিৰ বাবে বন্ধ। কাইলৈ আকৌ চেষ্টা কৰক।",

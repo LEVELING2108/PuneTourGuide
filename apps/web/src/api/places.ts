@@ -28,11 +28,17 @@ export type PlaceSummary = {
   visitedAt: string | null;
 };
 
+export type ReportKind = 'hours' | 'fee' | 'closed' | 'location' | 'other';
+
+/** Your own latest "Report a problem" on a place (signed in only). */
+export type MyReport = { kind: ReportKind; status: 'open' | 'fixed' | 'dismissed'; xp: number; createdAt: string; resolvedAt: string | null };
+
 export type PlaceDetail = PlaceSummary & {
   description: string;
   descriptionMr: string | null;
   address: string;
   estYear: string | null;
+  myReport?: MyReport | null;
 };
 
 export type PlaceQuery = {
@@ -61,6 +67,8 @@ export const placesApi = {
     api<{ placeId: number; stampCollected: boolean; xpAwarded: number; totalXp: number; visitedAt: string }>(`/places/${id}/visit`, { method: 'POST' }),
   save: (id: number) => api<{ isSaved: boolean }>(`/places/${id}/save`, { method: 'PUT' }),
   unsave: (id: number) => api<{ isSaved: boolean }>(`/places/${id}/save`, { method: 'DELETE' }),
+  report: (id: number, kind: ReportKind, note: string) =>
+    api<{ created: boolean; myReport: MyReport | null }>(`/places/${id}/reports`, { method: 'POST', body: { kind, note: note.trim() || undefined } }),
 };
 
 export const miscApi = {
