@@ -229,6 +229,7 @@ export function Dialog({
   submit,
   danger,
   ready = true,
+  hideCancel,
   children,
 }: {
   title: string;
@@ -243,6 +244,8 @@ export function Dialog({
   submit: string;
   danger?: boolean;
   ready?: boolean;
+  /** Nothing left to cancel: the dialog only shows a result */
+  hideCancel?: boolean;
   children: ReactNode;
 }) {
   const { closing, panel, close } = useOverlay(onClose, 'select, input, textarea');
@@ -279,9 +282,11 @@ export function Dialog({
             </p>
           )}
           <div className="dlg-f">
-            <button type="button" className="btn ghost" onClick={close}>
-              Cancel
-            </button>
+            {!hideCancel && (
+              <button type="button" className="btn ghost" onClick={close}>
+                Cancel
+              </button>
+            )}
             <button type="submit" className={`btn ${danger ? 'danger-solid' : 'main'}`} disabled={!ready || busy}>
               <Icon name={icon} size={16} />
               {busy ? 'Working…' : submit}

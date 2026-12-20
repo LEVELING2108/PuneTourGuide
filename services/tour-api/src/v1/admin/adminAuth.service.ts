@@ -4,9 +4,9 @@ import { env } from '../../config/env';
 import { decrypt, encrypt, randomToken, sha256 } from '../../lib/crypto';
 import { AppError, badRequest, unauthorized } from '../../lib/errors';
 import { BCRYPT_COST } from '../auth/auth.service';
-import { adminSessionsRepo, adminUsersRepo, auditRepo } from './admin.repository';
+import { adminSessionsRepo, adminUsersRepo, auditRepo, roleGrantsRepo } from './admin.repository';
 import { ADMIN_SESSION_MAX_MS, signAdminAccess, signMfaTicket, verifyMfaTicket } from './adminTokens';
-import { permissionsOf } from './permissions';
+import { permissionsOf, type Permission } from './permissions';
 import { newTotpSecret, otpauthUrl, verifyCode } from './totp';
 
 /** Who is asking: written to the audit log with each sign-in. */
@@ -16,10 +16,12 @@ export type AdminSession = { accessToken: string; refreshToken: string; refreshE
 
 export type AdminDto = { id: number; name: string; email: string; role: AdminUser['role']; permissions: string[] };
 
-export const toAdminDto = (a: AdminUser): AdminDto => ({ id: a.id, name: a.name, email: a.email, role: a.role, permissions: [...permissionsOf(a.role)] });
+export const toAdminDto = (a: AdminUser, permissions: Permission[]): AdminDto => ({ id: a.id, name: a.name, email: a.email, role: a.role, permissions });
 
-/** Setup links from the admin:owner script and invites. */
+/** Setup links from the admin:owner script, and for an admin who lost their 2-step phone. */
 export const SETUP_LINK_TTL_MS = 24 * 60 * 60 * 1000;
+/** Invites are emailed and may wait for someone to read them. */
+export const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 const DUMMY_HASH = bcrypt.hashSync('pune-explorer-admin-timing-guard', 4);
 
@@ -34,7 +36,7 @@ const audit = (adminId: number, action: string, ctx: RequestCtx, meta?: Record<s
 async function issueSession(admin: AdminUser, expires = new Date(Date.now() + ADMIN_SESSION_MAX_MS)): Promise<AdminSession> {
   const refreshToken = randomToken();
   await adminSessionsRepo.create(admin.id, sha256(refreshToken), expires);
-  return { accessToken: signAdminAccess(admin.id), refreshToken, refreshExpires: expires, admin: toAdminDto(admin) };
+  return { accessToken: signAdminAccess(admin.id), refreshToken, refreshExpires: expires, admin: toAdminDto(admin, permissionsOf(admin.role, await roleGrantsRepo.forRole(admin.role))) };
 }
 
 async function adminForSetup(token: string): Promise<AdminUser> {
@@ -44,10 +46,10 @@ async function adminForSetup(token: string): Promise<AdminUser> {
 }
 
 /** A fresh one-time setup link for an admin (new account, invite, or a lost phone). */
-export async function newSetupLink(): Promise<{ token: string; tokenHash: string; expiresAt: Date; url: string }> {
+export async function newSetupLink(ttlMs = SETUP_LINK_TTL_MS): Promise<{ token: string; tokenHash: string; expiresAt: Date; url: string }> {
   const token = randomToken();
   // The token sits in the fragment, so it never reaches a server log or a Referer header
-  return { token, tokenHash: sha256(token), expiresAt: new Date(Date.now() + SETUP_LINK_TTL_MS), url: `${env.ADMIN_URL.replace(/\/$/, '')}/setup#${token}` };
+  return { token, tokenHash: sha256(token), expiresAt: new Date(Date.now() + ttlMs), url: `${env.ADMIN_URL.replace(/\/$/, '')}/setup#${token}` };
 }
 
 export const adminAuthService = {

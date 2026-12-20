@@ -35,11 +35,11 @@ function Sidebar() {
   const [pill, setPill] = useState<{ y: number; on: boolean }>({ y: 0, on: false });
   const [leaving, setLeaving] = useState(false);
 
-  // One pill that slides to the current item (admin-motion.css)
+  // One pill that slides to the current item (admin-motion.css); items come and go when the Owner changes this role
   useLayoutEffect(() => {
     const on = nav.current?.querySelector<HTMLElement>('.nav-i.on');
     setPill(on ? { y: on.offsetTop, on: true } : (p) => ({ ...p, on: false }));
-  }, [location.pathname]);
+  }, [location.pathname, session]);
 
   const leave = async () => {
     setLeaving(true);

@@ -106,6 +106,8 @@ async function signedIn<T>(run: () => Promise<T>): Promise<T> {
   try {
     return await run();
   } catch (err) {
+    // The Owner changed this role while it was signed in: fetch the new permissions, so the menu matches
+    if (err instanceof ApiError && err.code === 'ADMIN_FORBIDDEN') void refreshSession().catch(() => undefined);
     if (!(err instanceof ApiError) || err.status !== 401 || err.code !== 'ADMIN_AUTH_REQUIRED') throw err;
     if (!(await refreshSession())) throw err;
     return run();
