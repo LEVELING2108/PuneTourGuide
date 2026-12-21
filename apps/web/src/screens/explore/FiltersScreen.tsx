@@ -5,6 +5,7 @@ import { chipColors, toggleColors, usePalette } from '../../lib/palette';
 import { useExploreStore, type Distance } from '../../stores/explore';
 import FiltersView from '../../views/classic/Filters.view';
 import DeccanFiltersView from '../../views/deccan/DeccanFilters.view';
+import KaachFiltersView from '../../views/kaach/KaachFilters.view';
 import ExploreScreen, { useExploreQuery } from './ExploreScreen';
 
 const DISTANCES: Distance[] = ['1 km', '5 km', '10 km', 'Any'];
@@ -30,5 +31,5 @@ export default function FiltersScreen() {
     showText: count.data === undefined ? t('filters.showAny') : t('filters.show', { count: count.data }),
     reset: () => s.reset(),
   };
-  return <Themed classic={FiltersView} deccan={DeccanFiltersView} v={v} />;
+  return <Themed classic={FiltersView} deccan={DeccanFiltersView} kaach={KaachFiltersView} v={v} />;
 }
