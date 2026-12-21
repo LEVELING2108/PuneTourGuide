@@ -150,7 +150,7 @@ export type Traffic =
       slowRoutes: RouteStat[];
     };
 
-export type JobStatus = 'RUNNING' | 'OK' | 'FAILED';
+export type JobStatus = 'RUNNING' | 'OK' | 'FAILED' | 'PARTIAL';
 export type JobRunRow = { id: number; job: string; startedAt: string; finishedAt: string | null; status: JobStatus; rows: number | null; note: string | null };
 export type JobRun = JobRunRow & { log: string };
 
@@ -303,4 +303,26 @@ export type ReportGroup = {
   count: number;
   people: number;
   lastAt: string;
+};
+
+// ── Bell and search (A6b) ───────────────────────────────────────
+export type InboxGroup = 'safety' | 'system' | 'data';
+type InboxBase = { id: string; group: InboxGroup; at: string | null; ongoing: boolean; unread: boolean; link: string };
+export type InboxItem = InboxBase &
+  (
+    | { type: 'sos'; user: string; contactsTexted: number; markedSafeAt: string | null; minutesToSafe: number | null; startedAt: string }
+    | { type: 'texts'; kind: string; count: number }
+    | { type: 'job'; job: string; status: 'FAILED' | 'PARTIAL'; note: string | null }
+    | { type: 'service'; service: 'safety' | 'redis' }
+    | { type: 'google'; kind: string; used: number; cap: number }
+    | { type: 'report'; placeId: number; place: string; kind: ReportKind; count: number; people: number }
+    | { type: 'marathi'; count: number }
+  );
+export type InboxReply = { items: InboxItem[]; unread: Record<'all' | InboxGroup, number>; seenAt: string | null; days: number };
+export type SearchReply = {
+  q: string;
+  contact: 'email' | 'phone' | null;
+  users: { id: number; name: string | null; email: string | null; phone: string | null; createdAt: string }[] | null;
+  places: { id: number; name: string; nameMr: string | null; area: string | null; status: PlaceStatus }[] | null;
+  audit: { id: number; at: string; action: string; targetType: string; targetId: string | null; admin: string | null }[] | null;
 };

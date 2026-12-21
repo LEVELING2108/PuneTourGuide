@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { ApiError } from '../lib/api';
 import { initials, num } from '../lib/format';
 import { useCountUp } from '../lib/hooks';
+import { useTopLayer } from '../lib/layers';
 import { clearToast, getToast, onToast } from '../lib/toast';
 import { Sparkline } from './Charts';
 import { Icon, type IconName } from './Icons';
@@ -138,6 +139,7 @@ export const Empty = ({ children }: { children: ReactNode }) => <p className="mu
  */
 function useOverlay(onClose: () => void, firstFocus: string) {
   const [closing, setClosing] = useState(false);
+  const isTop = useTopLayer();
   const panel = useRef<HTMLDivElement>(null);
   const close = useRef(() => {});
   close.current = () => {
@@ -152,6 +154,7 @@ function useOverlay(onClose: () => void, firstFocus: string) {
     const before = document.activeElement as HTMLElement | null;
     panel.current?.querySelector<HTMLElement>(firstFocus)?.focus();
     const onKey = (e: KeyboardEvent) => {
+      if (!isTop()) return;
       if (e.key === 'Escape') close.current();
       if (e.key === 'Tab' && panel.current) {
         const items = [...panel.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')];
@@ -172,7 +175,7 @@ function useOverlay(onClose: () => void, firstFocus: string) {
       document.removeEventListener('keydown', onKey);
       before?.focus?.();
     };
-  }, [firstFocus]);
+  }, [firstFocus, isTop]);
 
   return { closing, panel, close: () => close.current() };
 }

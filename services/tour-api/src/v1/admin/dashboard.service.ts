@@ -100,7 +100,7 @@ async function timed(fn: () => Promise<unknown>, ms = 3000): Promise<{ up: boole
 }
 
 /** Database, Redis and the SOS service, each with its response time. */
-async function serviceChecks() {
+export async function serviceChecks() {
   const [database, redis, safety] = await Promise.all([
     timed(() => systemRepo.pingDb()),
     timed(async () => {

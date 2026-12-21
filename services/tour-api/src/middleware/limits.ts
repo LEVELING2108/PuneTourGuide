@@ -81,6 +81,8 @@ export const adminRefreshLimit = make('admin-refresh', 60_000, 30);
 export const adminApiLimit = make('admin-api', 60_000, 300, (req, res) => `a:${(res.locals.admin as { id: number } | undefined)?.id ?? ipKey(req)}`);
 /** Invites and new setup links, which send email: 20 an hour per admin (mount after requireAdmin). */
 export const adminInviteLimit = make('admin-invite', 60 * 60_000, 20, (req, res) => `a:${(res.locals.admin as { id: number } | undefined)?.id ?? ipKey(req)}`);
+/** The search box asks as the admin types (after a short pause) */
+export const adminSearchLimit = make('admin-search', 60_000, 90, (req, res) => `a:${(res.locals.admin as { id: number } | undefined)?.id ?? ipKey(req)}`);
 /** Unmasked emails and phone numbers: 10 an hour per admin (mount after requireAdmin). */
 export const adminRevealLimit = make('admin-reveal', 60 * 60_000, 10, (req, res) => `a:${(res.locals.admin as { id: number } | undefined)?.id ?? ipKey(req)}`);
 
