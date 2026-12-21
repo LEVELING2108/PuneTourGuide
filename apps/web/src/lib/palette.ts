@@ -33,6 +33,7 @@ const palettes = {
     stopRingOff: '#9AA6A2',
     routeDone: '#9AA6A2',
     shield: '#26303B',
+    toggleOn: '#0F4C42',
   },
   deccan: {
     ink: '#231C17',
@@ -62,10 +63,43 @@ const palettes = {
     stopRingOff: '#CDB894',
     routeDone: '#B3A28A',
     shield: '#0E5B5E',
+    toggleOn: '#7A1F4E',
+  },
+  /** Kaach fallback for screens without their own Kaach view: dark, white main action, green switches (design-kit/kaach). */
+  kaach: {
+    ink: '#F7F8FA',
+    onInk: '#10151C',
+    surface: '#141A22',
+    muted: '#A9B0BA',
+    primary: '#F7F8FA',
+    chipBd: '#2A313B',
+    trackOff: '#3A424D',
+    ctaOff: '#59616B',
+    boxBd: '#4A525D',
+    ringOff: '1.5px solid #4A525D',
+    line: '#2A313B',
+    softBg: '#1C232D',
+    softBd: '#34404D',
+    permOnBg: '#18202A',
+    segOff: '#2A313B',
+    dotOff: '#4A525D',
+    slideDotOff: '#4A525D',
+    otpFilled: '#8D96A1',
+    otpShadow: '0 0 0 3px rgba(247,248,250,0.14)',
+    primaryShadow: '0 18px 30px -20px rgba(0,0,0,0.8)',
+    testBd: '#3A424D',
+    addBd: '#3A424D',
+    avatarPhoto: '#1C232D',
+    displayFont: "'Mukta', sans-serif",
+    stopRingOff: '#59616B',
+    routeDone: '#59616B',
+    shield: '#1C232D',
+    toggleOn: '#1EA055',
   },
 } as const;
 
 export type Palette = (typeof palettes)[ThemeName];
+
 
 export const paletteFor = (theme: ThemeName): Palette => palettes[theme];
 
@@ -83,6 +117,6 @@ export const chipColors = (p: Palette, on: boolean) => ({
 /** iOS-style toggle (track colour + knob offset). */
 export const toggleColors = (p: Palette, on: boolean) => ({
   pressed: on ? 'true' : 'false',
-  track: on ? p.primary : p.trackOff,
+  track: on ? p.toggleOn : p.trackOff,
   knob: on ? '24px' : '4px',
 });

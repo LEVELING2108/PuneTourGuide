@@ -525,6 +525,8 @@ CRUD on `/contacts` with max 5 and exactly one primary (setting a new primary cl
 
 - i18next with `en`, `mr`, `hi`, `gu` loaded first and the other RoadSoS locales lazy-loaded. “Match the state I'm in” suggests a language from the state detected by reverse geocoding.
 - Theme: Zustand store → sets `<html data-theme>` and saves to `localStorage` + `PATCH /users/me {theme}`. On log-in the server value wins.
+- Themes are `classic`, `deccan` and `kaach` (`THEMES` in `users.schemas.ts`). `User.theme` is a string, so an older app that gets `kaach` falls back to Classic.
+- Kaach-only settings live on the phone (`pe_kaach` store): `lighterGlass` (`auto` | `on` | `off`; `useKaachLite` sets `<html data-kaach-lite>` on weak phones or when on) and `marathiNames` (the Marathi line under place names; rules in `components/kaach/marathi.ts`).
 
 ### 9.11 First launch and permissions
 
@@ -606,6 +608,8 @@ One `fetch` wrapper that adds the access token, retries once on 401 by calling `
 ### Theming
 
 `themes.css` defines variables for Classic and Deccan; Tailwind colours point at the variables; `<DeccanOnly>` renders the zari border, fort skyline, Marathi kicker, stamps and tickets. Fonts: Instrument Serif + Hanken Grotesk (Classic), DM Serif Display + Mukta + Yatra One (Deccan).
+
+Kaach (design kit: `design-kit/kaach/`) adds a third set: `themes.css` gives it values for every shared variable, and `kaach-tokens.css`, `kaach.css` and `kaach-map.css` hold the kit's own tokens and classes, all scoped to `[data-theme="kaach"]`. `<Themed kaach={…}>` uses a Kaach view when a screen has one and the Classic view otherwise, so every screen works in Kaach from day one. While a safety screen has no Kaach view, its root (`.scr-classic-SOS`, `.sos-track`) is given the Classic values, and the SOS button label stays white. The dark map is the same OSM tiles through `--map-tiles-filter`. Kit photos are in `public/kaach/photos/`, cached by the service worker (`kaach-photos`, CacheFirst) and fetched once when Kaach is on; they are not precached, so installs stay the same size.
 
 ### PWA and offline
 

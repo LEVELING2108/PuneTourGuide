@@ -15,6 +15,7 @@ const UNDO_MS = 5000;
 const TONES = {
   classic: { city: '#1B2220', area: '#26303B', fort: '#4A3426' },
   deccan: { city: '#7A1F4E', area: '#0E5B5E', fort: '#A4462B' },
+  kaach: { city: '#1F2A36', area: '#1E3A30', fort: '#3A2E25' },
 };
 const kindOf = (id: string) => (id === 'old-pune' ? 'city' : id === 'shivajinagar' ? 'area' : 'fort');
 

@@ -43,8 +43,58 @@
   --map-tiles-filter: sepia(0.38) saturate(0.85) hue-rotate(-6deg) brightness(0.98);
 }
 
+/* Kaach (design-kit/kaach): dark, photo-first. These values are what a screen without its own Kaach view
+   falls back to (the Classic layout, dark): buttons are white with dark text, as Kaach's one main action. */
+[data-theme='kaach'] {
+  --bg: #0a0c0f;
+  --surface: #141a22;
+  --ink: #f7f8fa;
+  --muted: #a9b0ba;
+  --line: #2a313b;
+  --primary: #f7f8fa;
+  --primary-strong: #dce3ee;
+  --gold: #e8a23a;
+  --tile-1: #2a2420;
+  --tile-2: #1c232d;
+  --tile-3: #161c18;
+  --font-display: 'Mukta', 'Mukta Vaani', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', 'Noto Naskh Arabic', sans-serif;
+  --font-body: 'Mukta', 'Mukta Vaani', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', 'Noto Naskh Arabic', sans-serif;
+  --font-accent: 'Mukta', 'Mukta Vaani', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', 'Noto Naskh Arabic', sans-serif;
+  --backdrop: #050608;
+  /* Dark map from the same OpenStreetMap tiles (kaach-map.css styles the controls) */
+  --map-bg: #0a0c0f;
+  --map-tiles-filter: invert(1) hue-rotate(180deg) brightness(0.82) contrast(0.92) saturate(0.35);
+  color-scheme: dark;
+}
+
 /* SOS red is never themed */
 :root {
   --sos: #c8321c;
   --sos-strong: #a3281a;
+}
+
+/* Kaach fallback, safety first. Until the SOS screens get their Kaach look (K6), the countdown and live-location
+   screens keep the Classic colours, and the SOS button's label stays white on SOS red. */
+[data-theme='kaach'] .scr-classic-SOS,
+[data-theme='kaach'] .sos-track {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --ink: #111614;
+  --muted: #5e6763;
+  --line: #e4e6e2;
+  --primary: #0f4c42;
+  --primary-strong: #0a3730;
+  --map-bg: #ecede8;
+  --map-tiles-filter: saturate(0.85);
+  color-scheme: light;
+}
+[data-theme='kaach'] a.sos[href='/sos'] {
+  color: #ffffff !important;
+}
+/* Theme picker: the Classic preview shows Classic, whatever theme is on */
+[data-theme='kaach'] .scr-classic-Theme [role='radiogroup'] > .opt:first-child > div:first-child {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --ink: #111614;
+  --primary: #0f4c42;
 }

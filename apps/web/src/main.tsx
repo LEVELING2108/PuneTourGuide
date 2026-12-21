@@ -8,6 +8,10 @@ import { useAuthStore } from './stores/auth';
 import './i18n';
 import { startLanguageSync } from './features/preferences';
 import './styles/fonts';
+// Kaach theme (design-kit/kaach): everything inside is scoped to <html data-theme="kaach">
+import './styles/kaach-tokens.css';
+import './styles/kaach.css';
+import './styles/kaach-map.css';
 import './styles/base.css';
 import { initMonitoring } from './lib/monitoring';
 import { isNative, startNativeShell } from './lib/nativeShell';

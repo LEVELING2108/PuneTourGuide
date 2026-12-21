@@ -116,6 +116,7 @@ export default function DeccanThemeView({ v }: ViewProps) {
               <span className="radio" style={{ width: "22px", height: "22px", borderRadius: "11px", boxSizing: "border-box", border: v.deccanRing, background: "var(--surface)" }} />
             </div>
           </button>
+          {v.kaachCard}
         </div>
         <Link className="rise d4 cta" to={v.applyHref} onClick={v.apply} style={{ marginTop: "auto", height: "56px", borderRadius: "28px", background: v.applyBg, color: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>{t('theme.use', { name: v.chosen })}</Link>
       </div>
