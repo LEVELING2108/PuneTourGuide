@@ -1,0 +1,37 @@
+import { useEffect, useReducer } from 'react';
+import { useTranslation } from 'react-i18next';
+import { loadLanguage } from '../../i18n';
+import { placeSecondLine, showMarathiLine } from '../../components/kaach';
+import { useKaachStore } from '../../stores/kaach';
+
+/**
+ * The small Marathi line under titles and place names (design-kit/kaach SPEC §3).
+ * Titles use the Marathi translation of the same text from mr.json, so no Marathi lives in components.
+ */
+export function useMarathiLine(screen?: string) {
+  const { i18n } = useTranslation();
+  const [, rerender] = useReducer((n: number) => n + 1, 0);
+  const showMarathiNames = useKaachStore((s) => s.marathiNames);
+  const uiLang = (i18n.resolvedLanguage ?? i18n.language ?? 'en').split('-')[0];
+  const prefs = { uiLang, showMarathiNames };
+  const titlesWanted = showMarathiLine('screen-title', prefs, screen);
+  const mrLoaded = i18n.hasResourceBundle('mr', 'translation');
+  // Marathi strings load on demand unless Marathi is the app language; show the line once they arrive
+  useEffect(() => {
+    if (titlesWanted && !mrLoaded) loadLanguage('mr').then(rerender, () => undefined);
+  }, [titlesWanted, mrLoaded]);
+  return {
+    /** Marathi for a translation key, or null when the line should not show. */
+    title: (key: string): string | null => {
+      if (!titlesWanted || !mrLoaded) return null;
+      const mr = i18n.getResource('mr', 'translation', key);
+      // Missing, or the same as the title already on screen: no second line
+      return typeof mr === 'string' && mr !== i18n.t(key) ? mr : null;
+    },
+    /** Second line under a place name: its Marathi name (the English one when the app is in Marathi). */
+    place: (place: { name: string; nameMr?: string | null }, marathiKind = ''): string | null => {
+      if (!showMarathiLine('place-name', prefs, screen)) return null;
+      return placeSecondLine(place, marathiKind, uiLang) || null;
+    },
+  };
+}

@@ -1,0 +1,157 @@
+/* Kaach screens inside the app frame (430 px wide on desktop). The kit sizes screens to the window;
+   here they fill .app-frame instead, and the tab bar sits inside it. Scoped like the kit. */
+[data-theme='kaach'] .k-app {
+  min-height: 0;
+  height: 100%;
+  font-family: var(--k-font);
+  color: var(--k-paper);
+}
+[data-theme='kaach'] .k-app .k-tabs {
+  position: absolute;
+}
+[data-theme='kaach'] .k-app__body {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-4);
+  padding: calc(var(--sb) + 12px) 18px calc(var(--sab) + 32px);
+}
+[data-theme='kaach'] .k-app__body--tabs {
+  padding-bottom: calc(var(--sab) + 120px);
+}
+[data-theme='kaach'] .k-app__sos {
+  position: absolute;
+  top: calc(var(--sb) + 14px);
+  inset-inline-end: 18px;
+  z-index: 25;
+}
+/* Room for SOS beside whatever sits in the first row of a screen */
+[data-theme='kaach'] .k-app__top {
+  min-height: 44px;
+  padding-inline-end: 96px;
+  display: flex;
+  align-items: center;
+  gap: var(--k-2);
+}
+/* Zero weight, so the kit's button colours (white main button, ink text) still win */
+:where([data-theme='kaach'] .k-app) :is(h1, h2, p) {
+  margin: 0;
+}
+:where([data-theme='kaach'] .k-app) a {
+  color: inherit;
+}
+/* The scrolling column must not squash its rows (chip and day strips) */
+[data-theme='kaach'] .k-app__body > * {
+  flex-shrink: 0;
+}
+
+/* Search box: a glass label around a plain input */
+[data-theme='kaach'] .k-search {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: var(--k-2);
+  padding: 0 var(--k-4);
+  border-radius: var(--k-r-control);
+  color: var(--k-paper-2);
+}
+[data-theme='kaach'] .k-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--k-t-m);
+  color: var(--k-paper);
+}
+[data-theme='kaach'] .k-search input::placeholder {
+  color: var(--k-paper-2);
+}
+[data-theme='kaach'] .k-search:focus-within {
+  outline: 3px solid var(--k-paper);
+  outline-offset: 2px;
+}
+
+/* Sideways strips (chips, ready-made days) run to the screen edges */
+[data-theme='kaach'] .k-strip {
+  display: flex;
+  gap: var(--k-2);
+  margin-inline: -18px;
+  padding: 2px 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 18px;
+}
+[data-theme='kaach'] .k-strip::-webkit-scrollbar {
+  display: none;
+}
+[data-theme='kaach'] .k-strip > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+/* Section heading with a link on the other side */
+[data-theme='kaach'] .k-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--k-3);
+}
+[data-theme='kaach'] .k-head b {
+  font-size: var(--k-t-m);
+}
+[data-theme='kaach'] .k-head a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--k-t-s);
+  font-weight: 600;
+  color: var(--k-paper-2);
+  text-decoration: none;
+}
+
+/* Collection progress */
+[data-theme='kaach'] .k-bar {
+  height: 4px;
+  margin-top: var(--k-1);
+  border-radius: 8px;
+  background: var(--k-glass-2);
+  overflow: hidden;
+}
+[data-theme='kaach'] .k-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--k-xp);
+}
+[data-theme='kaach'] .k-warn {
+  color: var(--k-xp);
+}
+[data-theme='kaach'] .k-next-cta {
+  margin-top: var(--k-3);
+}
+[data-theme='kaach'] .k-app .k-toast {
+  position: absolute;
+}
+/* Pinned main action above the bottom edge (screens without tabs) */
+[data-theme='kaach'] .k-app__cta {
+  position: absolute;
+  inset-inline: 18px;
+  bottom: calc(var(--sab) + 20px);
+  z-index: 15;
+}
+/* Filters: the sheet fills the lower screen and scrolls with the body */
+[data-theme='kaach'] .k-filters {
+  margin: 96px -18px 0;
+  min-height: calc(100% - 96px);
+  padding-bottom: 96px;
+  border-radius: 32px 32px 0 0;
+}

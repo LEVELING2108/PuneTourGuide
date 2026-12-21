@@ -12,6 +12,7 @@ import './styles/fonts';
 import './styles/kaach-tokens.css';
 import './styles/kaach.css';
 import './styles/kaach-map.css';
+import './styles/kaach-app.css';
 import './styles/base.css';
 import { initMonitoring } from './lib/monitoring';
 import { isNative, startNativeShell } from './lib/nativeShell';
