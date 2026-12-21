@@ -2,7 +2,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { describe, expect, it, vi } from 'vitest';
 import { AppError } from '../../lib/errors';
 import { guardAdminResponses, requirePermission, sensitivePaths } from './middleware';
-import { ADMIN_ROLES, can, maskEmail, maskPhone, PERMISSIONS, type AdminRole, type Permission } from './permissions';
+import { ADMIN_ROLES, can, maskEmail, maskPhone, PERMISSIONS, permissionsOf, type AdminRole, type Permission } from './permissions';
 import { bucketFor, LATENCY_BUCKETS, percentile, routeLabel } from './traffic';
 import { shortName } from './dashboard.service';
 import { pastPuneDays, puneDayRange } from './dailyStats.service';
@@ -70,9 +70,14 @@ describe('roles and permissions (ADMIN.md §3)', () => {
   }
 
   it('never hands an Owner-only permission to another role, even if a grant says so', () => {
-    const everything = { OWNER: PERMISSIONS, ADMIN: PERMISSIONS, SUPPORT: PERMISSIONS, VIEWER: PERMISSIONS };
-    expect(can('ADMIN', 'users.delete', everything)).toBe(false);
-    expect(can('SUPPORT', 'admins.manage', everything)).toBe(false);
+    expect(can('ADMIN', 'users.delete', PERMISSIONS)).toBe(false);
+    expect(can('SUPPORT', 'admins.manage', PERMISSIONS)).toBe(false);
+  });
+
+  it('uses the saved list when there is one, ignores unknown names, and never narrows the Owner', () => {
+    expect(permissionsOf('SUPPORT', ['jobs.run', 'locations.view'])).toEqual(['jobs.run']);
+    expect(permissionsOf('SUPPORT', [])).toEqual([]);
+    expect(permissionsOf('OWNER', [])).toEqual([...PERMISSIONS]);
   });
 
   it('has no permission for locations, contacts or medical details', () => {
@@ -83,7 +88,7 @@ describe('roles and permissions (ADMIN.md §3)', () => {
 describe('requirePermission', () => {
   const run = (role: AdminRole, perm: Permission, body: unknown = {}) => {
     const next = vi.fn() as unknown as NextFunction & ReturnType<typeof vi.fn>;
-    requirePermission(perm)({ body } as Request, { locals: { admin: { id: 1, role } } } as unknown as Response, next);
+    requirePermission(perm)({ body } as Request, { locals: { admin: { id: 1, role }, adminPermissions: permissionsOf(role) } } as unknown as Response, next);
     const err = (next as ReturnType<typeof vi.fn>).mock.calls[0]?.[0] as AppError | undefined;
     return err ? err.code : 'ok';
   };

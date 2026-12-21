@@ -36,12 +36,28 @@ export const DEFAULT_GRANTS: Record<AdminRole, readonly Permission[]> = {
 /** Actions that need a written reason, stored in the audit log. */
 export const NEEDS_REASON: readonly Permission[] = ['users.reveal', 'users.suspend', 'users.export', 'users.delete'];
 
-export function can(role: AdminRole, perm: Permission, grants: Record<AdminRole, readonly Permission[]> = DEFAULT_GRANTS): boolean {
-  if (OWNER_ONLY.includes(perm)) return role === 'OWNER';
-  return grants[role].includes(perm);
+/** Permissions that make no sense alone: opening a profile comes before revealing, suspending or exporting. */
+export const REQUIRES: Partial<Record<Permission, Permission>> = {
+  'users.reveal': 'users.view',
+  'users.suspend': 'users.view',
+  'users.export': 'users.view',
+  'places.manage': 'places.edit',
+  'jobs.run': 'dashboards.view',
+};
+
+/**
+ * What a role may do. `stored` is the role's saved list (AdminRoleGrant); without one the defaults
+ * apply. The Owner always has everything, Owner-only permissions never come from a saved list, and
+ * names this version doesn't know are ignored. A permission added in a later version is off for
+ * every saved role until the Owner turns it on (or its migration does).
+ */
+export function permissionsOf(role: AdminRole, stored?: readonly string[] | null): Permission[] {
+  if (role === 'OWNER') return [...PERMISSIONS];
+  const list: readonly string[] = stored ?? DEFAULT_GRANTS[role];
+  return PERMISSIONS.filter((p) => !OWNER_ONLY.includes(p) && list.includes(p));
 }
 
-export const permissionsOf = (role: AdminRole) => PERMISSIONS.filter((p) => can(role, p));
+export const can = (role: AdminRole, perm: Permission, stored?: readonly string[] | null) => permissionsOf(role, stored).includes(perm);
 
 /** r***@gmail.com. Full values only ever come from the audited reveal route. */
 export function maskEmail(email: string): string {

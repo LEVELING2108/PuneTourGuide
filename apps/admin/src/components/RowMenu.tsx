@@ -8,29 +8,11 @@ const WIDTH = 260;
 
 type Item = { to: string; label: string; icon: IconName; show: boolean; danger?: boolean };
 
-/** The "…" menu of a row in the Users table: only what this role can do to this account. */
-export function RowMenu({ user }: { user: UserRow }) {
-  const can = useCan();
+/** The "…" menu of a table row: only what this admin can do. `careful` items sit below a line. */
+export function ActionsMenu({ name, everyday, careful }: { name: string; everyday: Item[]; careful: Item[] }) {
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState<{ left: number; top?: number; bottom?: number } | null>(null);
-
-  const name = user.name || `User #${user.id}`;
-  const base = `/users/${user.id}`;
-  const change = can('users.suspend');
-  const suspended = user.status === 'suspended';
-  const everyday: Item[] = [
-    { to: base, label: 'View profile', icon: 'user', show: true },
-    { to: `${base}/reveal/email`, label: 'Reveal email', icon: 'eye', show: can('users.reveal') && !!user.email },
-    { to: `${base}/reveal/phone`, label: 'Reveal phone', icon: 'eye', show: can('users.reveal') && !!user.phone },
-    { to: `${base}/reset`, label: 'Send password reset', icon: 'mail', show: change && !!user.email },
-    { to: `${base}/sign-out`, label: 'Sign out all sessions', icon: 'out', show: change },
-  ];
-  const careful: Item[] = [
-    { to: `${base}/suspend`, label: 'Suspend account', icon: 'ban', show: change && !suspended },
-    { to: `${base}/restore`, label: 'Restore account', icon: 'check', show: change && suspended },
-    { to: `${base}/delete`, label: 'Delete account', icon: 'trash', show: can('users.delete'), danger: true },
-  ];
 
   const toggle = () => {
     if (at) return setAt(null);
@@ -75,7 +57,7 @@ export function RowMenu({ user }: { user: UserRow }) {
     items
       .filter((i) => i.show)
       .map((i) => (
-        <Link key={i.to} to={i.to} role="menuitem" className={i.danger ? 'danger' : undefined}>
+        <Link key={i.to} to={i.to} role="menuitem" preventScrollReset onClick={() => setAt(null)} className={i.danger ? 'danger' : undefined}>
           <Icon name={i.icon} size={16} />
           {i.label}
         </Link>
@@ -95,5 +77,30 @@ export function RowMenu({ user }: { user: UserRow }) {
         </div>
       )}
     </>
+  );
+}
+
+/** Actions on a row of the Users table. */
+export function RowMenu({ user }: { user: UserRow }) {
+  const can = useCan();
+  const base = `/users/${user.id}`;
+  const change = can('users.suspend');
+  const suspended = user.status === 'suspended';
+  return (
+    <ActionsMenu
+      name={user.name || `User #${user.id}`}
+      everyday={[
+        { to: base, label: 'View profile', icon: 'user', show: true },
+        { to: `${base}/reveal/email`, label: 'Reveal email', icon: 'eye', show: can('users.reveal') && !!user.email },
+        { to: `${base}/reveal/phone`, label: 'Reveal phone', icon: 'eye', show: can('users.reveal') && !!user.phone },
+        { to: `${base}/reset`, label: 'Send password reset', icon: 'mail', show: change && !!user.email },
+        { to: `${base}/sign-out`, label: 'Sign out all sessions', icon: 'out', show: change },
+      ]}
+      careful={[
+        { to: `${base}/suspend`, label: 'Suspend account', icon: 'ban', show: change && !suspended },
+        { to: `${base}/restore`, label: 'Restore account', icon: 'check', show: change && suspended },
+        { to: `${base}/delete`, label: 'Delete account', icon: 'trash', show: can('users.delete'), danger: true },
+      ]}
+    />
   );
 }

@@ -3,9 +3,9 @@ import type { NextFunction, Request, Response } from 'express';
 import { env } from '../../config/env';
 import { AppError, badRequest, forbidden, unauthorized } from '../../lib/errors';
 import { logger } from '../../lib/logger';
-import { adminUsersRepo, auditRepo, type AuditEntry } from './admin.repository';
+import { adminUsersRepo, auditRepo, roleGrantsRepo, type AuditEntry } from './admin.repository';
 import { verifyAdminAccess } from './adminTokens';
-import { can, NEEDS_REASON, type Permission } from './permissions';
+import { NEEDS_REASON, permissionsOf, type Permission } from './permissions';
 
 /** Without ADMIN_JWT_SECRET the console is switched off: every admin route answers 503. */
 export const adminEnabled = (_req: Request, _res: Response, next: NextFunction) =>
@@ -17,8 +17,8 @@ const bearer = (req: Request) => {
 };
 
 /**
- * Admin token (never an app token: it is signed with a different secret). The role is read from
- * the database on every request, so a role change or a disabled account takes effect at once.
+ * Admin token (never an app token: it is signed with a different secret). The role, and
+ * what it may do, is read from the database on every request, so a change takes effect at once.
  */
 export const requireAdmin = async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -27,6 +27,7 @@ export const requireAdmin = async (req: Request, res: Response, next: NextFuncti
     const admin = id ? await adminUsersRepo.byId(id) : null;
     if (!admin || admin.disabledAt || !admin.totpEnabled) return next(unauthorized('ADMIN_AUTH_REQUIRED', 'Please sign in to the admin console'));
     res.locals.admin = admin;
+    res.locals.adminPermissions = permissionsOf(admin.role, await roleGrantsRepo.forRole(admin.role));
     next();
   } catch (err) {
     next(err);
@@ -34,11 +35,11 @@ export const requireAdmin = async (req: Request, res: Response, next: NextFuncti
 };
 
 export const currentAdmin = (res: Response) => res.locals.admin as AdminUser;
+export const currentPermissions = (res: Response) => (res.locals.adminPermissions ?? []) as Permission[];
 
 /** Permission check, plus a written reason for the actions that need one (ADMIN.md §3). */
 export const requirePermission = (perm: Permission) => (req: Request, res: Response, next: NextFunction) => {
-  const admin = res.locals.admin as AdminUser | undefined;
-  if (!admin || !can(admin.role, perm)) return next(forbidden('ADMIN_FORBIDDEN', 'Your role cannot do this'));
+  if (!currentPermissions(res).includes(perm)) return next(forbidden('ADMIN_FORBIDDEN', 'Your role cannot do this'));
   if (NEEDS_REASON.includes(perm)) {
     const reason = typeof req.body?.reason === 'string' ? req.body.reason.trim() : '';
     if (reason.length < 4) return next(badRequest('REASON_REQUIRED', 'Write a short reason (it is kept in the audit log)'));

@@ -58,9 +58,16 @@ describe('admin api', () => {
   });
 
   it('passes other errors through with their code', async () => {
-    fetchMock().mockResolvedValue(json(403, { error: { code: 'ADMIN_FORBIDDEN', message: 'Your role cannot do this' } }));
-    await expect(api('/users')).rejects.toMatchObject({ status: 403, code: 'ADMIN_FORBIDDEN' });
+    fetchMock().mockResolvedValue(json(409, { error: { code: 'PLACE_CHANGED', message: 'Someone else saved this place' } }));
+    await expect(api('/places/1')).rejects.toMatchObject({ status: 409, code: 'PLACE_CHANGED' });
     expect(calls('/auth/refresh')).toHaveLength(0);
+  });
+
+  it('fetches the new permissions once when the role no longer allows something, and still reports the refusal', async () => {
+    fetchMock().mockImplementation(async (url) => (String(url).endsWith('/auth/refresh') ? sessionReply('t') : json(403, { error: { code: 'ADMIN_FORBIDDEN', message: 'Your role cannot do this' } })));
+    await expect(api('/users')).rejects.toMatchObject({ status: 403, code: 'ADMIN_FORBIDDEN' });
+    expect(calls('/auth/refresh')).toHaveLength(1);
+    expect(calls('/users')).toHaveLength(1);
   });
 
   it('forgets the session on sign-out even if the server call fails', async () => {

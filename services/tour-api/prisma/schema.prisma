@@ -454,6 +454,17 @@ model AdminUser {
   auditLogs      AuditLog[]
 }
 
+/// What Admin, Support and Viewer may do, edited by the Owner (A6a). The Owner's own permissions,
+/// and the Owner-only ones, live in code and are never read from here. No row = the defaults in code.
+model AdminRoleGrant {
+  role        AdminRole @id
+  /// Names from PERMISSIONS in src/v1/admin/permissions.ts
+  permissions String[]
+  updatedAt   DateTime  @updatedAt
+  /// AdminUser id; null = never edited
+  updatedById Int?
+}
+
 /// Admin refresh tokens (hashed, rotated on use, 12 hours at most from sign-in)
 model AdminSession {
   id        String    @id @default(uuid())
