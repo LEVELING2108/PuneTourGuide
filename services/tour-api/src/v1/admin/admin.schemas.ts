@@ -141,3 +141,18 @@ export const adminRoleBody = z.object({ role: teamRole }).strict();
 export const adminDisableBody = z.object({ reason: z.string().trim().max(300).optional() }).strict();
 export const roleParams = z.object({ role: z.string().toUpperCase().pipe(teamRole) }).strict();
 export const roleGrantBody = z.object({ permissions: z.array(z.enum(PERMISSIONS)).max(PERMISSIONS.length) }).strict();
+
+// ── Bell and search (A6b) ───────────────────────────────────────
+export const searchQuery = z
+  .object({
+    /** Two characters at least, but a user or place number may be one digit */
+    q: z.string().trim().max(120).refine((q) => q.length >= 2 || /^\d$/.test(q), 'Type at least 2 characters'),
+    /** Audit actions whose words matched what was typed (the site holds the words) */
+    actions: z
+      .string()
+      .max(600)
+      .regex(/^[a-z.,]*$/)
+      .optional()
+      .transform((s) => (s ? s.split(',').filter(Boolean).slice(0, 20) : [])),
+  })
+  .strict();

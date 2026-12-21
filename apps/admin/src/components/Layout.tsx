@@ -1,10 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { signOut } from '../lib/api';
 import { ROLE_NAMES } from '../lib/format';
 import { useCan, useSession } from '../lib/hooks';
-import type { Permission } from '../lib/types';
+import { useInbox, useInboxPolling } from '../lib/inbox';
+import type { InboxGroup, Permission } from '../lib/types';
 import { Icon, type IconName } from './Icons';
+import { Bell } from './Bell';
+import { SearchBox, SearchProvider } from './Search';
 import { Avatar, Toaster } from './ui';
 import wada from '../assets/photos/01-shaniwar-wada.webp';
 import lal from '../assets/photos/04-lal-mahal.webp';
@@ -17,18 +20,19 @@ import garden from '../assets/photos/08-sarasbaug.webp';
 export const PHOTOS = { wada, lal, parvati, lake, caves, garden } as const;
 
 /** Items a role can't use are hidden rather than shown disabled (ADMIN.md §4). */
-const NAV: { to: string; label: string; icon: IconName; perm: Permission; end?: boolean }[] = [
+const NAV: { to: string; label: string; icon: IconName; perm: Permission; end?: boolean; group?: InboxGroup }[] = [
   { to: '/', label: 'Overview', icon: 'overview', perm: 'dashboards.view', end: true },
   { to: '/users', label: 'Users', icon: 'users', perm: 'users.view' },
-  { to: '/safety', label: 'Safety & SOS', icon: 'shield', perm: 'dashboards.view' },
-  { to: '/system', label: 'System', icon: 'server', perm: 'dashboards.view' },
-  { to: '/places', label: 'Places & data', icon: 'pin', perm: 'places.edit' },
+  { to: '/safety', label: 'Safety & SOS', icon: 'shield', perm: 'dashboards.view', group: 'safety' },
+  { to: '/system', label: 'System', icon: 'server', perm: 'dashboards.view', group: 'system' },
+  { to: '/places', label: 'Places & data', icon: 'pin', perm: 'places.edit', group: 'data' },
   { to: '/audit', label: 'Audit & roles', icon: 'list', perm: 'dashboards.view' },
 ];
 
 function Sidebar() {
   const session = useSession();
   const can = useCan();
+  const inbox = useInbox();
   const navigate = useNavigate();
   const location = useLocation();
   const nav = useRef<HTMLElement>(null);
@@ -66,6 +70,12 @@ function Sidebar() {
           <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `nav-i${isActive ? ' on' : ''}`}>
             <Icon name={n.icon} />
             <span>{n.label}</span>
+            {n.group && !!inbox?.unread[n.group] && (
+              <span className={`count${n.group === 'safety' && inbox.items.some((i) => i.unread && i.type === 'sos' && !i.markedSafeAt) ? ' sos-c' : ''}`}>
+                {inbox.unread[n.group]}
+                <span className="sr"> new</span>
+              </span>
+            )}
           </NavLink>
         ))}
       </nav>
@@ -91,39 +101,6 @@ function Sidebar() {
   );
 }
 
-/** Search box in every page header: names, user ids, or an exact email or phone (logged). */
-function TopSearch() {
-  const can = useCan();
-  const navigate = useNavigate();
-  const input = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (e.key !== '/' || e.metaKey || e.ctrlKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
-      e.preventDefault();
-      input.current?.focus();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, []);
-
-  if (!can('users.view')) return null;
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    const q = input.current?.value.trim() ?? '';
-    navigate(q ? `/users?q=${encodeURIComponent(q)}` : '/users');
-    input.current?.blur();
-  };
-  return (
-    <form className="search" role="search" onSubmit={submit}>
-      <Icon name="search" size={16} />
-      <input ref={input} type="search" aria-label="Search users" placeholder="Search users by name, id, email or phone" />
-      <kbd>/</kbd>
-    </form>
-  );
-}
-
 export function Page({ photo, title, sub, actions, children }: { photo: keyof typeof PHOTOS; title: ReactNode; sub?: ReactNode; actions?: ReactNode; children: ReactNode }) {
   useEffect(() => {
     document.title = `${typeof title === 'string' ? title : 'Admin'} · Pune Explorer admin`;
@@ -137,8 +114,9 @@ export function Page({ photo, title, sub, actions, children }: { photo: keyof ty
           {sub && <p>{sub}</p>}
         </div>
         <div className="top-r">
-          <TopSearch />
+          <SearchBox />
           {actions}
+          <Bell />
         </div>
       </header>
       <div className="content">{children}</div>
@@ -150,16 +128,19 @@ export function Page({ photo, title, sub, actions, children }: { photo: keyof ty
 export function Layout() {
   const location = useLocation();
   const page = location.pathname.split('/')[1] ?? '';
+  useInboxPolling();
   return (
-    <div className="app view">
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <Sidebar />
-      <main id="main" className="main view enter" key={page}>
-        <Outlet />
-      </main>
-      <Toaster />
-    </div>
+    <SearchProvider>
+      <div className="app view">
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Sidebar />
+        <main id="main" className="main view enter" key={page}>
+          <Outlet />
+        </main>
+        <Toaster />
+      </div>
+    </SearchProvider>
   );
 }

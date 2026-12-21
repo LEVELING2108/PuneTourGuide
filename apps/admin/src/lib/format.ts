@@ -102,3 +102,10 @@ export function niceMax(max: number, ticks = 4) {
   const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? 10 * mag;
   return Math.max(step * ticks, ticks);
 }
+
+/** What each nightly job does, in words. */
+export const JOBS: Record<string, string> = {
+  'daily-stats': 'Daily totals for the charts (00:30)',
+  cleanup: 'Delete old sessions, codes and texts',
+  'help-refresh': 'Refresh nearby hospitals and police',
+};

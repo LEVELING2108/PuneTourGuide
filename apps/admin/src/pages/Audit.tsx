@@ -2,46 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link, Outlet, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Page } from '../components/Layout';
 import { Card, Drawer, Empty, Kv, Loadable, Note, Pill, Section } from '../components/ui';
+import { ACTIONS } from '../lib/auditWords';
 import { ROLE_NAMES, stamp, when } from '../lib/format';
 import { useApi, useCan } from '../lib/hooks';
 import { permissionText } from '../lib/roles';
 import type { AuditPage, AuditRow, Role, TeamReply } from '../lib/types';
 import { AdminNames, AdminsCard, RolesCard, type TeamOutlet } from './Admins';
-
-/** Audit actions in words. Anything new still shows, as its code. */
-const ACTIONS: Record<string, string> = {
-  'admin.login': 'Signed in',
-  'admin.login.failed': 'Sign-in failed',
-  'admin.logout': 'Signed out',
-  'admin.setup': 'Set up their account',
-  'admin.created': 'Account created',
-  'admin.setup.relinked': 'Got a new setup link',
-  'admin.invite': 'Invited an admin',
-  'admin.invite.resend': 'Sent an invite again',
-  'admin.role': 'Changed an admin’s role',
-  'admin.disable': 'Disabled an admin',
-  'admin.enable': 'Enabled an admin again',
-  'role.edit': 'Changed what a role can do',
-  'user.search': 'Searched users by contact',
-  'user.view': 'Opened a profile',
-  'user.reveal': 'Revealed a contact detail',
-  'user.password.reset': 'Sent a password reset',
-  'user.signout': 'Signed a user out everywhere',
-  'user.suspend': 'Suspended an account',
-  'user.restore': 'Restored an account',
-  'user.export': 'Exported users as CSV',
-  'user.delete': 'Deleted an account',
-  'sos.view': 'Opened an SOS alert',
-  'share.view': 'Opened a live share',
-  'place.create': 'Added a place (draft)',
-  'place.edit': 'Edited a place',
-  'place.publish': 'Published a place',
-  'place.hide': 'Hid a place',
-  'place.show': 'Showed a place again',
-  'place.discard': 'Deleted a draft place',
-  'place.reports.fix': 'Fixed what people reported',
-  'place.reports.dismiss': 'Dismissed user reports',
-};
 
 const FILTERS = [
   { value: '', label: 'Everything' },
