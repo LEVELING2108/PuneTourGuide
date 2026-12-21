@@ -12,7 +12,7 @@ const ROUTES = [
   '/permissions', '/login', '/signup', '/otp', '/almost-there', '/first-contact', '/forgot',
 ];
 
-describe.each(['classic', 'deccan'] as const)('every screen renders (%s)', (theme) => {
+describe.each(['classic', 'deccan', 'kaach'] as const)('every screen renders (%s)', (theme) => {
   it.each(ROUTES)('%s', async (path) => {
     localStorage.setItem('pe_onboarded', '1');
     useThemeStore.getState().setTheme(theme);
@@ -24,6 +24,8 @@ describe.each(['classic', 'deccan'] as const)('every screen renders (%s)', (them
     );
     // Lazy screens resolve, then the themed view root appears
     await findAllByText(/./, {}, { timeout: 4000 });
-    await expect.poll(() => container.querySelector(`.scr[class*="scr-${theme}-"]`)).not.toBeNull();
+    // Kaach: screens without their own Kaach view yet show the Classic layout in Kaach colours
+    const roots = theme === 'kaach' ? ['kaach', 'classic'] : [theme];
+    await expect.poll(() => container.querySelector(roots.map((r) => `.scr[class*="scr-${r}-"]`).join(','))).not.toBeNull();
   });
 });

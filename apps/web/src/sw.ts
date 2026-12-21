@@ -48,6 +48,12 @@ registerRoute(
   new CacheFirst({ cacheName: 'languages', plugins: [new ExpirationPlugin({ maxEntries: 80, purgeOnQuotaError: false })] })
 );
 
+// Kaach theme photos (public/kaach/photos): kept for offline once seen. Replacing a photo means a new file name.
+registerRoute(
+  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/kaach/photos/'),
+  new CacheFirst({ cacheName: 'kaach-photos', plugins: [new ExpirationPlugin({ maxEntries: 24, purgeOnQuotaError: true })] })
+);
+
 // Profile photos have immutable URLs.
 registerRoute(
   ({ url }) => url.pathname.startsWith('/api/v1/avatars/'),

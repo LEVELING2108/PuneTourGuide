@@ -131,7 +131,9 @@
       "mr": "Marathi",
       "hi": "Hindi",
       "gu": "Gujarati"
-    }
+    },
+    "marathiNames": "Show Marathi names",
+    "marathiNamesHint": "A small Marathi line under place names, as on Pune's signboards."
   },
   "deccan": {
     "homeHeadline": "चला, फिरूया!",
@@ -591,6 +593,7 @@
     "offlineNone": "None saved yet",
     "classic": "Classic",
     "deccan": "Deccan",
+    "kaach": "Kaach",
     "editProfile": "Edit profile",
     "edit": "Edit",
     "logIn": "Log in",
@@ -701,6 +704,12 @@
     "previewB": "today?",
     "classicSub": "Calm emerald and ivory, modern serif",
     "deccanSub": "Paithani colours, fort skylines, travel stamps",
+    "kaachSub": "Photos of Pune under clear glass, dark",
+    "lighterGlass": "Lighter glass",
+    "lighterGlassHint": "Solid panels instead of see-through glass. Faster on older phones.",
+    "lighterAuto": "Auto",
+    "lighterOn": "On",
+    "lighterOff": "Off",
     "use": "Use {{name}} theme"
   },
   "signOut": {

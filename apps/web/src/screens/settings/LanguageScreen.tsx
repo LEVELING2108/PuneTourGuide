@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { READY_LANGUAGES } from '../../i18n';
 import { ENGLISH_NAMES, englishName, nativeName } from '../../i18n/names';
 import { Themed } from '../../components/Themed';
+import { useTheme } from '../../stores/theme';
+import { MarathiNamesRow } from './MarathiNamesRow';
 import { lastPosition } from '../../features/permissions';
 import { savePrefs } from '../../features/preferences';
 import { chipColors, toggleColors, usePalette } from '../../lib/palette';
@@ -48,7 +50,9 @@ export default function LanguageScreen() {
       : { id: language, native: englishName(language), english: englishName(language), preview: t('language.moreSoon', { name: englishName(language) }) });
   const auto = toggleColors(p, matchState);
 
+  const kaach = useTheme() === 'kaach';
   const v = {
+    marathiNamesRow: kaach ? <MarathiNamesRow /> : null,
     langs: PRIMARY.map((l) => {
       const on = l.id === language;
       // Marathi, Hindi and Gujarati are drafts until a native speaker has checked them

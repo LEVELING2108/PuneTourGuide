@@ -9,7 +9,7 @@ export type User = {
   termsAccepted: boolean;
   hasGoogle: boolean;
   language: string;
-  theme: 'classic' | 'deccan';
+  theme: 'classic' | 'deccan' | 'kaach';
   interests: string[];
   shakeToSos: boolean;
   smsWhenOffline: boolean;
