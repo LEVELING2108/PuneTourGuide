@@ -430,28 +430,30 @@ enum AdminRole {
 /// An admin console account. Created by the Owner (invite) or the admin:owner script; the first
 /// sign-in goes through a one-time setup link that sets the password and the 2-step code.
 model AdminUser {
-  id             Int            @id @default(autoincrement())
+  id                  Int            @id @default(autoincrement())
   /// Lower-cased
-  email          String         @unique
-  name           String
-  role           AdminRole
+  email               String         @unique
+  name                String
+  role                AdminRole
   /// bcrypt; null until the setup link is used
-  passwordHash   String?
+  passwordHash        String?
   /// TOTP secret, AES-256-GCM encrypted
-  totpSecretEnc  String?
-  totpEnabled    Boolean        @default(false)
+  totpSecretEnc       String?
+  totpEnabled         Boolean        @default(false)
   /// Last accepted 30-second step, so a code can't be used twice
-  totpLastStep   Int            @default(0)
+  totpLastStep        Int            @default(0)
   /// One-time setup link (SHA-256 of the token)
-  setupTokenHash String?        @unique
-  setupExpiresAt DateTime?
-  invitedById    Int?
-  createdAt      DateTime       @default(now())
-  lastSeenAt     DateTime?
+  setupTokenHash      String?        @unique
+  setupExpiresAt      DateTime?
+  invitedById         Int?
+  createdAt           DateTime       @default(now())
+  lastSeenAt          DateTime?
   /// Admins are disabled, never deleted (their audit rows must keep pointing at them)
-  disabledAt     DateTime?
-  sessions       AdminSession[]
-  auditLogs      AuditLog[]
+  disabledAt          DateTime?
+  /// "Mark all read" on the bell: events before this are read
+  notificationsSeenAt DateTime?
+  sessions            AdminSession[]
+  auditLogs           AuditLog[]
 }
 
 /// What Admin, Support and Viewer may do, edited by the Owner (A6a). The Owner's own permissions,

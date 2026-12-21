@@ -11,6 +11,7 @@ import dataRoutes from './data.routes';
 import userActionsRoutes from './userActions.routes';
 import placesRoutes from './adminPlaces.routes';
 import teamRoutes from './adminTeam.routes';
+import inboxRoutes from './inbox.routes';
 
 /**
  * /api/v1/admin: the admin console's API (design-kit/kaach/admin/docs/ADMIN.md §6).
@@ -111,5 +112,7 @@ router.use(userActionsRoutes);
 router.use(placesRoutes);
 // Admins and roles: invite, change, disable, edit what a role can do (Owner only)
 router.use(teamRoutes);
+// Bell and search (A6b)
+router.use(inboxRoutes);
 
 export default router;

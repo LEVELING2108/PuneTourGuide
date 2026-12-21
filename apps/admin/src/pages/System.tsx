@@ -3,20 +3,16 @@ import { Link, Outlet, useNavigate, useParams } from 'react-router';
 import { Bars, Legend, LineChart } from '../components/Charts';
 import { Page } from '../components/Layout';
 import { Card, Drawer, Empty, Kpi, Kv, Loadable, Note, Pill, Section, Seg } from '../components/ui';
-import { duration, hourLabel, ms, num, pct, shortDay, SMS_KINDS, stamp, when } from '../lib/format';
+import { duration, hourLabel, JOBS, ms, num, pct, shortDay, SMS_KINDS, stamp, when } from '../lib/format';
 import { useApi } from '../lib/hooks';
 import type { JobRun, JobRunRow, Monitor, Range, System as SystemData, Traffic } from '../lib/types';
 import { ServiceList } from './Overview';
 
-/** What each nightly job does, in words. */
-const JOBS: Record<string, string> = {
-  'daily-stats': 'Daily totals for the charts (00:30)',
-  cleanup: 'Delete old sessions, codes and texts',
-  'help-refresh': 'Refresh nearby hospitals and police',
-};
-
 function JobStatusPill({ status }: { status: JobRunRow['status'] }) {
-  return status === 'OK' ? <Pill tone="ok">Finished</Pill> : status === 'FAILED' ? <Pill tone="bad">Failed</Pill> : <Pill tone="blue">Running</Pill>;
+  if (status === 'OK') return <Pill tone="ok">Finished</Pill>;
+  if (status === 'FAILED') return <Pill tone="bad">Failed</Pill>;
+  if (status === 'PARTIAL') return <Pill tone="warn">Partly worked</Pill>;
+  return <Pill tone="blue">Running</Pill>;
 }
 
 const monitorPill = (m: Monitor) =>

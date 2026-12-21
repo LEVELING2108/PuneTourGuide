@@ -55,7 +55,8 @@ body{font-family:var(--font);color:var(--text)}
 .hero-act{flex-wrap:wrap;justify-content:flex-end}
 
 /* tables */
-.tbl{overflow-x:auto}
+/* position: the hidden screen-reader labels in headers are absolute; without it they escape the scroll and widen the page */
+.tbl{overflow-x:auto;position:relative}
 .flush .pad{padding:16px 20px 0}
 .flush .pad-y{padding-top:8px}
 .flush .pad-y>p,.flush .pad-y>.lockcard{margin:8px 20px 16px}
@@ -165,6 +166,47 @@ tr.off{opacity:.6}
 .linkish{border:0;background:none;padding:0;font:inherit;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 
 /* narrower windows: fewer columns, same order */
+/* Bell and search (A6b) */
+button.search{cursor:pointer;font:inherit;font-size:13px;text-align:left}
+button.search:hover{color:var(--text-2)}
+.search span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-i .count{flex:none}
+.bell .ping{top:7px;right:7px}
+.notif{width:min(440px,calc(100vw - 16px));display:flex;flex-direction:column;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px)}
+.notif-h .link{border:0;background:none;padding:0;cursor:pointer;font-family:inherit}
+.notif-tabs{padding:12px 20px 0}
+.notif ul{list-style:none;margin:12px 0 0;padding:0;overflow:auto;min-height:0}
+.notif li a{color:inherit;text-decoration:none}
+.notif li a:hover b,.notif li a:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+.notif li a::after{content:"";position:absolute;inset:0}
+.notif li{position:relative}
+.notif li time{font-size:13px;color:var(--text-3);white-space:nowrap}
+.notif-empty{padding:20px}
+.notif-f small{font-size:13px}
+.tl-ic.sos{flex:none}
+.search-ov .cmdk{position:fixed;left:50%;top:clamp(16px,10vh,96px);transform:translateX(-50%);width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 2 * clamp(16px,10vh,96px));max-height:calc(100dvh - 2 * clamp(16px,10vh,96px));display:flex;flex-direction:column}
+.cmdk-in input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:19px;color:var(--text);outline:none}
+.cmdk-in input::placeholder{color:var(--text-3)}
+.kbd-b{border:0;background:none;padding:0;cursor:pointer}
+.cmdk-b{overflow:auto;min-height:0}
+.cmdk-r{cursor:pointer}
+.cmdk-r .av{width:32px;height:32px}
+.cmdk-r b,.cmdk-r small{overflow-wrap:anywhere}
+.cmdk-r small{display:block}
+.cmdk-note{padding:8px 12px}
+.cmdk-note.bad{color:var(--tone-44)}
+.cmdk-f kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;vertical-align:middle}
+/* Narrow screens: search and the bell share the first row, the page's own buttons wrap below */
+@media (max-width:900px){
+  .top-r{flex:1 1 100%;flex-wrap:wrap;min-width:0}
+  .top-r>*{order:2}
+  .top-r>.search{order:0;flex:1 1 0;width:auto;min-width:0}
+  .top-r>.bell{order:1}
+}
+@media (max-width:640px){
+  .cmdk-f{display:none}
+}
+
 @media (max-width:1280px){
   .grid>.kpi{grid-column:span 4}
   .grid>.kpi.w3{grid-column:span 6}
