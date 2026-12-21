@@ -5,10 +5,12 @@ import { Empty } from './components/ui';
 import { refreshSession } from './lib/api';
 import { useCan, useSession } from './lib/hooks';
 import type { Permission } from './lib/types';
+import { ChangeRoleDialog, DisableAdminDialog, EnableAdminDialog, InviteDialog, SetupLinkDialog } from './pages/Admins';
 import { Audit, AuditDrawer } from './pages/Audit';
 import { Overview } from './pages/Overview';
 import { DiscardDialog, DismissReportsDialog, FixReportsDialog, HideDialog, PlaceEditor, PublishDialog, ShowDialog } from './pages/PlaceEditor';
 import { Places } from './pages/Places';
+import { RoleEditor } from './pages/RoleEditor';
 import { Safety, ShareDrawer, SosDrawer } from './pages/Safety';
 import { Setup } from './pages/Setup';
 import { SignIn } from './pages/SignIn';
@@ -60,9 +62,11 @@ function Need({ perm, children }: { perm: Permission; children: ReactNode }) {
   if (can(perm)) return <>{children}</>;
   return (
     <Page photo="wada" title="Not for your role">
-      <Empty>
-        Your role can’t open this page. Ask the Owner if you need it. <Link to="/">Back to the overview</Link>
-      </Empty>
+      <section className="card">
+        <Empty>
+          Your role can’t open this page. Ask the Owner if you need it. <Link to="/">Back to the overview</Link>
+        </Empty>
+      </section>
     </Page>
   );
 }
@@ -75,9 +79,11 @@ function Can({ perm, children }: { perm: Permission; children: ReactNode }) {
 function NotFound() {
   return (
     <Page photo="wada" title="Page not found">
-      <Empty>
-        Nothing here. <Link to="/">Back to the overview</Link>
-      </Empty>
+      <section className="card">
+        <Empty>
+          Nothing here. <Link to="/">Back to the overview</Link>
+        </Empty>
+      </section>
     </Page>
   );
 }
@@ -131,7 +137,13 @@ export function AppRoutes() {
         </Route>
         <Route path="audit" element={<Need perm="dashboards.view"><Audit /></Need>}>
           <Route path=":id" element={<AuditDrawer />} />
+          <Route path="invite" element={<Can perm="admins.manage"><InviteDialog /></Can>} />
+          <Route path="admins/:id/role" element={<Can perm="admins.manage"><ChangeRoleDialog /></Can>} />
+          <Route path="admins/:id/link" element={<Can perm="admins.manage"><SetupLinkDialog /></Can>} />
+          <Route path="admins/:id/disable" element={<Can perm="admins.manage"><DisableAdminDialog /></Can>} />
+          <Route path="admins/:id/enable" element={<Can perm="admins.manage"><EnableAdminDialog /></Can>} />
         </Route>
+        <Route path="audit/roles/:role" element={<Need perm="admins.manage"><RoleEditor /></Need>} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

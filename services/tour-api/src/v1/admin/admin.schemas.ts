@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { PERMISSIONS } from './permissions';
 
 const code = z.string().trim().regex(/^\d{6}$/, 'Enter the 6-digit code from your authenticator app');
 const setupToken = z.string().min(20).max(200);
@@ -131,3 +132,12 @@ export const placeStatusBody = z.object({ note: z.string().trim().max(300).optio
 export const reportParams = z.object({ id: z.coerce.number().int().positive(), kind: z.enum(['hours', 'fee', 'closed', 'location', 'other']) }).strict();
 export const reportFixBody = z.object({ thank: z.boolean().default(false) }).strict();
 export const reportDismissBody = z.object({ note: z.string().trim().max(300).optional() }).strict();
+
+// ── Admins and roles (A6a) ──────────────────────────────────────
+/** There is one Owner, made on the server; the console gives out the other three. */
+const teamRole = z.enum(['ADMIN', 'SUPPORT', 'VIEWER']);
+export const inviteBody = z.object({ email: z.string().trim().toLowerCase().email().max(254), name: z.string().trim().min(2).max(80), role: teamRole }).strict();
+export const adminRoleBody = z.object({ role: teamRole }).strict();
+export const adminDisableBody = z.object({ reason: z.string().trim().max(300).optional() }).strict();
+export const roleParams = z.object({ role: z.string().toUpperCase().pipe(teamRole) }).strict();
+export const roleGrantBody = z.object({ permissions: z.array(z.enum(PERMISSIONS)).max(PERMISSIONS.length) }).strict();

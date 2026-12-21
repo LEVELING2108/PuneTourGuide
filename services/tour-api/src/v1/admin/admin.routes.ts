@@ -6,10 +6,11 @@ import { input, validate } from '../../middleware/validate';
 import { adminLoginSchema, adminSetupFinishSchema, adminSetupStartSchema, adminTwoStepSchema } from './admin.schemas';
 import { adminAuthService, toAdminDto, type AdminSession, type RequestCtx } from './adminAuth.service';
 import { ADMIN_REFRESH_COOKIE, clearAdminRefreshCookie, setAdminRefreshCookie } from './adminTokens';
-import { adminEnabled, currentAdmin, guardAdminResponses, requireAdmin } from './middleware';
+import { adminEnabled, currentAdmin, currentPermissions, guardAdminResponses, requireAdmin } from './middleware';
 import dataRoutes from './data.routes';
 import userActionsRoutes from './userActions.routes';
 import placesRoutes from './adminPlaces.routes';
+import teamRoutes from './adminTeam.routes';
 
 /**
  * /api/v1/admin: the admin console's API (design-kit/kaach/admin/docs/ADMIN.md §6).
@@ -97,7 +98,7 @@ router.get(
   '/me',
   requireAdmin,
   adminApiLimit,
-  handle(async (_req, res) => ok(res, toAdminDto(currentAdmin(res))))
+  handle(async (_req, res) => ok(res, toAdminDto(currentAdmin(res), currentPermissions(res))))
 );
 
 // Everything below needs a signed-in admin
@@ -108,5 +109,7 @@ router.use(dataRoutes);
 router.use(userActionsRoutes);
 // Places & data: list, edit, add, publish, hide, show
 router.use(placesRoutes);
+// Admins and roles: invite, change, disable, edit what a role can do (Owner only)
+router.use(teamRoutes);
 
 export default router;

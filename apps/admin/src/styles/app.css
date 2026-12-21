@@ -137,6 +137,19 @@ select.inp:focus,textarea.inp:focus{border-color:var(--text);box-shadow:0 0 0 3p
 .hist p{margin:4px 0 0}
 .status-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
 .status-acts p{flex-basis:100%;margin:0}
+/* Admins and roles (A6a) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button.tg{border:0;cursor:pointer;transition:background .2s}
+button.tg i{transition:transform .2s}
+button.tg.lock{border:1px dashed var(--line-2);cursor:not-allowed}
+.matrix th:not(:first-child),.matrix td:not(:first-child){text-align:center}
+.matrix td{white-space:normal}
+.matrix .tick{color:var(--ok)}
+.team td:first-child{white-space:normal}
+.team .who small{overflow-wrap:break-word}
+.perm-g .pr small{display:block}
+tr.off{opacity:.6}
+.who small+small{display:block}
 /* User reports (A5b) */
 .reports,.reports .said{list-style:none;margin:0;padding:0}
 .reports>li{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}

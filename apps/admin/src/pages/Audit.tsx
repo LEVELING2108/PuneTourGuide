@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Page } from '../components/Layout';
-import { Avatar, Card, Drawer, Empty, Kv, Loadable, Note, Pill, Section } from '../components/ui';
-import { ago, ROLE_NAMES, stamp, when } from '../lib/format';
-import { useApi } from '../lib/hooks';
-import type { AuditPage, AuditRow } from '../lib/types';
+import { Card, Drawer, Empty, Kv, Loadable, Note, Pill, Section } from '../components/ui';
+import { ROLE_NAMES, stamp, when } from '../lib/format';
+import { useApi, useCan } from '../lib/hooks';
+import { permissionText } from '../lib/roles';
+import type { AuditPage, AuditRow, Role, TeamReply } from '../lib/types';
+import { AdminNames, AdminsCard, RolesCard, type TeamOutlet } from './Admins';
 
 /** Audit actions in words. Anything new still shows, as its code. */
 const ACTIONS: Record<string, string> = {
@@ -14,6 +16,12 @@ const ACTIONS: Record<string, string> = {
   'admin.setup': 'Set up their account',
   'admin.created': 'Account created',
   'admin.setup.relinked': 'Got a new setup link',
+  'admin.invite': 'Invited an admin',
+  'admin.invite.resend': 'Sent an invite again',
+  'admin.role': 'Changed an admin’s role',
+  'admin.disable': 'Disabled an admin',
+  'admin.enable': 'Enabled an admin again',
+  'role.edit': 'Changed what a role can do',
   'user.search': 'Searched users by contact',
   'user.view': 'Opened a profile',
   'user.reveal': 'Revealed a contact detail',
@@ -38,6 +46,7 @@ const ACTIONS: Record<string, string> = {
 const FILTERS = [
   { value: '', label: 'Everything' },
   { value: 'admin', label: 'Admins' },
+  { value: 'role', label: 'Roles' },
   { value: 'user', label: 'Users' },
   { value: 'sos', label: 'SOS' },
   { value: 'share', label: 'Live shares' },
@@ -50,12 +59,21 @@ const actionText = (r: Pick<AuditRow, 'action' | 'meta'>) => {
   return step ? `${base} (${step === 'code' ? 'wrong code' : 'wrong password'})` : base;
 };
 
+/** Permission names in a role change, in words; everything else as it is. */
+const detail = (r: AuditRow, v: unknown) => {
+  if (v === null) return 'none';
+  if (r.action === 'role.edit') return String(v).split(', ').map(permissionText).join(', ');
+  if (r.action.startsWith('admin.') && typeof v === 'string') return ROLE_NAMES[v as Role] ?? v;
+  return typeof v === 'object' ? JSON.stringify(v) : String(v);
+};
+
 function Target({ r }: { r: AuditRow }) {
   if (!r.targetId) return <span className="mut">{r.targetType === 'user' ? 'Users list' : r.targetType}</span>;
   if (r.targetType === 'user') return <Link to={`/users/${r.targetId}`}>User #{r.targetId}</Link>;
   if (r.targetType === 'sos') return <Link to={`/safety/sos/${r.targetId}`}>SOS #{r.targetId}</Link>;
   if (r.targetType === 'share') return <Link to={`/safety/shares/${r.targetId}`}>Share #{r.targetId}</Link>;
   if (r.targetType === 'admin') return <span>Admin #{r.targetId}</span>;
+  if (r.targetType === 'role') return <span>{ROLE_NAMES[r.targetId as Role] ?? r.targetId}</span>;
   if (r.targetType === 'place') return <Link to={`/places/${r.targetId}`}>Place #{r.targetId}</Link>;
   return (
     <span>
@@ -66,6 +84,8 @@ function Target({ r }: { r: AuditRow }) {
 
 export function Audit() {
   const navigate = useNavigate();
+  const isOwner = useCan()('admins.manage');
+  const team = useApi<TeamReply>(isOwner ? '/admins' : null);
   const [params, setParams] = useSearchParams();
   const action = params.get('action') ?? '';
   const adminId = params.get('admin') ?? '';
@@ -88,9 +108,16 @@ export function Audit() {
     if (!data) return;
     setRows((prev) => {
       const seen = new Set(prev.map((r) => r.id));
-      return [...prev, ...data.items.filter((r) => !seen.has(r.id))];
+      return [...prev, ...data.items.filter((r) => !seen.has(r.id))].sort((a, b) => b.id - a.id);
     });
   }, [data]);
+
+  // A change to an admin is also a new entry at the top of the log
+  const refresh = () => {
+    team.reload();
+    setCursor(null);
+    reload();
+  };
 
   const set = (key: string, value: string) => {
     const next = new URLSearchParams(params);
@@ -102,6 +129,8 @@ export function Audit() {
   return (
     <Page photo="garden" title="Audit & roles" sub="Who can do what, and a record of everything admins did. The record can't be edited or deleted.">
       <div className="grid">
+        {isOwner && <AdminsCard team={team.data} error={team.error} loading={team.loading} reload={team.reload} />}
+        {isOwner && <RolesCard />}
         <section className="card c8 flush">
           <div className="toolbar">
             <div className="chips" role="group" aria-label="Show">
@@ -175,36 +204,16 @@ export function Audit() {
         </section>
 
         <div className="c4 stack">
-          <Card title="Admins">
-            {data?.admins.length ? (
-              <ul className="plain">
-                {data.admins.map((a) => (
-                  <li key={a.id}>
-                    <span>
-                      <Avatar name={a.name} />
-                      <span>
-                        <b className="row-t">{a.name}</b>
-                        <small className="mut sm"> {ROLE_NAMES[a.role]}</small>
-                      </span>
-                    </span>
-                    {a.disabledAt ? <Pill>Disabled</Pill> : <span className="mut sm">{a.lastSeenAt ? ago(a.lastSeenAt) : 'Active'}</span>}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <Empty>Loading…</Empty>
-            )}
-            <Note>Inviting admins and changing what each role can do comes with the next admin update.</Note>
-          </Card>
+          {!isOwner && <AdminNames admins={data?.admins} />}
           <Card title="What is recorded">
             <Note icon="lock">
-              Every sign-in, failed sign-in, profile opened, SOS alert or live share opened, search by email or phone, every action on an account with its reason, and every change to a place with its old and new
-              values. Searches and reveals record the field, never the value.
+              Every sign-in, failed sign-in, profile opened, SOS alert or live share opened, search by email or phone, every action on an account with its reason, every change to a place with its old and new
+              values, and every change to an admin or a role. Searches and reveals record the field, never the value.
             </Note>
           </Card>
         </div>
       </div>
-      <Outlet />
+      <Outlet context={{ team: team.data, reloadTeam: refresh } satisfies TeamOutlet} />
     </Page>
   );
 }
@@ -240,7 +249,7 @@ export function AuditDrawer() {
             </Section>
             {r.meta && Object.keys(r.meta).length > 0 && (
               <Section title="Details">
-                <Kv rows={Object.entries(r.meta).map(([k, v]) => [k, typeof v === 'object' ? JSON.stringify(v) : String(v)])} />
+                <Kv rows={Object.entries(r.meta).map(([k, v]) => [k, detail(r, v)])} />
               </Section>
             )}
             <Note icon="lock">Entry #{r.id}. The database refuses to change or delete audit entries.</Note>

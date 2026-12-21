@@ -203,6 +203,27 @@ export type AuditPage = {
   admins: (AuditAdmin & { disabledAt: string | null; lastSeenAt: string | null })[];
 };
 
+// ── Admins and roles (A6a, Owner only) ──────────────────────────
+export type TeamMember = {
+  id: number;
+  name: string;
+  email: string;
+  role: Role;
+  status: 'active' | 'invited' | 'expired' | 'disabled';
+  twoStep: boolean;
+  inviteExpiresAt: string | null;
+  createdAt: string;
+  lastSeenAt: string | null;
+};
+export type TeamReply = { items: TeamMember[]; emailOn: boolean };
+
+export type RolesReply = {
+  ownerOnly: Permission[];
+  /** A permission that only works together with another one */
+  requires: Partial<Record<Permission, Permission>>;
+  roles: { role: Role; permissions: Permission[]; edited: { at: string; by: string | null } | null }[];
+};
+
 // ── Places & data (A5a) ─────────────────────────────────────────
 export type PlaceStatus = 'draft' | 'published' | 'hidden';
 export type PlaceCategory = 'Heritage' | 'Temple' | 'Fort' | 'Museum' | 'Nature' | 'Food';
