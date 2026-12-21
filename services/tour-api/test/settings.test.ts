@@ -99,6 +99,14 @@ describe('avatar', () => {
 });
 
 describe('profile settings and passport', () => {
+  it('accepts the Kaach theme', async () => {
+    const u = await signUp();
+    const r = await api().patch('/api/v1/users/me').set(auth(u.token)).send({ theme: 'kaach' });
+    expect(r.status).toBe(200);
+    expect(r.body.data.theme).toBe('kaach');
+    expect((await api().get('/api/v1/users/me').set(auth(u.token))).body.data.theme).toBe('kaach');
+  });
+
   it('saves theme, language and toggles, and rejects unknown languages', async () => {
     const u = await signUp();
     const r = await api()

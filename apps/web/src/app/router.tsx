@@ -9,6 +9,10 @@ import SosScreen from '../screens/sos/SosScreen';
 import AppErrorScreen from '../screens/AppErrorScreen';
 import { InstallPrompt } from '../components/InstallPrompt';
 import { AppUpdate } from '../components/AppUpdate';
+import { useKaachLite } from '../components/kaach';
+import { useKaachPhotosCached } from '../features/kaach';
+import { useKaachStore } from '../stores/kaach';
+import { useTheme } from '../stores/theme';
 
 // SOS and Home are eager (must open instantly, also offline); the rest load on demand.
 const SplashScreen = lazy(() => import('../screens/onboarding/SplashScreen'));
@@ -55,6 +59,9 @@ function RootLayout() {
   useShakeToSos();
   useTripGuard();
   useTripSync();
+  const kaach = useTheme() === 'kaach';
+  useKaachLite(kaach, useKaachStore((s) => s.lighterGlass));
+  useKaachPhotosCached(kaach);
   const firstHit = !launched;
   launched = true;
   if (firstHit && location.pathname === '/' && !isOnboarded()) {

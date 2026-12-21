@@ -1,0 +1,156 @@
+/* Pune Explorer · Kaach component classes
+ * Needs design/tokens.css. Selectors use :where() so their weight is one class: Tailwind utilities and
+ * inline styles can still position and size these elements. Import this file BEFORE the app's Tailwind CSS.
+ * All selectors are scoped to [data-theme="kaach"] so other themes are untouched.
+ * Class names map 1:1 to the reference HTML (reference/html): .g → k-glass, .f → k-frost, .d → k-smoke,
+ * .b → k-main, .r → k-sos, .gr → k-done, .w → k-on-sos, .btn → k-btn, .row.p → k-row--plain, .sep → k-sep.
+ */
+
+:where([data-theme="kaach"]) body {
+  background: var(--k-night);
+  color: var(--k-paper);
+  font: var(--k-t-m)/1.45 var(--k-font);
+  -webkit-font-smoothing: antialiased;
+}
+[data-theme="kaach"],
+:where([data-theme="kaach"]) body { overflow-x: clip; }
+/* Tailwind preflight already does this app-wide; repeated here so the kit also works on its own */
+:where([data-theme="kaach"]) :is(.k-screen, .k-screen *, .k-tabs, .k-tabs *, .k-toast) { box-sizing: border-box; }
+:where([data-theme="kaach"]) :is(.k-btn, .k-chip, .k-sos-btn, .k-tile, .k-switch, .k-seg button) { font-family: inherit; }
+
+/* ── Photo screen: photo, scrim, content ─────────────────────────── */
+:where([data-theme="kaach"]) .k-screen { position: relative; min-height: 100dvh; overflow: hidden; isolation: isolate; background: var(--k-night); }
+:where([data-theme="kaach"]) .k-photo {
+  position: absolute; inset: -6%; z-index: -2;
+  background-size: cover; background-position: center;
+  animation: k-drift var(--k-dur-drift) ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes k-drift { from { transform: scale(1.02); } to { transform: scale(1.08) translate3d(-1.5%, -1%, 0); } }
+:where([data-theme="kaach"]) .k-scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, var(--k-scrim-top), var(--k-scrim-mid) 30%, var(--k-scrim-mid) 55%, var(--k-scrim-low)); }
+:where([data-theme="kaach"]) .k-scrim--sheet { background: linear-gradient(180deg, var(--k-scrim-top), var(--k-scrim-none) 35%, var(--k-scrim-low)); }
+:where([data-theme="kaach"]) .k-scrim--flat { background: var(--k-scrim-flat); }
+:where([data-theme="kaach"]) .k-screen--sos { background: linear-gradient(180deg, var(--k-sos-top), var(--k-sos-deep)); }
+
+/* ── Glass surfaces (never put one inside another) ───────────────── */
+:where([data-theme="kaach"]) .k-glass {
+  position: relative;
+  background: var(--k-glass);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--k-glass-edge);
+  box-shadow: inset 0 1px 0 var(--k-glass-hi), 0 12px 32px -12px var(--k-shadow);
+}
+:where([data-theme="kaach"]) .k-glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, var(--k-glass-sheen), var(--k-glass-clear) 45%);
+}
+:where([data-theme="kaach"]) .k-frost { background: var(--k-glass-2); -webkit-backdrop-filter: blur(34px) saturate(190%); backdrop-filter: blur(34px) saturate(190%); }
+:where([data-theme="kaach"]) .k-smoke { background: var(--k-smoke); }
+:where([data-theme="kaach"]) .k-main { background: var(--k-paper); border-color: var(--k-paper); color: var(--k-ink); box-shadow: 0 12px 28px -12px var(--k-shadow); }
+:where([data-theme="kaach"]) .k-main::after { display: none; }
+:where([data-theme="kaach"]) .k-sos { background: linear-gradient(180deg, var(--k-sos-1), var(--k-sos-2)); border-color: var(--k-sos-edge); }
+:where([data-theme="kaach"]) .k-done { background: linear-gradient(180deg, var(--k-ok-1), var(--k-ok-2)); border-color: var(--k-ok-edge); }
+:where([data-theme="kaach"]) .k-on-sos { background: var(--k-paper); color: var(--k-sos); border-color: var(--k-paper); }
+:where([data-theme="kaach"]) .k-on-sos::after { display: none; }
+
+/* ── Type ────────────────────────────────────────────────────────── */
+:where([data-theme="kaach"]) .k-title { margin: 0; font-size: var(--k-t-3xl); line-height: 1.08; font-weight: 800; text-wrap: balance; overflow-wrap: break-word; }
+:where([data-theme="kaach"]) .k-title--sm { font-size: var(--k-t-2xl); }
+:where([data-theme="kaach"]) .k-mr { margin: var(--k-1) 0 0; font-size: var(--k-t-m); font-weight: 600; color: var(--k-paper-2); }
+:where([data-theme="kaach"]) .k-title,
+:where([data-theme="kaach"]) .k-mr,
+:where([data-theme="kaach"]) .k-on-photo { text-shadow: 0 1px 14px var(--k-shadow), 0 0 2px var(--k-shadow); }
+:where([data-theme="kaach"]) .k-label { font-size: var(--k-t-s); font-weight: 600; color: var(--k-paper-2); }
+:where([data-theme="kaach"]) .k-muted { color: var(--k-paper-2); }
+:where([data-theme="kaach"]) .k-small { font-size: var(--k-t-s); }
+:where([data-theme="kaach"]) .k-sep { display: inline-block; width: 1px; height: .9em; margin: 0 var(--k-2); vertical-align: -.1em; background: var(--k-paper-3); }
+
+/* ── Buttons and tiles ───────────────────────────────────────────── */
+:where([data-theme="kaach"]) .k-btn {
+  display: flex; align-items: center; justify-content: center; gap: var(--k-2);
+  min-height: 48px; width: 100%; padding: 0 var(--k-4);
+  border-radius: var(--k-r-control); font: inherit; font-weight: 700; font-size: var(--k-t-m);
+  color: var(--k-paper); white-space: nowrap; cursor: pointer; text-decoration: none;
+  transition: transform var(--k-dur-micro) var(--k-ease-out), filter var(--k-dur-short) var(--k-ease-out);
+}
+:where([data-theme="kaach"]) .k-btn.k-main { color: var(--k-ink); }
+:where([data-theme="kaach"]) .k-btn.k-on-sos { color: var(--k-sos); }
+:where([data-theme="kaach"]) .k-tile { width: 44px; height: 44px; border-radius: var(--k-r-control); display: grid; place-items: center; flex: none; color: var(--k-paper); }
+:where([data-theme="kaach"]) .k-tile.k-main { color: var(--k-ink); }
+:where([data-theme="kaach"]) .k-sos-btn { display: inline-flex; align-items: center; gap: var(--k-1); height: 40px; min-width: 44px; padding: 0 var(--k-3); border-radius: var(--k-r-control); font-weight: 800; font-size: var(--k-t-s); color: var(--k-paper); flex: none; text-decoration: none; cursor: pointer; }
+:where([data-theme="kaach"]) :is(.k-btn, .k-tile, .k-sos-btn, .k-chip):hover { filter: brightness(1.08); }
+:where([data-theme="kaach"]) :is(.k-btn, .k-tile, .k-sos-btn, .k-chip):active { transform: scale(.97); }
+:where([data-theme="kaach"]) :is(.k-btn, .k-chip)[aria-disabled="true"],
+:where([data-theme="kaach"]) :is(.k-btn, .k-chip):disabled { opacity: .45; pointer-events: none; }
+:where([data-theme="kaach"]) :is(a, button, input, select, textarea, [role="switch"], [tabindex]):focus-visible {
+  outline: 3px solid var(--k-paper); outline-offset: 2px; box-shadow: 0 0 0 6px var(--k-ink);
+}
+:where([data-theme="kaach"]) .k-link { display: block; padding: var(--k-3) 0; text-align: center; font-weight: 600; color: var(--k-paper-2); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Cards, rows, chips ──────────────────────────────────────────── */
+:where([data-theme="kaach"]) .k-card { border-radius: var(--k-r-surface); padding: var(--k-4); }
+:where([data-theme="kaach"]) .k-row { display: flex; align-items: center; gap: var(--k-3); border-radius: var(--k-r-control); padding: var(--k-2) var(--k-3); color: inherit; text-decoration: none; }
+:where([data-theme="kaach"]) .k-row--plain { border-radius: 0; padding: var(--k-3) 0; border-top: 1px solid var(--k-glass-edge); background: none; }
+:where([data-theme="kaach"]) .k-row b { display: block; font-size: var(--k-t-m); line-height: 1.2; }
+:where([data-theme="kaach"]) .k-row__text { flex: 1; min-width: 0; }
+:where([data-theme="kaach"]) .k-thumb { width: 52px; height: 52px; flex: none; border-radius: var(--k-r-control); background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px var(--k-glass-edge); }
+:where([data-theme="kaach"]) .k-icon { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: var(--k-r-control); background: var(--k-glass); border: 1px solid var(--k-glass-edge); }
+:where([data-theme="kaach"]) .k-chip { display: inline-flex; align-items: center; gap: var(--k-1); height: 36px; padding: 0 var(--k-3); border-radius: var(--k-r-control); font-size: var(--k-t-s); font-weight: 600; white-space: nowrap; color: var(--k-paper); cursor: pointer; }
+:where([data-theme="kaach"]) .k-chip[aria-pressed="true"] { background: var(--k-paper); color: var(--k-ink); border-color: var(--k-paper); }
+:where([data-theme="kaach"]) .k-pill { display: inline-flex; align-items: center; gap: var(--k-1); height: 28px; padding: 0 var(--k-2); border-radius: 8px; font-size: var(--k-t-s); font-weight: 600; }
+:where([data-theme="kaach"]) .k-fact { border-left: 1px solid var(--k-glass-edge); padding-left: var(--k-3); }
+:where([data-theme="kaach"]) .k-fact:first-child { border-left: 0; padding-left: 0; }
+
+/* ── Forms ───────────────────────────────────────────────────────── */
+:where([data-theme="kaach"]) .k-field { display: grid; gap: var(--k-1); }
+:where([data-theme="kaach"]) .k-field > span { font-size: var(--k-t-s); font-weight: 600; color: var(--k-paper-2); }
+:where([data-theme="kaach"]) .k-input { display: flex; align-items: center; gap: var(--k-2); width: 100%; height: 48px; padding: 0 var(--k-3); border-radius: var(--k-r-control); font: inherit; font-size: var(--k-t-m); color: var(--k-paper); }
+:where([data-theme="kaach"]) .k-input::placeholder { color: var(--k-paper-3); }
+:where([data-theme="kaach"]) .k-switch { width: 52px; height: 32px; padding: var(--k-1); flex: none; display: flex; border-radius: 999px; background: var(--k-glass-2); border: 1px solid var(--k-glass-edge); cursor: pointer; }
+:where([data-theme="kaach"]) .k-switch i { width: 22px; height: 22px; border-radius: 50%; background: var(--k-paper); box-shadow: 0 2px 6px var(--k-shadow); transition: transform var(--k-dur-short) var(--k-ease-out); }
+:where([data-theme="kaach"]) .k-switch[aria-checked="true"] { background: var(--k-ok); border-color: var(--k-ok-soft); }
+:where([data-theme="kaach"]) .k-switch[aria-checked="true"] i { transform: translateX(20px); }
+:where([data-theme="kaach"]) .k-seg { display: flex; gap: var(--k-1); padding: var(--k-1); border-radius: var(--k-r-control); }
+:where([data-theme="kaach"]) .k-seg button { flex: 1; height: 36px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: var(--k-t-s); font-weight: 700; color: var(--k-paper-2); cursor: pointer; }
+:where([data-theme="kaach"]) .k-seg button[aria-pressed="true"] { background: var(--k-paper); color: var(--k-ink); }
+
+/* ── Tab bar, toast, sheet ───────────────────────────────────────── */
+:where([data-theme="kaach"]) .k-tabs { position: fixed; left: var(--k-4); right: var(--k-4); bottom: calc(var(--k-5) + env(safe-area-inset-bottom)); height: 68px; z-index: 20; display: flex; justify-content: space-around; align-items: center; border-radius: var(--k-r-surface); }
+:where([data-theme="kaach"]) .k-tabs a { min-width: 60px; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: var(--k-r-control); font-size: var(--k-t-s); font-weight: 600; color: var(--k-paper-2); text-decoration: none; }
+:where([data-theme="kaach"]) .k-tabs a[aria-current="page"] { color: var(--k-paper); background: var(--k-glass-2); }
+:where([data-theme="kaach"]) .k-toast { position: fixed; left: var(--k-5); right: var(--k-5); top: calc(112px + env(safe-area-inset-top)); z-index: 90; display: flex; align-items: center; gap: var(--k-2); padding: var(--k-3) var(--k-4); border-radius: var(--k-r-control); font-weight: 700; animation: k-toast var(--k-dur-short) var(--k-ease-out); }
+@keyframes k-toast { from { opacity: 0; transform: translateY(-8px); } }
+:where([data-theme="kaach"]) .k-sheet { border-radius: var(--k-r-surface) var(--k-r-surface) 0 0; padding: var(--k-5); animation: k-sheet var(--k-dur-sheet) var(--k-ease-out); }
+@keyframes k-sheet { from { opacity: 0; transform: translateY(48px); } }
+:where([data-theme="kaach"]) .k-skeleton { border-radius: var(--k-r-control); background: linear-gradient(90deg, var(--k-glass), var(--k-glass-2), var(--k-glass)); background-size: 200% 100%; animation: k-shimmer 1.4s linear infinite; }
+@keyframes k-shimmer { to { background-position: -200% 0; } }
+
+/* ── Signature: place photo grows from its thumbnail (View Transitions) ── */
+[data-theme="kaach"]::view-transition-group(*) { animation-duration: var(--k-dur-photo); animation-timing-function: var(--k-ease-out); }
+[data-theme="kaach"]::view-transition-old(root),
+[data-theme="kaach"]::view-transition-new(root) { animation-duration: 450ms; }
+
+/* ── Slow phones and accessibility settings ──────────────────────── */
+/* Only the see-through surfaces change: white, red and green buttons and selected chips keep their colour.
+   data-kaach-lite is set by useKaachLite() (src/components/kaach/lite.ts) */
+:where(:root[data-theme="kaach"][data-kaach-lite]) :is(.k-glass, .k-frost):not(.k-main, .k-sos, .k-done, .k-on-sos, [aria-pressed="true"]) {
+  -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--k-solid);
+}
+:where(:root[data-theme="kaach"][data-kaach-lite]) .k-frost:not(.k-main, .k-sos, .k-done, .k-on-sos, [aria-pressed="true"]) { background: var(--k-solid-2); }
+:where(:root[data-theme="kaach"][data-kaach-lite]) .k-photo { animation: none; inset: 0; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :where([data-theme="kaach"]) :is(.k-glass, .k-frost):not(.k-main, .k-sos, .k-done, .k-on-sos, [aria-pressed="true"]) { background: var(--k-solid); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :where([data-theme="kaach"]) :is(.k-glass, .k-frost):not(.k-main, .k-sos, .k-done, .k-on-sos, [aria-pressed="true"]) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--k-solid); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where([data-theme="kaach"]) *,
+  :where([data-theme="kaach"]) *::before,
+  :where([data-theme="kaach"]) *::after { animation: none !important; transition: none !important; }
+  [data-theme="kaach"]::view-transition-group(*),
+  [data-theme="kaach"]::view-transition-old(*),
+  [data-theme="kaach"]::view-transition-new(*) { animation: none !important; }
+}

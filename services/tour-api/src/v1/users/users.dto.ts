@@ -1,5 +1,6 @@
 import type { User } from '@prisma/client';
 import { levelFor } from '../../lib/levels';
+import type { ThemeName } from './users.schemas';
 
 /** What the app sees about its own user (never the password hash). */
 export function toUserDto(u: User) {
@@ -14,7 +15,7 @@ export function toUserDto(u: User) {
     termsAccepted: !!u.termsAcceptedAt,
     hasGoogle: !!u.googleId,
     language: u.language,
-    theme: u.theme as 'classic' | 'deccan',
+    theme: u.theme as ThemeName,
     interests: u.interests,
     shakeToSos: u.shakeToSos,
     smsWhenOffline: u.smsWhenOffline,

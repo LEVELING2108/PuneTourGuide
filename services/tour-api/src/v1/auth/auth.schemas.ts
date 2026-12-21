@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { INTERESTS } from '../users/users.schemas';
+import { INTERESTS, themeName } from '../users/users.schemas';
 
 const email = z.string().trim().toLowerCase().email().max(254);
 
@@ -10,7 +10,7 @@ export const registerSchema = z
     password: z.string().min(8, 'Use at least 8 characters').max(128),
     acceptTerms: z.literal(true, { errorMap: () => ({ message: 'Please accept the terms' }) }),
     interests: z.array(z.enum(INTERESTS)).optional(),
-    theme: z.enum(['classic', 'deccan']).optional(),
+    theme: themeName.optional(),
     language: z.string().min(2).max(5).optional(),
   })
   .strict();

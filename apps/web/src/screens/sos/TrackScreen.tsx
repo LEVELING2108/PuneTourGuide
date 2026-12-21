@@ -117,7 +117,7 @@ export default function TrackScreen() {
   };
 
   return (
-    <div className="scr" style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: 'var(--map-bg)', fontFamily: 'var(--font-body)', color: 'var(--ink)' }}>
+    <div className="scr sos-track" style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: 'var(--map-bg)', fontFamily: 'var(--font-body)', color: 'var(--ink)' }}>
       {fix && (
         <Suspense fallback={null}>
           <MapCanvas

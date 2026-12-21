@@ -1,10 +1,12 @@
 import type { Config } from 'tailwindcss';
+import kaach from './tailwind.kaach';
 
 // Screens are ported 1:1 from design-reference with inline styles. Preflight stays off so the
 // browser defaults the mockups were designed against are preserved.
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   corePlugins: { preflight: false },
+  presets: [kaach],
   theme: {
     extend: {
       colors: {

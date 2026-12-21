@@ -62,7 +62,7 @@ export function useProfileSummary() {
     contactsCount: contacts.length,
     offlineText: saved.length ? t('profile.offlineSaved', { n: saved.length, names: namesText(saved.map((p) => p.name.replace(/ (Fort|peths)$/, ''))) }) : t('profile.offlineNone'),
     languageText: nativeName(language),
-    themeText: t(theme === 'deccan' ? 'profile.deccan' : 'profile.classic'),
+    themeText: t(`profile.${theme}`),
     stamps: stampsQ.data,
   };
 }
