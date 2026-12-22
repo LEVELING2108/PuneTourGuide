@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router';
 import { usersApi } from '../../api/auth';
 import { miscApi } from '../../api/places';
 import type { PlanDay, Stop } from '../../api/itinerary';
+import { photoForKind, type PhotoKey } from '../../components/kaach';
 import { Themed } from '../../components/Themed';
 import { useCurrentPosition, type Position } from '../../features/location';
 import { useOffline } from '../../features/offline';
@@ -17,6 +18,7 @@ import { usePermissionStore } from '../../stores/permissions';
 import { useTheme } from '../../stores/theme';
 import MainView from '../../views/classic/Main.view';
 import DeccanHomeView from '../../views/deccan/DeccanHome.view';
+import KaachHomeView from '../../views/kaach/KaachHome.view';
 import type { HomeStatus, RouteDots } from './HomeParts';
 import { useSky } from './sky';
 
@@ -51,11 +53,11 @@ function nextStop(plan: PlanDay[] | undefined) {
 }
 
 // `cat` is the Explore filter id (not shown), `count` the category key from the API
-const COLLECTIONS = [
-  { cat: 'Forts', count: 'Fort' },
-  { cat: 'Temples', count: 'Temple' },
-  { cat: 'Heritage', count: 'Heritage' },
-  { cat: 'Food', deccanCat: 'Food lanes', count: 'Food' },
+const COLLECTIONS: { cat: string; deccanCat?: string; count: string; label: string; photo: PhotoKey }[] = [
+  { cat: 'Forts', count: 'Fort', label: 'home.cat.forts', photo: 'fort' },
+  { cat: 'Temples', count: 'Temple', label: 'home.cat.temples', photo: 'temple' },
+  { cat: 'Heritage', count: 'Heritage', label: 'home.cat.heritage', photo: 'wada' },
+  { cat: 'Food', deccanCat: 'Food lanes', count: 'Food', label: 'home.cat.food', photo: 'food' },
 ];
 
 export default function HomeScreen() {
@@ -139,16 +141,26 @@ export default function HomeScreen() {
     nextHref,
     route,
     status,
+    // Kaach: the next stop's photo by kind, and whether there is a plan to open
+    nextPhoto: s ? photoForKind(s.place.kind, s.place.category) : next?.day.stops.length ? 'parvati' : 'wada',
+    hasPlan: !!next?.day.stops.length,
     setupText: t('home.setupText', { steps: t('home.steps', { count: missing }) }),
     stepsLeft: `· ${t('home.steps', { count: missing })}`,
     collections: COLLECTIONS.map((c) => {
       const n = counts.data?.[c.count];
+      // Stamps collected in this collection, out of its places (logged in only)
+      const got = stamps.data ? stamps.data.stamps.filter((x) => x.category === c.count).length : undefined;
       return {
         count: n,
+        label: c.label,
+        photo: c.photo,
+        collected: got,
+        progressText: got !== undefined && n !== undefined ? `${Math.min(got, n)}/${n}` : null,
+        pct: got !== undefined && n ? Math.min(100, Math.round((got / n) * 100)) : 0,
         countText: n === undefined ? '' : t('home.places', { count: n }),
         open: () => explore.set({ cat: theme === 'deccan' && c.deccanCat ? c.deccanCat : c.cat, q: '' }),
       };
     }),
   };
-  return <Themed classic={MainView} deccan={DeccanHomeView} v={v} />;
+  return <Themed classic={MainView} deccan={DeccanHomeView} kaach={KaachHomeView} v={v} />;
 }

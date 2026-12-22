@@ -6,6 +6,7 @@ import { itineraryApi } from '../../api/itinerary';
 import { miscApi, type PlaceQuery } from '../../api/places';
 import { useConfirm } from '../../components/Confirm';
 import { useDayPicker } from '../../components/DayPicker';
+import { photoForKind, type PhotoKey } from '../../components/kaach';
 import { Themed } from '../../components/Themed';
 import { nearParam, useCurrentPosition } from '../../features/location';
 import { useRouteOffer } from '../../features/routePacks';
@@ -17,6 +18,7 @@ import { RADIUS, useExploreStore } from '../../stores/explore';
 import { useTheme } from '../../stores/theme';
 import ExploreView from '../../views/classic/Explore.view';
 import DeccanExploreView from '../../views/deccan/DeccanExplore.view';
+import KaachExploreView from '../../views/kaach/KaachExplore.view';
 
 const CLASSIC_CATS = ['All', 'Forts', 'Temples', 'Heritage', 'Food', 'Nature', 'Museums'];
 const DECCAN_CATS = ['All', 'Forts', 'Temples', 'Wadas', 'Food lanes', 'Hills'];
@@ -27,6 +29,9 @@ const ROUTE_COPY = [
   { title: 'Fort day trip', summary: '2 forts · offline pack included', deccanTitle: 'Two-fort monsoon trek', deccanSummary: 'Sinhagad → Rajgad · offline pack' },
   { title: 'Temple morning', summary: '4 stops · done by noon', deccanTitle: 'Ganpati darshan', deccanSummary: 'Kasba → Dagdusheth → Sarasbaug' },
 ];
+
+/** Kaach: a kit photo for each ready-made day, in the seed's order. */
+const ROUTE_PHOTOS: PhotoKey[] = ['wada', 'fort', 'temple'];
 
 const HELP_WORDS = /\b(hospital|clinic|police|pharmacy|ambulance|doctor)s?\b/i;
 
@@ -102,6 +107,11 @@ export default function ExploreScreen() {
       key: pl.id,
       name: pl.name,
       ...row,
+      // Kaach row: kit photo by kind, short facts, open or closed when known
+      photo: photoForKind(pl.kind, pl.category),
+      facts: row.meta.split(' · '),
+      openText: pl.openNow === null ? null : t(pl.openNow ? 'common.openNow' : 'common.closedNow'),
+      open: pl.openNow === true,
       helpColor: row.warn ? '#8A4A12' : p.muted,
       added,
       notAdded: !added,
@@ -130,6 +140,8 @@ export default function ExploreScreen() {
       ...copy,
       ...(r ? { title: r.title, summary: r.summary, deccanTitle: r.deccanTitle ?? copy.deccanTitle, deccanSummary: r.deccanSummary ?? copy.deccanSummary } : {}),
       stopCount: r?.stopCount ?? (i === 1 ? 2 : i === 0 ? 5 : 4),
+      photo: ROUTE_PHOTOS[i],
+      ready: !!r,
       load: async (e: React.MouseEvent) => {
         e.preventDefault();
         if (!r || !requireLogin()) return;
@@ -174,7 +186,7 @@ export default function ExploreScreen() {
   };
   return (
     <>
-      <Themed classic={ExploreView} deccan={DeccanExploreView} v={v} />
+      <Themed classic={ExploreView} deccan={DeccanExploreView} kaach={KaachExploreView} v={v} />
       {picker.sheet}
       {confirm.sheet}
     </>
