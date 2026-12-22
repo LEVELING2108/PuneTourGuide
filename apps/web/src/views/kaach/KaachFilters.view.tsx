@@ -4,12 +4,10 @@ import { ButtonLink, Icon, Switch, Title } from '../../components/kaach';
 import type { ViewProps } from '../types';
 import { useMarathiLine } from './marathiLine';
 import { KaachScreen } from './shell';
+import { sentence } from './text';
 
 type DistV = { key: string; label: string; pressed: string; pick: () => void };
 type ToggleV = { key: string; title: string; sub: string; pressed: string; flip: () => void };
-
-/** "DISTANCE" → "Distance": the kit uses sentence case for labels. Scripts without case are unchanged. */
-const sentence = (s: string) => s.charAt(0) + s.slice(1).toLocaleLowerCase();
 
 /** Kaach Filters (design-kit/kaach reference 2-3): a frosted sheet over Sarasbaug; "Show N places" goes back to Explore. */
 export default function KaachFiltersView({ v }: ViewProps) {
@@ -53,7 +51,14 @@ export default function KaachFiltersView({ v }: ViewProps) {
         </div>
         <div role="group" aria-labelledby="k-dist" style={{ display: 'flex', gap: 'var(--k-2)', marginTop: 'var(--k-2)' }}>
           {dists.map((d) => (
-            <button key={d.key} type="button" className="k-chip k-glass" aria-pressed={d.pressed === 'true'} onClick={d.pick} style={{ flex: 1, justifyContent: 'center', height: 44 }}>
+            <button
+              key={d.key}
+              type="button"
+              className="k-chip k-glass"
+              aria-pressed={d.pressed === 'true'}
+              onClick={d.pick}
+              style={{ flex: 1, justifyContent: 'center', height: 44 }}
+            >
               {d.label}
             </button>
           ))}
@@ -61,7 +66,16 @@ export default function KaachFiltersView({ v }: ViewProps) {
 
         <div style={{ marginTop: 'var(--k-2)' }}>
           {toggles.map((x, i) => (
-            <div key={x.key} style={{ display: 'flex', alignItems: 'center', gap: 'var(--k-3)', padding: 'var(--k-3) 0', borderTop: i ? '1px solid var(--k-glass-edge)' : undefined }}>
+            <div
+              key={x.key}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 'var(--k-3)',
+                padding: 'var(--k-3) 0',
+                borderTop: i ? '1px solid var(--k-glass-edge)' : undefined,
+              }}
+            >
               <div style={{ flex: 1, minWidth: 0 }}>
                 <b style={{ fontSize: 'var(--k-t-m)' }}>{x.title}</b>
                 <div className="k-small k-muted">{x.sub}</div>

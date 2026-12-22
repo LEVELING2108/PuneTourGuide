@@ -7,6 +7,7 @@ import { googlePhotoUrl, type Spot } from '../../api/google';
 import { photoCredit, ratingText, useGoogleNearby, useGooglePlace } from '../../features/googlePlaces';
 import { useConfirm } from '../../components/Confirm';
 import { useDayPicker } from '../../components/DayPicker';
+import { photoForKind } from '../../components/kaach';
 import { Themed } from '../../components/Themed';
 import { nearParam, useCurrentPosition } from '../../features/location';
 import { kmText, placeLabel, placeTone, shortKmText, travelText, useMarkVisited, useNearby, usePlace, useReportPlace, useRequireLogin, useTogglePlan, useToggleSave } from '../../features/places';
@@ -18,6 +19,7 @@ import { useFlash } from '../../lib/useFlash';
 import { useTheme } from '../../stores/theme';
 import PlaceView from '../../views/classic/Place.view';
 import DeccanPlaceView from '../../views/deccan/DeccanPlace.view';
+import KaachPlaceView from '../../views/kaach/KaachPlace.view';
 import { googlePlaceUrl } from '../../lib/googleMaps';
 
 /** "8:00 AM - 6:30 PM" → "8 AM–6:30 PM" so it fits the 3-column fact row. */
@@ -168,6 +170,12 @@ export default function PlaceScreen() {
       }
     },
     kicker: d ? [placeLabel(d), d.area].filter(Boolean).join(' · ').toUpperCase() : '',
+    // Kaach: sentence case kicker, the kit photo by kind (when Google has none) and the id for the photo transition
+    kickerText: d ? [placeLabel(d), d.area].filter(Boolean).join(', ') : '',
+    kaachPhoto: photoForKind(d?.kind, d?.category),
+    placeId,
+    questCount: gn?.sideQuests.length ?? 0,
+    foodCount: gn?.food.length || (nearby.data?.food.length ?? 0),
     name: d?.name ?? (place.isError ? t('place.notFound') : ''),
     titleA: words.length > 1 ? words.slice(0, -1).join(' ') : '',
     titleB: words[words.length - 1] ?? '',
@@ -231,7 +239,7 @@ export default function PlaceScreen() {
   };
   return (
     <>
-      <Themed classic={PlaceView} deccan={DeccanPlaceView} v={v} />
+      <Themed classic={PlaceView} deccan={DeccanPlaceView} kaach={KaachPlaceView} v={v} />
       {picker.sheet}
       {confirm.sheet}
       {reporting && d && (

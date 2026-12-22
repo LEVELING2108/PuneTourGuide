@@ -155,3 +155,86 @@
   padding-bottom: 96px;
   border-radius: 32px 32px 0 0;
 }
+
+/* ── Map ─────────────────────────────────────────────────────────── */
+[data-theme='kaach'] .k-map__top {
+  position: absolute;
+  top: calc(var(--sb) + 12px);
+  inset-inline: 18px;
+  z-index: 10;
+  display: grid;
+  gap: var(--k-3);
+}
+[data-theme='kaach'] .k-map__top .k-seg button {
+  height: 40px;
+}
+[data-theme='kaach'] .k-map__sheet {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: calc(var(--sab) + 104px);
+  z-index: 10;
+  max-height: 46%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: var(--k-2);
+  padding: var(--k-4);
+  border-radius: var(--k-r-surface);
+}
+/* Leave the top for the search and layer switch */
+[data-theme='kaach'] .k-app .pe-map .leaflet-top {
+  top: calc(var(--sb) + 120px);
+}
+
+/* ── Place ───────────────────────────────────────────────────────── */
+[data-theme='kaach'] .k-place__photo {
+  inset: 0 0 auto;
+  height: 62%;
+}
+[data-theme='kaach'] .k-place__body {
+  padding-bottom: 0;
+}
+/* Space for the photo above the sheet; the photo credit sits at its bottom */
+[data-theme='kaach'] .k-place__spacer {
+  min-height: 30vh;
+  display: flex;
+  align-items: flex-end;
+}
+[data-theme='kaach'] .k-place__sheet {
+  margin: var(--k-2) -18px 0;
+  padding: var(--k-3) 24px calc(var(--sab) + 104px);
+  border-radius: 32px 32px 0 0;
+  display: grid;
+  align-content: start;
+  gap: var(--k-3);
+  flex-grow: 1;
+}
+/* Wide strips inside (nearby places) scroll instead of widening the sheet */
+[data-theme='kaach'] .k-place__sheet > * {
+  min-width: 0;
+}
+[data-theme='kaach'] .k-place__handle {
+  width: 40px;
+  height: 5px;
+  border-radius: 8px;
+  margin: 0 auto;
+  background: var(--k-paper-3);
+}
+[data-theme='kaach'] .k-place__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--k-3);
+}
+[data-theme='kaach'] .k-place__facts b {
+  display: block;
+  font-size: var(--k-t-l);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+[data-theme='kaach'] .k-place__cta {
+  display: flex;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-place__cta > :last-child {
+  flex: 1.4;
+}
