@@ -238,3 +238,110 @@
 [data-theme='kaach'] .k-place__cta > :last-child {
   flex: 1.4;
 }
+
+/* ── Plan (reference 3-1) ── */
+[data-theme='kaach'] .k-plan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-plan__stop {
+  padding-inline-end: var(--k-2);
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-plan__stop--next {
+  border-color: rgba(247, 248, 250, 0.85);
+}
+[data-theme='kaach'] .k-plan__stop--done .k-plan__main {
+  opacity: 0.6;
+}
+[data-theme='kaach'] .k-plan__main {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: var(--k-3);
+  text-decoration: none;
+}
+[data-theme='kaach'] .k-plan__time {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme='kaach'] .k-plan__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-plan__start {
+  justify-content: space-between;
+  text-align: start;
+  height: auto;
+  min-height: 60px;
+  padding-block: var(--k-2);
+}
+[data-theme='kaach'] .k-plan__start > span {
+  display: grid;
+  gap: 2px;
+}
+
+/* ── Sheets (reference 3-2) and the arrival card (3-5) ── */
+[data-theme='kaach'] .k-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(8, 10, 14, 0.55);
+}
+[data-theme='kaach'] .k-sheet-backdrop--center {
+  align-items: center;
+  justify-content: center;
+  padding: var(--k-4);
+}
+[data-theme='kaach'] .k-sheet-panel {
+  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--k-3);
+  padding-bottom: calc(var(--k-5) + env(safe-area-inset-bottom));
+  max-height: 88vh;
+  overflow-y: auto;
+}
+[data-theme='kaach'] .k-sheet-panel h2 {
+  margin: 0;
+}
+[data-theme='kaach'] .k-sheet-panel .k-place__handle {
+  margin-bottom: 0;
+}
+[data-theme='kaach'] .k-sheet-panel .k-link {
+  justify-self: center;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+[data-theme='kaach'] .k-arrive {
+  width: 100%;
+  max-width: 360px;
+  box-sizing: border-box;
+  border-radius: var(--k-r-surface);
+  padding: var(--k-5);
+  display: grid;
+  justify-items: center;
+  gap: var(--k-3);
+  text-align: center;
+  animation: k-sheet var(--k-dur-sheet) var(--k-ease-out);
+}
+[data-theme='kaach'] .k-arrive .k-btn {
+  width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='kaach'] .k-arrive {
+    animation: none;
+  }
+}

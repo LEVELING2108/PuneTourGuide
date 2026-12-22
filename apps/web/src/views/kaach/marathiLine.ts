@@ -22,11 +22,12 @@ export function useMarathiLine(screen?: string) {
   }, [titlesWanted, mrLoaded]);
   return {
     /** Marathi for a translation key, or null when the line should not show. */
-    title: (key: string): string | null => {
+    title: (key: string, options?: Record<string, unknown>): string | null => {
       if (!titlesWanted || !mrLoaded) return null;
-      const mr = i18n.getResource('mr', 'translation', key);
-      // Missing, or the same as the title already on screen: no second line
-      return typeof mr === 'string' && mr !== i18n.t(key) ? mr : null;
+      if (typeof i18n.getResource('mr', 'translation', key) !== 'string') return null;
+      const mr = i18n.getFixedT('mr')(key, options) as string;
+      // The same as the title already on screen: no second line
+      return mr !== i18n.t(key, options) ? mr : null;
     },
     /** The place name to show as the title: its Marathi name when the app is in Marathi and one is known. */
     placeTitle: (place: { name: string; nameMr?: string | null }): string => (uiLang === 'mr' && place.nameMr ? place.nameMr : place.name),

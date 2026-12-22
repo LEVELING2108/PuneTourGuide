@@ -5,6 +5,7 @@ import i18n, { isRtl, weekdayText } from '../../i18n';
 import type { Stop } from '../../api/itinerary';
 import { useConfirm } from '../../components/Confirm';
 import { Themed } from '../../components/Themed';
+import { photoForKind } from '../../components/kaach';
 import { useAccountRequired } from '../../features/account';
 import { useContacts } from '../../features/contacts';
 import { kmText, placeTone, usePlan } from '../../features/places';
@@ -23,6 +24,8 @@ import { usePlanStore } from '../../stores/plan';
 import { useTheme } from '../../stores/theme';
 import PlanView from '../../views/classic/Plan.view';
 import DeccanPlanView from '../../views/deccan/DeccanPlan.view';
+import KaachPlanView from '../../views/kaach/KaachPlan.view';
+import { sentence } from '../../views/kaach/text';
 
 function helpLine(s: Stop) {
   const h = s.place.hospital;
@@ -65,6 +68,7 @@ export default function PlanScreen() {
   const left = list.filter((s) => !s.done).length;
   const dayPacks = useDayPacks(day);
 
+  const nextIdx = list.findIndex((s) => !s.done);
   const stops = list.map((s, i) => {
     const d = s.done;
     const [clock, ampm] = s.time.split(' ');
@@ -76,6 +80,12 @@ export default function PlanScreen() {
       time: deccan ? clock : s.time,
       ampm,
       no: String(i + 1).padStart(2, '0'),
+      // Kaach card: kit photo by kind, "Stop 2", the next stop highlighted
+      placeId: s.place.id,
+      photo: photoForKind(s.place.kind, s.place.category),
+      stopText: `${sentence(t('plan.stop'))} ${i + 1}`,
+      kLine: d ? `${t('common.done')} · +${s.place.xp} XP` : helpLine(s),
+      next: i === nextIdx,
       help: helpLine(s),
       tone: placeTone(s.place.category, theme),
       done: d,
@@ -123,6 +133,11 @@ export default function PlanScreen() {
     emptyTitle: t(deccan ? 'plan.emptyDeccan' : 'common.nothingPlanned'),
     emptyText: t('plan.emptyText'),
     dayName: day ? weekdayText(day.weekday) : '',
+    dayNo: day?.day ?? 0,
+    dayTitle: day ? t('common.day', { n: day.day, weekday: weekdayText(day.weekday) }).replace(/\s*·\s*$/, '') : '',
+    twoDays: days.length > 1,
+    earned,
+    xpTodayText: `+${earned} ${sentence(t('plan.xpToday'))}`,
     day1Label: tab(0),
     day2Label: tab(1),
     countText: list.length ? t('plan.left', { stops: t('common.stops', { count: list.length }), n: left }) : '',
@@ -197,6 +212,7 @@ export default function PlanScreen() {
             title: texts ? t('plan.shareWithTitle', { names: namesText(names) }) : t('plan.shareTitle'),
             detail: t(texts ? 'plan.shareTextDetail' : 'plan.sharePhoneDetail'),
             confirm: t('plan.shareLive'),
+            icon: 'share',
           });
           if (yes) {
             await share
@@ -236,7 +252,7 @@ export default function PlanScreen() {
   };
   return (
     <>
-      <Themed classic={PlanView} deccan={DeccanPlanView} v={v} />
+      <Themed classic={PlanView} deccan={DeccanPlanView} kaach={KaachPlanView} v={v} />
       {sheet}
     </>
   );
