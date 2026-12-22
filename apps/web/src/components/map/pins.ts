@@ -20,6 +20,17 @@ export function placePin(name: string, active: boolean, shadow: string, delay = 
   );
 }
 
+/** Kaach place pin: a gold drop with the name on dark glass beside it; in your plan the label is white. */
+export function kaachPlacePin(name: string, active: boolean, delay = 0) {
+  const label = active ? 'background:#F7F8FA;color:#10151C' : 'background:rgba(10,12,15,0.78);color:#F7F8FA';
+  return wrap(
+    'translate(-12px,-100%)',
+    `<div class="pin" style="animation-delay:${delay}s;display:flex;align-items:center;gap:8px;cursor:pointer">` +
+      `<span style="width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#E8A23A;border:2.5px solid #F7F8FA;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,0.5)"></span>` +
+      `<span style="padding:5px 10px;border-radius:10px;font:600 14px/1.2 'Mukta',sans-serif;white-space:nowrap;${label}">${esc(name)}</span></div>`
+  );
+}
+
 export type StopPinKind = 'done' | 'next' | 'weak' | 'later';
 
 /** Numbered route stop. */
@@ -39,10 +50,11 @@ export function stopPin(n: number, kind: StopPinKind, doneColor: string, primary
 
 /** Leg duration label ("8 min", or amber "55 min · weak signal"). */
 export function legPin(text: string, weak: boolean) {
-  const style = weak
-    ? 'background:#FDF0E1;color:#8A4A12;border:1px solid #EBC9A0'
-    : 'background:var(--ink);color:var(--bg)';
-  return wrap('translate(-50%,-50%)', `<div class="pin" style="padding:4px 10px;border-radius:12px;font-size:11.5px;font-weight:600;white-space:nowrap;${style}">${esc(text)}</div>`);
+  const style = weak ? 'background:#FDF0E1;color:#8A4A12;border:1px solid #EBC9A0' : 'background:var(--ink);color:var(--bg)';
+  return wrap(
+    'translate(-50%,-50%)',
+    `<div class="pin" style="padding:4px 10px;border-radius:12px;font-size:11.5px;font-weight:600;white-space:nowrap;${style}">${esc(text)}</div>`
+  );
 }
 
 /** Hospital (red cross) or police / fire (shield). SOS red is never themed. */

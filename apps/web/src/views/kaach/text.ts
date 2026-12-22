@@ -1,0 +1,13 @@
+import { placePhotoName } from '../../components/kaach';
+
+/** "DISTANCE" → "Distance": the kit uses sentence case for labels. Scripts without case are unchanged. */
+export const sentence = (s: string) => s.charAt(0) + s.slice(1).toLocaleLowerCase();
+
+/**
+ * Tag only the tapped thumbnail with the place's view-transition name, so its photo grows into the Place hero
+ * (names must be unique on a page, so lists can't name every row up front). Use with <Link viewTransition>.
+ */
+export const growFrom = (id: number) => (e: React.MouseEvent<HTMLElement>) => {
+  const thumb = e.currentTarget.querySelector<HTMLElement>('.k-thumb');
+  if (thumb) thumb.style.setProperty('view-transition-name', placePhotoName(id));
+};

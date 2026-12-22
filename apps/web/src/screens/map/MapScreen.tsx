@@ -8,7 +8,8 @@ import { miscApi, placesApi } from '../../api/places';
 import { routingApi } from '../../api/routing';
 import type { MapLine, MapMarker, MapView } from '../../components/map/MapCanvas';
 import { declutter, dotBox, labelBox } from '../../components/map/declutter';
-import { helpPin, legPin, mePin, placePin, stopPin, type StopPinKind } from '../../components/map/pins';
+import { helpPin, kaachPlacePin, legPin, mePin, placePin, stopPin, type StopPinKind } from '../../components/map/pins';
+import { photoForKind } from '../../components/kaach';
 import { Themed } from '../../components/Themed';
 import { driveMinutes, isMedical, useHelpNearby, type Help } from '../../features/help';
 import { useLiveStore } from '../../features/live';
@@ -22,6 +23,7 @@ import { useIsLoggedIn } from '../../stores/auth';
 import { useTheme } from '../../stores/theme';
 import ClassicMapView from '../../views/classic/Map.view';
 import DeccanMapView from '../../views/deccan/DeccanMap.view';
+import KaachMapView from '../../views/kaach/KaachMap.view';
 
 const MapCanvas = lazy(() => import('../../components/map/MapCanvas'));
 
@@ -106,6 +108,7 @@ export default function MapScreen() {
   const left = stops.filter((s) => !s.done).length;
 
   // ── Map data ──────────────────────────────────────────────────
+  const kaach = theme === 'kaach';
   const shadow = theme === 'deccan' ? '0 8px 18px -10px rgba(35,28,23,0.45)' : '0 8px 18px -10px rgba(17,22,20,0.45)';
   type Cand = MapMarker & { force?: boolean; box: { left: number; right: number; up: number; down: number } };
   const cands: Cand[] = [];
@@ -119,7 +122,9 @@ export default function MapScreen() {
         key: `p${x.id}`,
         lat: x.lat!,
         lng: x.lng!,
-        html: placePin(shortName(x.name), !!x.planStopId, x.planStopId ? p.primaryShadow : shadow, Math.min(i, 8) * 0.06),
+        html: kaach
+          ? kaachPlacePin(shortName(x.name), !!x.planStopId, Math.min(i, 8) * 0.06)
+          : placePin(shortName(x.name), !!x.planStopId, x.planStopId ? p.primaryShadow : shadow, Math.min(i, 8) * 0.06),
         title: x.name,
         z: x.planStopId ? 200 : 100,
         onClick: () => navigate(`/place/${x.id}`),
@@ -139,7 +144,11 @@ export default function MapScreen() {
         weight: 4,
         opacity: done || isNext || to.place.weakSignal ? 1 : 0.5,
         dash: to.place.weakSignal && !done ? '8 8' : undefined,
-        className: to.place.weakSignal && !done ? 'weak' : isNext ? 'draw' : undefined,
+        // Kaach: the route is blue (the only blue in Kaach), the walked part dotted grey
+        className:
+          [to.place.weakSignal && !done ? 'weak' : isNext ? 'draw' : null, kaach && !to.place.weakSignal ? (done ? 'k-route k-route--walked' : 'k-route') : null]
+            .filter(Boolean)
+            .join(' ') || undefined,
       });
       const legInfo = route.data?.legs[i];
       if (!done && legInfo && leg.length > 1 && (isNext || to.place.weakSignal)) {
@@ -172,7 +181,8 @@ export default function MapScreen() {
           key: h.key,
           lat: h.lat,
           lng: h.lng,
-          html: helpPin(isMedical(h) ? 'medical' : 'police', p.shield),
+          // Kaach: police in white so it shows on the dark map; hospitals stay SOS red
+          html: helpPin(isMedical(h) ? 'medical' : 'police', kaach ? '#F7F8FA' : p.shield),
           title: h.name,
           z: 250,
           onClick: () => {
@@ -206,6 +216,7 @@ export default function MapScreen() {
       name: h.name,
       meta: [shortAddress(h.address), `${kmText(h.km)}`, `${driveMinutes(h.km)} min`].filter(Boolean).join(' · '),
       dot: isMedical(h) ? '#C8321C' : p.shield,
+      medical: isMedical(h),
       phone: h.phone,
       callHref: h.phone ? `tel:${h.phone}` : `/directions?lat=${h.lat.toFixed(5)}&lng=${h.lng.toFixed(5)}&name=${encodeURIComponent(h.name)}`,
       callLabel: t(h.phone ? 'map.callName' : 'map.directionsTo', { name: h.name }),
@@ -220,6 +231,7 @@ export default function MapScreen() {
     href: `/place/${x.id}`,
     meta: [placeLabel(x), kmText(x.km), x.planStopId ? t('map.inPlan') : null].filter(Boolean).join(' · '),
     tone: placeTone(x.category, theme),
+    photo: photoForKind(x.kind, x.category),
     last: i === all.length - 1,
   }));
 
@@ -284,6 +296,11 @@ export default function MapScreen() {
       setSheet('route');
       fitRoute();
     },
+    // Kaach's Help tab: show the help sheet (help pins stay on)
+    showHelp: () => {
+      setHelp(true);
+      setSheet('help');
+    },
     toggleHelp: () => {
       if (help) {
         setHelp(false);
@@ -330,5 +347,5 @@ export default function MapScreen() {
     helpLoading: helpQ.isLoading,
     helpError: helpQ.isError || (!helpQ.isLoading && helpList.length === 0),
   };
-  return <Themed classic={ClassicMapView} deccan={DeccanMapView} v={v} />;
+  return <Themed classic={ClassicMapView} deccan={DeccanMapView} kaach={KaachMapView} v={v} />;
 }

@@ -28,10 +28,14 @@ export function useMarathiLine(screen?: string) {
       // Missing, or the same as the title already on screen: no second line
       return typeof mr === 'string' && mr !== i18n.t(key) ? mr : null;
     },
-    /** Second line under a place name: its Marathi name (the English one when the app is in Marathi). */
+    /** The place name to show as the title: its Marathi name when the app is in Marathi and one is known. */
+    placeTitle: (place: { name: string; nameMr?: string | null }): string => (uiLang === 'mr' && place.nameMr ? place.nameMr : place.name),
+    /** Second line under a place name: its Marathi name (the English one when the app is in Marathi). Never repeats the title. */
     place: (place: { name: string; nameMr?: string | null }, marathiKind = ''): string | null => {
       if (!showMarathiLine('place-name', prefs, screen)) return null;
-      return placeSecondLine(place, marathiKind, uiLang) || null;
+      const title = uiLang === 'mr' && place.nameMr ? place.nameMr : place.name;
+      const line = placeSecondLine(place, marathiKind, uiLang);
+      return line && line !== title ? line : null;
     },
   };
 }
