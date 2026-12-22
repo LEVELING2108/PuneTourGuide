@@ -1,13 +1,25 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useTheme } from '../stores/theme';
+import type { IconName } from './kaach';
 import { Sheet } from './Sheet';
 
-/** `cancel` renames the Cancel button; `note` is a small line above the buttons. */
-type Ask = { title: string; detail?: string; confirm: string; cancel?: string; note?: ReactNode };
+/** `cancel` renames the Cancel button; `note` is a small line above the buttons; `icon` shows in Kaach only. */
+type Ask = { title: string; detail?: string; confirm: string; cancel?: string; note?: ReactNode; icon?: IconName };
 
 /** Yes / Cancel bottom sheet. */
-export function ConfirmSheet({ title, detail, confirm, cancel, note, onAnswer }: Ask & { onAnswer: (yes: boolean) => void }) {
+export function ConfirmSheet({ title, detail, confirm, cancel, note, icon, onAnswer }: Ask & { onAnswer: (yes: boolean) => void }) {
   const yes = useRef<HTMLButtonElement>(null);
+  const kaach = useTheme() === 'kaach';
   useEffect(() => yes.current?.focus(), []);
+  if (kaach)
+    return (
+      <Sheet title={title} detail={detail} cancel={cancel} icon={icon} onClose={() => onAnswer(false)}>
+        {note && <div className="k-small k-muted" style={{ display: 'flex', gap: 'var(--k-2)', alignItems: 'center' }}>{note}</div>}
+        <button ref={yes} type="button" className="k-btn k-glass k-main" onClick={() => onAnswer(true)}>
+          {confirm}
+        </button>
+      </Sheet>
+    );
   return (
     <Sheet title={title} detail={detail} cancel={cancel} onClose={() => onAnswer(false)}>
       {note && <div style={{ fontSize: '12.5px', color: 'var(--muted)', display: 'flex', gap: '8px', alignItems: 'center' }}>{note}</div>}
@@ -34,6 +46,6 @@ export function useConfirm() {
     },
     [req]
   );
-  const sheet = req ? <ConfirmSheet title={req.title} detail={req.detail} confirm={req.confirm} cancel={req.cancel} note={req.note} onAnswer={onAnswer} /> : null;
+  const sheet = req ? <ConfirmSheet title={req.title} detail={req.detail} confirm={req.confirm} cancel={req.cancel} note={req.note} icon={req.icon} onAnswer={onAnswer} /> : null;
   return { ask, sheet };
 }
