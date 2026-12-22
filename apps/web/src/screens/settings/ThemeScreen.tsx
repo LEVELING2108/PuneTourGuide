@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router';
 import { Themed } from '../../components/Themed';
 import { savePrefs } from '../../features/preferences';
 import { usePalette } from '../../lib/palette';
-import { KAACH_PICKABLE } from '../../stores/kaach';
 import { useThemeStore, type ThemeName } from '../../stores/theme';
 import ThemeView from '../../views/classic/Theme.view';
 import DeccanThemeView from '../../views/deccan/DeccanTheme.view';
@@ -43,17 +42,15 @@ export default function ThemeScreen() {
     chosen: t(`profile.${choice}`),
     applyHref: '/',
     applyBg: deccanUi ? DECCAN_PRIMARY : c ? CLASSIC_PRIMARY : d ? DECCAN_PRIMARY : 'var(--primary)',
-    // Kaach is offered in dev builds until its screens are built (K1); someone already on Kaach always sees it
-    kaachCard:
-      KAACH_PICKABLE || theme === 'kaach' ? (
-        <KaachThemeCard
-          checked={k}
-          onPick={() => setChoice('kaach')}
-          bd={k ? (theme === 'kaach' ? p.ink : KAACH_INK) : p.line}
-          ring={k ? `7px solid ${theme === 'kaach' ? p.ink : KAACH_INK}` : p.ringOff}
-          shadow={k ? '0 18px 30px -20px rgba(0,0,0,0.6)' : 'none'}
-        />
-      ) : null,
+    kaachCard: (
+      <KaachThemeCard
+        checked={k}
+        onPick={() => setChoice('kaach')}
+        bd={k ? (theme === 'kaach' ? p.ink : KAACH_INK) : p.line}
+        ring={k ? `7px solid ${theme === 'kaach' ? p.ink : KAACH_INK}` : p.ringOff}
+        shadow={k ? '0 18px 30px -20px rgba(0,0,0,0.6)' : 'none'}
+      />
+    ),
     apply: (e: React.MouseEvent) => {
       e.preventDefault();
       // Applied at once on this phone; saved to the profile when logged in (TECH_DESIGN §9.10)

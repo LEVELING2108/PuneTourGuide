@@ -5,6 +5,7 @@ import { Chip, Icon, Title, Toast, photoBackground, type PhotoKey } from '../../
 import type { ViewProps } from '../types';
 import { useMarathiLine } from './marathiLine';
 import { KaachScreen } from './shell';
+import { growFrom } from './text';
 
 type ChipV = { key: string; label: string; pressed: string; pick: () => void };
 type RouteV = { title: string; summary: string; photo: PhotoKey; load: (e: React.MouseEvent) => void };
@@ -56,7 +57,13 @@ export default function KaachExploreView({ v }: ViewProps) {
 
       <div className="k-strip">
         {routes.map((r) => (
-          <Link key={r.title} to="/plan" onClick={r.load} className="k-glass" style={{ width: 236, borderRadius: 'var(--k-r-surface)', overflow: 'hidden', textDecoration: 'none' }}>
+          <Link
+            key={r.title}
+            to="/plan"
+            onClick={r.load}
+            className="k-glass"
+            style={{ width: 236, borderRadius: 'var(--k-r-surface)', overflow: 'hidden', textDecoration: 'none' }}
+          >
             <div aria-hidden="true" style={{ height: 96, backgroundImage: photoBackground(r.photo), backgroundSize: 'cover', backgroundPosition: 'center' }} />
             <div style={{ padding: 'var(--k-2) var(--k-3) var(--k-3)', display: 'grid', gap: 2 }}>
               <b style={{ fontSize: 'var(--k-t-m)', lineHeight: 1.2 }}>{r.title}</b>
@@ -75,7 +82,12 @@ export default function KaachExploreView({ v }: ViewProps) {
         </div>
         {places.map((p) => (
           <div key={p.key} className="k-row k-glass" style={{ paddingInlineEnd: 'var(--k-2)' }}>
-            <Link to={p.href} style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 'var(--k-3)', textDecoration: 'none', minHeight: 52 }}>
+            <Link
+              to={p.href}
+              viewTransition
+              onClick={growFrom(p.key)}
+              style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 'var(--k-3)', textDecoration: 'none', minHeight: 52 }}
+            >
               <div className="k-thumb" style={{ width: 46, height: 46, backgroundImage: photoBackground(p.photo) }} aria-hidden="true" />
               <span className="k-row__text">
                 <b>{p.name}</b>

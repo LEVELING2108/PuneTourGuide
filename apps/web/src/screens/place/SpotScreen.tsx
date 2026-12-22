@@ -8,6 +8,7 @@ import { photoCredit, ratingText, useSpot, useVisitSpot } from '../../features/g
 import { useRequireLogin } from '../../features/places';
 import { useFlash } from '../../lib/useFlash';
 import { useTheme } from '../../stores/theme';
+import KaachSpotView from '../../views/kaach/KaachSpot.view';
 
 const css = `
 @keyframes spot-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -62,6 +63,34 @@ export default function SpotScreen() {
   };
 
   const message = !q.isLoading && !s ? t(q.isError ? 'spot.loadFail' : (UNAVAILABLE[q.data && !q.data.available ? q.data.reason : ''] ?? 'spot.unavailable')) : null;
+
+  if (theme === 'kaach') {
+    return (
+      <>
+        <KaachSpotView
+          v={{
+            loading: q.isLoading,
+            message,
+            spot: s,
+            hero: hero ? googlePhotoUrl(hero, 860) : null,
+            heroCredit: hero ? photoCredit(hero) : null,
+            heroFailed: () => hero && setFailed((f) => [...f, hero.name]),
+            rating: s && s.rating !== null ? ratingText(s.rating, s.ratingCount) : null,
+            status,
+            closed: s?.openNow === false,
+            visitedOn,
+            visitPending: visit.isPending,
+            markVisited,
+            directions,
+            back,
+            showToast: toast.show,
+            toastText: toast.text,
+          }}
+        />
+        {confirm.sheet}
+      </>
+    );
+  }
 
   return (
     <div className={`scr scr-${theme}-Spot spot`} style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: 'var(--bg)', fontFamily: 'var(--font-body)', color: 'var(--ink)' }}>

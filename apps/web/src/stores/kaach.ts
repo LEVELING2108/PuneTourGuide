@@ -24,6 +24,3 @@ export const useKaachStore = create<KaachState>()(
     { name: 'pe_kaach' }
   )
 );
-
-/** Kaach shows in Settings → Theme. Off in production until the first Kaach screens exist (K1 turns it on). */
-export const KAACH_PICKABLE = import.meta.env.DEV;
