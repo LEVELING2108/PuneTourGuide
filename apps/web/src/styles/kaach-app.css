@@ -345,3 +345,188 @@
     animation: none;
   }
 }
+
+/* ── Directions (reference 3-3) ── */
+[data-theme='kaach'] .k-nav__turn {
+  position: absolute;
+  top: calc(var(--sb) + 12px);
+  inset-inline: 14px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--k-3);
+  padding: var(--k-3) var(--k-4);
+  padding-inline-end: 104px;
+  border-radius: var(--k-r-surface);
+  background: var(--k-paper);
+  color: var(--k-ink);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+}
+[data-theme='kaach'] .k-nav__arrow {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(11, 13, 16, 0.06);
+}
+[data-theme='kaach'] .k-nav__words {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+[data-theme='kaach'] .k-nav__dist {
+  font-size: var(--k-t-xl, 24px);
+  line-height: 1.1;
+}
+[data-theme='kaach'] .k-nav__then {
+  color: rgba(11, 13, 16, 0.6);
+}
+[data-theme='kaach'] .scr-kaach-Navigation .k-app__sos {
+  z-index: 4;
+  top: calc(var(--sb) + 26px);
+  inset-inline-end: 28px;
+}
+[data-theme='kaach'] .k-nav__recentre {
+  position: absolute;
+  inset-inline-end: 18px;
+  bottom: 236px;
+  z-index: 3;
+}
+[data-theme='kaach'] .k-nav__card {
+  position: absolute;
+  inset-inline: 14px;
+  bottom: calc(var(--sab, 0px) + 14px);
+  z-index: 3;
+  border-radius: var(--k-r-surface);
+  padding: var(--k-4);
+  display: grid;
+  gap: var(--k-3);
+}
+[data-theme='kaach'] .k-nav__dest {
+  display: flex;
+  align-items: center;
+  gap: var(--k-3);
+}
+[data-theme='kaach'] .k-nav__end {
+  width: auto;
+  height: 44px;
+  padding: 0 var(--k-4);
+  flex-shrink: 0;
+}
+[data-theme='kaach'] .scr-kaach-Navigation .pe-map .leaflet-top {
+  top: 150px;
+}
+
+/* ── Trip (reference 3-4) ── */
+[data-theme='kaach'] .k-trip__head {
+  display: grid;
+  gap: var(--k-1);
+  min-height: 34vh;
+  align-content: start;
+}
+[data-theme='kaach'] .k-trip__head h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+[data-theme='kaach'] .k-trip__panel {
+  border-radius: var(--k-r-surface);
+  padding: var(--k-4);
+  display: grid;
+  gap: var(--k-3);
+}
+[data-theme='kaach'] .k-trip__progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-trip__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-trip__rule {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--k-line, rgba(255, 255, 255, 0.18));
+  margin: 0;
+}
+
+/* ── Day done (reference 3-6) ── */
+[data-theme='kaach'] .k-done-day {
+  min-height: calc(100% - var(--sb) - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-5);
+  text-align: center;
+}
+[data-theme='kaach'] .k-done-day__head {
+  display: grid;
+  justify-items: center;
+  gap: var(--k-2);
+  padding-top: var(--k-6, 48px);
+}
+[data-theme='kaach'] .k-done-day__xp {
+  border-radius: var(--k-r-surface);
+  padding: var(--k-5) var(--k-4);
+  display: grid;
+  justify-items: center;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-done-day__amount {
+  font-size: 44px;
+  line-height: 1;
+  color: var(--k-xp);
+}
+[data-theme='kaach'] .k-stamps {
+  list-style: none;
+  margin: var(--k-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-stamp {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 2px solid var(--k-xp);
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.08);
+  display: grid;
+  place-content: center;
+  gap: 2px;
+  padding: var(--k-2);
+  box-sizing: border-box;
+  color: var(--k-xp);
+  transform: rotate(-6deg);
+  overflow: hidden;
+}
+[data-theme='kaach'] .k-stamp b {
+  font-size: var(--k-t-s);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+[data-theme='kaach'] .k-stamp:nth-child(3n + 2) {
+  color: var(--k-stamp-2);
+  border-color: var(--k-stamp-2);
+  transform: rotate(3deg);
+}
+[data-theme='kaach'] .k-stamp:nth-child(3n) {
+  color: var(--k-stamp-3);
+  border-color: var(--k-stamp-3);
+  transform: rotate(-2deg);
+}
+[data-theme='kaach'] .k-done-day__actions {
+  margin-top: auto;
+  display: grid;
+  gap: var(--k-1);
+}
+[data-theme='kaach'] .k-nav__dest .k-row__text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}

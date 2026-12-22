@@ -21,6 +21,10 @@ import { googleDirectionsUrl } from '../../lib/googleMaps';
 import { durText } from '../../lib/geo';
 import { useFlash } from '../../lib/useFlash';
 import { useTheme } from '../../stores/theme';
+import { photoForKind } from '../../components/kaach';
+import { useProfileSummary } from '../../features/profile';
+import KaachTripView, { type KaachTripValues } from '../../views/kaach/KaachTrip.view';
+import { sentence } from '../../views/kaach/text';
 
 const css = `
 @keyframes trip-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -115,6 +119,8 @@ export default function TripScreen() {
   const liveTrip = useLiveStore((s) => s.trip);
   const { ask, sheet } = useConfirm();
   const toast = useFlash(3200);
+  const profile = useProfileSummary();
+  const kaach = theme === 'kaach';
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(Date.now());
 
@@ -195,6 +201,21 @@ export default function TripScreen() {
     if (r === 'failed') toast.flash(t('trip.shareFailed'));
   };
 
+  // Kaach (design-kit/kaach references 3-4 and 3-6): the same values and handlers, drawn by KaachTripView
+  const kBase = {
+    loadingText: t('trip.loading'),
+    showToast: toast.show,
+    toastText: toast.text,
+    overlays: (
+      <>
+        {watch.arrived && <ArrivalSheet stop={watch.arrived} onVisit={() => void visit(watch.arrived!)} onLater={watch.dismiss} />}
+        {sheet}
+      </>
+    ),
+    photo: photoForKind(next?.place.kind, next?.place.category),
+  };
+  const kLoading = <KaachTripView v={{ ...kBase, state: 'loading' }} />;
+
   const shell = (children: ReactNode) => (
     <div className={`scr scr-${theme}-Trip trip`} style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: 'var(--bg)', fontFamily: 'var(--font-body)', color: 'var(--ink)' }}>
       <style href="trip" precedence="screens">{css}</style>
@@ -234,7 +255,7 @@ export default function TripScreen() {
     </div>
   );
 
-  if (!loggedIn) return shell(<div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>{t('trip.loading')}</div>);
+  if (!loggedIn) return kaach ? kLoading : shell(<div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>{t('trip.loading')}</div>);
   if (!run && !finished && !loading) return <Navigate to="/plan" replace />;
 
   // ── Day finished: summary ───────────────────────────────────────
@@ -243,6 +264,49 @@ export default function TripScreen() {
     const days = plan.data ?? [];
     const following = days.find((d) => d.day === finished.dayNumber + 1 && d.stops.some((x) => !x.done));
     const hours = durText(s.minutes * 60);
+    if (kaach) {
+      const ended = days.find((d) => d.day === finished.dayNumber);
+      const date = ended?.date ? new Date(ended.date).toLocaleDateString(i18n.resolvedLanguage, { day: 'numeric', month: 'short' }) : '';
+      const leave = () => useTripStore.getState().set({ finished: null });
+      const kv: KaachTripValues = {
+        ...kBase,
+        state: 'done',
+        photo: 'parvati',
+        statsLine: [
+          `${s.placesVisited} ${t('trip.placesVisited', { count: s.placesVisited })}`,
+          s.km ? `${s.km} ${t('trip.kmBetween')}` : '',
+          `${hours} ${t('trip.outExploring')}`,
+        ]
+          .filter(Boolean)
+          .join(', '),
+        endedAuto: finished.endReason === 'auto',
+        xpEarned: s.xpEarned,
+        rankLine: profile.loggedIn ? [profile.levelName, profile.toNextText].filter(Boolean).join(', ') : '',
+        // The day's stamps: the places ticked that day, by their Marathi name when there is one
+        stamps: (ended?.stops ?? [])
+          .filter((x) => x.done)
+          .map((x) => ({ key: x.id, name: x.place.nameMr || x.place.name, mr: !!x.place.nameMr, date })),
+        busy,
+        following: following
+          ? {
+              label: `${t('plan.startN', { n: following.day })} · ${t('plan.places', { count: following.stops.length })}`,
+              start: async () => {
+                setBusy(true);
+                try {
+                  await startDay(following);
+                } catch (err) {
+                  toast.flash(err instanceof Error ? err.message : t('trip.couldNotStartDay'));
+                } finally {
+                  setBusy(false);
+                }
+              },
+            }
+          : null,
+        leave,
+        seeAll: s.placesVisited > 0,
+      };
+      return <KaachTripView v={kv} />;
+    }
     const stat = (value: string, label: string) => (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
         <span style={{ fontFamily: 'var(--font-display)', fontSize: '34px', lineHeight: 1 }}>{value}</span>
@@ -295,7 +359,7 @@ export default function TripScreen() {
     );
   }
 
-  if (!run) return shell(<div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>{t('trip.loading')}</div>);
+  if (!run) return kaach ? kLoading : shell(<div style={{ fontSize: '13.5px', color: 'var(--muted)' }}>{t('trip.loading')}</div>);
 
   // ── Trip under way ──────────────────────────────────────────────
   const here = watch.here ?? (lastPosition().known ? lastPosition() : null);
@@ -305,6 +369,65 @@ export default function TripScreen() {
   const dayLink = googleDayUrl(remaining);
   const idle = lastMoveAt != null && now - lastMoveAt > IDLE_MS;
   const pct = prog.total ? Math.round(((prog.done + prog.skipped) / prog.total) * 100) : 0;
+
+  if (kaach) {
+    const where = next ? [next.place.area, away != null ? travelGuess(away) : next.place.lat == null ? t('trip.noMapLocation') : t('trip.findingLocation')].filter(Boolean).join(' · ') : '';
+    const hasPin = !!next && next.place.lat != null && next.place.lng != null;
+    const contacts = liveTrip?.texted ? (delivery.data?.contacts ?? liveTrip.sharedWith.map((name) => ({ name, status: QUEUED }))) : [];
+    const kv: KaachTripValues = {
+      ...kBase,
+      state: 'trip',
+      kicker: next ? t('trip.stopOf', { n: stopNumber(stops, next), total: stops.length }) : t('trip.allDone'),
+      hasNext: !!next,
+      nextName: next?.place.name,
+      nextNameMr: next?.place.nameMr,
+      nextHref: next?.place.id ? `/place/${next.place.id}` : undefined,
+      facts: where,
+      notes: [
+        ...(queued > 0 ? [{ text: t('trip.queuedNote') }] : []),
+        ...(idle ? [{ text: t('trip.idle'), endDay: true }] : []),
+        ...(closed ? [{ text: closed }] : []),
+        ...(next?.place.weakSignal ? [{ text: t('trip.weakNote') }] : []),
+      ],
+      progressText: [t('plan.visitedOf', { done: prog.done, total: prog.total }), prog.skipped ? t('trip.skippedN', { n: prog.skipped }) : ''].filter(Boolean).join(' · '),
+      xpText: `+${xpToday} XP`,
+      pct,
+      directionsHref: hasPin ? `/directions/${next!.id}?trip=1` : null,
+      googleHref: hasPin ? googleDirectionsUrl({ lat: next!.place.lat!, lng: next!.place.lng! }, away != null && away < 1500 ? 'walk' : 'auto') : null,
+      imHereText: next ? t('trip.imHere', { xp: next.place.xp }) : '',
+      visitNext: () => next && void visit(next),
+      skipNext: () => next && void skip(next),
+      allDoneText: t(prog.skipped ? 'trip.youVisitedSkipped' : 'trip.youVisited', { done: prog.done, total: prog.total, skipped: prog.skipped }),
+      busy,
+      finishDay: () => void endDay('complete'),
+      endDay: () => void endDay('user'),
+      liveOn: !!liveTrip,
+      shareBusy: share.busy,
+      liveText: liveTrip?.texted && liveTrip.sharedWith.length ? t('directions.canSee', { names: namesText(liveTrip.sharedWith) }) : t(liveTrip ? 'trip.linkFollow' : 'trip.off'),
+      toggleShare,
+      contacts: contacts.map((c) => ({ name: c.name, status: t(statusKey[c.status]), failed: c.status === 'failed' })),
+      someFailed: !!delivery.data?.contacts.some((c) => c.status === 'failed'),
+      sendYourself: liveTrip ? () => void sendYourself() : undefined,
+      sendLabel: t(liveTrip?.texted ? 'trip.sendYourself' : 'trip.shareLink'),
+      todayLabel: sentence(t('trip.today', { count: stops.length })),
+      stops: stops.map((s) => {
+        const isSkipped = !s.done && skipped.includes(s.id);
+        return {
+          key: s.id,
+          name: s.place.name,
+          sub: s.done ? t('trip.visited') : isSkipped ? t('trip.skipped') : next?.id === s.id ? t('trip.next') : s.time,
+          done: s.done,
+          skipped: isSkipped,
+          next: next?.id === s.id,
+          undo: isSkipped ? () => void skip(s, true) : undefined,
+        };
+      }),
+      dayLink: dayLink
+        ? { url: dayLink.url, label: dayLink.more ? t('trip.openNextN', { count: dayLink.count }) : t(remaining.length > 1 ? 'trip.openWholeDay' : 'place.openInGoogle') }
+        : null,
+    };
+    return <KaachTripView v={kv} />;
+  }
 
   return shell(
     <>

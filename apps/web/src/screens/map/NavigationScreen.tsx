@@ -5,7 +5,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { routingApi, type RouteStep, type TravelMode } from '../../api/routing';
 import type { MapView } from '../../components/map/MapCanvas';
-import { destinationPin, mePin } from '../../components/map/pins';
+import { destinationPin, kaachPlacePin, mePin } from '../../components/map/pins';
+import { photoForKind } from '../../components/kaach';
 import { Themed } from '../../components/Themed';
 import { ArrivalSheet } from '../../components/TripArrival';
 import { useTripWatch } from '../../features/tripWatch';
@@ -19,8 +20,10 @@ import { alongMetres, clockIn, closestIndex, distText, durText, metres, offRoute
 import { googleDirectionsUrl } from '../../lib/googleMaps';
 import { chipColors, usePalette } from '../../lib/palette';
 import { useIsLoggedIn } from '../../stores/auth';
+import { useTheme } from '../../stores/theme';
 import NavigationView from '../../views/classic/Navigation.view';
 import DeccanNavigationView from '../../views/deccan/DeccanNavigation.view';
+import KaachNavigationView from '../../views/kaach/KaachNavigation.view';
 
 const MapCanvas = lazy(() => import('../../components/map/MapCanvas'));
 
@@ -53,6 +56,7 @@ const key = (p: LatLng | null) => (p ? `${p.lat.toFixed(4)},${p.lng.toFixed(4)}`
 
 export default function NavigationScreen() {
   const p = usePalette();
+  const kaach = useTheme() === 'kaach';
   const { t } = useTranslation();
   const [params] = useSearchParams();
   const { stopId } = useParams();
@@ -182,11 +186,14 @@ export default function NavigationScreen() {
   const thenText = r && then && !arrived ? t('directions.then', { turn: shortTurn(then), d: distText(alongMetres(r.geometry, stepIdx[nextI], stepIdx[nextI + 1])) }) : '';
 
   const markers = [
-    ...(dest ? [{ key: 'dest', lat: dest.lat, lng: dest.lng, html: destinationPin(dest.name), title: dest.name, z: 500 }] : []),
+    ...(dest ? [{ key: 'dest', lat: dest.lat, lng: dest.lng, html: kaach ? kaachPlacePin(dest.name, false) : destinationPin(dest.name), title: dest.name, z: 500 }] : []),
     ...(me ? [{ key: 'me', lat: me.lat, lng: me.lng, html: mePin(24, '0 4px 10px rgba(17,22,20,0.3)'), title: t('map.youAreHere'), z: 1000 }] : []),
   ];
   const line: Pair[] = r ? r.geometry.slice(posIdx) : [];
-  const lines = r
+  // Kaach: the kit's blue route line (blue only on the map)
+  const lines = r && kaach
+    ? [{ key: 'route', points: line, color: p.primary, weight: 6, className: 'k-route' }]
+    : r
     ? [
         { key: 'halo', points: line, color: p.primary, weight: 16, opacity: 0.18 },
         { key: 'route', points: line, color: p.primary, weight: 7 },
@@ -240,13 +247,18 @@ export default function NavigationScreen() {
       .filter(Boolean)
       .join(' · '),
     infoDot: liveTrip ? '#2FA58A' : '#C8321C',
+    // Kaach bottom card: the destination's photo, time and distance left
+    destName: dest?.name ?? '',
+    destPhoto: photoForKind(place.data?.kind, place.data?.category),
+    kFacts: r && me && !arrived ? [eta, distText(remaining)] : [],
+    kLive: !!liveTrip,
     endHref: inTrip ? '/trip' : '/plan',
     endLabel: t(inTrip ? 'directions.backToTrip' : 'directions.end'),
   };
   const arrivedStop = tripWatch.arrived;
   return (
     <>
-      <Themed classic={NavigationView} deccan={DeccanNavigationView} v={v} />
+      <Themed classic={NavigationView} deccan={DeccanNavigationView} kaach={KaachNavigationView} v={v} />
       {arrivedStop && (
         <ArrivalSheet
           stop={arrivedStop}
