@@ -7,6 +7,7 @@ import { usePalette } from '../../lib/palette';
 import { useThemeStore, type ThemeName } from '../../stores/theme';
 import ThemeView from '../../views/classic/Theme.view';
 import DeccanThemeView from '../../views/deccan/DeccanTheme.view';
+import KaachThemeView from '../../views/kaach/KaachTheme.view';
 import { KaachThemeCard } from './KaachThemeCard';
 
 const CLASSIC_PRIMARY = '#0F4C42';
@@ -39,6 +40,8 @@ export default function ThemeScreen() {
     deccanRing: d ? `7px solid ${DECCAN_PRIMARY}` : p.ringOff,
     pickClassic: () => setChoice('classic'),
     pickDeccan: () => setChoice('deccan'),
+    pickKaach: () => setChoice('kaach'),
+    choice,
     chosen: t(`profile.${choice}`),
     applyHref: '/',
     applyBg: deccanUi ? DECCAN_PRIMARY : c ? CLASSIC_PRIMARY : d ? DECCAN_PRIMARY : 'var(--primary)',
@@ -58,5 +61,5 @@ export default function ThemeScreen() {
       navigate('/');
     },
   };
-  return <Themed classic={ThemeView} deccan={DeccanThemeView} v={v} />;
+  return <Themed classic={ThemeView} deccan={DeccanThemeView} kaach={KaachThemeView} v={v} />;
 }

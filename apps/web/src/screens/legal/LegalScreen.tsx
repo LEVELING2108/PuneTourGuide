@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router';
 import { LAST_UPDATED, privacy, terms } from '../../content/legal';
+import { useTheme } from '../../stores/theme';
+import KaachLegalView from '../../views/kaach/KaachLegal.view';
 
 /**
  * Terms of Use and Privacy Policy. There is no mockup for these pages, so they use theme
@@ -8,6 +10,8 @@ import { LAST_UPDATED, privacy, terms } from '../../content/legal';
 export default function LegalScreen({ doc }: { doc: 'terms' | 'privacy' }) {
   const navigate = useNavigate();
   const d = doc === 'terms' ? terms() : privacy();
+  const theme = useTheme();
+  if (theme === 'kaach') return <KaachLegalView doc={doc} d={d} updated={LAST_UPDATED} />;
 
   return (
     <div className="scr" style={{ height: '100%', overflowY: 'auto', background: 'var(--bg)', color: 'var(--ink)', fontFamily: 'var(--font-body)' }}>
