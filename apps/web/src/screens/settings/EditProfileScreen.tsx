@@ -10,6 +10,7 @@ import { chipColors, usePalette } from '../../lib/palette';
 import { useAuthStore, useUser } from '../../stores/auth';
 import EditProfileView from '../../views/classic/EditProfile.view';
 import DeccanEditProfileView from '../../views/deccan/DeccanEditProfile.view';
+import KaachEditProfileView from '../../views/kaach/KaachEditProfile.view';
 
 // Loaded only when a photo is chosen, so the crop library stays out of the rest of the app
 const PhotoCropper = lazy(() => import('./PhotoCropper'));
@@ -99,6 +100,7 @@ export default function EditProfileScreen() {
       return {
         label: t(`taste.${label}`),
         key: label,
+        selected: sel,
         ...chipColors(p, sel),
         pick: () => setForm({ ...form, interests: sel ? form.interests.filter((x) => x !== label) : [...form.interests, label] }),
       };
@@ -135,6 +137,7 @@ export default function EditProfileScreen() {
     ),
     status: status?.text ?? '',
     statusColor: status?.ok ? p.primary : '#A3281A',
+    statusOk: !!status?.ok,
     saving: busy !== null,
     saveLabel: t(busy === 'save' ? 'common.saving' : 'common.saveChanges'),
     save: async () => {
@@ -155,7 +158,7 @@ export default function EditProfileScreen() {
   };
   return (
     <>
-      <Themed classic={EditProfileView} deccan={DeccanEditProfileView} v={v} />
+      <Themed classic={EditProfileView} deccan={DeccanEditProfileView} kaach={KaachEditProfileView} v={v} />
       {cropSrc && (
         <Suspense fallback={null}>
           <PhotoCropper
