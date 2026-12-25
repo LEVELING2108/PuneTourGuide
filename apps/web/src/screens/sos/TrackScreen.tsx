@@ -6,6 +6,7 @@ import { DeccanOnly } from '../../components/Themed';
 import { isMedical, useHelpNearby } from '../../features/help';
 import { kmText } from '../../features/places';
 import { metres } from '../../lib/geo';
+import { useTheme } from '../../stores/theme';
 
 const MapCanvas = lazy(() => import('../../components/map/MapCanvas'));
 
@@ -27,6 +28,7 @@ const ago = (ms: number) => {
  */
 export default function TrackScreen() {
   const { sessionId = '' } = useParams();
+  const theme = useTheme();
   const [state, setState] = useState<State>('connecting');
   const [fix, setFix] = useState<Fix | null>(null);
   const [now, setNow] = useState(Date.now());
@@ -115,6 +117,43 @@ export default function TrackScreen() {
     fontWeight: 600,
     textDecoration: 'none',
   };
+
+  // Kaach (reference 6-7): the ended or not-valid link as a centred card. Restyle only: the same words,
+  // and 112 plus Directions / Ambulance 108 stay under it, exactly as in the other themes.
+  if (theme === 'kaach' && (state === 'ended' || state === 'invalid'))
+    return (
+      <div className="scr k-track-end">
+        <div role="status" aria-live="polite" className="k-glass k-frost k-state">
+          <span className={`k-tile k-glass k-state__icon${state === 'ended' ? ' k-state__icon--ok' : ''}`} aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              {state === 'ended' ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <path d="M12 8v5M12 16.5v.5M12 3l9.5 17h-19z" />}
+            </svg>
+          </span>
+          <span className="k-small k-muted">Pune Explorer safety</span>
+          <h1 className="k-title k-title--sm">{title}</h1>
+          <p className="k-muted">{sub}</p>
+          {hospital && (
+            <p className="k-small k-muted">
+              Nearest hospital to them: <b>{hospital.name}</b>, {kmText(hospital.km)}
+            </p>
+          )}
+          <div className="k-track-end__row">
+            <a href="tel:112" className="k-btn k-sos">
+              Call 112
+            </a>
+            {fix ? (
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${fix.lat},${fix.lng}`} target="_blank" rel="noreferrer" className="k-btn k-glass">
+                Directions to them
+              </a>
+            ) : (
+              <a href="tel:108" className="k-btn k-glass">
+                Ambulance 108
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    );
 
   return (
     <div className="scr sos-track" style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: 'var(--map-bg)', fontFamily: 'var(--font-body)', color: 'var(--ink)' }}>

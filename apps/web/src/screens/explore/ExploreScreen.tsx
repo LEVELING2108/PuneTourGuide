@@ -170,6 +170,21 @@ export default function ExploreScreen() {
     dots: [0, 1, 2].map((i) => ({ w: i === slide ? '20px' : '6px', bg: i === slide ? p.ink : p.slideDotOff })),
     empty: places.isSuccess && rows.length === 0 && !geo.isFetching && !nearAddress.isFetching,
     emptyText: t(filtered ? 'explore.emptyFiltered' : 'explore.emptyAll'),
+    // Kaach (reference 6-3): what is narrowing the list, each removable, and one Clear filters
+    emptyFiltered: !!filtered,
+    activeFilters: [
+      ...(store.q.trim() ? [{ key: 'q', label: `“${store.q.trim()}”`, remove: () => store.set({ q: '' }) }] : []),
+      ...(store.cat !== 'All' ? [{ key: 'cat', label: t(`explore.chips.${store.cat}`), remove: () => store.set({ cat: 'All' }) }] : []),
+      ...(store.dist !== 'Any' ? [{ key: 'dist', label: store.dist, remove: () => store.set({ dist: 'Any' }) }] : []),
+      ...(store.open ? [{ key: 'open', label: t('filters.open'), remove: () => store.set({ open: false }) }] : []),
+      ...(store.free ? [{ key: 'free', label: t('filters.free'), remove: () => store.set({ free: false }) }] : []),
+      ...(store.access ? [{ key: 'access', label: t('filters.access'), remove: () => store.set({ access: false }) }] : []),
+      ...(store.help ? [{ key: 'help', label: t('filters.help'), remove: () => store.set({ help: false }) }] : []),
+    ],
+    clearFilters: () => {
+      store.reset();
+      store.set({ q: '', cat: 'All' });
+    },
     showToast: toast.show,
     toastText: toast.text,
     heading: showingAddress ? t('explore.near', { place: geo.data!.name }) : store.cat === 'All' ? t(deccan ? 'explore.nearYou' : 'explore.nearby') : t(`explore.chips.${store.cat}`),

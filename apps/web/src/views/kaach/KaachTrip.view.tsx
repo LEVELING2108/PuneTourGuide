@@ -23,7 +23,8 @@ export type KaachTripValues = {
   nextNameMr?: string | null;
   nextHref?: string;
   facts?: string;
-  notes?: { text: string; endDay?: boolean }[];
+  notes?: { text: string; endDay?: boolean; weak?: boolean }[];
+  helpFirst?: { sub: string } | null;
   progressText?: string;
   xpText?: string;
   pct?: number;
@@ -139,6 +140,15 @@ export default function KaachTripView({ v }: { v: KaachTripValues }) {
         </button>
       </div>
 
+      {v.notes
+        ?.filter((n) => n.weak)
+        .map((n) => (
+          <p key={n.text} className="k-glass k-smoke k-weak k-small" role="note">
+            <Icon name="wifi" size={18} />
+            <span>{n.text}</span>
+          </p>
+        ))}
+
       <div className="k-trip__head">
         <span className="k-small k-on-photo">{v.kicker}</span>
         {v.hasNext ? (
@@ -156,7 +166,9 @@ export default function KaachTripView({ v }: { v: KaachTripValues }) {
         )}
       </div>
 
-      {v.notes?.map((n) => (
+      {v.notes
+        ?.filter((n) => !n.weak)
+        .map((n) => (
         <p key={n.text} className="k-glass k-card k-small k-warn" role="note">
           {n.text}{' '}
           {n.endDay && (
@@ -180,6 +192,20 @@ export default function KaachTripView({ v }: { v: KaachTripValues }) {
 
         {v.hasNext ? (
           <>
+            {v.helpFirst && (
+              <Link to="/map?layer=help" className="k-row k-row--plain k-set__row">
+                <span className="k-icon" aria-hidden="true" style={{ color: 'var(--k-ok-soft)' }}>
+                  <Icon name="hosp" size={20} />
+                </span>
+                <span className="k-row__text">
+                  <b>{t('trip.helpFirst')}</b>
+                  <span className="k-small k-muted">{v.helpFirst.sub}</span>
+                </span>
+                <span className="k-set__chev" aria-hidden="true">
+                  <Icon name="chev" size={18} />
+                </span>
+              </Link>
+            )}
             {v.directionsHref && (
               <div className="k-trip__pair">
                 <ButtonLink to={v.directionsHref} icon="nav">

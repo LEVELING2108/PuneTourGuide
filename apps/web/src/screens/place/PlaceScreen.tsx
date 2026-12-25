@@ -7,7 +7,7 @@ import { googlePhotoUrl, type Spot } from '../../api/google';
 import { photoCredit, ratingText, useGoogleNearby, useGooglePlace } from '../../features/googlePlaces';
 import { useConfirm } from '../../components/Confirm';
 import { useDayPicker } from '../../components/DayPicker';
-import { photoForKind } from '../../components/kaach';
+import { ButtonLink, photoForKind } from '../../components/kaach';
 import { Themed } from '../../components/Themed';
 import { nearParam, useCurrentPosition } from '../../features/location';
 import { kmText, placeLabel, placeTone, shortKmText, travelText, useMarkVisited, useNearby, usePlace, useReportPlace, useRequireLogin, useTogglePlan, useToggleSave } from '../../features/places';
@@ -16,6 +16,7 @@ import type { MyReport, PlaceSummary } from '../../api/places';
 import type { NearbyCard } from '../../components/NearbyPlaces';
 import { usePalette } from '../../lib/palette';
 import { useFlash } from '../../lib/useFlash';
+import { KaachStateScreen } from '../../views/kaach/KaachState';
 import { useTheme } from '../../stores/theme';
 import PlaceView from '../../views/classic/Place.view';
 import DeccanPlaceView from '../../views/deccan/DeccanPlace.view';
@@ -237,6 +238,13 @@ export default function PlaceScreen() {
       );
     },
   };
+  // Kaach (reference 6-9): a removed or unknown place gets its own card instead of an empty place page
+  if (theme === 'kaach' && place.isError && !d)
+    return (
+      <KaachStateScreen name="PlaceNotFound" photo="caves" backHref="/explore" icon="pin" title={t('place.notFound')} titleKey="place.notFound" text={t('place.removedText')}>
+        <ButtonLink to="/explore">{t('states.backToExplore')}</ButtonLink>
+      </KaachStateScreen>
+    );
   return (
     <>
       <Themed classic={PlaceView} deccan={DeccanPlaceView} kaach={KaachPlaceView} v={v} />

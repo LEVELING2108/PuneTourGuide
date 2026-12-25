@@ -36,6 +36,7 @@ export default function VisitedScreen() {
         v={{
           name: 'Visited',
           photo: 'temple',
+          emptyPhoto: 'wada',
           backHref: '/profile',
           title: t('profile.placesVisited'),
           titleKey: 'profile.placesVisited',
@@ -59,7 +60,7 @@ export default function VisitedScreen() {
           ) : null,
           status: q.isLoading ? t('savedPage.loading') : q.isError ? t('visited.error') : undefined,
           error: q.isError,
-          empty: q.isSuccess && stamps.length === 0 ? { title: t('visited.empty'), text: t('visited.emptyText'), href: '/explore', label: t('plan.openExplore') } : null,
+          empty: q.isSuccess && stamps.length === 0 ? { title: t('visited.empty'), titleKey: 'visited.empty', icon: 'star', text: t('visited.emptyText'), href: '/explore', label: t('plan.openExplore') } : null,
           groups: byMonth(stamps).map((g) => ({
             key: g.month,
             heading: g.month,

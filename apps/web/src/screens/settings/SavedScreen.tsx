@@ -106,7 +106,7 @@ export default function SavedScreen() {
           subtitle: places.length ? t(pos.known ? 'savedPage.countNearest' : 'savedPage.countNewest', { n: places.length }) : undefined,
           status: q.isLoading ? t('savedPage.loading') : q.isError ? t('savedPage.error') : undefined,
           error: q.isError,
-          empty: q.isSuccess && places.length === 0 ? { title: t('savedPage.empty'), text: t('savedPage.emptyText'), href: '/explore', label: t('savedPage.explore') } : null,
+          empty: q.isSuccess && places.length === 0 ? { title: t('savedPage.empty'), titleKey: 'savedPage.empty', icon: 'bookmark', text: t('savedPage.emptyText'), href: '/explore', label: t('savedPage.explore') } : null,
           groups: [
             {
               key: 'saved',

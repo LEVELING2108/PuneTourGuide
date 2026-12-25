@@ -4,6 +4,7 @@ import { Button, ButtonLink, Chip, Icon, Title, Toast, photoBackground, type Pho
 import { DayPacksLine } from '../../components/DayPacksLine';
 import type { ViewProps } from '../types';
 import { useMarathiLine } from './marathiLine';
+import { KaachStateCard } from './KaachState';
 import { KaachScreen } from './shell';
 import { growFrom } from './text';
 
@@ -33,7 +34,7 @@ export default function KaachPlanView({ v }: ViewProps) {
   const dayTitle = (s: string | null) => s?.replace(/\s*·\s*$/, '') ?? null;
 
   return (
-    <KaachScreen name="Plan" photo="temple" footer={v.showToast ? <Toast>{v.toastText}</Toast> : null}>
+    <KaachScreen name="Plan" photo={v.empty ? 'parvati' : 'temple'} footer={v.showToast ? <Toast>{v.toastText}</Toast> : null}>
       <div className="k-app__top" style={{ alignItems: 'flex-end', minHeight: 96 }}>
         {v.dayNo ? (
           <Title mr={dayTitle(mr.title('common.day', { n: v.dayNo, weekday: '' }))}>{v.dayTitle}</Title>
@@ -91,12 +92,15 @@ export default function KaachPlanView({ v }: ViewProps) {
       )}
 
       {v.empty && (
-        <div className="k-glass k-card" style={{ display: 'grid', gap: 'var(--k-2)' }}>
-          <b style={{ fontSize: 'var(--k-t-l)' }}>{v.emptyTitle}</b>
-          <p className="k-muted">{v.emptyText}</p>
-          <ButtonLink to="/explore" variant="second" icon="compass">
-            {t('plan.openExplore')}
-          </ButtonLink>
+        <div className="k-state-wrap" style={{ minHeight: 0 }}>
+          <KaachStateCard icon="cal" title={v.emptyTitle} titleKey="common.nothingPlanned" screen="Plan" text={v.emptyText}>
+            {v.firstRoute && (
+              <button type="button" className="k-link" onClick={v.loadFirstRoute} aria-busy={v.routeBusy} style={{ minHeight: 44, border: 0, background: 'none', cursor: 'pointer' }}>
+                {v.firstRoute}
+              </button>
+            )}
+            <ButtonLink to="/explore">{t('plan.openExplore')}</ButtonLink>
+          </KaachStateCard>
         </div>
       )}
 

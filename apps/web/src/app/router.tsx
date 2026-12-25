@@ -15,6 +15,7 @@ import { useKaachStore } from '../stores/kaach';
 import { useTheme } from '../stores/theme';
 
 // SOS and Home are eager (must open instantly, also offline); the rest load on demand.
+import { KaachLoading } from '../views/kaach/KaachState';
 const SplashScreen = lazy(() => import('../screens/onboarding/SplashScreen'));
 const IntroScreen = lazy(() => import('../screens/onboarding/IntroScreen'));
 const PermissionsScreen = lazy(() => import('../screens/onboarding/PermissionsScreen'));
@@ -69,7 +70,7 @@ function RootLayout() {
   }
   return (
     <div className="app-frame">
-      <Suspense fallback={<div className="scr" style={{ height: '100%', background: 'var(--bg)' }} />}>
+      <Suspense fallback={kaach ? <KaachLoading /> : <div className="scr" style={{ height: '100%', background: 'var(--bg)' }} />}>
         <Outlet />
       </Suspense>
       <InstallPrompt />

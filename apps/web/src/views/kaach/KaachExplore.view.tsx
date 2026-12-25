@@ -6,6 +6,7 @@ import type { ViewProps } from '../types';
 import { useMarathiLine } from './marathiLine';
 import { KaachScreen } from './shell';
 import { growFrom } from './text';
+import { KaachStateCard } from './KaachState';
 
 type ChipV = { key: string; label: string; pressed: string; pick: () => void };
 type RouteV = { title: string; summary: string; photo: PhotoKey; load: (e: React.MouseEvent) => void };
@@ -113,9 +114,29 @@ export default function KaachExploreView({ v }: ViewProps) {
           </div>
         ))}
         {v.empty && (
-          <p className="k-glass k-card k-muted" style={{ textAlign: 'center' }}>
-            {v.emptyText}
-          </p>
+          <KaachStateCard
+            icon="search"
+            title={t('states.noResultsTitle')}
+            titleKey="states.noResultsTitle"
+            screen="Explore"
+            text={v.emptyFiltered ? t('states.noResultsText') : v.emptyText}
+          >
+            {v.activeFilters.length > 0 && (
+              <div className="k-state__chips">
+                {(v.activeFilters as { key: string; label: string; remove: () => void }[]).map((f) => (
+                  <button key={f.key} type="button" className="k-chip k-glass" onClick={f.remove} aria-label={t('states.removeFilter', { name: f.label })}>
+                    {f.label}
+                    <Icon name="x" size={16} />
+                  </button>
+                ))}
+              </div>
+            )}
+            {v.emptyFiltered && (
+              <button type="button" className="k-btn k-glass k-main" onClick={v.clearFilters}>
+                {t('states.clearFilters')}
+              </button>
+            )}
+          </KaachStateCard>
         )}
       </section>
     </KaachScreen>
