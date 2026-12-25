@@ -8,6 +8,8 @@ import { tripDate, tripRoute, tripsByMonth, tripStats } from '../../features/tri
 import { dateLocale } from '../../i18n';
 import { useFlash } from '../../lib/useFlash';
 import { useTheme } from '../../stores/theme';
+import KaachListView from '../../views/kaach/KaachList.view';
+import { Button, Toast } from '../../components/kaach';
 
 const css = `
 @keyframes trips-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -43,6 +45,45 @@ export default function TripsScreen() {
     toast.flash(t('trips.removed'));
     navigate(pathname, { replace: true, state: null }); // a reload shouldn't say it again
   }, [removed, toast, t, navigate, pathname]);
+
+  if (theme === 'kaach')
+    return (
+      <KaachListView
+        v={{
+          name: 'Trips',
+          photo: 'parvati',
+          backHref: '/profile',
+          title: t('profile.tripHistory'),
+          titleKey: 'profile.tripHistory',
+          status: q.isLoading ? t('trips.loading') : q.isError && !trips.length ? t('trips.error') : undefined,
+          error: q.isError && !trips.length,
+          empty: q.isSuccess && trips.length === 0 ? { title: t('trips.empty'), text: t('trips.emptyText'), href: '/plan', label: t('map.openPlan') } : null,
+          groups: tripsByMonth(trips).map((g) => ({
+            key: g.month,
+            heading: g.month,
+            rows: g.items.map((trip) => ({
+              key: trip.id,
+              href: `/profile/trips/${trip.id}`,
+              lead: (
+                <span className="k-list__lead k-glass" aria-hidden="true">
+                  <span className="k-small k-muted">{t('trips.dayShort')}</span>
+                  <b>{trip.dayNumber.toLocaleString(dateLocale())}</b>
+                </span>
+              ),
+              name: tripDate(trip.startedAt),
+              lines: [tripStats(trip), tripRoute(trip)],
+              end: `+${trip.summary.xpEarned} XP`,
+            })),
+          })),
+          after: q.hasNextPage ? (
+            <Button variant="second" disabled={q.isFetchingNextPage} onClick={() => void q.fetchNextPage()}>
+              {t(q.isFetchingNextPage ? 'trips.loading' : 'trips.older')}
+            </Button>
+          ) : null,
+          footer: toast.show && toast.text ? <Toast>{toast.text}</Toast> : null,
+        }}
+      />
+    );
 
   return (
     <div className={`scr scr-${theme}-Trips trips`} style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: 'var(--bg)', fontFamily: 'var(--font-body)', color: 'var(--ink)' }}>

@@ -7,6 +7,8 @@ import { useAccountRequired } from '../../features/account';
 import { placeLabel, placeTone } from '../../features/places';
 import { byMonth, categoryText, visitDate } from '../../features/visited';
 import { useTheme } from '../../stores/theme';
+import KaachListView from '../../views/kaach/KaachList.view';
+import { photoForKind } from '../../components/kaach';
 
 const css = `
 @keyframes visited-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -27,6 +29,53 @@ export default function VisitedScreen() {
   const stamps = q.data?.stamps ?? [];
   const xp = stamps.reduce((n, s) => n + s.xp, 0);
   const pct = q.data?.total ? Math.min(100, Math.round((q.data.collected / q.data.total) * 100)) : 0;
+
+  if (theme === 'kaach')
+    return (
+      <KaachListView
+        v={{
+          name: 'Visited',
+          photo: 'temple',
+          backHref: '/profile',
+          title: t('profile.placesVisited'),
+          titleKey: 'profile.placesVisited',
+          summary: q.data ? (
+            <div className="k-glass k-card" style={{ display: 'grid', gap: 'var(--k-2)' }}>
+              <div className="k-trip__progress">
+                <span>
+                  <b style={{ fontSize: 'var(--k-t-xl)' }}>{q.data.collected}</b> <span className="k-small k-muted">{t('visited.ofStamps', { total: q.data.total })}</span>
+                </span>
+                <b className="k-small" style={{ color: 'var(--k-xp)' }}>
+                  {t('visited.xpFrom', { xp: xp.toLocaleString(dateLocale()) })}
+                </b>
+              </div>
+              <div className="k-bar" aria-hidden="true">
+                <i style={{ width: `${pct}%` }} />
+              </div>
+              {(stamps.length > 0 || q.data.sideQuests > 0) && (
+                <span className="k-small k-muted">{[categoryText(stamps), q.data.sideQuests ? t('visited.quests', { count: q.data.sideQuests }) : ''].filter(Boolean).join(' · ')}</span>
+              )}
+            </div>
+          ) : null,
+          status: q.isLoading ? t('savedPage.loading') : q.isError ? t('visited.error') : undefined,
+          error: q.isError,
+          empty: q.isSuccess && stamps.length === 0 ? { title: t('visited.empty'), text: t('visited.emptyText'), href: '/explore', label: t('plan.openExplore') } : null,
+          groups: byMonth(stamps).map((g) => ({
+            key: g.month,
+            heading: g.month,
+            rows: g.items.map((s) => ({
+              key: s.placeId,
+              href: `/place/${s.placeId}`,
+              placeId: s.placeId,
+              photo: photoForKind(s.kind, s.category),
+              name: s.name,
+              lines: [[placeLabel(s), s.area, visitDate(s.collectedAt)].filter(Boolean).join(' · ')],
+              end: `+${s.xp} XP`,
+            })),
+          })),
+        }}
+      />
+    );
 
   return (
     <div className={`scr scr-${theme}-Visited visited`} style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: 'var(--bg)', fontFamily: 'var(--font-body)', color: 'var(--ink)' }}>

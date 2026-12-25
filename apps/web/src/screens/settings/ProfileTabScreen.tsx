@@ -5,6 +5,8 @@ import { useProfileSummary } from '../../features/profile';
 import { useTheme } from '../../stores/theme';
 import DeccanProfileView from '../../views/deccan/DeccanProfile.view';
 import SettingsScreen from './SettingsScreen';
+import { useSettingsStore } from '../../stores/settings';
+import KaachProfileView from '../../views/kaach/KaachProfile.view';
 
 /** The five stamp designs from the passport mockup, used in turn. */
 const BASE: CSSProperties = {
@@ -37,6 +39,42 @@ export default function ProfileTabScreen() {
   const theme = useTheme();
   const s = useProfileSummary();
   const { t } = useTranslation();
+  const shakeToSos = useSettingsStore((st) => st.shakeToSos);
+  // Kaach: its own Profile (reference 5-1); settings live one tap away at /settings
+  if (theme === 'kaach')
+    return (
+      <KaachProfileView
+        v={{
+          loggedIn: s.loggedIn,
+          name: s.name,
+          initials: s.initials,
+          avatarUrl: s.avatarUrl,
+          levelName: s.levelName,
+          levelKey: s.levelKey,
+          editHref: s.loggedIn ? '/settings/profile' : '/login?next=%2Fprofile',
+          editLabel: t(s.loggedIn ? 'profile.editProfile' : 'profile.logIn'),
+          xpText: s.xpText,
+          levelPct: s.levelPct,
+          toNextText: s.toNextText,
+          stampCount: s.stamps ? t('profile.nOfTotal', { n: s.stamps.collected, total: s.stamps.total }) : '',
+          // The latest three stamps, by their Marathi name when there is one
+          stamps: (s.stamps?.stamps ?? []).slice(0, 3).map((st) => ({
+            key: st.placeId,
+            name: st.nameMr || short(st.name),
+            mr: !!st.nameMr,
+            date: new Date(st.collectedAt).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short' }),
+          })),
+          visitedHref: s.loggedIn ? '/profile/visited' : '/login?next=%2Fprofile%2Fvisited',
+          savedText: s.savedText,
+          savedHref: s.savedHref,
+          tripsText: s.tripsText,
+          tripsHref: s.tripsHref,
+          // "Aai, Baba · Shake to SOS: On" (the first part of the shake line is On / Off in every language)
+          safetyText: `${s.contactsText} · ${t('profile.shake')}: ${t(shakeToSos ? 'profile.shakeOn' : 'profile.shakeOff').split(' · ')[0]}`,
+          androidHref: s.androidHref,
+        }}
+      />
+    );
   if (theme !== 'deccan') return <SettingsScreen />;
 
   const stamps = (s.stamps?.stamps ?? []).slice(0, 8).map((st, i) => {

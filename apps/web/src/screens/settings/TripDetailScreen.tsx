@@ -12,6 +12,10 @@ import { dateLocale } from '../../i18n';
 import { durText } from '../../lib/geo';
 import { useFlash } from '../../lib/useFlash';
 import { useTheme } from '../../stores/theme';
+import KaachListView from '../../views/kaach/KaachList.view';
+import { photoForKind } from '../../components/kaach';
+import { Button, Toast } from '../../components/kaach';
+import { sentence } from '../../views/kaach/text';
 
 const css = `
 @keyframes trip-day-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -74,6 +78,76 @@ export default function TripDetailScreen() {
       <span style={{ fontSize: '12px', opacity: 0.75 }}>{label}</span>
     </div>
   );
+
+  if (theme === 'kaach') {
+    const kStat = (value: string, label: string) => (
+      <div>
+        <b dir="auto">{value}</b>
+        <span className="k-small k-muted">{label}</span>
+      </div>
+    );
+    return (
+      <KaachListView
+        v={{
+          name: 'TripDay',
+          photo: 'parvati',
+          backHref: '/profile/trips',
+          title: trip ? tripLongDate(trip.startedAt) : t('profile.tripHistory'),
+          subtitle: trip ? sentence(t('trips.dayKicker', { n: trip.dayNumber.toLocaleString(dateLocale()) })) : undefined,
+          summary:
+            trip && s ? (
+              <>
+                <div className="k-glass k-stats">
+                  {kStat(s.placesVisited.toLocaleString(dateLocale()), t('trip.placesVisited', { count: s.placesVisited }))}
+                  {kStat(`+${s.xpEarned}`, t('trip.xpEarned'))}
+                  {kStat(s.km ? s.km.toLocaleString(dateLocale()) : '–', t('trip.kmBetween'))}
+                  {kStat(s.minutes ? durText(s.minutes * 60) : '–', t('trip.outExploring'))}
+                </div>
+                {trip.endReason === 'auto' && <p className="k-small k-muted k-on-photo">{t('trip.endedAutoNote')}</p>}
+                {trip.visits.length === 0 && <p className="k-muted k-on-photo">{t('trips.noPlaces')}</p>}
+              </>
+            ) : null,
+          status: !trip && !missing && q.isLoading ? t('trips.loading') : !trip && (missing || q.isError) ? t(missing ? 'trips.notFound' : 'trips.errorOne') : undefined,
+          error: !trip && (missing || q.isError),
+          groups:
+            trip && trip.visits.length
+              ? [
+                  {
+                    key: 'visits',
+                    heading: sentence(t('trips.placesHeading')),
+                    ordered: true,
+                    rows: trip.visits.map((v, i) => ({
+                      key: `${v.at}-${i}`,
+                      href: v.placeId ? `/place/${v.placeId}` : undefined,
+                      placeId: v.placeId ?? undefined,
+                      photo: photoForKind(null, v.category),
+                      name: v.name,
+                      lines: [[visitTime(v.at), v.category ? kindText(v.category) : '', v.area].filter(Boolean).join(' · ')],
+                      end: v.xp > 0 ? `+${v.xp} XP` : undefined,
+                    })),
+                  },
+                ]
+              : [],
+          after: trip ? (
+            <>
+              <Button variant="second" icon="trash" disabled={busy} onClick={() => void remove()}>
+                {t('trips.remove')}
+              </Button>
+              <p className="k-small k-muted k-on-photo" style={{ textAlign: 'center' }}>
+                {t('trips.removeDetail')}
+              </p>
+            </>
+          ) : null,
+          footer: (
+            <>
+              {toast.show && toast.text && <Toast>{toast.text}</Toast>}
+              {confirm.sheet}
+            </>
+          ),
+        }}
+      />
+    );
+  }
 
   return (
     <div className={`scr scr-${theme}-TripDay trip-day`} style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: 'var(--bg)', fontFamily: 'var(--font-body)', color: 'var(--ink)' }}>

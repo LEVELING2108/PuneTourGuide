@@ -11,6 +11,9 @@ import { kmText, placeLabel, placeTone, usePlaces, useToggleSave } from '../../f
 import { useFlash } from '../../lib/useFlash';
 import { useSeen } from '../../lib/useSeen';
 import { useTheme } from '../../stores/theme';
+import KaachListView from '../../views/kaach/KaachList.view';
+import { photoForKind } from '../../components/kaach';
+import { Icon, Toast, photoBackground } from '../../components/kaach';
 
 const css = `
 @keyframes saved-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -47,6 +50,19 @@ function Thumb({ place, tone }: { place: PlaceSummary; tone: string }) {
   );
 }
 
+/** Kaach: the place's Google photo once on screen, else the kit photo for its kind. */
+function KaachThumb({ place }: { place: PlaceSummary }) {
+  const [ref, seen] = useSeen<HTMLDivElement>(true);
+  const [failed, setFailed] = useState(false);
+  const g = useGooglePlace(seen ? place.id : null).data;
+  const photo = g?.available && g.photo && !failed ? googlePhotoUrl(g.photo, 112) : null;
+  return (
+    <div ref={ref} className="k-thumb" aria-hidden="true" style={{ width: 46, height: 46, backgroundImage: photoBackground(photoForKind(place.kind, place.category)) }}>
+      {photo && <img src={photo} alt="" decoding="async" onError={() => setFailed(true)} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit' }} />}
+    </div>
+  );
+}
+
 const bookmark = (
   <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="var(--primary)" stroke="var(--primary)" strokeWidth="1.6" strokeLinejoin="round">
     <path d="M6 3h12v18l-6-4-6 4z" />
@@ -77,6 +93,53 @@ export default function SavedScreen() {
     setRemoved(null);
     toast.flash('');
   };
+
+  if (theme === 'kaach')
+    return (
+      <KaachListView
+        v={{
+          name: 'Saved',
+          photo: 'garden',
+          backHref: '/profile',
+          title: t('profile.savedPlaces'),
+          titleKey: 'profile.savedPlaces',
+          subtitle: places.length ? t(pos.known ? 'savedPage.countNearest' : 'savedPage.countNewest', { n: places.length }) : undefined,
+          status: q.isLoading ? t('savedPage.loading') : q.isError ? t('savedPage.error') : undefined,
+          error: q.isError,
+          empty: q.isSuccess && places.length === 0 ? { title: t('savedPage.empty'), text: t('savedPage.emptyText'), href: '/explore', label: t('savedPage.explore') } : null,
+          groups: [
+            {
+              key: 'saved',
+              rows: places.map((p) => ({
+                key: p.id,
+                href: `/place/${p.id}`,
+                placeId: p.id,
+                thumb: <KaachThumb place={p} />,
+                name: p.name,
+                lines: [[placeLabel(p), p.area, kmText(p.km)].filter(Boolean).join(' · ')],
+                action: (
+                  <button type="button" className="k-tile k-glass" onClick={() => unsave(p)} aria-label={t('savedPage.removeLabel', { name: p.name })} aria-pressed="true">
+                    <Icon name="bookmark" size={18} />
+                  </button>
+                ),
+              })),
+            },
+          ],
+          after: places.length ? <p className="k-small k-muted k-on-photo">{t('savedPage.photos')}</p> : null,
+          footer:
+            toast.show && toast.text ? (
+              <Toast>
+                <span style={{ flex: 1, minWidth: 0 }}>{toast.text}</span>
+                {removed && (
+                  <button type="button" className="k-link" style={{ padding: '0 var(--k-2)', border: 0, background: 'none', minHeight: 44 }} onClick={undo}>
+                    {t('savedPage.undo')}
+                  </button>
+                )}
+              </Toast>
+            ) : null,
+        }}
+      />
+    );
 
   return (
     <div className={`scr scr-${theme}-Saved saved`} style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: 'var(--bg)', fontFamily: 'var(--font-body)', color: 'var(--ink)' }}>

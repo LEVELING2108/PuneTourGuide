@@ -39,6 +39,8 @@ export function useProfileSummary() {
     since: user ? t('profile.since', { year: since }) : t('profile.loginToKeep'),
     level: user?.level ?? 1,
     levelName: level(user?.levelName ?? 'Newcomer'),
+    /** The level's key in levels.* (for the Marathi line in Kaach) */
+    levelKey: user?.levelName ?? 'Newcomer',
     xp: user?.xp ?? 0,
     xpText: `${(user?.xp ?? 0).toLocaleString(dateLocale())} XP`,
     levelPct: `${Math.round((user?.progress ?? 0) * 100)}%`,

@@ -524,9 +524,98 @@
   display: grid;
   gap: var(--k-1);
 }
-[data-theme='kaach'] .k-nav__dest .k-row__text {
+[data-theme='kaach'] .k-nav__dest .k-row__text,
+[data-theme='kaach'] .k-list .k-row__text,
+[data-theme='kaach'] .k-set__row .k-row__text {
   flex: 1;
   min-width: 0;
   display: grid;
   gap: 2px;
+}
+
+/* ── Lists (references 5-2, 5-3) ── */
+[data-theme='kaach'] .k-list__head {
+  margin: var(--k-2) 0 0;
+  font-weight: 600;
+}
+[data-theme='kaach'] .k-list__lead {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme='kaach'] .k-stats {
+  border-radius: var(--k-r-surface);
+  padding: var(--k-4);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--k-4);
+}
+[data-theme='kaach'] .k-stats > div {
+  display: grid;
+  gap: 2px;
+}
+[data-theme='kaach'] .k-stats b {
+  font-size: var(--k-t-xl);
+  line-height: 1.1;
+}
+
+/* ── Profile and Settings (references 5-1, 5-4) ── */
+[data-theme='kaach'] .k-set {
+  border-radius: var(--k-r-surface);
+  padding: var(--k-1) var(--k-4);
+  display: grid;
+}
+[data-theme='kaach'] .k-set__row {
+  min-height: 64px;
+  text-decoration: none;
+  gap: var(--k-3);
+}
+[data-theme='kaach'] .k-set > .k-set__row + .k-set__row {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+[data-theme='kaach'] .k-set__chev {
+  margin-inline-start: auto;
+  opacity: 0.7;
+  display: flex;
+}
+[data-theme='kaach'] .k-set__row .k-switch {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+[data-theme='kaach'] .k-prof__head {
+  align-items: center;
+  gap: var(--k-4);
+  padding-inline-end: 96px; /* clear of the SOS button */
+}
+[data-theme='kaach'] .k-prof__avatar {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: 700;
+  overflow: hidden;
+}
+[data-theme='kaach'] .k-prof__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-theme='kaach'] .k-prof__passport {
+  border-radius: var(--k-r-surface);
+  padding: var(--k-4);
+  display: grid;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-prof__xp {
+  font-size: var(--k-t-xl);
+  color: var(--k-xp);
 }

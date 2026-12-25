@@ -11,6 +11,7 @@ import { useAuthStore } from '../../stores/auth';
 import { useSettingsStore } from '../../stores/settings';
 import ProfileView from '../../views/classic/Profile.view';
 import DeccanSettingsView from '../../views/deccan/DeccanSettings.view';
+import KaachSettingsView from '../../views/kaach/KaachSettings.view';
 
 /** Settings list: Classic "Profile" tab, Deccan "Settings" (reached from the passport). */
 export default function SettingsScreen() {
@@ -54,6 +55,10 @@ export default function SettingsScreen() {
     tripsHref: s.tripsHref,
     androidHref: s.androidHref,
     safetyStatus: t(complete ? 'profile.complete' : 'profile.needsSetup'),
+    safetyComplete: complete,
+    loggedIn: s.loggedIn,
+    shakeOn: shakeToSos,
+    notifyOn: tripReminders,
     safetyDot: complete ? '#2FA58A' : '#C27A1E',
     contactsText: s.contactsText,
     medicalText: med?.saved ? (med.bloodGroup ? t('profile.bloodGroup', { g: med.bloodGroup.replace('-', '−') }) : t('profile.medicalShared')) : t(s.loggedIn ? 'profile.notAdded' : 'profile.loginToAdd'),
@@ -75,5 +80,5 @@ export default function SettingsScreen() {
     addEmailHref: '/settings/profile',
     toggleNotify: () => void savePrefs({ tripReminders: !tripReminders }).catch(() => undefined),
   };
-  return <Themed classic={ProfileView} deccan={DeccanSettingsView} v={v} />;
+  return <Themed classic={ProfileView} deccan={DeccanSettingsView} kaach={KaachSettingsView} v={v} />;
 }
