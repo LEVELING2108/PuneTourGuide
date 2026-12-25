@@ -426,7 +426,8 @@
     "openExplore": "Open Explore",
     "journey": "journey",
     "xpToday": "XP TODAY",
-    "stop": "STOP"
+    "stop": "STOP",
+    "loadRoute": "Load “{{name}}”"
   },
   "trip": {
     "back": "Back to plan",
@@ -503,7 +504,8 @@
     "travelRoad": "{{dist}} · about {{min}} min by road",
     "arrivedTitle": "You've arrived at {{name}}",
     "arrivedDetail": "Mark it visited to collect its stamp (+{{xp}} XP).",
-    "markVisited": "Mark visited"
+    "markVisited": "Mark visited",
+    "helpFirst": "Help on the map first"
   },
   "map": {
     "search": "Search this area",
@@ -1120,5 +1122,12 @@
     "required": "Please update the app",
     "requiredText": "This version is too old to keep working. Download the new one: it installs over this one and keeps your data.",
     "sos": "Open SOS"
+  },
+  "states": {
+    "noResultsTitle": "Nothing matches yet",
+    "noResultsText": "Try another search or fewer filters.",
+    "clearFilters": "Clear filters",
+    "removeFilter": "Remove {{name}}",
+    "backToExplore": "Back to Explore"
   }
 }

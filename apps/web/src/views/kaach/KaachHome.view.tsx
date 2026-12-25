@@ -5,6 +5,7 @@ import type { HomeStatus, RouteDots } from '../../screens/home/HomeParts';
 import type { ViewProps } from '../types';
 import { useMarathiLine } from './marathiLine';
 import { KaachScreen } from './shell';
+import { KaachSkeleton } from './KaachState';
 
 type Collection = { label: string; photo: PhotoKey; countText: string; progressText: string | null; collected?: number; pct: number; open: () => void };
 
@@ -64,6 +65,11 @@ export default function KaachHomeView({ v }: ViewProps) {
         )
       )}
 
+      {v.planLoading ? (
+        <div role="status" aria-label={t('common.loading')}>
+          <KaachSkeleton />
+        </div>
+      ) : (
       <GlassPanel kind="frost" as="section" aria-label={v.nextKicker}>
         <div className="k-head">
           <span className="k-label">{v.nextKicker}</span>
@@ -80,6 +86,7 @@ export default function KaachHomeView({ v }: ViewProps) {
           {t(v.hasPlan ? 'map.openPlan' : 'savedPage.explore')}
         </ButtonLink>
       </GlassPanel>
+      )}
 
       <section aria-labelledby="k-collect">
         <div className="k-head">

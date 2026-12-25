@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { ButtonLink, Icon, Title, photoBackground, type PhotoKey } from '../../components/kaach';
+import { ButtonLink, Icon, Title, photoBackground, type IconName, type PhotoKey } from '../../components/kaach';
+import { KaachStateCard } from './KaachState';
 import { useMarathiLine } from './marathiLine';
 import { KaachScreen } from './shell';
 import { growFrom } from './text';
@@ -34,7 +35,10 @@ export type KaachListValues = {
   summary?: ReactNode;
   status?: string;
   error?: boolean;
-  empty?: { title: string; text: string; href: string; label: string } | null;
+  /** Empty state card (references 6-5, 6-6); titleKey gives its Marathi line */
+  empty?: { title: string; titleKey?: string; icon?: IconName; text: string; href: string; label: string } | null;
+  /** Photo while empty, when the kit gives the empty state its own */
+  emptyPhoto?: PhotoKey;
   groups: KaachGroup[];
   after?: ReactNode;
   footer?: ReactNode;
@@ -46,7 +50,7 @@ export default function KaachListView({ v }: { v: KaachListValues }) {
   const mr = useMarathiLine(v.name);
 
   return (
-    <KaachScreen name={v.name} photo={v.photo} tabs={false} footer={v.footer}>
+    <KaachScreen name={v.name} photo={v.empty && v.emptyPhoto ? v.emptyPhoto : v.photo} tabs={false} footer={v.footer}>
       <div className="k-app__top">
         <Link to={v.backHref} className="k-tile k-glass" aria-label={t('common.back')}>
           <Icon name="back" size={20} />
@@ -64,12 +68,10 @@ export default function KaachListView({ v }: { v: KaachListValues }) {
         </p>
       )}
       {v.empty && (
-        <div className="k-glass k-card" style={{ display: 'grid', gap: 'var(--k-2)' }}>
-          <b style={{ fontSize: 'var(--k-t-l)' }}>{v.empty.title}</b>
-          <p className="k-muted">{v.empty.text}</p>
-          <ButtonLink to={v.empty.href} variant="second">
-            {v.empty.label}
-          </ButtonLink>
+        <div className="k-state-wrap" style={{ minHeight: 'calc(100% - 200px)' }}>
+          <KaachStateCard icon={v.empty.icon ?? 'pin'} title={v.empty.title} titleKey={v.empty.titleKey} screen={v.name} text={v.empty.text}>
+            <ButtonLink to={v.empty.href}>{v.empty.label}</ButtonLink>
+          </KaachStateCard>
         </div>
       )}
 

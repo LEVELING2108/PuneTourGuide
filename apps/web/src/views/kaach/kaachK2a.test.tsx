@@ -157,3 +157,19 @@ describe('sentence', () => {
     expect(sentence('STOP')).toBe('Stop');
   });
 });
+
+describe('Kaach Plan, nothing planned (K4)', () => {
+  it('state card with Load route link and one white Open Explore', async () => {
+    const loadFirstRoute = vi.fn();
+    const { container } = await show(
+      <KaachPlanView
+        v={planValues({ stops: [], empty: true, showStart: false, earned: 0, twoDays: false, emptyTitle: 'Nothing planned yet', emptyText: 'Add places from Explore, or load a curated route.', firstRoute: 'Load “Old Pune peth walk”', loadFirstRoute })}
+      />,
+    );
+    expect(screen.getByRole('heading', { name: 'Nothing planned yet' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Load “Old Pune peth walk”' }));
+    expect(loadFirstRoute).toHaveBeenCalled();
+    expect(screen.getByRole('link', { name: 'Open Explore' })).toHaveAttribute('href', '/explore');
+    expect(container.querySelectorAll('.k-main').length).toBe(1);
+  });
+});
