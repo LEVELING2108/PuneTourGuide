@@ -169,3 +169,17 @@ describe('Kaach Directions', () => {
     expect(nested(container)).toEqual([]);
   });
 });
+
+describe('Kaach Trip, weak signal (K4)', () => {
+  it('weak-signal banner at the top and Help on the map first', async () => {
+    const { container } = await show(
+      <KaachTripView v={tripValues({ notes: [{ text: 'Weak signal there. Check help nearby before you go.', weak: true }], helpFirst: { sub: 'Hospital 12 km' } })} />,
+    );
+    const banner = container.querySelector('.k-weak');
+    expect(banner).toHaveTextContent('Weak signal there');
+    // Above the stop name, as in the reference
+    expect(banner!.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Help on the map first/ })).toHaveAttribute('href', '/map?layer=help');
+    expect(screen.getByText('Hospital 12 km')).toBeInTheDocument();
+  });
+});

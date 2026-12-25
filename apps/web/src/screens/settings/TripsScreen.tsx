@@ -57,7 +57,7 @@ export default function TripsScreen() {
           titleKey: 'profile.tripHistory',
           status: q.isLoading ? t('trips.loading') : q.isError && !trips.length ? t('trips.error') : undefined,
           error: q.isError && !trips.length,
-          empty: q.isSuccess && trips.length === 0 ? { title: t('trips.empty'), text: t('trips.emptyText'), href: '/plan', label: t('map.openPlan') } : null,
+          empty: q.isSuccess && trips.length === 0 ? { title: t('trips.empty'), titleKey: 'trips.empty', icon: 'route', text: t('trips.emptyText'), href: '/plan', label: t('map.openPlan') } : null,
           groups: tripsByMonth(trips).map((g) => ({
             key: g.month,
             heading: g.month,

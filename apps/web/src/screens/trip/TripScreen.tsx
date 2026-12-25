@@ -11,7 +11,7 @@ import { useConfirm } from '../../components/Confirm';
 import { DeccanOnly } from '../../components/Themed';
 import { useAccountRequired } from '../../features/account';
 import { lastPosition } from '../../features/permissions';
-import { placeTone, usePlan } from '../../features/places';
+import { kmText, placeTone, usePlan } from '../../features/places';
 import { namesText, useLiveStore } from '../../features/live';
 import { closedNote, googleDayUrl, metres, nextStop, progress, stopNumber, travelGuess } from '../../features/tripLogic';
 import { shareTrackLink, type Handed } from '../../features/phoneSms';
@@ -387,8 +387,12 @@ export default function TripScreen() {
         ...(queued > 0 ? [{ text: t('trip.queuedNote') }] : []),
         ...(idle ? [{ text: t('trip.idle'), endDay: true }] : []),
         ...(closed ? [{ text: closed }] : []),
-        ...(next?.place.weakSignal ? [{ text: t('trip.weakNote') }] : []),
+        ...(next?.place.weakSignal ? [{ text: t('trip.weakNote'), weak: true }] : []),
       ],
+      // Weak signal at the next stop (reference 6-8): help on the map first, with the hospital distance only when it is known
+      helpFirst: next?.place.weakSignal
+        ? { sub: next.place.hospital?.km != null ? t('home.hospital', { km: kmText(next.place.hospital.km) }) : t('map.weakOnWay') }
+        : null,
       progressText: [t('plan.visitedOf', { done: prog.done, total: prog.total }), prog.skipped ? t('trip.skippedN', { n: prog.skipped }) : ''].filter(Boolean).join(' · '),
       xpText: `+${xpToday} XP`,
       pct,

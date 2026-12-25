@@ -144,6 +144,8 @@ export default function HomeScreen() {
     // Kaach: the next stop's photo by kind, and whether there is a plan to open
     nextPhoto: s ? photoForKind(s.place.kind, s.place.category) : next?.day.stops.length ? 'parvati' : 'wada',
     hasPlan: !!next?.day.stops.length,
+    // Kaach (reference 6-1): a shimmering card while the plan loads, instead of "Start your day" for a moment
+    planLoading: loggedIn && plan.isPending,
     setupText: t('home.setupText', { steps: t('home.steps', { count: missing }) }),
     stepsLeft: `· ${t('home.steps', { count: missing })}`,
     collections: COLLECTIONS.map((c) => {

@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { itineraryApi } from '../../api/itinerary';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import i18n, { isRtl, weekdayText } from '../../i18n';
@@ -8,13 +10,13 @@ import { Themed } from '../../components/Themed';
 import { photoForKind } from '../../components/kaach';
 import { useAccountRequired } from '../../features/account';
 import { useContacts } from '../../features/contacts';
-import { kmText, placeTone, usePlan } from '../../features/places';
+import { kmText, placeTone, usePlan, useRoutes } from '../../features/places';
 import { namesText } from '../../features/live';
 import { defaultDayId, useMoveStop, useOptimiseDay, useTickStop } from '../../features/plan';
 import { serverSms } from '../../features/phoneSms';
 import { isNoContacts, useTripShare } from '../../features/trip';
 import { startButton } from '../../features/tripLogic';
-import { useDayPacks } from '../../features/routePacks';
+import { useDayPacks, useRouteOffer } from '../../features/routePacks';
 import { useStartDay, useTripRun, useTripStore } from '../../features/tripMode';
 import { useLiveStore } from '../../features/live';
 import { usePalette } from '../../lib/palette';
@@ -50,6 +52,10 @@ export default function PlanScreen() {
   const startDay = useStartDay();
   const contacts = useContacts();
   const { ask, sheet } = useConfirm();
+  const qc = useQueryClient();
+  const routes = useRoutes();
+  const offerPacks = useRouteOffer();
+  const [routeBusy, setRouteBusy] = useState(false);
   const [starting, setStarting] = useState(false);
   // The tab you last viewed or added to stays open when you come back from Explore
   const { dayId: remembered, setDay } = usePlanStore();
@@ -132,6 +138,25 @@ export default function PlanScreen() {
     loading: plan.isLoading,
     emptyTitle: t(deccan ? 'plan.emptyDeccan' : 'common.nothingPlanned'),
     emptyText: t('plan.emptyText'),
+    // Kaach empty plan (reference 6-4): load the first ready-made route into this empty day
+    firstRoute: routes.data?.[0] ? t('plan.loadRoute', { name: routes.data[0].title }) : '',
+    loadFirstRoute: async () => {
+      const r = routes.data?.[0];
+      if (!r || !day || routeBusy) return;
+      setRouteBusy(true);
+      try {
+        await itineraryApi.fromRoute(r.id, day.id);
+        await qc.invalidateQueries({ queryKey: ['itinerary'] });
+        await qc.invalidateQueries({ queryKey: ['places'] });
+        // Fort trips: get offline help now, while there is signal (as from Explore)
+        await offerPacks(r, ask).catch(() => undefined);
+      } catch (err) {
+        toast.flash((err as Error).message);
+      } finally {
+        setRouteBusy(false);
+      }
+    },
+    routeBusy,
     dayName: day ? weekdayText(day.weekday) : '',
     dayNo: day?.day ?? 0,
     dayTitle: day ? t('common.day', { n: day.day, weekday: weekdayText(day.weekday) }).replace(/\s*·\s*$/, '') : '',

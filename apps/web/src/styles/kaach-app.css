@@ -847,3 +847,113 @@
   font-weight: 400;
   color: var(--k-paper);
 }
+
+/* ── States (references 6-1 to 6-9) ── */
+[data-theme='kaach'] .k-state-wrap {
+  flex: 1;
+  min-height: calc(100% - 120px);
+  display: grid;
+  place-items: center;
+}
+[data-theme='kaach'] .k-state {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--k-r-surface);
+  padding: var(--k-6) var(--k-5);
+  display: grid;
+  justify-items: center;
+  gap: var(--k-3);
+  text-align: center;
+}
+[data-theme='kaach'] .k-state h2,
+[data-theme='kaach'] .k-state p {
+  margin: 0;
+}
+[data-theme='kaach'] .k-state .k-btn {
+  width: 100%;
+}
+[data-theme='kaach'] .k-state__icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+}
+[data-theme='kaach'] .k-state__icon--ok {
+  color: var(--k-ok-soft);
+}
+[data-theme='kaach'] .k-state__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-skel {
+  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--k-3);
+}
+[data-theme='kaach'] .k-skel i {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='kaach'] .k-skeleton {
+    animation: none;
+  }
+}
+/* Trip: weak signal banner under the top row (reference 6-8) */
+[data-theme='kaach'] .k-weak {
+  display: flex;
+  gap: var(--k-3);
+  align-items: center;
+  margin: 0;
+  padding: var(--k-3) var(--k-4);
+  border-radius: var(--k-r-control);
+}
+[data-theme='kaach'] .k-weak svg {
+  flex-shrink: 0;
+}
+/* Something went wrong: no router or theme code needed, only these classes and the photo */
+.k-crash {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px 18px;
+  box-sizing: border-box;
+  background: #0a0c0f center / cover no-repeat;
+  color: #f7f8fa;
+  font-family: var(--k-font, 'Mukta', system-ui, sans-serif);
+}
+.k-crash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 12, 15, 0.25), rgba(10, 12, 15, 0.7));
+}
+.k-crash > .k-state {
+  position: relative;
+  max-width: 380px;
+}
+/* Live location link ended or not valid (reference 6-7): solid night, no photo */
+[data-theme='kaach'] .k-track-end {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background: var(--k-ink, #0a0c0f);
+  color: var(--k-paper);
+  font-family: var(--k-font);
+}
+[data-theme='kaach'] .k-track-end__row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-state .k-track-end__row .k-btn {
+  width: auto;
+  min-width: 0;
+  padding-inline: var(--k-2);
+}
