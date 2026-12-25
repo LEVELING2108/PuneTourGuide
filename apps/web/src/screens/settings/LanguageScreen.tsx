@@ -11,6 +11,7 @@ import { chipColors, toggleColors, usePalette } from '../../lib/palette';
 import { useSettingsStore } from '../../stores/settings';
 import LanguageView from '../../views/classic/Language.view';
 import DeccanLanguageView from '../../views/deccan/DeccanLanguage.view';
+import KaachLanguageView from '../../views/kaach/KaachLanguage.view';
 
 const PRIMARY = [
   { id: 'en', native: 'English', english: 'Default', preview: 'Where to today?' },
@@ -61,8 +62,8 @@ export default function LanguageScreen() {
     // Languages without a translation file yet are shown, but not offered
     allLangs: all.map(([id, label]) =>
       ready.has(id)
-        ? { label, key: id, ...chipColors(p, id === language), disabled: false, pick: () => void savePrefs({ language: id }).catch(() => undefined) }
-        : { label, key: id, ...chipColors(p, id === language), disabled: true, pick: undefined }
+        ? { label, key: id, on: id === language, ...chipColors(p, id === language), disabled: false, pick: () => void savePrefs({ language: id }).catch(() => undefined) }
+        : { label, key: id, on: id === language, ...chipColors(p, id === language), disabled: true, pick: undefined }
     ),
     moreNote: t('language.comingSoon'),
     // Every translation is a draft until a native speaker has checked it
@@ -77,6 +78,7 @@ export default function LanguageScreen() {
     chosen: cur.native,
     previewFont: language === 'en' ? p.displayFont : "'Mukta', 'Mukta Vaani', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', 'Noto Naskh Arabic', sans-serif",
     previewSize: language === 'en' ? '34px' : '30px',
+    autoOn: matchState,
     autoPressed: auto.pressed,
     autoTrack: auto.track,
     autoKnob: auto.knob,
@@ -87,5 +89,5 @@ export default function LanguageScreen() {
       if (lang && lang !== language) void savePrefs({ language: lang }).catch(() => undefined);
     },
   };
-  return <Themed classic={LanguageView} deccan={DeccanLanguageView} v={v} />;
+  return <Themed classic={LanguageView} deccan={DeccanLanguageView} kaach={KaachLanguageView} v={v} />;
 }

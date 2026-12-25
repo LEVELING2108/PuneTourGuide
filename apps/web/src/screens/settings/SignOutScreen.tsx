@@ -3,6 +3,7 @@ import { Themed } from '../../components/Themed';
 import { useAuthStore } from '../../stores/auth';
 import SignOutView from '../../views/classic/SignOut.view';
 import DeccanSignOutView from '../../views/deccan/DeccanSignOut.view';
+import KaachSignOutView from '../../views/kaach/KaachSignOut.view';
 import SettingsScreen from './SettingsScreen';
 
 /**
@@ -21,5 +22,5 @@ export default function SignOutScreen() {
       navigate('/login', { replace: true });
     },
   };
-  return <Themed classic={SignOutView} deccan={DeccanSignOutView} v={v} />;
+  return <Themed classic={SignOutView} deccan={DeccanSignOutView} kaach={KaachSignOutView} v={v} />;
 }

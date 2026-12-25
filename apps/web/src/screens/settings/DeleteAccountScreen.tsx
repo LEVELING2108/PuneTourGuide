@@ -6,6 +6,8 @@ import { useAccountRequired } from '../../features/account';
 import { forgetCachedContacts } from '../../features/contacts';
 import { useAuthStore, useUser } from '../../stores/auth';
 import { errorText } from '../account/shared';
+import { useTheme } from '../../stores/theme';
+import KaachDeleteAccountView from '../../views/kaach/KaachDeleteAccount.view';
 
 /**
  * Delete account (DPDP Act right to erasure; Google Play requires it in the app).
@@ -19,6 +21,7 @@ export default function DeleteAccountScreen() {
   const [typed, setTyped] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const theme = useTheme();
   useAccountRequired();
 
   const armed = typed.trim().toUpperCase() === 'DELETE' && !busy;
@@ -43,6 +46,21 @@ export default function DeleteAccountScreen() {
       setBusy(false);
     }
   };
+
+  if (theme === 'kaach')
+    return (
+      <KaachDeleteAccountView
+        v={{
+          who: user?.email || user?.name ? `${user.name}${user.email ? ` · ${user.email}` : ''}` : '',
+          typed,
+          onTyped: setTyped,
+          armed,
+          busy,
+          error,
+          remove: () => void remove(),
+        }}
+      />
+    );
 
   return (
     <div className="scr" style={{ height: '100%', overflowY: 'auto', background: 'var(--bg)', color: 'var(--ink)', fontFamily: 'var(--font-body)' }}>

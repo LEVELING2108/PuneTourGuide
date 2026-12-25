@@ -619,3 +619,231 @@
   font-size: var(--k-t-xl);
   color: var(--k-xp);
 }
+
+/* ── Edit profile, Language, Theme, Sign out, Delete account, Legal (references 5-5 to 5-10) ── */
+[data-theme='kaach'] .k-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-theme='kaach'] .k-form,
+[data-theme='kaach'] .k-legal {
+  display: grid;
+  gap: var(--k-4);
+}
+[data-theme='kaach'] .k-edit__photo {
+  display: grid;
+  justify-items: center;
+  gap: var(--k-3);
+}
+[data-theme='kaach'] .k-edit__photo .k-btn {
+  width: auto;
+  padding-inline: var(--k-4);
+}
+[data-theme='kaach'] .k-edit__avatar {
+  width: 88px;
+  height: 88px;
+  font-size: 36px;
+}
+[data-theme='kaach'] .k-input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+[data-theme='kaach'] .k-input:focus-within {
+  outline: 2px solid var(--k-paper);
+  outline-offset: 2px;
+}
+[data-theme='kaach'] .k-edit__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* Room under the last card for the pinned button */
+[data-theme='kaach'] .scr-kaach-EditProfile .k-app__body,
+[data-theme='kaach'] .scr-kaach-Language .k-app__body,
+[data-theme='kaach'] .scr-kaach-Theme .k-app__body {
+  padding-bottom: calc(var(--sab) + 104px);
+}
+[data-theme='kaach'] .scr-kaach-DeleteAccount .k-app__body {
+  padding-bottom: calc(var(--sab) + 172px);
+}
+[data-theme='kaach'] .k-sheet-list {
+  display: grid;
+}
+[data-theme='kaach'] .k-sheet-list .k-row {
+  min-height: 56px;
+  gap: var(--k-3);
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+[data-theme='kaach'] button.k-set__row {
+  width: 100%;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+[data-theme='kaach'] .k-radio {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  border: 2px solid var(--k-paper-2);
+  box-sizing: border-box;
+}
+[data-theme='kaach'] [aria-checked='true'] > .k-radio {
+  border: 7px solid var(--k-paper);
+}
+[data-theme='kaach'] .k-lang__more {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+[data-theme='kaach'] .k-theme-card {
+  width: 100%;
+  padding: var(--k-2);
+  gap: var(--k-4);
+  border-radius: var(--k-r-surface);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+[data-theme='kaach'] .k-theme-card[aria-checked='true'] {
+  outline: 3px solid var(--k-paper);
+  outline-offset: 0;
+}
+[data-theme='kaach'] .k-theme-card > svg {
+  margin-inline-end: var(--k-2);
+  flex-shrink: 0;
+}
+[data-theme='kaach'] .k-theme-card__beta {
+  height: 22px;
+  margin-inline-start: var(--k-2);
+  vertical-align: middle;
+}
+[data-theme='kaach'] .k-signout {
+  min-height: calc(100% - 40px);
+  display: grid;
+  place-items: center;
+}
+[data-theme='kaach'] .k-signout .k-arrive {
+  margin-top: 72px;
+}
+[data-theme='kaach'] .k-signout__sos {
+  display: flex;
+  gap: var(--k-2);
+  margin: 0;
+  text-align: start;
+  color: var(--k-paper-2);
+}
+[data-theme='kaach'] .k-signout__sos svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+[data-theme='kaach'] .k-signout__delete {
+  color: var(--k-sos-soft);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+[data-theme='kaach'] .k-delete__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--k-3);
+}
+[data-theme='kaach'] .k-delete__list li {
+  display: flex;
+  gap: var(--k-3);
+  align-items: flex-start;
+}
+[data-theme='kaach'] .k-delete__list svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+[data-theme='kaach'] .k-delete__note {
+  display: flex;
+  gap: var(--k-3);
+  align-items: center;
+  margin: 0;
+  padding: var(--k-3) var(--k-4);
+  border-radius: var(--k-r-control);
+  background: var(--k-ok-tint);
+  border: 1px solid var(--k-ok-edge);
+}
+[data-theme='kaach'] .k-delete__note svg {
+  flex-shrink: 0;
+}
+[data-theme='kaach'] .k-delete__cta {
+  display: grid;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-legal__top {
+  align-items: center;
+  gap: var(--k-4);
+}
+[data-theme='kaach'] .k-legal {
+  gap: var(--k-3);
+  line-height: 1.6;
+}
+[data-theme='kaach'] .k-legal h1,
+[data-theme='kaach'] .k-legal h2,
+[data-theme='kaach'] .k-legal p {
+  margin: 0;
+}
+[data-theme='kaach'] .k-legal h2 {
+  font-size: var(--k-t-m);
+  margin: var(--k-3) 0 var(--k-1);
+}
+[data-theme='kaach'] .k-legal section p + p {
+  margin-top: var(--k-2);
+}
+[data-theme='kaach'] .k-legal .k-seg a {
+  flex: 1;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  font-size: var(--k-t-s);
+  font-weight: 700;
+  color: var(--k-paper-2);
+  text-decoration: none;
+}
+[data-theme='kaach'] .k-legal .k-seg a[aria-current='page'] {
+  background: var(--k-paper);
+  color: var(--k-ink);
+}
+/* The kit's label rule (.k-field > span) must not reach the input box inside the label */
+[data-theme='kaach'] .k-field > .k-input {
+  font-size: var(--k-t-m);
+  font-weight: 400;
+  color: var(--k-paper);
+}
