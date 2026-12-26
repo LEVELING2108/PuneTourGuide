@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Admin System page: a nightly job that only partly worked now says "Partly worked", not "Running".
 - Admin site on phones: the page header wraps (search and bell on top, the page's buttons below), and the Users and Admins tables scroll inside their cards instead of widening the page. Every page now fits at 320 px.
 - Admin traffic: today's visitors are no longer missing between 00:00 and 00:30 Pune time.
+- Deploys: the server removes the images of past releases (only ones no container uses) before and after each update. Before, every release left its images behind until the disk filled and updates failed.
 
 ## [2.0.0-alpha] - 2026-12-11
 

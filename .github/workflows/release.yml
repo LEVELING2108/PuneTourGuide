@@ -156,6 +156,10 @@ jobs:
           script: |
             set -e
             cd /opt/pune-explorer
+            # Free disk space first: every release leaves its images behind (tagged, so a plain prune
+            # keeps them) and a full disk stops the next one. -a removes only images no container uses,
+            # so the running app, database and Redis keep theirs. Rolling back re-downloads the version.
+            docker image prune -af
             # Run exactly the images this workflow just built (research or main). They go in a small
             # file of their own, so the deploy user never edits .env.production (the secrets).
             app=$(grep -E '^APP_IMAGE=' .env.production | cut -d= -f2- | tr -d "\"'" | sed -E 's/:[^:/]+$//')
@@ -168,7 +172,7 @@ jobs:
             dc() { docker compose --env-file .env.production --env-file .env.release "$@"; }
             dc pull
             dc up -d --remove-orphans
-            docker image prune -f
+            docker image prune -af
             # Wait for the new version to answer (asked inside the container: port 80 only redirects to HTTPS)
             for i in $(seq 1 30); do
               dc exec -T app node -e "fetch('http://127.0.0.1:3001/api/v1/health/ready').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))" && exit 0
