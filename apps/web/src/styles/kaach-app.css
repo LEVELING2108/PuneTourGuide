@@ -1249,3 +1249,173 @@
   border-color: transparent;
   color: color-mix(in srgb, var(--k-ink) 75%, transparent);
 }
+
+/* Log in, Sign up, Check your messages, Forgot password, Set a new password */
+[data-theme='kaach'] :is(.scr-kaach-Login, .scr-kaach-SignUp, .scr-kaach-ForgotPassword) .k-app__body {
+  padding-bottom: calc(var(--sab) + 104px);
+}
+[data-theme='kaach'] :is(.scr-kaach-Login, .scr-kaach-SignUp, .scr-kaach-Otp, .scr-kaach-ForgotPassword, .scr-kaach-ResetPassword) .k-app__top {
+  min-height: 72px;
+}
+[data-theme='kaach'] .k-auth__google {
+  width: 100%;
+  gap: var(--k-3);
+  text-decoration: none;
+}
+[data-theme='kaach'] .k-auth__or,
+[data-theme='kaach'] .k-auth__foot {
+  margin: 0;
+  text-align: center;
+}
+[data-theme='kaach'] .k-auth__note {
+  margin: 0;
+  line-height: 1.5;
+}
+/* Eye and "Forgot?" sit inside the password field, at its end */
+[data-theme='kaach'] .k-auth__pw {
+  padding-inline-end: var(--k-1);
+}
+[data-theme='kaach'] .k-auth__eye {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--k-paper-2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+[data-theme='kaach'] .k-auth__forgot {
+  flex: none;
+  padding-inline: var(--k-2);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  font-size: var(--k-t-s);
+  font-weight: 700;
+  color: var(--k-paper);
+  text-decoration: none;
+}
+[data-theme='kaach'] .k-auth__skip {
+  margin-top: var(--k-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--k-2);
+  font-size: var(--k-t-s);
+  text-decoration: none;
+}
+[data-theme='kaach'] .k-auth__inline {
+  display: inline;
+  padding: 0;
+  color: inherit;
+}
+/* Password strength: four bars, coloured by how strong it is */
+[data-theme='kaach'] .k-auth__strength {
+  display: flex;
+  align-items: center;
+  gap: var(--k-3);
+  margin-top: calc(var(--k-2) * -1);
+}
+[data-theme='kaach'] .k-auth__bars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--k-1);
+}
+[data-theme='kaach'] .k-auth__bars i {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--k-glass-2);
+}
+[data-theme='kaach'] .k-auth__strength[data-score='1'] .k-auth__bars i.on {
+  background: var(--k-sos-soft);
+}
+[data-theme='kaach'] .k-auth__strength[data-score='2'] .k-auth__bars i.on {
+  background: var(--k-xp);
+}
+[data-theme='kaach'] .k-auth__strength:is([data-score='3'], [data-score='4']) .k-auth__bars i.on {
+  background: var(--k-ok);
+}
+/* Six code boxes with one real input over them */
+[data-theme='kaach'] .k-otp {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-otp__cell {
+  height: 56px;
+  border-radius: var(--k-r-control);
+  display: grid;
+  place-items: center;
+  font-size: var(--k-t-2xl);
+  font-weight: 700;
+  color: var(--k-paper);
+}
+[data-theme='kaach'] .k-otp__cell.is-next {
+  border-color: var(--k-paper);
+  box-shadow: 0 0 0 3px var(--k-glass-edge);
+}
+[data-theme='kaach'] .k-otp input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: 0;
+  font-size: 16px;
+  caret-color: transparent;
+  cursor: text;
+}
+[data-theme='kaach'] .k-otp:focus-within .k-otp__cell.is-next {
+  outline: 2px solid var(--k-paper);
+  outline-offset: 1px;
+}
+[data-theme='kaach'] .k-auth__resend {
+  margin: 0;
+  text-align: center;
+}
+[data-theme='kaach'] .k-auth__resend .k-link,
+[data-theme='kaach'] .k-auth__again {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--k-paper);
+  cursor: pointer;
+}
+[data-theme='kaach'] .k-auth__again {
+  display: block;
+  margin-inline: auto;
+}
+[data-theme='kaach'] .k-auth__sent {
+  display: flex;
+  gap: var(--k-3);
+  align-items: flex-start;
+}
+[data-theme='kaach'] .k-auth__sent .k-tile {
+  flex: none;
+}
+[data-theme='kaach'] .k-auth__sentTitle {
+  font-size: var(--k-t-l);
+  margin-bottom: var(--k-1);
+}
+[data-theme='kaach'] .k-auth__sent p {
+  line-height: 1.5;
+}
+[data-theme='kaach'] .k-auth__dev {
+  padding: 0;
+}
+[data-theme='kaach'] a.k-btn.k-main {
+  text-decoration: none;
+}
+/* The eye and Forgot leave the input whatever room is left, so the row never widens the card */
+[data-theme='kaach'] .k-auth__pw input {
+  width: 0;
+}
