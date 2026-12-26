@@ -8,9 +8,8 @@ import { sentence } from './text';
 type Group = { key: string; label: string; pressed: string; pick: () => void };
 
 /**
- * Kaach Medical info (design-kit/kaach reference 4-6). No Marathi line (SPEC §3). Leaves out `medical.intro`
- * ("Stays on this phone"): the details are stored encrypted on the server (TECH_DESIGN §9.8). Save sits at the end
- * of the form with its result right above it.
+ * Kaach Medical info (design-kit/kaach reference 4-6). No Marathi line (SPEC §3). Like the kit, it leaves out
+ * the intro line. Save sits at the end of the form with its result right above it.
  */
 export default function KaachMedicalView({ v }: ViewProps) {
   const { t } = useTranslation();

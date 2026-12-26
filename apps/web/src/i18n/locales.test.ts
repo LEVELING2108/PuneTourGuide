@@ -69,3 +69,18 @@ describe('every language loads in the app', () => {
     expect(t('home.places', { count: 3 })).toContain('3');
   });
 });
+
+/** What the app says about an emergency must match what it does (TECH_DESIGN §9.5, §9.7, §9.8). */
+describe('safety wording is true', () => {
+  it('English: medical info is in the account, 112 comes first', () => {
+    expect(EN.get('medical.intro')).not.toMatch(/phone/i);
+    expect(EN.get('contacts.intro')).toMatch(/calls 112 first/);
+    expect(EN.get('signOut.sosNote')).not.toMatch(/medical/i);
+  });
+  it.each(FILES)('%s: signing out does not promise to keep medical info on the phone', (_id, file) => {
+    const f = flat(file);
+    expect(f.get('signOut.sosNote')).not.toContain(f.get('medical.title1'));
+    expect(f.get('medical.intro')).toContain('SOS');
+    expect(f.get('contacts.intro')).toContain('112');
+  });
+});
