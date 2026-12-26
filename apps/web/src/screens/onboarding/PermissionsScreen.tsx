@@ -6,6 +6,7 @@ import { markOnboarded } from '../../stores/onboarding';
 import { usePermissionStore } from '../../stores/permissions';
 import PermissionsView from '../../views/classic/Permissions.view';
 import DeccanPermissionsView from '../../views/deccan/DeccanPermissions.view';
+import KaachPermissionsView from '../../views/kaach/KaachPermissions.view';
 
 const DEFS = [
   { key: 'loc', title: 'perm.locTitle', why: 'perm.locWhy', delay: 'd2' },
@@ -45,6 +46,7 @@ export default function PermissionsScreen() {
     <Themed
       classic={PermissionsView}
       deccan={DeccanPermissionsView}
+      kaach={KaachPermissionsView}
       v={{ perms, ctaLabel: t(count === 2 ? 'perm.allSet' : 'perm.continue'), done: markOnboarded }}
     />
   );
