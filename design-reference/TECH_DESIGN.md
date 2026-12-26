@@ -536,7 +536,7 @@ Splash → Intro (shown once: `localStorage.pe_onboarded`) → Turn on safety (L
 
 - Email sign-up → first emergency contact → Home. Mobile: Send code → Enter code → (new) Almost there → first contact → Home; (existing) → Home. Google: popup → `POST /auth/google` → new users → first contact.
 - Forgot password → email link opens `/reset?token=` in the app → new password → log in.
-- Sign out clears tokens but keeps contacts, medical summary and offline packs on the device so SOS still works.
+- Sign out clears tokens but keeps contacts and offline packs on the device so SOS still works. Medical info is not kept on the device: it is read from the account, so an SOS after signing out goes without it.
 
 ### 9.13 Google Maps: photos, ratings and side quests
 
