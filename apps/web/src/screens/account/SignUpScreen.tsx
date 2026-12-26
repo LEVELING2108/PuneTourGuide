@@ -9,6 +9,7 @@ import { useSettingsStore } from '../../stores/settings';
 import { useTheme } from '../../stores/theme';
 import SignUpView from '../../views/classic/SignUp.view';
 import DeccanSignUpView from '../../views/deccan/DeccanSignUp.view';
+import KaachSignUpView from '../../views/kaach/KaachSignUp.view';
 import { agreeBox, errorText, modeTabs, passwordScore } from './shared';
 import { serverSms } from '../../features/phoneSms';
 
@@ -81,6 +82,7 @@ export default function SignUpScreen() {
     onEmail: (e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value),
     onPw: (e: React.ChangeEvent<HTMLInputElement>) => setPw(e.target.value),
     onPhone: (e: React.ChangeEvent<HTMLInputElement>) => setPhone(e.target.value.replace(/[^\d ]/g, '').slice(0, 11)),
+    score,
     segs: [0, 1, 2, 3].map((i) => ({ bg: i < score ? colors[score] : p.segOff })),
     strengthLabel: pw.length === 0 || score === 0 ? '' : t(`auth.strength${score}`),
     strengthColor: score <= 1 ? '#A3281A' : score === 2 ? '#8A4A12' : p.primary,
@@ -102,5 +104,5 @@ export default function SignUpScreen() {
     },
     googleUnavailable: setError,
   };
-  return <Themed classic={SignUpView} deccan={DeccanSignUpView} v={v} />;
+  return <Themed classic={SignUpView} deccan={DeccanSignUpView} kaach={KaachSignUpView} v={v} />;
 }

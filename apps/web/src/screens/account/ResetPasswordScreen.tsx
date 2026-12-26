@@ -5,6 +5,8 @@ import { authApi } from '../../api/auth';
 import { ApiError } from '../../api/client';
 import { DeccanOnly } from '../../components/Themed';
 import { errorText, passwordScore } from './shared';
+import { useTheme } from '../../stores/theme';
+import KaachResetPasswordView from '../../views/kaach/KaachResetPassword.view';
 
 
 /**
@@ -15,6 +17,7 @@ export default function ResetPasswordScreen() {
   const [params] = useSearchParams();
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const theme = useTheme();
   const token = params.get('token') ?? '';
   const [pw, setPw] = useState('');
   const [again, setAgain] = useState('');
@@ -45,6 +48,28 @@ export default function ResetPasswordScreen() {
       setBusy(false);
     }
   };
+
+  if (theme === 'kaach') {
+    const v = {
+      done,
+      hasToken: !!token,
+      pw,
+      again,
+      pwType: show ? 'text' : 'password',
+      show,
+      onPw: (e: React.ChangeEvent<HTMLInputElement>) => setPw(e.target.value),
+      onAgain: (e: React.ChangeEvent<HTMLInputElement>) => setAgain(e.target.value),
+      toggleShow: () => setShow(!show),
+      score,
+      strengthLabel: pw && score ? t(`auth.strength${score}`) : '',
+      error,
+      linkBad,
+      busy: busy ? 'true' : 'false',
+      submit,
+      goLogin: () => navigate('/login', { replace: true }),
+    };
+    return <KaachResetPasswordView v={v} />;
+  }
 
   const field: React.CSSProperties = { height: 52, borderRadius: 16, border: '1px solid var(--line)', background: 'var(--surface)', padding: '0 16px', fontFamily: 'var(--font-body)', fontSize: 15, color: 'var(--ink)', width: '100%', boxSizing: 'border-box' };
   const label: React.CSSProperties = { fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', color: 'var(--muted)' };
