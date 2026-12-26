@@ -5,6 +5,8 @@ import { errorText } from './shared';
 import { Themed } from '../../components/Themed';
 import ForgotPasswordView from '../../views/classic/ForgotPassword.view';
 import DeccanForgotPasswordView from '../../views/deccan/DeccanForgotPassword.view';
+import KaachForgotPasswordView from '../../views/kaach/KaachForgotPassword.view';
+import { serverSms } from '../../features/phoneSms';
 
 /** "Check your inbox" is shown for every email: the screen never reveals which emails have accounts. */
 export default function ForgotPasswordScreen() {
@@ -32,6 +34,8 @@ export default function ForgotPasswordScreen() {
   };
 
   const v = {
+    // "Log in with a code instead" only while phone login is on (TECH_DESIGN §9.5)
+    phoneLogin: serverSms(),
     sent,
     notSent: !sent,
     email,
@@ -45,5 +49,5 @@ export default function ForgotPasswordScreen() {
     send: () => void send(),
     again: () => void send(),
   };
-  return <Themed classic={ForgotPasswordView} deccan={DeccanForgotPasswordView} v={v} />;
+  return <Themed classic={ForgotPasswordView} deccan={DeccanForgotPasswordView} kaach={KaachForgotPasswordView} v={v} />;
 }

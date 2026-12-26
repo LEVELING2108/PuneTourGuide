@@ -7,6 +7,7 @@ import { usePalette } from '../../lib/palette';
 import { afterSignIn, otpTarget, safeNext } from '../../features/signin';
 import LoginView from '../../views/classic/Login.view';
 import DeccanLoginView from '../../views/deccan/DeccanLogin.view';
+import KaachLoginView from '../../views/kaach/KaachLogin.view';
 import { errorText, modeTabs } from './shared';
 import { serverSms } from '../../features/phoneSms';
 
@@ -108,5 +109,5 @@ export default function LoginScreen() {
     },
     googleUnavailable: setError,
   };
-  return <Themed classic={LoginView} deccan={DeccanLoginView} v={v} />;
+  return <Themed classic={LoginView} deccan={DeccanLoginView} kaach={KaachLoginView} v={v} />;
 }

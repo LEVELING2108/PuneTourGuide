@@ -8,6 +8,7 @@ import { afterSignIn, maskedPhone, otpTarget } from '../../features/signin';
 import { usePalette } from '../../lib/palette';
 import OtpView from '../../views/classic/Otp.view';
 import DeccanOtpView from '../../views/deccan/DeccanOtp.view';
+import KaachOtpView from '../../views/kaach/KaachOtp.view';
 
 const RESEND_SECONDS = 30;
 
@@ -117,5 +118,5 @@ export default function OtpScreen() {
     error,
     devCode,
   };
-  return <Themed classic={OtpView} deccan={DeccanOtpView} v={v} />;
+  return <Themed classic={OtpView} deccan={DeccanOtpView} kaach={KaachOtpView} v={v} />;
 }
