@@ -29,6 +29,16 @@ export function useMarathiLine(screen?: string) {
       // The same as the title already on screen: no second line
       return mr !== i18n.t(key, options) ? mr : null;
     },
+    /** Marathi for a title split over several keys (Classic shows "Discover" + "Pune"), joined the same way. */
+    joined: (keys: string[]): string | null => {
+      if (!titlesWanted || !mrLoaded) return null;
+      if (keys.some((k) => typeof i18n.getResource('mr', 'translation', k) !== 'string')) return null;
+      const mrT = i18n.getFixedT('mr');
+      const mr = keys.map((k) => mrT(k) as string).join(' ');
+      return mr !== keys.map((k) => i18n.t(k)).join(' ') ? mr : null;
+    },
+    /** A Marathi line kept as-is in every language file (the `deccan.*` decorations), e.g. the app's name in Marathi. */
+    fixed: (key: string): string | null => (titlesWanted && i18n.exists(key) ? (i18n.t(key) as string) : null),
     /** The place name to show as the title: its Marathi name when the app is in Marathi and one is known. */
     placeTitle: (place: { name: string; nameMr?: string | null }): string => (uiLang === 'mr' && place.nameMr ? place.nameMr : place.name),
     /** Second line under a place name: its Marathi name (the English one when the app is in Marathi). Never repeats the title. */

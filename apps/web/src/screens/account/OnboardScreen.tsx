@@ -9,6 +9,7 @@ import { chipColors, usePalette } from '../../lib/palette';
 import { useUser } from '../../stores/auth';
 import OnboardView from '../../views/classic/Onboard.view';
 import DeccanOnboardView from '../../views/deccan/DeccanOnboard.view';
+import KaachFirstContactView from '../../views/kaach/KaachFirstContact.view';
 import { RELATIONS } from './shared';
 
 const localDigits = (raw: string) => {
@@ -38,6 +39,7 @@ export default function OnboardScreen() {
   const valid = !!name.trim() && /^[6-9]\d{9}$/.test(phone);
   const v = {
     rels: RELATIONS.map((label) => ({ label: t(`relation.${label}`), key: label, ...chipColors(p, label === rel), pick: () => setRel(label) })),
+    who: name.trim(),
     willGet: name.trim() ? t('onboard.willGet', { who: name.trim().toUpperCase() }) : t('onboard.theyWillGet'),
     smsPreview: `SOS from ${from}: needs help now. Live location: [link] Nearest hospital: [the one closest to you]. Call them, or 112.`,
     smsNote: t('onboard.smsNote'),
@@ -73,5 +75,5 @@ export default function OnboardScreen() {
       navigate(next, { replace: true });
     },
   };
-  return <Themed classic={OnboardView} deccan={DeccanOnboardView} v={v} />;
+  return <Themed classic={OnboardView} deccan={DeccanOnboardView} kaach={KaachFirstContactView} v={v} />;
 }

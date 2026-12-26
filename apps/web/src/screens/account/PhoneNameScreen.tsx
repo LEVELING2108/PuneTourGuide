@@ -9,6 +9,7 @@ import { usePalette } from '../../lib/palette';
 import { useAuthStore, useUser } from '../../stores/auth';
 import PhoneNameView from '../../views/classic/PhoneName.view';
 import DeccanPhoneNameView from '../../views/deccan/DeccanPhoneName.view';
+import KaachAlmostThereView from '../../views/kaach/KaachAlmostThere.view';
 import { agreeBox, errorText } from './shared';
 
 /** "Almost there": name, optional email and consent for new mobile users. */
@@ -60,5 +61,5 @@ export default function PhoneNameScreen() {
       }
     },
   };
-  return <Themed classic={PhoneNameView} deccan={DeccanPhoneNameView} v={v} />;
+  return <Themed classic={PhoneNameView} deccan={DeccanPhoneNameView} kaach={KaachAlmostThereView} v={v} />;
 }
