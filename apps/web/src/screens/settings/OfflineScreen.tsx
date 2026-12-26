@@ -10,6 +10,7 @@ import { useSettingsStore } from '../../stores/settings';
 import { useTheme } from '../../stores/theme';
 import OfflineView from '../../views/classic/Offline.view';
 import DeccanOfflineView from '../../views/deccan/DeccanOffline.view';
+import KaachOfflineView from '../../views/kaach/KaachOffline.view';
 
 const UNDO_MS = 5000;
 const TONES = {
@@ -152,5 +153,5 @@ export default function OfflineScreen() {
     autoText: t('offline.wifiOnly'),
     toggleAuto: () => set({ autoDownloadPacks: !autoDownloadPacks }),
   };
-  return <Themed classic={OfflineView} deccan={DeccanOfflineView} v={v} />;
+  return <Themed classic={OfflineView} deccan={DeccanOfflineView} kaach={KaachOfflineView} v={v} />;
 }

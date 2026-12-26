@@ -8,6 +8,7 @@ import { chipColors, toggleColors, usePalette } from '../../lib/palette';
 import { useIsLoggedIn } from '../../stores/auth';
 import MedicalView from '../../views/classic/Medical.view';
 import DeccanMedicalView from '../../views/deccan/DeccanMedical.view';
+import KaachMedicalView from '../../views/kaach/KaachMedical.view';
 
 /** Shown with a true minus sign; stored as ASCII ("O-"). */
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
@@ -70,10 +71,11 @@ export default function MedicalScreen() {
       setForm({ ...form, showOnLockScreen: !form.showOnLockScreen });
     },
     status: status?.text ?? '',
+    statusOk: !!status?.ok,
     statusColor: status?.ok ? p.primary : '#A3281A',
     saving: save.isPending,
     saveLabel: t(save.isPending ? 'common.saving' : 'common.save'),
     save: () => save.mutate(form),
   };
-  return <Themed classic={MedicalView} deccan={DeccanMedicalView} v={v} />;
+  return <Themed classic={MedicalView} deccan={DeccanMedicalView} kaach={KaachMedicalView} v={v} />;
 }

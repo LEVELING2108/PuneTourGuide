@@ -1419,3 +1419,158 @@
 [data-theme='kaach'] .k-auth__pw input {
   width: 0;
 }
+
+/* A button waiting for the form still takes the tap: the screen answers with what is missing */
+[data-theme='kaach'] .k-app .k-btn[aria-disabled='true'] {
+  pointer-events: auto;
+}
+
+/* ── Emergency contacts, Add / Edit contact, Medical info, Offline packs (references 4-4 to 4-7) ── */
+[data-theme='kaach'] .k-safe__list {
+  display: grid;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-safe__row {
+  min-height: 64px;
+  padding-inline-end: var(--k-1);
+}
+[data-theme='kaach'] .k-safe__row .k-chip {
+  margin-inline-end: var(--k-2);
+}
+[data-theme='kaach'] .k-safe__row b {
+  overflow-wrap: anywhere;
+}
+[data-theme='kaach'] .k-safe__initial {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: 700;
+}
+[data-theme='kaach'] .k-safe__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--k-1) var(--k-2);
+}
+[data-theme='kaach'] .k-safe__primary {
+  height: 22px;
+  background: var(--k-glass-2);
+}
+/* Plain 44 px actions inside a glass row (no glass inside glass) */
+[data-theme='kaach'] .k-safe__act {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--k-r-control);
+  background: none;
+  color: var(--k-paper);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+[data-theme='kaach'] .k-safe__get {
+  margin-inline-end: var(--k-1);
+  background: var(--k-glass-2);
+}
+[data-theme='kaach'] .k-safe__act:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+[data-theme='kaach'] .k-safe__add {
+  border-style: dashed;
+}
+[data-theme='kaach'] .k-safe__test {
+  margin-inline-start: auto;
+  min-width: 64px;
+  height: 44px;
+  justify-content: center;
+}
+[data-theme='kaach'] .k-safe__switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--k-4);
+}
+[data-theme='kaach'] .k-safe__switch > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.4;
+}
+/* The end of a form: at the bottom on tall phones, after the card on small ones */
+[data-theme='kaach'] .k-safe__foot {
+  margin-top: auto;
+  display: grid;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-safe__foot > p {
+  display: flex;
+  align-items: center;
+  gap: var(--k-2);
+  padding: var(--k-3) var(--k-4);
+  font-size: var(--k-t-s);
+}
+[data-theme='kaach'] .k-safe__error {
+  color: var(--k-sos-soft);
+}
+[data-theme='kaach'] .k-safe__ok {
+  color: var(--k-ok-soft);
+}
+[data-theme='kaach'] .k-safe__remove {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--k-sos-soft);
+  cursor: pointer;
+}
+[data-theme='kaach'] .k-safe__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-safe__danger {
+  color: var(--k-sos-soft);
+}
+[data-theme='kaach'] .k-safe__blood {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-safe__blood .k-chip {
+  height: 44px;
+  justify-content: center;
+}
+[data-theme='kaach'] .k-safe__intro {
+  line-height: 1.45;
+}
+[data-theme='kaach'] .k-safe__storage {
+  padding-inline: var(--k-1);
+}
+[data-theme='kaach'] :is(.k-safe__storage, .k-safe__row) .k-bar {
+  display: block;
+}
+[data-theme='kaach'] :is(.k-safe__storage, .k-safe__row) .k-bar i {
+  background: var(--k-paper);
+}
+[data-theme='kaach'] .k-safe__num {
+  white-space: nowrap;
+}
+
+/* ── Form fixes shared by every Kaach screen ── */
+/* The kit styles the placeholder of a bare input; here the input sits inside the glass field */
+[data-theme='kaach'] .k-input input::placeholder {
+  color: var(--k-paper-2);
+  opacity: 1;
+}
+/* Fields shrink with the card on narrow phones instead of running past its padding */
+[data-theme='kaach'] :is(.k-form, .k-field) {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* A switch turns on toward the reading end: left in right-to-left languages */
+[data-theme='kaach'][dir='rtl'] .k-switch[aria-checked='true'] i {
+  transform: translateX(-20px);
+}

@@ -77,7 +77,8 @@ export function Facts({ items }: { items: ReactNode[] }) {
       {items.map((it, i) => (
         <span key={i}>
           {i > 0 && <i className="k-sep" aria-hidden="true" />}
-          {it}
+          {/* "5 KB" and "3 hospitals" each keep their own direction inside Urdu, Sindhi and Kashmiri */}
+          <bdi>{it}</bdi>
         </span>
       ))}
     </span>
