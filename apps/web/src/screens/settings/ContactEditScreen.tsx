@@ -7,6 +7,7 @@ import { canPickContacts, pickPhoneContact, useContacts, useRemoveContact, useSa
 import { chipColors, toggleColors, usePalette } from '../../lib/palette';
 import ContactEditView from '../../views/classic/ContactEdit.view';
 import DeccanContactEditView from '../../views/deccan/DeccanContactEdit.view';
+import KaachContactEditView from '../../views/kaach/KaachContactEdit.view';
 import { RELATIONS } from '../account/shared';
 
 type Props = { mode: 'add' | 'edit' };
@@ -99,5 +100,5 @@ export default function ContactEditScreen({ mode }: Props) {
       removeM.mutate(existing.id, { onSuccess: () => navigate('/settings/contacts'), onError: (err) => setError(err.message) });
     },
   };
-  return <Themed classic={ContactEditView} deccan={DeccanContactEditView} v={v} />;
+  return <Themed classic={ContactEditView} deccan={DeccanContactEditView} kaach={KaachContactEditView} v={v} />;
 }

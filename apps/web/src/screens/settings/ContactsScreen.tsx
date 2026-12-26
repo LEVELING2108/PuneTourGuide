@@ -15,6 +15,7 @@ import { useSettingsStore } from '../../stores/settings';
 import { useTheme } from '../../stores/theme';
 import ContactsView from '../../views/classic/Contacts.view';
 import DeccanContactsView from '../../views/deccan/DeccanContacts.view';
+import KaachContactsView from '../../views/kaach/KaachContacts.view';
 
 const MAX = 5;
 const TONES = {
@@ -90,5 +91,5 @@ export default function ContactsScreen() {
       window.location.href = smsHref(list.map((c) => c.phone), testText());
     },
   };
-  return <Themed classic={ContactsView} deccan={DeccanContactsView} v={v} />;
+  return <Themed classic={ContactsView} deccan={DeccanContactsView} kaach={KaachContactsView} v={v} />;
 }
