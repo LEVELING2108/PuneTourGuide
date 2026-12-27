@@ -40,6 +40,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Deploys: the server removes the images of past releases (only ones no container uses) before and after each update. Before, every release left its images behind until the disk filled and updates failed.
 - Kaach forms: tapping a greyed-out main button (Sign up without the Terms ticked, First contact without a name) now says what is missing; before, nothing happened. Placeholder text is readable, fields stay inside their card at 320 px, and in Urdu, Sindhi and Kashmiri switches slide the right way and sizes like "5 KB" read in order.
 - Safety wording that was not true, in all 18 languages: Medical info said the details stay on this phone (they are saved to your account and sent to your emergency contacts in an SOS), Emergency contacts said they are alerted before 112 is called (the phone calls 112 first), and Sign out said medical info stays on this phone (it does not).
+- Kaach is easier to read (K7): text over photos was often too faint on light parts of a picture, so the glass, the shade over photos, the SOS red and the green buttons are a little darker on every Kaach screen. Text now reaches at least 4.5:1 (3:1 for large titles), measured on the pictures themselves. Small links and round buttons are easier to tap, and text scrolling under a pinned button no longer shows through.
+- Kaach on small phones (320 px) with long words, such as Malayalam: buttons wrap instead of running off the screen, tab names fit, and 108, 100 and 1091 stay in view during the SOS countdown. The "Emergency contacts" title no longer runs off the screen in Classic and Deccan either.
+- Google's sign-in button no longer sits in a white box on the dark Kaach sign-in screens.
+- Kaach opens faster the first time: the twelve theme photos kept for offline use are fetched one at a time after the first screen has settled, and not at all on data saver.
 
 ### Security
 - Blood group is now encrypted in the database (AES-256-GCM) like allergies, medicines and notes. The API encrypts the ones already saved when it starts. The SOS alert and every screen show it as before.

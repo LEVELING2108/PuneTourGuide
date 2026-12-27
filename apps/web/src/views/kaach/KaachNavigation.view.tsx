@@ -32,11 +32,11 @@ export default function KaachNavigationView({ v }: ViewProps) {
           </span>
         </div>
 
-        <button type="button" className="k-tile k-glass k-nav__recentre" onClick={v.recenter} aria-label={t('directions.recentre')}>
-          <Icon name="pin" size={20} />
-        </button>
-
         <section className="k-glass k-frost k-nav__card" aria-label={v.destName || t('directions.routeMap')}>
+          {/* Sits on top of the card, so it stays clear however tall the card grows */}
+          <button type="button" className="k-tile k-glass k-nav__recentre" onClick={v.recenter} aria-label={t('directions.recentre')}>
+            <Icon name="pin" size={20} />
+          </button>
           <div className="k-nav__dest">
             <div className="k-thumb" aria-hidden="true" style={{ width: 52, height: 52, backgroundImage: photoBackground(v.destPhoto as PhotoKey) }} />
             <span className="k-row__text">

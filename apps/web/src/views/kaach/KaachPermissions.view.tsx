@@ -21,6 +21,7 @@ export default function KaachPermissionsView({ v }: ViewProps) {
       name="Permissions"
       photo="monsoon"
       tabs={false}
+      focusable
       footer={
         <div className="k-app__cta k-start__foot">
           <Link to="/signup" className="k-btn k-glass k-main" onClick={v.done}>
