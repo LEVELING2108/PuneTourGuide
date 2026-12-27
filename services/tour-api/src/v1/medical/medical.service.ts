@@ -1,33 +1,22 @@
-import { decrypt, encrypt } from '../../lib/crypto';
+import { logger } from '../../lib/logger';
+import { open, openBloodGroup, seal, sealBloodGroup, type BloodGroup } from './medical.crypto';
 import { medicalRepo } from './medical.repository';
 
-export const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'] as const;
-
 export type MedicalInput = {
-  bloodGroup: (typeof BLOOD_GROUPS)[number] | null;
+  bloodGroup: BloodGroup | null;
   allergies: string;
   medicines: string;
   notes: string;
   showOnLockScreen: boolean;
 };
 
-const seal = (v: string) => (v.trim() ? encrypt(v.trim()) : null);
-const open = (v: string | null) => {
-  if (!v) return '';
-  try {
-    return decrypt(v);
-  } catch {
-    return ''; // key rotated or corrupt: never fail the screen over it
-  }
-};
-
-/** TECH_DESIGN §9.8: free text encrypted at rest (AES-256-GCM); only the owner reads it back. */
+/** TECH_DESIGN §9.8: every detail encrypted at rest (AES-256-GCM); only the owner reads it back. */
 export const medicalService = {
   async get(userId: number) {
     const m = await medicalRepo.get(userId);
     if (!m) return { bloodGroup: null, allergies: '', medicines: '', notes: '', showOnLockScreen: true, updatedAt: null, saved: false };
     return {
-      bloodGroup: m.bloodGroup,
+      bloodGroup: openBloodGroup(m),
       allergies: open(m.allergiesEnc),
       medicines: open(m.medicinesEnc),
       notes: open(m.notesEnc),
@@ -39,7 +28,8 @@ export const medicalService = {
 
   async put(userId: number, input: MedicalInput) {
     const r = await medicalRepo.upsert(userId, {
-      bloodGroup: input.bloodGroup,
+      bloodGroup: null,
+      bloodGroupEnc: sealBloodGroup(input.bloodGroup),
       allergiesEnc: seal(input.allergies),
       medicinesEnc: seal(input.medicines),
       notesEnc: seal(input.notes),
@@ -51,5 +41,28 @@ export const medicalService = {
   async remove(userId: number) {
     await medicalRepo.remove(userId);
     return { removed: true };
+  },
+
+  /**
+   * Encrypt blood groups saved before they were encrypted. Runs when the API starts and does nothing once all are done.
+   * Never throws: the app reads both forms, so a failure here must not stop it from starting.
+   */
+  async sealPlainBloodGroups(batch = 200) {
+    let sealed = 0;
+    try {
+      for (;;) {
+        const rows = await medicalRepo.plainBloodGroups(batch);
+        let done = 0;
+        for (const row of rows) done += await medicalRepo.sealBloodGroup(row, sealBloodGroup(row.bloodGroup));
+        sealed += done;
+        if (rows.length < batch || !done) break;
+      }
+      if (sealed) logger.info({ sealed }, 'plain blood groups encrypted');
+    } catch (err) {
+      // The code only: a database error's message can quote the values it was given
+      const e = err as { code?: string; name?: string };
+      logger.error({ code: e.code ?? e.name, sealed }, 'could not encrypt plain blood groups; will retry at the next start');
+    }
+    return sealed;
   },
 };

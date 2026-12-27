@@ -1,9 +1,12 @@
 import sharp from 'sharp';
-import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { encrypt } from '../src/lib/crypto';
+import { logger } from '../src/lib/logger';
 import { prisma } from '../src/lib/prisma';
 import { seedCatalogue } from '../src/seed/run';
 import { invalidateCache } from '../src/services/cacheService';
 import { tilesFor } from '../src/v1/offline/offline.service';
+import { medicalService } from '../src/v1/medical/medical.service';
 import { api, auth, resetUsers, signUp } from './helpers';
 
 beforeAll(async () => {
@@ -26,8 +29,9 @@ describe('medical info', () => {
     expect(put.body.data).toMatchObject({ ...body, saved: true });
 
     const row = await prisma.medicalProfile.findUniqueOrThrow({ where: { userId: u.user.id } });
-    expect(row.bloodGroup).toBe('B+');
-    for (const v of [row.allergiesEnc, row.medicinesEnc, row.notesEnc]) {
+    expect(row.bloodGroup).toBeNull();
+    expect(JSON.stringify(row)).not.toContain('B+"');
+    for (const v of [row.bloodGroupEnc, row.allergiesEnc, row.medicinesEnc, row.notesEnc]) {
       expect(v).toBeTruthy();
       expect(v).not.toMatch(/Penicillin|Metformin|diabetes/);
     }
@@ -35,6 +39,60 @@ describe('medical info', () => {
     const other = await signUp();
     expect((await api().get('/api/v1/medical').set(auth(other.token))).body.data.saved).toBe(false);
     expect((await api().get('/api/v1/medical')).status).toBe(401);
+  });
+
+  it('encrypts blood groups saved before, once, and keeps the time they were saved', async () => {
+    const [a, b, c] = [await signUp(), await signUp(), await signUp()];
+    const updatedAt = new Date('2026-11-01T10:00:00Z');
+    await prisma.medicalProfile.create({ data: { userId: a.user.id, bloodGroup: 'AB-', allergiesEnc: encrypt('Dust'), updatedAt } });
+    // Written by an older version after a rollback: the plain value is the newer one
+    await prisma.medicalProfile.create({ data: { userId: b.user.id, bloodGroup: 'O+', bloodGroupEnc: encrypt('A- '), updatedAt } });
+    await prisma.medicalProfile.create({ data: { userId: c.user.id, allergiesEnc: encrypt('Nuts'), updatedAt } });
+    const read = async (u: typeof a) => (await api().get('/api/v1/medical').set(auth(u.token))).body.data;
+
+    // Readable before the conversion too
+    expect((await read(a)).bloodGroup).toBe('AB-');
+    expect((await read(b)).bloodGroup).toBe('O+');
+
+    expect(await medicalService.sealPlainBloodGroups(1)).toBe(2); // one at a time: more than one batch
+    expect(await medicalService.sealPlainBloodGroups()).toBe(0);
+    const rows = await prisma.medicalProfile.findMany({ orderBy: { userId: 'asc' } });
+    expect(rows.map((r) => [r.bloodGroup, !!r.bloodGroupEnc, r.updatedAt.toISOString()])).toEqual([
+      [null, true, updatedAt.toISOString()],
+      [null, true, updatedAt.toISOString()],
+      [null, false, updatedAt.toISOString()],
+    ]);
+    expect(await read(a)).toMatchObject({ bloodGroup: 'AB-', allergies: 'Dust' });
+    expect((await read(b)).bloodGroup).toBe('O+');
+    expect(await read(c)).toMatchObject({ bloodGroup: null, allergies: 'Nuts' });
+  });
+
+  it('a failed conversion is reported without any medical value and never throws', async () => {
+    const find = vi.spyOn(prisma.medicalProfile, 'findMany').mockRejectedValueOnce(Object.assign(new Error('bad value: "AB-"'), { code: 'P2000' }) as never);
+    const log = vi.spyOn(logger, 'error').mockImplementation(() => undefined);
+    expect(await medicalService.sealPlainBloodGroups()).toBe(0);
+    expect(log).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(log.mock.calls[0])).toContain('P2000');
+    expect(JSON.stringify(log.mock.calls[0])).not.toContain('AB-');
+    find.mockRestore();
+    log.mockRestore();
+  });
+
+  it('hides the length of the blood group, can clear it, and survives a value it cannot read', async () => {
+    const u = await signUp();
+    const save = (bloodGroup: string | null) => api().put('/api/v1/medical').set(auth(u.token)).send({ ...body, bloodGroup });
+    const stored = async () => (await prisma.medicalProfile.findUniqueOrThrow({ where: { userId: u.user.id } })).bloodGroupEnc;
+    expect((await save('AB+')).body.data.bloodGroup).toBe('AB+');
+    const long = await stored();
+    expect((await save('A+')).body.data.bloodGroup).toBe('A+');
+    expect((await stored())?.length).toBe(long?.length);
+    expect((await save(null)).body.data.bloodGroup).toBeNull();
+    expect(await stored()).toBeNull();
+
+    await prisma.medicalProfile.update({ where: { userId: u.user.id }, data: { bloodGroupEnc: 'not-a-real-value' } });
+    const got = await api().get('/api/v1/medical').set(auth(u.token));
+    expect(got.status).toBe(200);
+    expect(got.body.data).toMatchObject({ bloodGroup: null, allergies: 'Penicillin' });
   });
 
   it('validates input and can be cleared', async () => {

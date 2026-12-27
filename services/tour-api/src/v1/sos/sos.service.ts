@@ -1,7 +1,7 @@
-import { decrypt } from '../../lib/crypto';
 import { conflict, forbidden, notFound } from '../../lib/errors';
 import { maskPhone } from '../../lib/phone';
 import { helpRepo } from '../help/help.repository';
+import { open, openBloodGroup } from '../medical/medical.crypto';
 import { safeSms, sosSms, trackUrl, tripSms } from '../notify/messages';
 import { notifyRepo } from '../notify/notify.repository';
 import { enqueueSms } from '../notify/sms.queue';
@@ -13,17 +13,11 @@ type Sender = NonNullable<Awaited<ReturnType<typeof sosRepo.sender>>>;
 function medicalSummary(m: Sender['medical']): string | null {
   if (!m) return null;
   const parts: string[] = [];
-  if (m.bloodGroup) parts.push(`blood group ${m.bloodGroup}`);
+  const bloodGroup = openBloodGroup(m);
+  if (bloodGroup) parts.push(`blood group ${bloodGroup}`);
   if (m.showOnLockScreen) {
-    const read = (v: string | null) => {
-      try {
-        return v ? decrypt(v).trim() : '';
-      } catch {
-        return '';
-      }
-    };
-    const allergies = read(m.allergiesEnc);
-    const medicines = read(m.medicinesEnc);
+    const allergies = open(m.allergiesEnc);
+    const medicines = open(m.medicinesEnc);
     if (allergies) parts.push(`allergies: ${allergies.slice(0, 80)}`);
     if (medicines) parts.push(`medicines: ${medicines.slice(0, 80)}`);
   }

@@ -274,10 +274,12 @@ model EmergencyContact {
   @@index([userId])
 }
 
-/// Free-text fields are AES-256-GCM encrypted (MEDICAL_ENC_KEY); blood group stays plain for responders
+/// Every medical detail is AES-256-GCM encrypted (MEDICAL_ENC_KEY). bloodGroup is the old plain column: always empty now,
+/// kept so an older version can still run after a rollback
 model MedicalProfile {
   userId           Int      @id
   bloodGroup       String?
+  bloodGroupEnc    String?
   allergiesEnc     String?
   medicinesEnc     String?
   notesEnc         String?

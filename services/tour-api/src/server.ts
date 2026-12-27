@@ -8,6 +8,7 @@ import { closeCache } from './services/cacheService';
 import { closeReminders, startReminders } from './v1/notify/reminders.queue';
 import { closeSmsQueue, startSmsWorker } from './v1/notify/sms.queue';
 import { closeAdminJobs, startAdminJobs } from './v1/admin/adminJobs.queue';
+import { medicalService } from './v1/medical/medical.service';
 
 // SMS, 8 AM trip-reminder and nightly admin-stats workers run in the API unless a dedicated worker process does them
 // (RUN_WORKERS=false here).
@@ -16,6 +17,9 @@ if (process.env.RUN_WORKERS !== 'false') {
   void startReminders();
   void startAdminJobs();
 }
+
+// Blood groups saved before they were encrypted (in the background: the app reads both forms meanwhile)
+void medicalService.sealPlainBloodGroups();
 
 const server = app.listen(env.PORT, () => {
   logger.info({ port: env.PORT, env: env.NODE_ENV }, 'tour api listening');
