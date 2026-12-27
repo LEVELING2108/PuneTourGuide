@@ -12,6 +12,7 @@ import { sendSms, SmsError, type Sms } from '../src/clients/sms';
 import { encrypt } from '../src/lib/crypto';
 import { prisma } from '../src/lib/prisma';
 import { invalidateCache } from '../src/services/cacheService';
+import { sealBloodGroup } from '../src/v1/medical/medical.crypto';
 import { api, auth, resetUsers, signUp } from './helpers';
 
 const sent = vi.mocked(sendSms);
@@ -133,7 +134,7 @@ describe('SOS', () => {
     await addContact(u.token, { name: 'Aai', relation: 'Parent', phone: '9876543210' });
     await addContact(u.token, { name: 'Aman', relation: 'Friend', phone: '9123456789' });
     await prisma.medicalProfile.create({
-      data: { userId: u.user.id, bloodGroup: 'B+', allergiesEnc: encrypt('Penicillin'), showOnLockScreen: true },
+      data: { userId: u.user.id, bloodGroupEnc: sealBloodGroup('B+'), allergiesEnc: encrypt('Penicillin'), showOnLockScreen: true },
     });
 
     const key = randomUUID();

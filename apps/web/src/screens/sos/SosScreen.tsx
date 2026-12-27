@@ -87,12 +87,14 @@ export default function SosScreen() {
   const contactsQ = useContacts();
   const contacts = loggedIn && contactsQ.data ? contactsQ.data : cachedContacts();
   const pos = useCurrentPosition();
-  const helpQ = useHelpNearby(pos.known ? pos : null);
   const medicalQ = useQuery({ queryKey: ['medical'], queryFn: medicalApi.get, enabled: loggedIn, staleTime: 10 * 60_000 });
 
   const [active, setActiveState] = useState<Active | null>(loadActive);
   const [count, setCount] = useState(active ? 0 : COUNTDOWN);
   const [fix, setFix] = useState<{ lat: number; lng: number } | null>(null);
+  // Hospitals near the saved position, or near the fix this SOS just got when there is no saved position or it is
+  // far away. A nearby fix keeps the first search, so a hospital already shown is not lost if the network drops.
+  const helpQ = useHelpNearby(fix && (!pos.known || metres(pos, fix) > 2500) ? fix : pos.known ? pos : null);
   const fired = useRef(!!active);
   // Left the page (the 112 call) since this SOS fired: coming back opens the messaging app
   const wentAway = useRef(!!active);
