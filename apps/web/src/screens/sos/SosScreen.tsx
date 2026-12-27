@@ -20,6 +20,7 @@ import { useIsLoggedIn } from '../../stores/auth';
 import { useSettingsStore } from '../../stores/settings';
 import SOSView from '../../views/classic/SOS.view';
 import DeccanSOSView from '../../views/deccan/DeccanSOS.view';
+import KaachSOSView from '../../views/kaach/KaachSOS.view';
 
 const COUNTDOWN = 5;
 const ACTIVE_KEY = 'pe_sos_active';
@@ -286,5 +287,5 @@ export default function SosScreen() {
     },
     cancel,
   };
-  return <Themed classic={SOSView} deccan={DeccanSOSView} v={v} />;
+  return <Themed classic={SOSView} deccan={DeccanSOSView} kaach={KaachSOSView} v={v} />;
 }

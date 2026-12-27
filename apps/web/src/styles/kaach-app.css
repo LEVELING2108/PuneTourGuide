@@ -1574,3 +1574,273 @@
 [data-theme='kaach'][dir='rtl'] .k-switch[aria-checked='true'] i {
   transform: translateX(-20px);
 }
+
+/* ── SOS (references 4-1 and 4-2): flat red from the app's own SOS red, no photo, no blur, no motion ── */
+[data-theme='kaach'] .scr-kaach-SOS {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--sos), #7d1a10);
+  color: #ffffff;
+  font-family: var(--k-font);
+  --k-help-soft: #ffede8;
+  --k-help-pane: rgba(255, 255, 255, 0.06);
+  --k-help-edge: rgba(255, 255, 255, 0.34);
+}
+[data-theme='kaach'] .k-help__body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-5);
+  padding: calc(var(--sb) + 20px) 22px var(--k-4);
+}
+[data-theme='kaach'] .k-help__body > * {
+  flex-shrink: 0;
+}
+[data-theme='kaach'] .k-help__head {
+  display: grid;
+  justify-items: center;
+  gap: var(--k-2);
+  text-align: center;
+}
+[data-theme='kaach'] .k-help__head--calling {
+  justify-items: start;
+  text-align: start;
+}
+[data-theme='kaach'] .k-help__title {
+  margin: 0;
+  font-size: var(--k-t-2xl);
+  line-height: 1.2;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+[data-theme='kaach'] .k-help__head--calling .k-help__title {
+  font-size: var(--k-t-3xl);
+}
+[data-theme='kaach'] .k-help__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--k-1) var(--k-3);
+  border: 1px solid var(--k-help-edge);
+  border-radius: var(--k-r-control);
+  font-size: var(--k-t-s);
+  font-weight: 600;
+}
+/* The number in its disc, with two still rings around it. Smaller on short phones so the call buttons stay in view */
+[data-theme='kaach'] .k-help__count {
+  --size: clamp(84px, 21vh, 180px);
+  --ring: calc(var(--size) * 0.078);
+  align-self: center;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--ring) * 2) 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #b32a16;
+  border: 1px solid var(--k-help-edge);
+  box-sizing: border-box;
+  box-shadow:
+    0 0 0 var(--ring) rgba(255, 255, 255, 0.2),
+    0 0 0 calc(var(--ring) * 2) rgba(255, 255, 255, 0.1);
+  font-size: calc(var(--size) * 0.44);
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme='kaach'] .k-help__rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-2);
+}
+[data-theme='kaach'] :is(.k-help__row, .k-help__dial) {
+  box-sizing: border-box;
+  border: 1px solid var(--k-help-edge);
+  border-radius: var(--k-r-control);
+  background: var(--k-help-pane);
+  color: var(--k-help-soft);
+  text-decoration: none;
+}
+[data-theme='kaach'] .k-help__row {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: var(--k-3);
+  padding: var(--k-2) var(--k-4);
+}
+[data-theme='kaach'] .k-help__row svg {
+  flex: none;
+}
+[data-theme='kaach'] .k-help__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.35;
+}
+[data-theme='kaach'] :is(.k-help__text, .k-help__dial) b {
+  color: #ffffff;
+  font-weight: 700;
+}
+[data-theme='kaach'] a.k-help__row b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+[data-theme='kaach'] .k-help__dials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--k-2);
+}
+[data-theme='kaach'] .k-help__dial {
+  min-height: 62px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--k-2) var(--k-1);
+  text-align: center;
+  font-size: var(--k-t-s);
+  line-height: 1.2;
+}
+[data-theme='kaach'] .k-help__dial span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+[data-theme='kaach'] .k-help__dial b {
+  font-size: var(--k-t-l);
+}
+[data-theme='kaach'] .k-help__foot {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-2);
+  padding: var(--k-2) 22px calc(var(--sab, 0px) + 20px);
+}
+[data-theme='kaach'] .k-help__btn {
+  box-sizing: border-box;
+  min-height: 52px;
+  padding-block: var(--k-2);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+  color: #ffffff;
+  background: var(--k-help-pane);
+  border: 1px solid var(--k-help-edge);
+}
+[data-theme='kaach'] .k-help__btn svg {
+  flex: none;
+}
+/* The one white button of the screen */
+[data-theme='kaach'] .k-help__btn--safe {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--sos-strong);
+}
+/* Short phones: a smaller disc and tighter rows, so 108, 100 and 1091 are in view during the countdown */
+@media (max-height: 620px) {
+  [data-theme='kaach'] .k-help__body {
+    gap: var(--k-2);
+    padding-top: calc(var(--sb) + 12px);
+  }
+  [data-theme='kaach'] .k-help__count {
+    --size: 72px;
+  }
+  [data-theme='kaach'] .k-help__row {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+  [data-theme='kaach'] .k-help__dial {
+    min-height: 54px;
+  }
+}
+/* A phone on its side: the two buttons share a row, so the rest can still be reached */
+@media (max-height: 460px) {
+  [data-theme='kaach'] .k-help__foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: calc(var(--sab, 0px) + 10px);
+  }
+  [data-theme='kaach'] .k-help__btn--text {
+    grid-column: 1 / -1;
+    min-height: 44px;
+  }
+}
+
+/* ── Live location page (reference 4-3): dark map, a glass card above and one below ── */
+[data-theme='kaach'] .k-track {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: var(--k-night);
+  color: var(--k-paper);
+  font-family: var(--k-font);
+}
+[data-theme='kaach'] .k-track__card {
+  position: absolute;
+  inset-inline: 14px;
+  z-index: 3;
+  box-sizing: border-box;
+  border-radius: var(--k-r-surface);
+  padding: var(--k-4);
+  display: grid;
+  background: var(--k-smoke-2);
+}
+[data-theme='kaach'] .k-track__card :is(h1, p) {
+  margin: 0;
+}
+[data-theme='kaach'] .k-track__card--top {
+  top: calc(var(--sb) + 12px);
+  gap: 2px;
+}
+[data-theme='kaach'] .k-track__card--top h1 {
+  font-size: var(--k-t-xl);
+}
+[data-theme='kaach'] .k-track__card--low {
+  bottom: calc(var(--sab, 0px) + 14px);
+  gap: var(--k-3);
+}
+[data-theme='kaach'] .k-track__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+[data-theme='kaach'] .k-track__state::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--k-pin);
+}
+[data-theme='kaach'] .k-track__state--live::before {
+  background: var(--k-ok);
+}
+[data-theme='kaach'] .k-track__hosp {
+  display: flex;
+  align-items: center;
+  gap: var(--k-3);
+}
+[data-theme='kaach'] .k-track__hosp > .k-icon {
+  color: var(--k-ok-soft);
+}
+[data-theme='kaach'] .k-track__note {
+  text-align: center;
+}
+[data-theme='kaach'] .k-track__card .k-btn {
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1; /* above the card's sheen, which would wash out the red */
+}
+[data-theme='kaach'] .k-track__second {
+  border: 1px solid var(--k-glass-edge);
+  background: var(--k-glass);
+}
+/* Call 112 in the app's own SOS red (the kit's lighter red leaves white text hard to read) */
+[data-theme='kaach'] .k-btn.k-call {
+  background: var(--sos);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
