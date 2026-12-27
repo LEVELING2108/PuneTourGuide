@@ -134,7 +134,7 @@ export function NearbyPlaces({ sections, loading, emptyText, mapHref, loadingTit
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px' }}>
               <h2 style={heading}>{s.title}</h2>
               {i === 0 && mapHref && (
-                <Link to={mapHref} style={{ fontSize: '13px', fontWeight: 600, color: 'var(--primary)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                <Link to={mapHref} className="nearby-map" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--primary)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
                   {t('common.seeOnMap')}
                 </Link>
               )}

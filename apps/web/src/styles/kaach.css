@@ -36,9 +36,9 @@
 /* ── Glass surfaces (never put one inside another) ───────────────── */
 :where([data-theme="kaach"]) .k-glass {
   position: relative;
-  background: var(--k-glass);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
+  background: var(--k-pane);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
   border: 1px solid var(--k-glass-edge);
   box-shadow: inset 0 1px 0 var(--k-glass-hi), 0 12px 32px -12px var(--k-shadow);
 }
@@ -46,7 +46,7 @@
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(180deg, var(--k-glass-sheen), var(--k-glass-clear) 45%);
 }
-:where([data-theme="kaach"]) .k-frost { background: var(--k-glass-2); -webkit-backdrop-filter: blur(34px) saturate(190%); backdrop-filter: blur(34px) saturate(190%); }
+:where([data-theme="kaach"]) .k-frost { background: var(--k-pane-2); -webkit-backdrop-filter: blur(34px) saturate(140%); backdrop-filter: blur(34px) saturate(140%); }
 :where([data-theme="kaach"]) .k-smoke { background: var(--k-smoke); }
 :where([data-theme="kaach"]) .k-main { background: var(--k-paper); border-color: var(--k-paper); color: var(--k-ink); box-shadow: 0 12px 28px -12px var(--k-shadow); }
 :where([data-theme="kaach"]) .k-main::after { display: none; }
@@ -97,7 +97,7 @@
 :where([data-theme="kaach"]) .k-row__text { flex: 1; min-width: 0; }
 :where([data-theme="kaach"]) .k-thumb { width: 52px; height: 52px; flex: none; border-radius: var(--k-r-control); background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px var(--k-glass-edge); }
 :where([data-theme="kaach"]) .k-icon { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: var(--k-r-control); background: var(--k-glass); border: 1px solid var(--k-glass-edge); }
-:where([data-theme="kaach"]) .k-chip { display: inline-flex; align-items: center; gap: var(--k-1); height: 36px; padding: 0 var(--k-3); border-radius: var(--k-r-control); font-size: var(--k-t-s); font-weight: 600; white-space: nowrap; color: var(--k-paper); cursor: pointer; }
+:where([data-theme="kaach"]) .k-chip { display: inline-flex; align-items: center; gap: var(--k-1); height: 44px; padding: 0 var(--k-3); border-radius: var(--k-r-control); font-size: var(--k-t-s); font-weight: 600; white-space: nowrap; color: var(--k-paper); cursor: pointer; }
 :where([data-theme="kaach"]) .k-chip[aria-pressed="true"] { background: var(--k-paper); color: var(--k-ink); border-color: var(--k-paper); }
 :where([data-theme="kaach"]) .k-pill { display: inline-flex; align-items: center; gap: var(--k-1); height: 28px; padding: 0 var(--k-2); border-radius: 8px; font-size: var(--k-t-s); font-weight: 600; }
 :where([data-theme="kaach"]) .k-fact { border-left: 1px solid var(--k-glass-edge); padding-left: var(--k-3); }
@@ -109,17 +109,20 @@
 :where([data-theme="kaach"]) .k-input { display: flex; align-items: center; gap: var(--k-2); width: 100%; height: 48px; padding: 0 var(--k-3); border-radius: var(--k-r-control); font: inherit; font-size: var(--k-t-m); color: var(--k-paper); }
 :where([data-theme="kaach"]) .k-input::placeholder { color: var(--k-paper-3); }
 :where([data-theme="kaach"]) .k-switch { width: 52px; height: 32px; padding: var(--k-1); flex: none; display: flex; border-radius: 999px; background: var(--k-glass-2); border: 1px solid var(--k-glass-edge); cursor: pointer; }
+:where([data-theme="kaach"]) .k-switch { position: relative; }
+/* The switch is 32 px high; it can be tapped 44 px high */
+:where([data-theme="kaach"]) .k-switch::before { content: ""; position: absolute; inset: -7px -4px; }
 :where([data-theme="kaach"]) .k-switch i { width: 22px; height: 22px; border-radius: 50%; background: var(--k-paper); box-shadow: 0 2px 6px var(--k-shadow); transition: transform var(--k-dur-short) var(--k-ease-out); }
 :where([data-theme="kaach"]) .k-switch[aria-checked="true"] { background: var(--k-ok); border-color: var(--k-ok-soft); }
 :where([data-theme="kaach"]) .k-switch[aria-checked="true"] i { transform: translateX(20px); }
 :where([data-theme="kaach"]) .k-seg { display: flex; gap: var(--k-1); padding: var(--k-1); border-radius: var(--k-r-control); }
-:where([data-theme="kaach"]) .k-seg button { flex: 1; height: 36px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: var(--k-t-s); font-weight: 700; color: var(--k-paper-2); cursor: pointer; }
+:where([data-theme="kaach"]) .k-seg button { flex: 1; height: 44px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: var(--k-t-s); font-weight: 700; color: var(--k-paper-2); cursor: pointer; }
 :where([data-theme="kaach"]) .k-seg button[aria-pressed="true"] { background: var(--k-paper); color: var(--k-ink); }
 
 /* ── Tab bar, toast, sheet ───────────────────────────────────────── */
-:where([data-theme="kaach"]) .k-tabs { position: fixed; left: var(--k-4); right: var(--k-4); bottom: calc(var(--k-5) + env(safe-area-inset-bottom)); height: 68px; z-index: 20; display: flex; justify-content: space-around; align-items: center; border-radius: var(--k-r-surface); }
+:where([data-theme="kaach"]) .k-tabs { position: fixed; left: var(--k-4); right: var(--k-4); bottom: calc(var(--k-5) + env(safe-area-inset-bottom)); height: 68px; z-index: 20; display: flex; justify-content: space-around; align-items: center; border-radius: var(--k-r-surface); background: var(--k-smoke-2); }
 :where([data-theme="kaach"]) .k-tabs a { min-width: 60px; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: var(--k-r-control); font-size: var(--k-t-s); font-weight: 600; color: var(--k-paper-2); text-decoration: none; }
-:where([data-theme="kaach"]) .k-tabs a[aria-current="page"] { color: var(--k-paper); background: var(--k-glass-2); }
+:where([data-theme="kaach"]) .k-tabs a[aria-current="page"] { color: var(--k-paper); background: var(--k-glass); }
 :where([data-theme="kaach"]) .k-toast { position: fixed; left: var(--k-5); right: var(--k-5); top: calc(112px + env(safe-area-inset-top)); z-index: 90; display: flex; align-items: center; gap: var(--k-2); padding: var(--k-3) var(--k-4); border-radius: var(--k-r-control); font-weight: 700; animation: k-toast var(--k-dur-short) var(--k-ease-out); }
 @keyframes k-toast { from { opacity: 0; transform: translateY(-8px); } }
 :where([data-theme="kaach"]) .k-sheet { border-radius: var(--k-r-surface) var(--k-r-surface) 0 0; padding: var(--k-5); animation: k-sheet var(--k-dur-sheet) var(--k-ease-out); }

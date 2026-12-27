@@ -255,7 +255,7 @@
   border-color: rgba(247, 248, 250, 0.85);
 }
 [data-theme='kaach'] .k-plan__stop--done .k-plan__main {
-  opacity: 0.6;
+  opacity: 0.75;
 }
 [data-theme='kaach'] .k-plan__main {
   flex: 1;
@@ -390,9 +390,9 @@
 }
 [data-theme='kaach'] .k-nav__recentre {
   position: absolute;
-  inset-inline-end: 18px;
-  bottom: 236px;
-  z-index: 3;
+  inset-inline-end: 4px;
+  bottom: calc(100% + 12px);
+  background: var(--k-solid);
 }
 [data-theme='kaach'] .k-nav__card {
   position: absolute;
@@ -1740,7 +1740,7 @@
   color: var(--sos-strong);
 }
 /* Short phones: a smaller disc and tighter rows, so 108, 100 and 1091 are in view during the countdown */
-@media (max-height: 620px) {
+@media (max-height: 620px), (max-width: 359px) and (max-height: 700px) {
   [data-theme='kaach'] .k-help__body {
     gap: var(--k-2);
     padding-top: calc(var(--sb) + 12px);
@@ -1843,4 +1843,131 @@
   background: var(--sos);
   border-color: rgba(255, 255, 255, 0.4);
   color: #ffffff;
+}
+
+/* ── Readability and touch, every Kaach screen (K7) ── */
+/* Pinned buttons: the page fades out under them, so text scrolling past never shows through or around them */
+[data-theme='kaach'] .k-app__cta::before {
+  content: '';
+  position: absolute;
+  inset: -28px -18px calc(-20px - var(--sab));
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(10, 14, 20, 0.9) 44%);
+}
+/* Small links and round buttons can be tapped 44 px high without looking bigger */
+[data-theme='kaach'] :is(.k-start__links .k-link, .k-intro__login) {
+  min-height: 44px;
+  padding-block: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-theme='kaach'] .k-start__links {
+  column-gap: var(--k-3);
+}
+[data-theme='kaach'] .nearby-add::before,
+[data-theme='kaach'] .nearby-map::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+[data-theme='kaach'] .nearby-map {
+  position: relative;
+}
+[data-theme='kaach'] .nearby-map::before {
+  inset: -13px -8px;
+}
+
+/* ── Long languages on narrow phones, every Kaach screen (K7) ── */
+/* Long words break only when they cannot fit on a line of their own */
+[data-theme='kaach'] .k-app {
+  overflow-wrap: break-word;
+}
+/* Button text wraps instead of running out of its card */
+[data-theme='kaach'] .k-btn {
+  padding-block: var(--k-2);
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+[data-theme='kaach'] .k-btn svg {
+  flex: none;
+}
+/* A one-column grid is as wide as its card, not as its longest word */
+[data-theme='kaach'] :is(.k-state, .k-sheet-panel, .k-arrive, .k-trip__panel, .k-nav__card, .k-nav__words, .k-map__top, .k-map__sheet, .k-delete__cta, .k-start__foot, .k-intro__foot, .k-safe__foot, .k-safe__list, .k-plan, .k-list, .k-set) {
+  grid-template-columns: minmax(0, 1fr);
+}
+:where([data-theme='kaach'] .k-app__body > section) {
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-theme='kaach'] .k-plan__actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+[data-theme='kaach'] .k-prof__head {
+  flex-wrap: wrap;
+}
+[data-theme='kaach'] .k-prof__head > :last-child {
+  flex: 1 1 150px;
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-theme='kaach'] :is(.k-head, .k-filters > div) {
+  flex-wrap: wrap;
+}
+[data-theme='kaach'] .k-place__cta {
+  flex-wrap: wrap;
+}
+[data-theme='kaach'] .k-place__cta > * {
+  flex: 1 1 0;
+  width: auto;
+}
+[data-theme='kaach'] .k-plan__time {
+  flex-wrap: wrap;
+}
+/* A trailing button moves under the text when both no longer fit */
+[data-theme='kaach'] :is(.k-nav__dest, .k-set__row:has(> .k-chip)) {
+  flex-wrap: wrap;
+}
+[data-theme='kaach'] :is(.k-nav__dest, .k-set__row:has(> .k-chip)) > .k-row__text {
+  flex: 1 1 130px;
+}
+[data-theme='kaach'] .k-nav__card .k-nav__dest > .k-row__text {
+  flex-basis: 100px;
+}
+[data-theme='kaach'] :is(.k-nav__end, .k-set__row > .k-chip) {
+  margin-inline-start: auto;
+  max-width: 100%;
+}
+[data-theme='kaach'] .k-app .k-tabs a {
+  flex: 1 1 auto;
+  min-width: 44px;
+}
+[data-theme='kaach'] .k-seg button {
+  min-width: 0;
+  line-height: 1.15;
+}
+@media (max-width: 359px) {
+  [data-theme='kaach'] .k-app .k-tabs {
+    inset-inline: var(--k-2);
+  }
+  [data-theme='kaach'] .k-app .k-tabs a {
+    font-size: 10.5px;
+    letter-spacing: -0.02em;
+  }
+  [data-theme='kaach'] .k-seg button {
+    flex: 1 1 auto;
+    padding-inline: 2px;
+    font-size: 11.5px;
+  }
+  [data-theme='kaach'] .k-map__top .k-seg button {
+    height: auto;
+    min-height: 40px;
+  }
+}
+/* Waiting for the word DELETE: solid, so the list scrolling under the pinned button never shows through */
+[data-theme='kaach'] .k-app .k-delete__cta .k-btn[aria-disabled='true'] {
+  opacity: 1;
+  background: color-mix(in srgb, var(--sos) 55%, var(--k-ink));
+  color: rgba(255, 255, 255, 0.75);
 }

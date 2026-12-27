@@ -54,7 +54,7 @@ export default function DeccanContactsView({ v }: ViewProps) {
         <div className="rise d2" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontFamily: "var(--font-accent)", fontSize: "19px", lineHeight: "1.25", color: "#A4462B" }}>{t('deccan.contacts')}</div>
-            <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "40px", fontWeight: "400", lineHeight: "1" }}>
+            <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "40px", fontWeight: "400", lineHeight: "1", overflowWrap: "anywhere" }}>
               {t('contacts.title1')}
               <br />
               <span style={{ fontStyle: "italic", color: "var(--primary)" }}>{t('contacts.title2')}</span>

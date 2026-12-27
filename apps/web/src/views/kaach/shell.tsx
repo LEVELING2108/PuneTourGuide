@@ -48,6 +48,7 @@ export function KaachScreen({
   tabs = true,
   sos = true,
   footer,
+  focusable,
   children,
 }: {
   name: string;
@@ -57,12 +58,14 @@ export function KaachScreen({
   sos?: boolean;
   /** Pinned above the tab bar or the bottom edge, outside the scrolling body. */
   footer?: ReactNode;
+  /** The body can hold no link or button of its own: lets the keyboard scroll it. */
+  focusable?: boolean;
   children: ReactNode;
 }) {
   return (
     <div className={`scr scr-kaach-${name}`} style={{ width: '100%', height: '100%', position: 'relative' }}>
       <PhotoScreen photo={photo} scrim={scrim} className="k-app">
-        <div className={`k-app__body${tabs ? ' k-app__body--tabs' : ''}`} data-scroll="">
+        <div className={`k-app__body${tabs ? ' k-app__body--tabs' : ''}`} data-scroll="" tabIndex={focusable ? 0 : undefined}>
           {children}
         </div>
         {footer}

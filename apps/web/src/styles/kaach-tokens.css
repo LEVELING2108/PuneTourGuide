@@ -6,22 +6,26 @@
   --k-night: #0A0C0F;
   --k-ink: #10151C;
   --k-paper: #F7F8FA;
-  --k-paper-2: rgba(247,248,250,.8);
+  --k-paper-2: rgba(247,248,250,.88);
   --k-paper-3: rgba(247,248,250,.58);
   --k-glass: rgba(247,248,250,.14);
   --k-glass-2: rgba(247,248,250,.22);
   --k-glass-edge: rgba(247,248,250,.3);
   --k-glass-hi: rgba(247,248,250,.55);
-  --k-glass-sheen: rgba(247,248,250,.16);
+  --k-glass-sheen: rgba(247,248,250,.07);
+  /* K7: glass is tinted dark, not white as in the kit. A white tint over a bright sky left small text at about 2:1;
+     with these, the darker scrims and the deeper red and green, text keeps the 4.5:1 the kit asks for. */
+  --k-pane: rgba(14,18,24,.52);
+  --k-pane-2: rgba(14,18,24,.58);
   --k-glass-clear: rgba(247,248,250,0);
   --k-smoke: rgba(12,16,22,.42);
   --k-smoke-2: rgba(10,14,20,.68);
   --k-shadow: rgba(0,0,0,.42);
   --k-tag: rgba(0,0,0,.4);
-  --k-scrim-top: rgba(6,9,14,.52);
-  --k-scrim-mid: rgba(6,9,14,.18);
-  --k-scrim-low: rgba(6,9,14,.62);
-  --k-scrim-flat: rgba(4,6,10,.5);
+  --k-scrim-top: rgba(6,9,14,.62);
+  --k-scrim-mid: rgba(6,9,14,.54);
+  --k-scrim-low: rgba(6,9,14,.68);
+  --k-scrim-flat: rgba(4,6,10,.62);
   --k-scrim-none: rgba(0,0,0,0);
   --k-act: #3F78F5;
   --k-act-1: rgba(72,128,255,.9);
@@ -30,9 +34,9 @@
   --k-act-tint: rgba(247,248,250,.26);
   --k-act-soft: #DCE3EE;
   --k-act-halo: rgba(72,128,255,.25);
-  --k-sos: #C3282C;
-  --k-sos-1: rgba(240,74,74,.92);
-  --k-sos-2: rgba(205,40,44,.88);
+  --k-sos: #C8321C; /* the app's own SOS red, never themed */
+  --k-sos-1: #C8321C;
+  --k-sos-2: #A3281A;
   --k-sos-edge: rgba(255,170,170,.6);
   --k-sos-soft: #FFB8B8;
   --k-sos-scrim-1: rgba(150,10,14,.6);
@@ -40,8 +44,8 @@
   --k-sos-top: #C62828;
   --k-sos-deep: #8E1519;
   --k-ok: #34C76E;
-  --k-ok-1: rgba(52,199,110,.9);
-  --k-ok-2: rgba(30,160,85,.88);
+  --k-ok-1: rgba(22,122,66,.96);
+  --k-ok-2: rgba(16,102,54,.96);
   --k-ok-edge: rgba(160,240,190,.6);
   --k-ok-soft: #86E5AC;
   --k-ok-tint: rgba(30,160,85,.42);

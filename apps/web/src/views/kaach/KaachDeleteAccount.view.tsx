@@ -27,7 +27,7 @@ export default function KaachDeleteAccountView({ v }: { v: KaachDeleteValues }) 
       tabs={false}
       footer={
         <div className="k-app__cta k-delete__cta">
-          <button type="button" className="k-btn k-sos" onClick={v.remove} aria-disabled={!v.armed} style={{ opacity: v.armed ? 1 : 0.55 }}>
+          <button type="button" className="k-btn k-sos" onClick={v.remove} aria-disabled={!v.armed}>
             {t(v.busy ? 'deleteAccount.deleting' : 'deleteAccount.confirm')}
           </button>
           <Link to="/settings" className="k-btn k-glass">

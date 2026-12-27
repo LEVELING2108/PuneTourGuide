@@ -2,17 +2,20 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Accessibility: every screen, both themes, scanned with axe-core against WCAG 2.1 A/AA.
+ * Accessibility: every screen, all three themes, scanned with axe-core against WCAG 2.1 A/AA.
  * Leaflet's own map pane (third-party tiles) is excluded; our controls on top of it are scanned.
+ * axe cannot judge text over a photo, so on Kaach screens that contrast has to be checked by eye or by pixel.
  */
 const HERE = { latitude: 18.5195, longitude: 73.8553 };
 test.use({ geolocation: HERE, permissions: ['geolocation'] });
-test.describe.configure({ timeout: 180_000 });
+test.describe.configure({ timeout: 180_000, mode: 'parallel' });
 
-const PUBLIC = ['/welcome', '/intro', '/permissions', '/login', '/signup', '/forgot', '/', '/explore', '/explore/filters', '/map', '/sos', '/terms', '/privacy'];
-const SIGNED_IN = ['/', '/plan', '/profile', '/settings', '/settings/profile', '/settings/contacts', '/settings/contacts/new', '/settings/medical', '/settings/offline', '/settings/language', '/settings/theme', '/settings/sign-out', '/settings/delete-account', '/almost-there', '/first-contact'];
+const PUBLIC = ['/welcome', '/intro', '/permissions', '/login', '/signup', '/forgot', '/', '/explore', '/explore/filters', '/map', '/sos', '/terms', '/privacy', '/place/not-a-place', '/track/not-a-link'];
+const SIGNED_IN = ['/', '/plan', '/profile', '/settings', '/settings/profile', '/settings/contacts', '/settings/contacts/new', '/settings/medical', '/settings/offline', '/settings/language', '/settings/theme', '/profile/visited', '/profile/saved', '/profile/trips', '/settings/sign-out', '/settings/delete-account', '/almost-there', '/first-contact'];
 
-async function prep(page: Page, theme: 'classic' | 'deccan') {
+type Theme = 'classic' | 'deccan' | 'kaach';
+
+async function prep(page: Page, theme: Theme) {
   await page.addInitScript(
     ({ t, here }) => {
       localStorage.setItem('pe_onboarded', '1');
@@ -35,7 +38,7 @@ async function scan(page: Page, path: string) {
   return r.violations.map((v) => `${path} · ${v.id} (${v.impact}) × ${v.nodes.length}: ${v.nodes.slice(0, 3).map((n) => `${n.target.join(' ')} — ${n.any[0]?.message ?? n.failureSummary}`).join(' | ')}`);
 }
 
-for (const theme of ['classic', 'deccan'] as const) {
+for (const theme of ['classic', 'deccan', 'kaach'] as const) {
   test(`every screen passes WCAG 2.1 AA checks (${theme})`, async ({ page }) => {
     await prep(page, theme);
     const found: string[] = [];

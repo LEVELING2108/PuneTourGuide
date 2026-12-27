@@ -56,7 +56,8 @@ export function GoogleButton({ context, onToken, onUnavailable, className, style
 
   return (
     <div ref={wrap} className={className} style={{ height: '54px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', ...style }}>
-      <div ref={slot} style={{ display: ready ? 'flex' : 'none', justifyContent: 'center', width: '100%' }} />
+      {/* Google's frame is a light page: inside a dark theme the browser would paint a white box behind it */}
+      <div ref={slot} style={{ colorScheme: 'light', display: ready ? 'flex' : 'none', justifyContent: 'center', width: '100%' }} />
       {!ready && (
         <div onClickCapture={standIn} style={{ width: '100%' }}>
           {children}
