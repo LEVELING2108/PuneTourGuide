@@ -719,7 +719,7 @@
     "text": "Your plans and XP are saved to your account.",
     "confirm": "Sign out",
     "deleteLink": "Delete my account",
-    "sosNote": "SOS still works without an account. Emergency contacts, medical info and offline packs stay on this phone."
+    "sosNote": "SOS still works without an account. Emergency contacts and offline packs stay on this phone."
   },
   "deleteAccount": {
     "back": "← Back",
@@ -738,7 +738,7 @@
   "contacts": {
     "title1": "Emergency",
     "title2": "contacts",
-    "intro": "When an SOS starts, they get your live location and an alert, before 112 is called.",
+    "intro": "In an SOS, your phone calls 112 first, then helps you send them an alert with your live location.",
     "primary": "PRIMARY",
     "empty": "No contacts yet. Add someone who should know when you need help.",
     "add": "Add a contact",
@@ -787,7 +787,7 @@
   "medical": {
     "title1": "Medical",
     "title2": "info",
-    "intro": "Stays on this phone. Shared with responders only while an SOS is active.",
+    "intro": "Saved to your account. Sent to your emergency contacts only in an SOS.",
     "bloodGroup": "BLOOD GROUP",
     "allergiesLabel": "ALLERGIES",
     "allergies": "Allergies",

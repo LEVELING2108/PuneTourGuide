@@ -144,7 +144,7 @@ Medical info is sensitive: store encrypted at rest, only return it to the owner,
 | ✅ Language | i18next (move existing translations.js to i18next; reuse RoadSoS 22 locales) | `PATCH /api/users/me {language}` |
 | ✅ App theme | `setTheme()`, persist locally + to profile | `PATCH /api/users/me {theme}` |
 | ✅ Shake to SOS / Trip reminders toggles | | `PATCH /api/users/me`; reminders: 8 AM email on dated plan days with stops (BullMQ schedule), stop link `GET/POST /api/v1/notify/unsubscribe` |
-| ✅ Sign out | Clear JWT; keep contacts/medical/offline packs cached on device | — |
+| ✅ Sign out | Clear JWT; keep contacts/offline packs cached on device (medical info stays in the account only) | — |
 | ✅ Delete my account (link in the sign-out sheet; no mockup) | Type DELETE → erase account, contacts, medical, plans, photo, sessions, SOS records; clear the device contact copy (DPDP Act, Play Store) | `DELETE /users/me` |
 | ✅ Terms / Privacy links (Sign up, Almost there) | Open `/terms` and `/privacy` (no mockup; theme tokens only) | — |
 | ✅ Reviews and photos on Google Maps (Place) · Open in Google Maps (Directions) | Hand-off by Google Maps URL (no API key): place listing by name; turn-by-turn in walking / driving mode | — |

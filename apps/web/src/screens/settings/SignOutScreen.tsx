@@ -7,8 +7,8 @@ import KaachSignOutView from '../../views/kaach/KaachSignOut.view';
 import SettingsScreen from './SettingsScreen';
 
 /**
- * Sign-out sheet over the settings list. Clears the session but keeps contacts, medical
- * summary and offline packs on the device so SOS still works.
+ * Sign-out sheet over the settings list. Clears the session but keeps contacts and offline packs
+ * on the device so SOS still works. Medical info lives in the account only.
  */
 export default function SignOutScreen() {
   const navigate = useNavigate();

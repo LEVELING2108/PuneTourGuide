@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Admin traffic: today's visitors are no longer missing between 00:00 and 00:30 Pune time.
 - Deploys: the server removes the images of past releases (only ones no container uses) before and after each update. Before, every release left its images behind until the disk filled and updates failed.
 - Kaach forms: tapping a greyed-out main button (Sign up without the Terms ticked, First contact without a name) now says what is missing; before, nothing happened. Placeholder text is readable, fields stay inside their card at 320 px, and in Urdu, Sindhi and Kashmiri switches slide the right way and sizes like "5 KB" read in order.
+- Safety wording that was not true, in all 18 languages: Medical info said the details stay on this phone (they are saved to your account and sent to your emergency contacts in an SOS), Emergency contacts said they are alerted before 112 is called (the phone calls 112 first), and Sign out said medical info stays on this phone (it does not).
 
 ## [2.0.0-alpha] - 2026-12-11
 
