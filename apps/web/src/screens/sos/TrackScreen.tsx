@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import { trackingApi } from '../../api/safety';
-import { mePin } from '../../components/map/pins';
+import { Icon } from '../../components/kaach';
+import { kaachPersonPin, mePin } from '../../components/map/pins';
 import { DeccanOnly } from '../../components/Themed';
 import { isMedical, useHelpNearby } from '../../features/help';
 import { kmText } from '../../features/places';
@@ -106,6 +107,8 @@ export default function TrackScreen() {
           ? `Updated ${ago(now - fix.ts)}${fix.acc ? ` · ±${Math.round(fix.acc)} m` : ''}`
           : 'Their phone will send its location as soon as it has a GPS fix.';
 
+  const shownSub = stale ? `No update for ${ago(now - fix.ts).replace(' ago', '')}. They may have lost signal; this is their last known location.` : sub;
+
   const btn: React.CSSProperties = {
     flex: 1,
     height: 52,
@@ -138,7 +141,7 @@ export default function TrackScreen() {
             </p>
           )}
           <div className="k-track-end__row">
-            <a href="tel:112" className="k-btn k-sos">
+            <a href="tel:112" className="k-btn k-call">
               Call 112
             </a>
             {fix ? (
@@ -151,6 +154,63 @@ export default function TrackScreen() {
               </a>
             )}
           </div>
+        </div>
+      </div>
+    );
+
+  // Kaach (reference 4-3): waiting or live. Restyle only: the same state, words and buttons as the other themes.
+  if (theme === 'kaach')
+    return (
+      <div className="scr k-track">
+        {fix && (
+          <Suspense fallback={null}>
+            <MapCanvas
+              center={fix}
+              zoom={16}
+              markers={[{ key: 'them', lat: fix.lat, lng: fix.lng, html: kaachPersonPin('Their location'), title: 'Their location', z: 1000 }]}
+              view={{ key: `${fix.lat},${fix.lng}`, center: fix }}
+              attributionTop={150}
+              label="Live location map"
+            />
+          </Suspense>
+        )}
+        <div role="status" aria-live="polite" className="k-glass k-track__card k-track__card--top">
+          {state === 'live' ? (
+            <span className={`k-small k-track__state${stale ? '' : ' k-track__state--live'}`}>{stale ? 'No recent update' : 'Live'}</span>
+          ) : (
+            <span className="k-small k-muted">Pune Explorer safety</span>
+          )}
+          <h1>{title}</h1>
+          <p className="k-small k-muted">{shownSub}</p>
+        </div>
+        <div className="k-glass k-track__card k-track__card--low">
+          {hospital && (
+            <div className="k-track__hosp">
+              <span className="k-icon" aria-hidden="true">
+                <Icon name="hosp" />
+              </span>
+              <span className="k-row__text">
+                <b>Nearest hospital to them</b>
+                <span className="k-small k-muted" style={{ display: 'block' }}>
+                  {hospital.name}, {kmText(hospital.km)}
+                </span>
+              </span>
+            </div>
+          )}
+          <a href="tel:112" className="k-btn k-call">
+            <Icon name="phone" size={18} />
+            Call 112
+          </a>
+          {fix ? (
+            <a href={`https://www.google.com/maps/dir/?api=1&destination=${fix.lat},${fix.lng}`} target="_blank" rel="noreferrer" className="k-btn k-track__second">
+              Directions to them
+            </a>
+          ) : (
+            <a href="tel:108" className="k-btn k-track__second">
+              Ambulance 108
+            </a>
+          )}
+          <p className="k-small k-muted k-track__note">This page stops when they stop sharing or mark themselves safe.</p>
         </div>
       </div>
     );
@@ -182,7 +242,7 @@ export default function TrackScreen() {
         </div>
         <h1 style={{ margin: '4px 0 2px', fontFamily: 'var(--font-display)', fontSize: 30, fontWeight: 400, lineHeight: 1.05 }}>{title}</h1>
         <div style={{ fontSize: 13.5, opacity: 0.85 }}>
-          {stale ? `No update for ${ago(now - fix!.ts).replace(' ago', '')}. They may have lost signal; this is their last known location.` : sub}
+          {shownSub}
         </div>
       </div>
 

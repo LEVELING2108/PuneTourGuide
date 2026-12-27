@@ -31,6 +31,16 @@ export function kaachPlacePin(name: string, active: boolean, delay = 0) {
   );
 }
 
+/** Kaach live location: a drop in SOS red (this person asked for help) with its label on dark glass. */
+export function kaachPersonPin(label: string) {
+  return wrap(
+    'translate(-14px,-100%)',
+    `<div style="display:flex;align-items:center;gap:8px">` +
+      `<span style="width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#C8321C;border:2.5px solid #F7F8FA;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,0.5)"></span>` +
+      `<span style="padding:5px 10px;border-radius:10px;font:600 14px/1.2 'Mukta',sans-serif;white-space:nowrap;background:rgba(10,12,15,0.78);color:#F7F8FA">${esc(label)}</span></div>`
+  );
+}
+
 export type StopPinKind = 'done' | 'next' | 'weak' | 'later';
 
 /** Numbered route stop. */
