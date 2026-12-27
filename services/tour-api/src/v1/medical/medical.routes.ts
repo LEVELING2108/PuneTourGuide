@@ -3,7 +3,8 @@ import { z } from 'zod';
 import { handle, ok } from '../../lib/http';
 import { requireAuth, userId } from '../../middleware/requireAuth';
 import { input, validate } from '../../middleware/validate';
-import { BLOOD_GROUPS, medicalService, type MedicalInput } from './medical.service';
+import { BLOOD_GROUPS } from './medical.crypto';
+import { medicalService, type MedicalInput } from './medical.service';
 
 const router = Router();
 

@@ -91,6 +91,7 @@ const FORBIDDEN_KEYS = new Set(
     'medical',
     'medicalProfile',
     'bloodGroup',
+    'bloodGroupEnc',
     'allergies',
     'allergiesEnc',
     'medicines',

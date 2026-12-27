@@ -28,7 +28,7 @@ export const sosRepo = {
       select: {
         name: true,
         contacts: { select: { name: true, phone: true, isPrimary: true }, orderBy: [{ isPrimary: 'desc' }, { createdAt: 'asc' }] },
-        medical: { select: { bloodGroup: true, allergiesEnc: true, medicinesEnc: true, showOnLockScreen: true } },
+        medical: { select: { bloodGroup: true, bloodGroupEnc: true, allergiesEnc: true, medicinesEnc: true, showOnLockScreen: true } },
       },
     }),
 

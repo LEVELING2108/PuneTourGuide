@@ -40,6 +40,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Kaach forms: tapping a greyed-out main button (Sign up without the Terms ticked, First contact without a name) now says what is missing; before, nothing happened. Placeholder text is readable, fields stay inside their card at 320 px, and in Urdu, Sindhi and Kashmiri switches slide the right way and sizes like "5 KB" read in order.
 - Safety wording that was not true, in all 18 languages: Medical info said the details stay on this phone (they are saved to your account and sent to your emergency contacts in an SOS), Emergency contacts said they are alerted before 112 is called (the phone calls 112 first), and Sign out said medical info stays on this phone (it does not).
 
+### Security
+- Blood group is now encrypted in the database (AES-256-GCM) like allergies, medicines and notes. The API encrypts the ones already saved when it starts. The SOS alert and every screen show it as before.
+
 ## [2.0.0-alpha] - 2026-12-11
 
 Pune Explorer: PuneTourGuide merged with RoadSoS, rebuilt in TypeScript. Details are in the merged pull requests on GitHub.

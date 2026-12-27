@@ -287,7 +287,7 @@ model UserSavedPlace { userId Int; placeId Int; createdAt DateTime @default(now(
 model Stamp        { id Int @id @default(autoincrement()); userId Int; placeId Int; collectedAt DateTime @default(now())
                      @@unique([userId, placeId]) }
 model EmergencyContact { id Int @id @default(autoincrement()); userId Int; name String; relation String; phone String; isPrimary Boolean @default(false) }
-model MedicalProfile { userId Int @id; bloodGroup String?; allergiesEnc String?; medicinesEnc String?; notesEnc String?; showOnLockScreen Boolean @default(true) }
+model MedicalProfile { userId Int @id; bloodGroup String?; bloodGroupEnc String?; allergiesEnc String?; medicinesEnc String?; notesEnc String?; showOnLockScreen Boolean @default(true) }
 model RefreshToken { id String @id; userId Int; tokenHash String @unique; expiresAt DateTime; revokedAt DateTime? }
 model OtpCode      { id Int @id @default(autoincrement()); phone String; codeHash String; expiresAt DateTime; attempts Int @default(0); @@index([phone]) }
 model PasswordReset{ id Int @id @default(autoincrement()); userId Int; tokenHash String @unique; expiresAt DateTime; usedAt DateTime? }
@@ -305,7 +305,7 @@ model SosEvent     { id Int @id @default(autoincrement()); userId Int?; sessionI
 
 ### Sensitive data
 
-- Medical text fields are encrypted with **AES-256-GCM** before saving (`*Enc` columns); key in `MEDICAL_ENC_KEY`. Blood group stays plain because responders need it fast.
+- Every medical detail, blood group included, is encrypted with **AES-256-GCM** before saving (`*Enc` columns); key in `MEDICAL_ENC_KEY`. The server decrypts the blood group when it writes an SOS alert. `bloodGroup` is the old plain column: the API encrypts what is left in it when it starts and never writes to it again.
 - OTP codes, refresh tokens and reset tokens are stored only as **SHA-256 hashes**.
 - Phone numbers are masked in logs and API responses to other users.
 
@@ -515,7 +515,7 @@ CRUD on `/contacts` with max 5 and exactly one primary (setting a new primary cl
 
 ### 9.8 Medical info
 
-`PUT /medical` encrypts free-text fields before saving; `GET /medical` decrypts for the owner. During SOS the server attaches blood group and (if `showOnLockScreen`) a short summary to the alert. Nothing medical is cached in plain text on the server.
+`PUT /medical` encrypts every field (the blood group too) before saving; `GET /medical` decrypts for the owner. During SOS the server attaches blood group and (if `showOnLockScreen`) a short summary to the alert. Nothing medical is cached in plain text on the server.
 
 ### 9.9 Offline packs
 
