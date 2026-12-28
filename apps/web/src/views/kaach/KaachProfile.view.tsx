@@ -41,7 +41,7 @@ export default function KaachProfileView({ v }: { v: KaachProfileValues }) {
           {v.avatarUrl ? <img src={v.avatarUrl} alt="" /> : v.initials}
         </span>
         <span style={{ display: 'grid', gap: 2, minWidth: 0 }}>
-          <Title>{v.name}</Title>
+          <Title small>{v.name}</Title>
           <span className="k-on-photo">
             {v.levelName}
             {levelMr && (
@@ -91,18 +91,12 @@ export default function KaachProfileView({ v }: { v: KaachProfileValues }) {
         )}
       </section>
 
-      <div style={{ display: 'grid', gap: 'var(--k-2)' }}>
-        <div className="k-glass k-set">
-          <KRow icon="bookmark" title={t('profile.savedPlaces')} sub={v.savedText} href={v.savedHref} />
-        </div>
-        <div className="k-glass k-set">
-          <KRow icon="route" title={t('profile.tripHistory')} sub={v.tripsText} href={v.tripsHref} />
-        </div>
-        <div className="k-glass k-set">
-          <KRow icon="shield" title={t('profile.safetySettings')} sub={v.safetyText} href="/settings" />
-        </div>
+      <div className="k-glass k-set">
+        <KRow icon="bookmark" title={t('profile.savedPlaces')} sub={v.savedText} href={v.savedHref} />
+        <KRow icon="route" title={t('profile.tripHistory')} sub={v.tripsText} href={v.tripsHref} />
+        <KRow icon="shield" title={t('profile.safetySettings')} sub={v.safetyText} href="/settings" />
         {v.androidHref && (
-          <a href={v.androidHref} className="k-glass k-set k-row k-row--plain k-set__row" style={{ textDecoration: 'none' }}>
+          <a href={v.androidHref} className="k-row k-row--plain k-set__row">
             <span className="k-icon" aria-hidden="true">
               <Icon name="download" size={20} />
             </span>

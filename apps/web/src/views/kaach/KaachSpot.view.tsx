@@ -80,7 +80,7 @@ export default function KaachSpotView({ v }: { v: KaachSpotValues }) {
                       <Icon name="clock" size={18} />
                     </span>
                     <span className="k-row__text">
-                      <b>{t('spot.hours')}</b>
+                      <b>{sentence(t('spot.hours'))}</b>
                       {s.hours.map((h) => (
                         <span key={h} className="k-small k-muted" style={{ display: 'block' }}>
                           {h}

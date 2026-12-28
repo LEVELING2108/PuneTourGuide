@@ -65,7 +65,7 @@ export default function TripsScreen() {
               key: trip.id,
               href: `/profile/trips/${trip.id}`,
               lead: (
-                <span className="k-list__lead k-glass" aria-hidden="true">
+                <span className="k-list__lead" aria-hidden="true">
                   <span className="k-small k-muted">{t('trips.dayShort')}</span>
                   <b>{trip.dayNumber.toLocaleString(dateLocale())}</b>
                 </span>
