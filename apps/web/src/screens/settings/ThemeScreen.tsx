@@ -12,7 +12,7 @@ import { KaachThemeCard } from './KaachThemeCard';
 
 const CLASSIC_PRIMARY = '#0F4C42';
 const DECCAN_PRIMARY = '#7A1F4E';
-const KAACH_INK = '#0A0C0F';
+const KAACH_INK = '#0D0C10';
 
 /** App theme picker. "Apply" switches <html data-theme> and returns Home. */
 export default function ThemeScreen() {

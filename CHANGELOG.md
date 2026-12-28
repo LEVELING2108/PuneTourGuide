@@ -33,6 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Kaach SOS and live location (K6b): flat red SOS screens with no photo, blur or motion, and the dark live-location page. Restyle only: the countdown, the 112 call, the alert, live location, texting from the phone and cancelling work as before. "I'm safe" and "Call 112 now" stay in the same place when the countdown ends, so a late tap on "Call 112 now" cannot cancel the SOS. Every Kaach screen now has its own look. Classic and Deccan unchanged.
 - Kaach is no longer marked Beta in Settings → App theme. Classic stays the look new visitors see first.
 
+### Changed
+- Kaach base look, on every Kaach screen: clear glass with a lit edge instead of dark panels, warmer neutrals, lighter text, and green kept for icons and the buttons that ask for a tap. Background photos stay still, a screen settles once as it opens, and controls inside a panel no longer blur a second time. Text over photos still measures at least 4.5:1, with full glass and with Lighter glass. The SOS screen keeps its bold text. Classic and Deccan unchanged.
+
 ### Fixed
 - SOS, nearest hospital: a first SOS with no saved position kept saying "Finding the nearest hospital…", and an old saved position in another city could put a hospital there on the screen and in the text to contacts. The search now uses the position the SOS just got. The 112 call, the alert and live location are unchanged.
 - Admin System page: a nightly job that only partly worked now says "Partly worked", not "Running".

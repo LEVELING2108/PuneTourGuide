@@ -46,12 +46,12 @@
 /* Kaach (design-kit/kaach): dark, photo-first. These values are what a screen without its own Kaach view
    falls back to (the Classic layout, dark): buttons are white with dark text, as Kaach's one main action. */
 [data-theme='kaach'] {
-  --bg: #0a0c0f;
-  --surface: #141a22;
-  --ink: #f7f8fa;
+  --bg: #0d0c10;
+  --surface: #1a1820;
+  --ink: #f8f5f0;
   --muted: #a9b0ba;
   --line: #2a313b;
-  --primary: #f7f8fa;
+  --primary: #f8f5f0;
   --primary-strong: #dce3ee;
   --gold: #e8a23a;
   --tile-1: #2a2420;
@@ -62,7 +62,7 @@
   --font-accent: 'Mukta', 'Mukta Vaani', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', 'Noto Naskh Arabic', sans-serif;
   --backdrop: #050608;
   /* Dark map from the same OpenStreetMap tiles (kaach-map.css styles the controls) */
-  --map-bg: #0a0c0f;
+  --map-bg: #0d0c10;
   --map-tiles-filter: invert(1) hue-rotate(180deg) brightness(0.82) contrast(0.92) saturate(0.35);
   color-scheme: dark;
 }

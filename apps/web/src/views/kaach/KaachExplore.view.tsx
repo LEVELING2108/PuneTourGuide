@@ -63,9 +63,9 @@ export default function KaachExploreView({ v }: ViewProps) {
             to="/plan"
             onClick={r.load}
             className="k-glass"
-            style={{ width: 236, borderRadius: 'var(--k-r-surface)', overflow: 'hidden', textDecoration: 'none' }}
+            style={{ width: 236, borderRadius: 'var(--k-r-surface)', textDecoration: 'none' }}
           >
-            <div aria-hidden="true" style={{ height: 96, backgroundImage: photoBackground(r.photo), backgroundSize: 'cover', backgroundPosition: 'center' }} />
+            <div aria-hidden="true" style={{ height: 96, borderRadius: '23px 23px 0 0', backgroundImage: photoBackground(r.photo), backgroundSize: 'cover', backgroundPosition: 'center' }} />
             <div style={{ padding: 'var(--k-2) var(--k-3) var(--k-3)', display: 'grid', gap: 2 }}>
               <b style={{ fontSize: 'var(--k-t-m)', lineHeight: 1.2 }}>{r.title}</b>
               <span className="k-small k-muted">{r.summary}</span>

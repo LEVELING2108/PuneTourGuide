@@ -22,11 +22,11 @@ export function placePin(name: string, active: boolean, shadow: string, delay = 
 
 /** Kaach place pin: a gold drop with the name on dark glass beside it; in your plan the label is white. */
 export function kaachPlacePin(name: string, active: boolean, delay = 0) {
-  const label = active ? 'background:#F7F8FA;color:#10151C' : 'background:rgba(10,12,15,0.78);color:#F7F8FA';
+  const label = active ? 'background:#F8F5F0;color:#16141A' : 'background:rgba(13,12,16,0.78);color:#F8F5F0';
   return wrap(
     'translate(-12px,-100%)',
     `<div class="pin" style="animation-delay:${delay}s;display:flex;align-items:center;gap:8px;cursor:pointer">` +
-      `<span style="width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#E8A23A;border:2.5px solid #F7F8FA;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,0.5)"></span>` +
+      `<span style="width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#E8A23A;border:2.5px solid #F8F5F0;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,0.5)"></span>` +
       `<span style="padding:5px 10px;border-radius:10px;font:600 14px/1.2 'Mukta',sans-serif;white-space:nowrap;${label}">${esc(name)}</span></div>`
   );
 }
@@ -36,8 +36,8 @@ export function kaachPersonPin(label: string) {
   return wrap(
     'translate(-14px,-100%)',
     `<div style="display:flex;align-items:center;gap:8px">` +
-      `<span style="width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#C8321C;border:2.5px solid #F7F8FA;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,0.5)"></span>` +
-      `<span style="padding:5px 10px;border-radius:10px;font:600 14px/1.2 'Mukta',sans-serif;white-space:nowrap;background:rgba(10,12,15,0.78);color:#F7F8FA">${esc(label)}</span></div>`
+      `<span style="width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#C8321C;border:2.5px solid #F8F5F0;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,0.5)"></span>` +
+      `<span style="padding:5px 10px;border-radius:10px;font:600 14px/1.2 'Mukta',sans-serif;white-space:nowrap;background:rgba(13,12,16,0.78);color:#F8F5F0">${esc(label)}</span></div>`
   );
 }
 

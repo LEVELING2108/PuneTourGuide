@@ -24,11 +24,11 @@ export function KaachThemeCard({ checked, onPick, bd, ring, shadow }: { checked:
       >
         <div
           aria-hidden="true"
-          style={{ position: 'relative', height: '112px', borderRadius: '14px', overflow: 'hidden', background: `#0A0C0F url(${PHOTOS.wada.webp}) ${PHOTOS.wada.position} / cover no-repeat` }}
+          style={{ position: 'relative', height: '112px', borderRadius: '14px', overflow: 'hidden', background: `#0D0C10 url(${PHOTOS.wada.webp}) ${PHOTOS.wada.position} / cover no-repeat` }}
         >
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,15,0) 30%, rgba(10,12,15,0.7) 100%)' }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(13,12,16,0) 30%, rgba(13,12,16,0.7) 100%)' }} />
           <div
-            style={{ position: 'absolute', insetInline: '10px', bottom: '10px', padding: '8px 12px', borderRadius: '14px', background: 'rgba(20,26,34,0.62)', border: '1px solid rgba(255,255,255,0.14)', color: '#F7F8FA', fontFamily: "'Mukta', sans-serif", lineHeight: 1.15 }}
+            style={{ position: 'absolute', insetInline: '10px', bottom: '10px', padding: '8px 12px', borderRadius: '14px', background: 'rgba(20,26,34,0.62)', border: '1px solid rgba(255,255,255,0.14)', color: '#F8F5F0', fontFamily: "'Mukta', sans-serif", lineHeight: 1.15 }}
           >
             <div style={{ fontSize: '15px', fontWeight: 600 }}>Shaniwar Wada</div>
             <div lang="mr" style={{ fontSize: '12px', color: '#A9B0BA' }}>शनिवार वाडा</div>
