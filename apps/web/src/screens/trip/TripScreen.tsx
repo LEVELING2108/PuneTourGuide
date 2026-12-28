@@ -21,7 +21,7 @@ import { googleDirectionsUrl } from '../../lib/googleMaps';
 import { durText } from '../../lib/geo';
 import { useFlash } from '../../lib/useFlash';
 import { useTheme } from '../../stores/theme';
-import { photoForKind } from '../../components/kaach';
+import { placeBackdrop } from '../../components/kaach';
 import { useProfileSummary } from '../../features/profile';
 import KaachTripView, { type KaachTripValues } from '../../views/kaach/KaachTrip.view';
 import { sentence } from '../../views/kaach/text';
@@ -212,7 +212,7 @@ export default function TripScreen() {
         {sheet}
       </>
     ),
-    photo: photoForKind(next?.place.kind, next?.place.category),
+    photo: next ? placeBackdrop(next.place) : 'wada',
   };
   const kLoading = <KaachTripView v={{ ...kBase, state: 'loading' }} />;
 

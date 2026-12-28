@@ -16,7 +16,7 @@
 :where([data-theme="kaach"]) body { overflow-x: clip; }
 /* Tailwind preflight already does this app-wide; repeated here so the kit also works on its own */
 :where([data-theme="kaach"]) :is(.k-screen, .k-screen *, .k-tabs, .k-tabs *, .k-toast) { box-sizing: border-box; }
-:where([data-theme="kaach"]) :is(.k-btn, .k-chip, .k-sos-btn, .k-tile, .k-switch, .k-seg button) { font-family: inherit; }
+:where([data-theme="kaach"]) :is(.k-btn, .k-chip, .k-sos-btn, .k-tile, .k-switch, .k-link, .k-seg button) { font-family: inherit; }
 
 /* ── Photo screen: photo, scrim, content ─────────────────────────── */
 :where([data-theme="kaach"]) .k-screen { position: relative; min-height: 100dvh; overflow: hidden; isolation: isolate; background: var(--k-night); }
@@ -24,6 +24,7 @@
 :where([data-theme="kaach"]) .k-scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(180deg, var(--k-scrim-top), var(--k-scrim-mid) 30%, var(--k-scrim-mid) 55%, var(--k-scrim-low)); }
 :where([data-theme="kaach"]) .k-scrim--sheet { background: linear-gradient(180deg, var(--k-scrim-top) 12%, var(--k-scrim-none) 42%, var(--k-scrim-low)); }
+:where([data-theme="kaach"]) .k-scrim--head { background: linear-gradient(180deg, var(--k-scrim-top) 24%, var(--k-scrim-none) 46%, var(--k-scrim-low)); }
 :where([data-theme="kaach"]) .k-scrim--flat { background: var(--k-scrim-flat); }
 :where([data-theme="kaach"]) .k-screen--sos { background: linear-gradient(180deg, var(--k-sos-top), var(--k-sos-deep)); }
 

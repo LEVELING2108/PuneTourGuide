@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router';
 import { usersApi } from '../../api/auth';
 import { miscApi } from '../../api/places';
 import type { PlanDay, Stop } from '../../api/itinerary';
-import { photoForKind, type PhotoKey } from '../../components/kaach';
+import { placePicture, type PhotoKey } from '../../components/kaach';
 import { Themed } from '../../components/Themed';
 import { useCurrentPosition, type Position } from '../../features/location';
 import { useOffline } from '../../features/offline';
@@ -141,8 +141,8 @@ export default function HomeScreen() {
     nextHref,
     route,
     status,
-    // Kaach: the next stop's photo by kind, and whether there is a plan to open
-    nextPhoto: s ? photoForKind(s.place.kind, s.place.category) : next?.day.stops.length ? 'parvati' : 'wada',
+    // Kaach: the next stop's own photo or an icon for its kind, and whether there is a plan to open
+    nextPicture: s ? placePicture(s.place) : { photo: next?.day.stops.length ? ('parvati' as const) : ('wada' as const) },
     hasPlan: !!next?.day.stops.length,
     // Kaach (reference 6-1): a shimmering card while the plan loads, instead of "Start your day" for a moment
     planLoading: loggedIn && plan.isPending,

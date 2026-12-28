@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { ButtonLink, Icon, Segmented, Title, photoBackground, type PhotoKey } from '../../components/kaach';
+import { ButtonLink, Icon, PlaceThumb, Segmented, Title, type IconName, type PhotoKey } from '../../components/kaach';
 import type { ViewProps } from '../types';
 import { useMarathiLine } from './marathiLine';
 import { KaachSos, KaachTabs } from './shell';
 import { growFrom } from './text';
 
-type PlaceRowV = { key: number; name: string; href: string; meta: string; photo: PhotoKey };
+type PlaceRowV = { key: number; name: string; href: string; meta: string; photo: PhotoKey | null; icon?: IconName };
 type HelpRowV = { key: string; name: string; meta: string; medical: boolean; callHref: string; callLabel: string; isCall: boolean };
 type Layer = 'places' | 'route' | 'help';
 
@@ -65,7 +65,7 @@ export default function KaachMapView({ v }: ViewProps) {
               {v.noPlaces && <p className="k-muted">{t('map.noPlaces')}</p>}
               {placeRows.map((r) => (
                 <Link key={r.key} to={r.href} viewTransition onClick={growFrom(r.key)} className="k-row k-row--plain">
-                  <div className="k-thumb" style={{ width: 46, height: 46, backgroundImage: photoBackground(r.photo) }} aria-hidden="true" />
+                  <PlaceThumb photo={r.photo} icon={r.icon} />
                   <span className="k-row__text">
                     <b>{r.name}</b>
                     <span className="k-small k-muted">{r.meta}</span>

@@ -6,7 +6,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { routingApi, type RouteStep, type TravelMode } from '../../api/routing';
 import type { MapView } from '../../components/map/MapCanvas';
 import { destinationPin, kaachPlacePin, mePin } from '../../components/map/pins';
-import { photoForKind } from '../../components/kaach';
+import { placePicture } from '../../components/kaach';
 import { Themed } from '../../components/Themed';
 import { ArrivalSheet } from '../../components/TripArrival';
 import { useTripWatch } from '../../features/tripWatch';
@@ -249,7 +249,7 @@ export default function NavigationScreen() {
     infoDot: liveTrip ? '#2FA58A' : '#C8321C',
     // Kaach bottom card: the destination's photo, time and distance left
     destName: dest?.name ?? '',
-    destPhoto: photoForKind(place.data?.kind, place.data?.category),
+    destPicture: placePicture(place.data),
     kFacts: r && me && !arrived ? [eta, distText(remaining)] : [],
     kLive: !!liveTrip,
     endHref: inTrip ? '/trip' : '/plan',

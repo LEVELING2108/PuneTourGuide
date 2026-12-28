@@ -8,7 +8,7 @@ import { placeLabel, placeTone } from '../../features/places';
 import { byMonth, categoryText, visitDate } from '../../features/visited';
 import { useTheme } from '../../stores/theme';
 import KaachListView from '../../views/kaach/KaachList.view';
-import { photoForKind } from '../../components/kaach';
+import { placePicture } from '../../components/kaach';
 
 const css = `
 @keyframes visited-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -68,7 +68,7 @@ export default function VisitedScreen() {
               key: s.placeId,
               href: `/place/${s.placeId}`,
               placeId: s.placeId,
-              photo: photoForKind(s.kind, s.category),
+              ...placePicture(s),
               name: s.name,
               lines: [[placeLabel(s), s.area, visitDate(s.collectedAt)].filter(Boolean).join(' · ')],
               end: `+${s.xp} XP`,

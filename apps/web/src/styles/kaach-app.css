@@ -109,6 +109,78 @@
   scroll-snap-align: start;
 }
 
+/* One panel of rows with thin dividers, instead of a box for each row */
+[data-theme='kaach'] .k-rows {
+  list-style: none;
+  margin: 0;
+  padding: var(--k-1) 0;
+  border-radius: var(--k-r-surface);
+}
+[data-theme='kaach'] .k-rows > .k-row {
+  position: relative;
+  border-radius: 0;
+  padding: 10px var(--k-2) 10px var(--k-4);
+  padding-inline: var(--k-4) var(--k-2);
+}
+[data-theme='kaach'] .k-rows > .k-row + .k-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 74px var(--k-4);
+  height: 1px;
+  background: var(--k-glass-edge);
+}
+[data-theme='kaach'] .k-day--trip > .k-row + .k-row::before {
+  inset-inline-start: 60px;
+}
+[data-theme='kaach'] .k-rows .k-tile {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+[data-theme='kaach'] .k-cells {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+[data-theme='kaach'] .k-cells > .k-row {
+  border-radius: 0;
+  padding: var(--k-3);
+}
+[data-theme='kaach'] .k-cells > :nth-child(even) {
+  border-inline-start: 1px solid var(--k-glass-edge);
+}
+[data-theme='kaach'] :is(.k-cells > :nth-child(n + 3), .k-rows > .k-cells__foot) {
+  border-top: 1px solid var(--k-glass-edge);
+}
+[data-theme='kaach'] .k-rows > .k-cells__foot {
+  padding: var(--k-3) var(--k-4);
+}
+[data-theme='kaach'] .k-thumb--icon {
+  display: grid;
+  place-items: center;
+  background-color: var(--k-glass);
+  color: var(--k-paper-2);
+}
+/* Facts: every fact starts with a hairline, and the ones at the start of a line are cut off with the edge */
+[data-theme='kaach'] .k-facts {
+  display: block;
+  overflow: hidden;
+}
+[data-theme='kaach'] .k-facts > span {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 2px;
+  margin-inline-start: calc(-1 * var(--k-2) - 1px);
+}
+[data-theme='kaach'] .k-facts > span > span {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-inline: var(--k-2);
+  border-inline-start: 1px solid var(--k-paper-3);
+  line-height: 1.3;
+}
+
 /* Section heading with a link on the other side */
 [data-theme='kaach'] .k-head {
   display: flex;
@@ -258,15 +330,85 @@
   display: grid;
   gap: var(--k-2);
 }
-[data-theme='kaach'] .k-plan__stop {
-  padding-inline-end: var(--k-2);
-  gap: var(--k-2);
+/* The day's line: gold, from stop to stop behind the pictures. Solid once you've been, fainter for what is left */
+[data-theme='kaach'] .k-day {
+  --line-at: 38px; /* the middle of a 46 px picture, 16 px in */
 }
-[data-theme='kaach'] .k-plan__stop--next {
-  border-color: rgba(248, 245, 240, 0.85);
+[data-theme='kaach'] .k-day--trip {
+  --line-at: 31px;
 }
-[data-theme='kaach'] .k-plan__stop--done .k-plan__main {
-  opacity: 0.75;
+[data-theme='kaach'] .k-day > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset-inline-start: var(--line-at);
+  top: 50%;
+  height: 100%;
+  width: 2px;
+  background: var(--k-route);
+  opacity: 0.45;
+}
+[data-theme='kaach'] .k-day > .k-plan__stop--done:not(:last-child)::after {
+  opacity: 1;
+}
+[data-theme='kaach'] .k-day :is(.k-thumb, .k-day__no) {
+  position: relative;
+  z-index: 1;
+}
+[data-theme='kaach'] .k-day .k-thumb--icon,
+[data-theme='kaach'] .k-day__no {
+  background-color: #2a2730; /* solid, so the line passes behind */
+}
+[data-theme='kaach'] .k-day__no {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: var(--k-t-s);
+  font-weight: 500;
+}
+[data-theme='kaach'] .k-plan__stop--done .k-day__no {
+  background: var(--k-route);
+  color: var(--k-ink);
+}
+[data-theme='kaach'] .k-plan__stop--next :is(.k-thumb, .k-day__no) {
+  outline: 2px solid var(--k-route);
+  outline-offset: 2px;
+}
+[data-theme='kaach'] .k-plan__stop.k-plan__stop {
+  gap: 0;
+  padding-block: var(--k-2);
+  padding-inline-end: 2px; /* the round buttons are 44 px wide with room inside */
+}
+/* Its empty edge may lie over the text column, so long names keep one line and the button stays 44 px */
+[data-theme='kaach'] .k-plan__stop .k-tile:not(:last-child) {
+  margin-inline-start: -8px;
+}
+[data-theme='kaach'] .k-tick {
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--k-paper-3);
+  border-radius: 50%;
+}
+[data-theme='kaach'] .k-tick--on {
+  border-color: var(--k-route);
+  background: var(--k-route);
+  color: var(--k-ink);
+}
+/* Start day: pinned above the tab bar */
+[data-theme='kaach'] .k-plan__cta {
+  bottom: calc(var(--sab) + 100px);
+}
+[data-theme='kaach'] .k-plan__cta::before {
+  inset: 24px -18px calc(-100px - var(--sab));
+}
+[data-theme='kaach'] .k-plan__room {
+  height: 52px;
 }
 [data-theme='kaach'] .k-plan__main {
   flex: 1;
@@ -292,12 +434,15 @@
   justify-content: space-between;
   text-align: start;
   height: auto;
-  min-height: 60px;
+  min-height: 52px;
   padding-block: var(--k-2);
+  white-space: normal;
 }
 [data-theme='kaach'] .k-plan__start > span {
-  display: grid;
-  gap: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--k-2);
 }
 
 /* ── Sheets (reference 3-2) and the arrival card (3-5) ── */

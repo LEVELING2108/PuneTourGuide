@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { Stop } from '../api/itinerary';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../stores/theme';
-import { Icon, photoBackground, photoForKind } from './kaach';
+import { Icon, PlaceThumb, placePicture } from './kaach';
 import { Sheet } from './Sheet';
 
 /** "You've arrived at Shaniwar Wada. Mark visited (+40 XP)?" The sheet's Cancel means "not yet". */
@@ -35,7 +35,7 @@ function KaachArrival({ stop, onVisit, onLater }: { stop: Stop; onVisit: () => v
   return (
     <div className="k-sheet-backdrop k-sheet-backdrop--center" onClick={onLater}>
       <div className="k-glass k-frost k-arrive" role="dialog" aria-modal="true" aria-labelledby="arrive-title" onClick={(e) => e.stopPropagation()}>
-        <div className="k-thumb" aria-hidden="true" style={{ width: 84, height: 84, borderRadius: 22, backgroundImage: photoBackground(photoForKind(stop.place.kind, stop.place.category)) }} />
+        <PlaceThumb {...placePicture(stop.place)} size={84} style={{ borderRadius: 22 }} />
         <h2 id="arrive-title" className="k-title k-title--sm" style={{ margin: 0 }}>
           {t('trip.arrivedTitle', { name: stop.place.name })}
         </h2>

@@ -1,11 +1,13 @@
 /* Photo screens, glass panels and titles. */
 import type { CSSProperties, ElementType, ReactNode } from 'react';
 import { heroStyle, placePhotoName } from './transition';
-import type { PhotoKey } from './photos';
+import { Icon, type IconName } from './icons';
+import { photoBackground, type PhotoKey } from './photos';
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ');
 
-export type Scrim = 'default' | 'sheet' | 'flat';
+/** `sheet`: clear photo above a sheet · `head`: the same, with a title at the top · `flat`: evenly dark */
+export type Scrim = 'default' | 'sheet' | 'head' | 'flat';
 
 export interface PhotoScreenProps {
   /** Omit for plain night screens. SOS screens use `sos` instead: they never show a photo. */
@@ -70,17 +72,27 @@ export function Title({ children, mr, as: Tag = 'h1', small }: { children: React
   );
 }
 
-/** Join short facts with hairlines instead of " · ". */
+/** A place in a list: its own photo, or an icon for its kind when we have none of it. */
+export function PlaceThumb({ photo, icon = 'heritage', size = 46, style, children }: { photo?: PhotoKey | null; icon?: IconName; size?: number; style?: CSSProperties; children?: ReactNode }) {
+  return (
+    <div className={cx('k-thumb', !photo && 'k-thumb--icon')} aria-hidden="true" style={{ width: size, height: size, ...(photo ? { backgroundImage: photoBackground(photo) } : {}), ...style }}>
+      {children ?? (!photo && <Icon name={icon} size={Math.round(size * 0.43)} strokeWidth={1.75} />)}
+    </div>
+  );
+}
+
+/** Join short facts with hairlines instead of " · ". A line that wraps never ends or starts with a hairline (kaach-app.css). */
 export function Facts({ items }: { items: ReactNode[] }) {
   return (
-    <span className="k-small k-muted">
-      {items.map((it, i) => (
-        <span key={i}>
-          {i > 0 && <i className="k-sep" aria-hidden="true" />}
-          {/* "5 KB" and "3 hospitals" each keep their own direction inside Urdu, Sindhi and Kashmiri */}
-          <bdi>{it}</bdi>
-        </span>
-      ))}
+    <span className="k-facts k-small k-muted">
+      <span>
+        {items.map((it, i) => (
+          <span key={i}>
+            {/* "5 KB" and "3 hospitals" each keep their own direction inside Urdu, Sindhi and Kashmiri */}
+            <bdi>{it}</bdi>
+          </span>
+        ))}
+      </span>
     </span>
   );
 }

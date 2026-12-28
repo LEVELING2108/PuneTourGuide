@@ -7,7 +7,7 @@ import { googlePhotoUrl, type Spot } from '../../api/google';
 import { photoCredit, ratingText, useGoogleNearby, useGooglePlace } from '../../features/googlePlaces';
 import { useConfirm } from '../../components/Confirm';
 import { useDayPicker } from '../../components/DayPicker';
-import { ButtonLink, photoForKind } from '../../components/kaach';
+import { ButtonLink, placeBackdrop } from '../../components/kaach';
 import { Themed } from '../../components/Themed';
 import { nearParam, useCurrentPosition } from '../../features/location';
 import { kmText, placeLabel, placeTone, shortKmText, travelText, useMarkVisited, useNearby, usePlace, useReportPlace, useRequireLogin, useTogglePlan, useToggleSave } from '../../features/places';
@@ -171,9 +171,10 @@ export default function PlaceScreen() {
       }
     },
     kicker: d ? [placeLabel(d), d.area].filter(Boolean).join(' · ').toUpperCase() : '',
-    // Kaach: sentence case kicker, the kit photo by kind (when Google has none) and the id for the photo transition
+    // Kaach: sentence case kicker, its kit photo, or a general one of Pune (when Google has none) and the id for the photo transition
     kickerText: d ? [placeLabel(d), d.area].filter(Boolean).join(', ') : '',
-    kaachPhoto: photoForKind(d?.kind, d?.category),
+    kaachPhoto: placeBackdrop(d),
+    inPlan,
     placeId,
     questCount: gn?.sideQuests.length ?? 0,
     foodCount: gn?.food.length || (nearby.data?.food.length ?? 0),

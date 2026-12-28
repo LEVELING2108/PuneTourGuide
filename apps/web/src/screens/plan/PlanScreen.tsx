@@ -7,7 +7,7 @@ import i18n, { isRtl, weekdayText } from '../../i18n';
 import type { Stop } from '../../api/itinerary';
 import { useConfirm } from '../../components/Confirm';
 import { Themed } from '../../components/Themed';
-import { photoForKind } from '../../components/kaach';
+import { placePicture } from '../../components/kaach';
 import { useAccountRequired } from '../../features/account';
 import { useContacts } from '../../features/contacts';
 import { kmText, placeTone, usePlan, useRoutes } from '../../features/places';
@@ -86,9 +86,9 @@ export default function PlanScreen() {
       time: deccan ? clock : s.time,
       ampm,
       no: String(i + 1).padStart(2, '0'),
-      // Kaach card: kit photo by kind, "Stop 2", the next stop highlighted
+      // Kaach card: its own photo or an icon for its kind, "Stop 2", the next stop highlighted
       placeId: s.place.id,
-      photo: photoForKind(s.place.kind, s.place.category),
+      ...placePicture(s.place),
       stopText: `${sentence(t('plan.stop'))} ${i + 1}`,
       kLine: d ? `${t('common.done')} · +${s.place.xp} XP` : helpLine(s),
       next: i === nextIdx,

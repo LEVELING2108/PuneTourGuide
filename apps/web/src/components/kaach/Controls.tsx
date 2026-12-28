@@ -4,6 +4,15 @@ import { Link, NavLink } from 'react-router';
 import { Icon, type IconName } from './icons';
 import { KAACH_TABS, type TabItem } from './tabs';
 
+/** Done or not, as a round tick box: a shape and not only a colour. Put it inside the button that toggles it. */
+export function Tick({ on }: { on: boolean }) {
+  return (
+    <span className={cx('k-tick', on && 'k-tick--on')} aria-hidden="true">
+      {on && <Icon name="check" size={14} strokeWidth={2.5} />}
+    </span>
+  );
+}
+
 /** main = solid white (ONE per screen) · second = clear glass · sos = red (SOS flow only) · done = green · onSos = white on red */
 export type ButtonVariant = 'main' | 'second' | 'sos' | 'done' | 'onSos';
 

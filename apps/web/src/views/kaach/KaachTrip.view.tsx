@@ -129,7 +129,7 @@ export default function KaachTripView({ v }: { v: KaachTripValues }) {
 
   const second = v.nextName ? mr.place({ name: v.nextName, nameMr: v.nextNameMr }) : null;
   return (
-    <KaachScreen name="Trip" photo={v.photo} scrim="sheet" tabs={false} footer={footer}>
+    <KaachScreen name="Trip" photo={v.photo} scrim="head" tabs={false} footer={footer}>
       <div className="k-app__top" style={{ gap: 'var(--k-2)' }}>
         <Link to="/plan" className="k-tile k-glass" aria-label={t('trip.back')}>
           <Icon name="back" size={20} />
@@ -265,13 +265,13 @@ export default function KaachTripView({ v }: { v: KaachTripValues }) {
         <b id="k-trip-today" className="k-small k-on-photo">
           {v.todayLabel}
         </b>
-        <ol className="k-plan">
+        <ol className="k-glass k-rows k-day k-day--trip">
           {v.stops?.map((s, i) => (
-            <li key={s.key} className={`k-row k-glass${s.next ? ' k-plan__stop--next' : ''}`} style={{ opacity: s.done || s.skipped ? 0.6 : 1 }}>
-              <span className={`k-tile k-glass${s.done ? ' k-done' : ''}`} aria-hidden="true" style={{ width: 32, height: 32 }}>
-                {s.done ? <Icon name="check" size={14} /> : i + 1}
+            <li key={s.key} className={`k-row${s.next ? ' k-plan__stop--next' : ''}${s.done ? ' k-plan__stop--done' : ''}`}>
+              <span className="k-day__no" aria-hidden="true">
+                {s.done ? <Icon name="check" size={14} strokeWidth={2.5} /> : i + 1}
               </span>
-              <span className="k-row__text">
+              <span className={`k-row__text${s.done || s.skipped ? ' k-muted' : ''}`}>
                 <b style={{ textDecoration: s.skipped ? 'line-through' : undefined }}>{s.name}</b>
                 <span className="k-small k-muted">{s.sub}</span>
               </span>

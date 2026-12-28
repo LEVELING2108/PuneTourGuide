@@ -11,8 +11,8 @@ import { sentence } from './text';
 const toNearby = () => document.getElementById('k-nearby')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
 /**
- * Kaach Place (design-kit/kaach reference 2-6): the place's photo (Google's when there is one, else the kit photo for
- * its kind) with a frosted sheet: name with its Marathi line, hours, entry and visit, help nearby and the two actions.
+ * Kaach Place (design-kit/kaach reference 2-6): the place's photo (Google's when there is one, else its kit photo or
+ * a general one of Pune) with a frosted sheet: name with its Marathi line, hours, entry and visit, help nearby and the two actions.
  */
 export default function KaachPlaceView({ v }: ViewProps) {
   const { t } = useTranslation();
@@ -56,14 +56,16 @@ export default function KaachPlaceView({ v }: ViewProps) {
           <section className="k-glass k-frost k-sheet k-place__sheet" aria-labelledby="k-place-name">
             <div aria-hidden="true" className="k-place__handle" />
             {v.kickerText && <p className="k-small k-muted">{v.kickerText}</p>}
-            <h1 id="k-place-name" className="k-title k-title--sm" lang={title === v.name ? undefined : 'mr'}>
-              {title}
-            </h1>
-            {second && (
-              <p className="k-mr" lang={second === v.name ? 'en' : 'mr'}>
-                {second}
-              </p>
-            )}
+            <div>
+              <h1 id="k-place-name" className="k-title k-title--sm" lang={title === v.name ? undefined : 'mr'}>
+                {title}
+              </h1>
+              {second && (
+                <p className="k-mr" lang={second === v.name ? 'en' : 'mr'}>
+                  {second}
+                </p>
+              )}
+            </div>
             {v.ratingLine && <p className="k-small k-muted">{v.ratingLine}</p>}
 
             <div className="k-place__facts">
@@ -184,7 +186,7 @@ export default function KaachPlaceView({ v }: ViewProps) {
             {t('common.directions')}
           </ButtonLink>
           <Link to="/plan" onClick={v.addToPlan} className="k-btn k-glass k-main">
-            <Icon name="plus" size={18} />
+            <Icon name={v.inPlan ? 'check' : 'plus'} size={18} />
             {v.ctaLabel}
           </Link>
         </div>
