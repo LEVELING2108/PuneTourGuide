@@ -6,7 +6,7 @@ import { itineraryApi } from '../../api/itinerary';
 import { miscApi, type PlaceQuery } from '../../api/places';
 import { useConfirm } from '../../components/Confirm';
 import { useDayPicker } from '../../components/DayPicker';
-import { photoForKind, type PhotoKey } from '../../components/kaach';
+import { placePicture, type PhotoKey } from '../../components/kaach';
 import { Themed } from '../../components/Themed';
 import { nearParam, useCurrentPosition } from '../../features/location';
 import { useRouteOffer } from '../../features/routePacks';
@@ -107,8 +107,8 @@ export default function ExploreScreen() {
       key: pl.id,
       name: pl.name,
       ...row,
-      // Kaach row: kit photo by kind, short facts, open or closed when known
-      photo: photoForKind(pl.kind, pl.category),
+      // Kaach row: its own photo or an icon for its kind, short facts, open or closed when known
+      ...placePicture(pl),
       facts: row.meta.split(' · '),
       openText: pl.openNow === null ? null : t(pl.openNow ? 'common.openNow' : 'common.closedNow'),
       open: pl.openNow === true,

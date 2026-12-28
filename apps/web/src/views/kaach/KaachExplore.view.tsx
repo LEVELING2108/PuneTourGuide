@@ -1,7 +1,6 @@
-import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { Chip, Icon, Title, Toast, photoBackground, type PhotoKey } from '../../components/kaach';
+import { Chip, Facts, Icon, PlaceThumb, Title, Toast, photoBackground, type IconName, type PhotoKey } from '../../components/kaach';
 import type { ViewProps } from '../types';
 import { useMarathiLine } from './marathiLine';
 import { KaachScreen } from './shell';
@@ -14,7 +13,8 @@ type PlaceV = {
   key: number;
   name: string;
   href: string;
-  photo: PhotoKey;
+  photo: PhotoKey | null;
+  icon?: IconName;
   facts: string[];
   openText: string | null;
   open: boolean;
@@ -81,38 +81,34 @@ export default function KaachExploreView({ v }: ViewProps) {
           </b>
           <span className="k-small k-muted k-on-photo">{v.sortLabel}</span>
         </div>
-        {places.map((p) => (
-          <div key={p.key} className="k-row k-glass" style={{ paddingInlineEnd: 'var(--k-2)' }}>
-            <Link
-              to={p.href}
-              viewTransition
-              onClick={growFrom(p.key)}
-              style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 'var(--k-3)', textDecoration: 'none', minHeight: 52 }}
-            >
-              <div className="k-thumb" style={{ width: 46, height: 46, backgroundImage: photoBackground(p.photo) }} aria-hidden="true" />
-              <span className="k-row__text">
-                <b>{p.name}</b>
-                <span className="k-small k-muted">
-                  {[...p.facts, p.openText].filter(Boolean).map((f, i) => (
-                    <Fragment key={i}>
-                      {i > 0 && <i className="k-sep" aria-hidden="true" />}
-                      <span style={{ whiteSpace: 'nowrap', color: f === p.openText && p.open ? 'var(--k-ok-soft)' : undefined }}>{f}</span>
-                    </Fragment>
-                  ))}
-                </span>
-              </span>
-            </Link>
-            <button
-              type="button"
-              className={`k-tile k-glass ${p.added ? 'k-done' : 'k-main'}`}
-              aria-pressed={p.pressed === 'true'}
-              aria-label={p.addLabel}
-              onClick={p.toggle}
-            >
-              <Icon name={p.added ? 'check' : 'plus'} size={20} />
-            </button>
+        {places.length > 0 && (
+          <div className="k-glass k-rows">
+            {places.map((p) => (
+              <div key={p.key} className="k-row">
+                <Link
+                  to={p.href}
+                  viewTransition
+                  onClick={growFrom(p.key)}
+                  style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 'var(--k-3)', textDecoration: 'none', minHeight: 52 }}
+                >
+                  <PlaceThumb photo={p.photo} icon={p.icon} />
+                  <span className="k-row__text">
+                    <b>{p.name}</b>
+                    <Facts
+                      items={[
+                        ...p.facts.filter(Boolean),
+                        ...(p.openText ? [<span key="open" style={{ color: p.open ? 'var(--k-ok-soft)' : undefined }}>{p.openText}</span>] : []),
+                      ]}
+                    />
+                  </span>
+                </Link>
+                <button type="button" className={`k-tile${p.added ? ' k-muted' : ''}`} aria-pressed={p.pressed === 'true'} aria-label={p.addLabel} onClick={p.toggle}>
+                  <Icon name={p.added ? 'check' : 'plus'} size={20} />
+                </button>
+              </div>
+            ))}
           </div>
-        ))}
+        )}
         {v.empty && (
           <KaachStateCard
             icon="search"

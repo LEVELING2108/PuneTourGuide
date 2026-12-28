@@ -40,6 +40,13 @@ const PATHS = {
   flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   route: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
   x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  fort: '<path d="M4 21V6h3v3h3V6h4v3h3V6h3v15z"/><path d="M10 21v-5h4v5"/>',
+  temple: '<path d="M12 2v3M8 11c0-4 4-6 4-6s4 2 4 6M5 21V11h14v10M3 21h18"/><path d="M10 21v-5h4v5"/>',
+  heritage: '<path d="M3 21h18M5 21V10M9.7 21V10M14.3 21V10M19 21V10M3 10l9-6 9 6z"/>',
+  food: '<path d="M4 12h16a8 8 0 0 1-16 0zM9 4v4M14 4v4"/>',
+  tree: '<path d="M12 21v-9M12 15a6 6 0 1 1 6-6 6 6 0 0 1-6 6z"/>',
+  hill: '<path d="m3 19 6-10 4 6 2.5-4L21 19z"/>',
+  water: '<path d="M3 9c3-2.5 6 2.5 9 0s6 2.5 9 0M3 15c3-2.5 6 2.5 9 0s6 2.5 9 0"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   eyeOff: '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
 } as const;

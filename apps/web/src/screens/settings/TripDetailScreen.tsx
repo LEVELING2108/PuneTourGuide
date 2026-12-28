@@ -13,7 +13,7 @@ import { durText } from '../../lib/geo';
 import { useFlash } from '../../lib/useFlash';
 import { useTheme } from '../../stores/theme';
 import KaachListView from '../../views/kaach/KaachList.view';
-import { photoForKind } from '../../components/kaach';
+import { placePicture } from '../../components/kaach';
 import { Button, Toast } from '../../components/kaach';
 import { sentence } from '../../views/kaach/text';
 
@@ -120,7 +120,7 @@ export default function TripDetailScreen() {
                       key: `${v.at}-${i}`,
                       href: v.placeId ? `/place/${v.placeId}` : undefined,
                       placeId: v.placeId ?? undefined,
-                      photo: photoForKind(null, v.category),
+                      ...placePicture(v),
                       name: v.name,
                       lines: [[visitTime(v.at), v.category ? kindText(v.category) : '', v.area].filter(Boolean).join(' · ')],
                       end: v.xp > 0 ? `+${v.xp} XP` : undefined,

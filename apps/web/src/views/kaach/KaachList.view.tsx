@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { ButtonLink, Icon, Title, photoBackground, type IconName, type PhotoKey } from '../../components/kaach';
+import { ButtonLink, Icon, Title, PlaceThumb, type IconName, type PhotoKey } from '../../components/kaach';
 import { KaachStateCard } from './KaachState';
 import { useMarathiLine } from './marathiLine';
 import { KaachScreen } from './shell';
@@ -14,7 +14,9 @@ export type KaachRow = {
   placeId?: number;
   /** A ready thumbnail (e.g. the place's Google photo), else the kit photo, else `lead` */
   thumb?: ReactNode;
-  photo?: PhotoKey;
+  photo?: PhotoKey | null;
+  /** Shown when the place has no kit photo of its own (`photo: null`) */
+  icon?: IconName;
   lead?: ReactNode;
   name: string;
   lines: string[];
@@ -84,7 +86,7 @@ export default function KaachListView({ v }: { v: KaachListValues }) {
               {g.rows.map((r) => {
                 const body = (
                   <>
-                    {r.thumb ?? (r.photo ? <div className="k-thumb" aria-hidden="true" style={{ width: 46, height: 46, backgroundImage: photoBackground(r.photo) }} /> : r.lead)}
+                    {r.thumb ?? (r.photo !== undefined ? <PlaceThumb photo={r.photo} icon={r.icon} /> : r.lead)}
                     <span className="k-row__text">
                       <b>{r.name}</b>
                       {r.lines.filter(Boolean).map((l, i) => (

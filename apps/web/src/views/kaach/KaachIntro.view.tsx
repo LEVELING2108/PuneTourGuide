@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { Icon, Title, photoBackground, type PhotoKey } from '../../components/kaach';
+import { Icon, PlaceThumb, Title, type IconName, type PhotoKey } from '../../components/kaach';
 import type { ViewProps } from '../types';
 import { useMarathiLine } from './marathiLine';
 import { KaachScreen } from './shell';
 
-type Place = { id: number; name: string; nameMr: string | null; label: string; photo: PhotoKey; href: string };
+type Place = { id: number; name: string; nameMr: string | null; label: string; photo: PhotoKey | null; icon?: IconName; href: string };
 type Lang = { id: string; label: string; english: string; on: boolean; pick: () => void };
 
 const SLIDES = [
@@ -70,7 +70,7 @@ export default function KaachIntroView({ v }: ViewProps) {
               <div className="k-intro__places">
                 {places.map((pl) => (
                   <Link key={pl.id} to={pl.href} className="k-row k-glass" onClick={v.done}>
-                    <div className="k-thumb" style={{ width: 46, height: 46, backgroundImage: photoBackground(pl.photo) }} aria-hidden="true" />
+                    <PlaceThumb photo={pl.photo} icon={pl.icon} />
                     <span className="k-row__text">
                       <b>{mr.placeTitle(pl)}</b>
                       <span className="k-small k-muted">{pl.label}</span>

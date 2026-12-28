@@ -92,6 +92,11 @@ describe('Kaach Plan', () => {
     expect(screen.getByRole('link', { name: /Lal Mahal/ })).toHaveAttribute('href', '/place/8');
     expect(container.querySelectorAll('.k-plan__stop--next')).toHaveLength(1);
     expect(container.querySelector('.k-plan__stop--next')?.textContent).toContain('Lal Mahal');
+    // One glass panel for the day, not one per stop; Start is pinned and the sharing line stays in the page
+    expect(container.querySelectorAll('.k-day.k-glass')).toHaveLength(1);
+    expect(container.querySelectorAll('.k-day .k-glass')).toHaveLength(0);
+    expect(container.querySelector('.k-app__body .k-plan__start')).toBeNull();
+    expect(container.querySelector('.k-app__body [role="status"]')).not.toBeNull();
     expect(screen.getByText('+10 XP today')).toBeInTheDocument();
     expect(container.querySelectorAll('.k-btn.k-main')).toHaveLength(1);
     fireEvent.click(screen.getByRole('button', { name: 'Mark Lal Mahal visited' }));

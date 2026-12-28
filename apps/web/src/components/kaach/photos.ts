@@ -1,6 +1,8 @@
 /* Kaach photo set. Copy assets/photos/ to apps/web/public/kaach/photos/ so these paths resolve.
  * `position` is the crop that keeps the subject above sheets and below the status bar on a 390×844 screen.
  */
+import type { IconName } from './icons';
+
 export type PhotoKey = 'wada' | 'fort' | 'mist' | 'parvati' | 'lal' | 'temple' | 'food' | 'night' | 'garden' | 'lake' | 'monsoon' | 'caves';
 
 export interface Photo {
@@ -37,27 +39,49 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
   caves: p('11-pataleshwar', 'Pataleshwar rock-cut caves'),
 };
 
-/** Fallback photo per place category/kind until places carry their own licensed photo. */
-const BY_KIND: Record<string, PhotoKey> = {
-  Wada: 'wada',
-  Heritage: 'wada',
-  Fort: 'fort',
-  Trek: 'mist',
-  Hill: 'parvati',
-  Temple: 'temple',
-  'Cave temple': 'caves',
-  Food: 'food',
-  'Food lane': 'food',
-  Garden: 'garden',
-  Lake: 'lake',
-  Nature: 'monsoon',
-  Museum: 'lal',
-  Palace: 'lal',
-  Market: 'night',
+/** The kit photos that really show one of our places, by its English name in the catalogue. */
+const OWN_PHOTO: Record<string, PhotoKey> = {
+  'Shaniwar Wada': 'wada',
+  'Lal Mahal': 'lal',
+  'Kasba Ganpati': 'temple',
+  'Sinhagad Fort': 'fort',
+  'Parvati Hill': 'parvati',
+  'Sarasbaug Ganpati': 'garden',
+  'Pataleshwar Cave Temple': 'caves',
+  'Laxmi Road food lane': 'night',
 };
 
-export function photoForKind(kind?: string | null, category?: string | null): PhotoKey {
-  return (kind && BY_KIND[kind]) || (category && BY_KIND[category]) || 'wada';
+const ICON_BY_KIND: Record<string, IconName> = {
+  Fort: 'fort',
+  Temple: 'temple',
+  'Cave temple': 'temple',
+  Food: 'food',
+  'Food lane': 'food',
+  Trek: 'hill',
+  Hill: 'hill',
+  Lake: 'water',
+  Garden: 'tree',
+  Nature: 'tree',
+  Market: 'map',
+};
+const OUTDOORS = ['Fort', 'Nature'];
+
+export type PlaceLike = { name?: string | null; kind?: string | null; category?: string | null } | null | undefined;
+
+/** For a list: the place's own photo, or null and an icon for its kind. Never another place's photo. */
+export function placePicture(place: PlaceLike): { photo: PhotoKey | null; icon: IconName } {
+  return {
+    photo: (place?.name && OWN_PHOTO[place.name]) || null,
+    icon: (place?.kind && ICON_BY_KIND[place.kind]) || (place?.category && ICON_BY_KIND[place.category]) || 'heritage',
+  };
+}
+
+/** For a whole screen behind a place: its own photo, or a general one of Pune (the ghats, a misal, the peths at night). */
+export function placeBackdrop(place: PlaceLike): PhotoKey {
+  const own = placePicture(place).photo;
+  if (own) return own;
+  const category = place?.category ?? '';
+  return category === 'Food' ? 'food' : OUTDOORS.includes(category) ? 'monsoon' : 'night';
 }
 
 /** CSS background-image for a photo (WebP; every browser the app supports reads it). JPEGs are kept for tools and docs. */
