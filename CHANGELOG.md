@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Kaach on small phones (320 px) with long words, such as Malayalam: buttons wrap instead of running off the screen, tab names fit, and 108, 100 and 1091 stay in view during the SOS countdown. The "Emergency contacts" title no longer runs off the screen in Classic and Deccan either.
 - Google's sign-in button no longer sits in a white box on the dark Kaach sign-in screens.
 - Kaach opens faster the first time: the twelve theme photos kept for offline use are fetched one at a time after the first screen has settled, and not at all on data saver.
+- Kaach landing page at puneexplorer.dev: the approved design with its moving photos, real screenshots of the Kaach app, and a look switch for Kaach, Deccan and Classic. A "Pause motion" button in the menu stops everything that moves (remembered on the device); sections off screen stand still, and a phone set to reduce motion shows the finished page. The wording, the Android download with its version and SHA-256, and the email form work as before.
 
 ### Security
 - Blood group is now encrypted in the database (AES-256-GCM) like allergies, medicines and notes. The API encrypts the ones already saved when it starts. The SOS alert and every screen show it as before.
