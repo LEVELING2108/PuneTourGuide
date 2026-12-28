@@ -35,7 +35,7 @@ describe('landing host', () => {
 
   it('keeps the download, the sign-up form and the pause button, with no inline script (the CSP blocks those)', async () => {
     const { text } = await get('/');
-    for (const id of ['apk', 'apk-meta', 'apk-sha', 'waitlist', 'waitlist-status', 'motion', 'look-img', 'look-text']) {
+    for (const id of ['apk', 'apk-meta', 'apk-sha', 'waitlist', 'waitlist-status', 'motion', 'planner', 'optimise', 'stage', 'look-screens', 'look-text']) {
       expect(text).toContain(`id="${id}"`);
     }
     expect(text).toContain('class="btn apk-dl" href="/android"');
