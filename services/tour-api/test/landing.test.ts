@@ -1,4 +1,5 @@
 import express from 'express';
+import { existsSync, readFileSync } from 'fs';
 import path from 'path';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
@@ -23,6 +24,22 @@ describe('landing host', () => {
     expect((await get('/styles.css')).status).toBe(200);
     expect((await get('/robots.txt')).status).toBe(200);
     expect((await get('/img/icon-192.png')).headers['cache-control']).toContain('max-age=604800');
+  });
+
+  it('has every image, font and script the page asks for', () => {
+    const text = ['index.html', 'styles.css', 'app.js'].map((f) => readFileSync(path.join(dir, f), 'utf8')).join('\n');
+    const asked = new Set(text.match(/\/(?:img|fonts)\/[\w./-]+\.\w+|\/(?:styles\.css|app\.js)/g));
+    expect(asked.size).toBeGreaterThan(20);
+    for (const file of asked) expect(existsSync(path.join(dir, file)), file).toBe(true);
+  });
+
+  it('keeps the download, the sign-up form and the pause button, with no inline script (the CSP blocks those)', async () => {
+    const { text } = await get('/');
+    for (const id of ['apk', 'apk-meta', 'apk-sha', 'waitlist', 'waitlist-status', 'motion', 'planner', 'optimise', 'stage', 'look-screens', 'look-text']) {
+      expect(text).toContain(`id="${id}"`);
+    }
+    expect(text).toContain('class="btn apk-dl" href="/android"');
+    expect(text).not.toMatch(/<script(?![^>]*(?:src=|application\/ld\+json))|\son\w+="/);
   });
 
   it('serves the bridge for old installs, and its offline SOS page', async () => {
