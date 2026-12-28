@@ -96,7 +96,7 @@ A travel guide for Pune where help is always one tap or one shake away, even off
 | :--- | :--- |
 | `apps/web/` | The app: React 19 + Vite + TypeScript PWA (installable, works offline with a service worker), Tailwind, TanStack Query, Zustand, Leaflet maps, i18next translations in `src/i18n/locales/` |
 | `apps/web/android/` | The Android app: the same web build in Capacitor 8, plus small Java plugins for live location in the background, Google sign-in (Credential Manager), the contact picker and the clipboard |
-| `apps/landing/` | The website at puneexplorer.dev: static HTML/CSS, served by the API on the main domain |
+| `apps/landing/` | The website at puneexplorer.dev: static HTML/CSS in the Kaach design, served by the API on the main domain |
 | `apps/admin/` | The admin console at admin.puneexplorer.dev (website only): React 19 + Vite, served by the API on its own host |
 | `services/tour-api/` | Express 5 + TypeScript API: places, plans, trip mode, accounts, SOS alerts, waitlist, Android update check. Zod validation, Prisma on PostgreSQL + PostGIS, Redis for shared rate limits and caches, BullMQ for the SMS queue, sharp for profile photos |
 | `services/safety/` | FastAPI service from RoadSoS: emergency-service lookup and live-location tracking over WebSockets |

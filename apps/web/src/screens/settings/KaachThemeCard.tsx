@@ -37,7 +37,7 @@ export function KaachThemeCard({ checked, onPick, bd, ring, shadow }: { checked:
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '0 4px' }}>
           <div style={{ flex: '1' }}>
             <div style={{ fontSize: '15.5px', fontWeight: '600', color: 'var(--ink)' }}>
-              {t('profile.kaach')} <span style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--muted)', border: '1px solid var(--line)', borderRadius: '8px', padding: '1px 6px', marginInlineStart: '4px' }}>{t('language.beta')}</span>
+              {t('profile.kaach')}
             </div>
             <div style={{ fontSize: '12.5px', color: 'var(--muted)' }}>{t('theme.kaachSub')}</div>
           </div>
