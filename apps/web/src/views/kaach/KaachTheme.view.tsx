@@ -19,9 +19,9 @@ export default function KaachThemeView({ v }: ViewProps) {
   const lighterGlass = useKaachStore((s) => s.lighterGlass);
   const setLighterGlass = useKaachStore((s) => s.setLighterGlass);
   const cards = [
-    { id: 'kaach', name: t('profile.kaach'), sub: t('theme.kaachSub'), beta: true, pick: v.pickKaach },
-    { id: 'deccan', name: t('profile.deccan'), sub: t('theme.deccanSub'), beta: false, pick: v.pickDeccan },
-    { id: 'classic', name: t('profile.classic'), sub: t('theme.classicSub'), beta: false, pick: v.pickClassic },
+    { id: 'kaach', name: t('profile.kaach'), sub: t('theme.kaachSub'), pick: v.pickKaach },
+    { id: 'deccan', name: t('profile.deccan'), sub: t('theme.deccanSub'), pick: v.pickDeccan },
+    { id: 'classic', name: t('profile.classic'), sub: t('theme.classicSub'), pick: v.pickClassic },
   ] as const;
 
   return (
@@ -55,10 +55,7 @@ export default function KaachThemeView({ v }: ViewProps) {
                 style={{ width: 64, height: 76, background: c.id === 'kaach' ? `url(${PHOTOS.wada.webp}) ${PHOTOS.wada.position} / cover no-repeat` : SWATCH[c.id] }}
               />
               <span className="k-row__text">
-                <b>
-                  {c.name}
-                  {c.beta && <span className="k-pill k-glass k-theme-card__beta">{t('language.beta')}</span>}
-                </b>
+                <b>{c.name}</b>
                 <span className="k-small k-muted">{c.sub}</span>
               </span>
               {on && <Icon name="check" size={22} />}
