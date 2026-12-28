@@ -743,11 +743,6 @@
   margin-inline-end: var(--k-2);
   flex-shrink: 0;
 }
-[data-theme='kaach'] .k-theme-card__beta {
-  height: 22px;
-  margin-inline-start: var(--k-2);
-  vertical-align: middle;
-}
 [data-theme='kaach'] .k-signout {
   min-height: calc(100% - 40px);
   display: grid;

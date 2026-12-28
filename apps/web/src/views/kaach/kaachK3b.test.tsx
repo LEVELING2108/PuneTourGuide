@@ -147,6 +147,7 @@ describe('Kaach Theme', () => {
     const v = values('kaach');
     const { container } = await show(<KaachThemeView v={v} />);
     expect(screen.getByRole('radio', { name: /Kaach/ })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.queryByText('Beta')).toBeNull();
     fireEvent.click(screen.getByRole('radio', { name: /Deccan/ }));
     expect(v.pickDeccan).toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'On' }));
