@@ -38,9 +38,9 @@ export default function KaachContactsView({ v }: ViewProps) {
       <Title mr={mr.fixed('deccan.contacts')}>{`${t('contacts.title1')} ${t('contacts.title2')}`}</Title>
       <p className="k-small k-on-photo">{v.countText}</p>
 
-      <div className="k-safe__list">
+      <div className="k-glass k-smoke k-rows">
         {(v.contacts as Contact[]).map((c) => (
-          <div key={c.key} className="k-row k-glass k-smoke k-safe__row">
+          <div key={c.key} className="k-row k-safe__row">
             <span className="k-icon k-safe__initial" aria-hidden="true">
               {c.initial}
             </span>
@@ -59,9 +59,9 @@ export default function KaachContactsView({ v }: ViewProps) {
             </Link>
           </div>
         ))}
-        {v.empty && <p className="k-glass k-smoke k-card">{t('contacts.empty')}</p>}
+        {v.empty && <p className="k-row">{t('contacts.empty')}</p>}
         {v.canAdd && (
-          <Link to="/settings/contacts/new" className="k-row k-glass k-smoke k-safe__row k-safe__add">
+          <Link to="/settings/contacts/new" className="k-row k-safe__row k-safe__add">
             <span className="k-icon" aria-hidden="true">
               <Icon name="plus" size={20} />
             </span>

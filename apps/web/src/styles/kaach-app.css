@@ -80,6 +80,7 @@
   background: none;
   font: inherit;
   font-size: var(--k-t-m);
+  text-overflow: ellipsis;
   color: var(--k-paper);
 }
 [data-theme='kaach'] .k-search input::placeholder {
@@ -109,6 +110,22 @@
   scroll-snap-align: start;
 }
 
+/* Icons and round buttons inside a panel stand on the glass itself */
+[data-theme='kaach'] .k-glass .k-icon:not(.k-safe__initial) {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: none;
+}
+[data-theme='kaach'] .k-list__act .k-tile[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+[data-theme='kaach'] .k-prof__avatar.k-glass {
+  background: var(--k-glass);
+}
+[data-theme='kaach'] .k-map__sheet .k-row .k-tile {
+  background: none;
+}
 /* One panel of rows with thin dividers, instead of a box for each row */
 [data-theme='kaach'] .k-rows {
   list-style: none;
@@ -694,7 +711,15 @@
   margin: var(--k-2) 0 0;
   font-weight: 500;
 }
+/* XP at the end of a row lines up with the divider; a button brings its own room */
+[data-theme='kaach'] .k-rows.k-list > .k-row {
+  padding-inline-end: var(--k-4);
+}
+[data-theme='kaach'] .k-rows.k-list > .k-list__act {
+  padding-inline-end: 2px;
+}
 [data-theme='kaach'] .k-list__lead {
+  background: var(--k-glass);
   width: 46px;
   height: 46px;
   flex-shrink: 0;
@@ -727,13 +752,17 @@
   padding: var(--k-1) var(--k-4);
   display: grid;
 }
+/* The panel's own edge is enough above its first row */
+[data-theme='kaach'] .k-set > .k-row--plain:first-child {
+  border-top: 0;
+}
 [data-theme='kaach'] .k-set__row {
   min-height: 64px;
   text-decoration: none;
   gap: var(--k-3);
 }
 [data-theme='kaach'] .k-set > .k-set__row + .k-set__row {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--k-glass-edge);
 }
 [data-theme='kaach'] .k-set__chev {
   margin-inline-start: auto;
@@ -747,7 +776,8 @@
 [data-theme='kaach'] .k-prof__head {
   align-items: center;
   gap: var(--k-4);
-  padding-inline-end: 96px; /* clear of the SOS button */
+  margin-top: 48px; /* below the SOS button, so the name has the whole width */
+  padding-inline-end: 0;
 }
 [data-theme='kaach'] .k-prof__avatar {
   width: 72px;
@@ -1581,8 +1611,8 @@
   overflow-wrap: anywhere;
 }
 [data-theme='kaach'] .k-safe__initial {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   font-weight: 500;
 }
@@ -1610,16 +1640,12 @@
   place-items: center;
   cursor: pointer;
 }
-[data-theme='kaach'] .k-safe__get {
-  margin-inline-end: var(--k-1);
-  background: var(--k-glass-2);
-}
 [data-theme='kaach'] .k-safe__act:disabled {
   opacity: 0.45;
   cursor: default;
 }
-[data-theme='kaach'] .k-safe__add {
-  border: 1px dashed var(--k-paper-3);
+[data-theme='kaach'] .k-safe__add .k-icon.k-icon {
+  width: 46px;
 }
 [data-theme='kaach'] .k-safe__test {
   margin-inline-start: auto;
@@ -1715,9 +1741,6 @@
   transform: translateX(-20px);
 }
 
-[data-theme='kaach'] .k-safe__add::after {
-  display: none;
-}
 /* ── SOS (references 4-1 and 4-2): flat red from the app's own SOS red, no photo, no blur, no motion ── */
 [data-theme='kaach'] .scr-kaach-SOS {
   width: 100%;
@@ -2094,18 +2117,27 @@
   min-width: 0;
   line-height: 1.15;
 }
+/* Narrow phones: the search hint gets the room its padding took */
+@media (max-width: 374px) {
+  [data-theme='kaach'] .k-search {
+    padding: 0 var(--k-3);
+  }
+  [data-theme='kaach'] .k-search input {
+    font-size: 15px;
+  }
+}
 @media (max-width: 359px) {
   [data-theme='kaach'] .k-app .k-tabs {
     inset-inline: var(--k-2);
   }
   [data-theme='kaach'] .k-app .k-tabs a {
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: -0.02em;
   }
   [data-theme='kaach'] .k-seg button {
     flex: 1 1 auto;
     padding-inline: 2px;
-    font-size: 11.5px;
+    font-size: 12px;
   }
   [data-theme='kaach'] .k-map__top .k-seg button {
     height: auto;

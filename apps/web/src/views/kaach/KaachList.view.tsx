@@ -82,7 +82,7 @@ export default function KaachListView({ v }: { v: KaachListValues }) {
         return (
           <section key={g.key} aria-label={g.heading} style={{ display: 'grid', gap: 'var(--k-2)' }}>
             {g.heading && <h2 className="k-small k-on-photo k-list__head">{g.heading}</h2>}
-            <List className="k-plan k-list">
+            <List className="k-glass k-rows k-list">
               {g.rows.map((r) => {
                 const body = (
                   <>
@@ -103,7 +103,7 @@ export default function KaachListView({ v }: { v: KaachListValues }) {
                   </>
                 );
                 return (
-                  <li key={r.key} className="k-row k-glass k-plan__stop">
+                  <li key={r.key} className={`k-row${r.action ? ' k-list__act' : ''}`}>
                     {r.href ? (
                       <Link to={r.href} viewTransition={!!r.placeId} onClick={r.placeId ? growFrom(r.placeId) : undefined} className="k-plan__main">
                         {body}
