@@ -43,7 +43,7 @@ export default function ContactsView({ v }: ViewProps) {
           <div style={{ fontSize: "12.5px", color: "var(--muted)" }}>{v.countText}</div>
         </div>
         <div className="rise d2" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "40px", fontWeight: "400", lineHeight: "1" }}>
+          <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "40px", fontWeight: "400", lineHeight: "1", overflowWrap: "anywhere" }}>
             {t('contacts.title1')}
             <br />
             <span style={{ fontStyle: "italic", color: "var(--primary)" }}>{t('contacts.title2')}</span>
