@@ -4,7 +4,7 @@ import { persist } from 'zustand/middleware';
 export type ThemeName = 'classic' | 'deccan' | 'kaach';
 
 /** Status bar / browser bar colour per theme (index.html starts with Classic). */
-const THEME_COLOR: Record<ThemeName, string> = { classic: '#0F4C42', deccan: '#7A1F4E', kaach: '#0A0C0F' };
+const THEME_COLOR: Record<ThemeName, string> = { classic: '#0F4C42', deccan: '#7A1F4E', kaach: '#0D0C10' };
 
 type ThemeState = {
   theme: ThemeName;

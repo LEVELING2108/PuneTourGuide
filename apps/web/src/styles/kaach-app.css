@@ -44,6 +44,17 @@
 :where([data-theme='kaach'] .k-app) a {
   color: inherit;
 }
+/* One settle as a screen opens. Movement only: fading a parent would switch the glass off while it runs */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme='kaach']:not([data-kaach-lite]) .k-app__body > * {
+    animation: k-settle 0.42s var(--k-ease-out);
+  }
+}
+@keyframes k-settle {
+  from {
+    translate: 0 10px;
+  }
+}
 /* The scrolling column must not squash its rows (chip and day strips) */
 [data-theme='kaach'] .k-app__body > * {
   flex-shrink: 0;
@@ -113,7 +124,7 @@
   display: inline-flex;
   align-items: center;
   font-size: var(--k-t-s);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--k-paper-2);
   text-decoration: none;
 }
@@ -252,7 +263,7 @@
   gap: var(--k-2);
 }
 [data-theme='kaach'] .k-plan__stop--next {
-  border-color: rgba(247, 248, 250, 0.85);
+  border-color: rgba(248, 245, 240, 0.85);
 }
 [data-theme='kaach'] .k-plan__stop--done .k-plan__main {
   opacity: 0.75;
@@ -296,7 +307,7 @@
   z-index: 20;
   display: flex;
   align-items: flex-end;
-  background: rgba(8, 10, 14, 0.55);
+  background: rgba(13, 12, 16, 0.55);
 }
 [data-theme='kaach'] .k-sheet-backdrop--center {
   align-items: center;
@@ -536,7 +547,7 @@
 /* ── Lists (references 5-2, 5-3) ── */
 [data-theme='kaach'] .k-list__head {
   margin: var(--k-2) 0 0;
-  font-weight: 600;
+  font-weight: 500;
 }
 [data-theme='kaach'] .k-list__lead {
   width: 46px;
@@ -601,7 +612,7 @@
   display: grid;
   place-items: center;
   font-size: 30px;
-  font-weight: 700;
+  font-weight: 500;
   overflow: hidden;
 }
 [data-theme='kaach'] .k-prof__avatar img {
@@ -791,10 +802,10 @@
   margin: 0;
   padding: var(--k-3) var(--k-4);
   border-radius: var(--k-r-control);
-  background: var(--k-ok-tint);
-  border: 1px solid var(--k-ok-edge);
+  background: var(--k-glass);
 }
 [data-theme='kaach'] .k-delete__note svg {
+  color: var(--k-ok-soft);
   flex-shrink: 0;
 }
 [data-theme='kaach'] .k-delete__cta {
@@ -828,7 +839,7 @@
   place-items: center;
   border-radius: 8px;
   font-size: var(--k-t-s);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--k-paper-2);
   text-decoration: none;
 }
@@ -915,15 +926,15 @@
   place-items: center;
   padding: 24px 18px;
   box-sizing: border-box;
-  background: #0a0c0f center / cover no-repeat;
-  color: #f7f8fa;
+  background: #0d0c10 center / cover no-repeat;
+  color: #f8f5f0;
   font-family: var(--k-font, 'Mukta', system-ui, sans-serif);
 }
 .k-crash::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 12, 15, 0.25), rgba(10, 12, 15, 0.7));
+  background: linear-gradient(180deg, rgba(13, 12, 16, 0.25), rgba(13, 12, 16, 0.7));
 }
 .k-crash > .k-state {
   position: relative;
@@ -937,7 +948,7 @@
   place-items: center;
   padding: 18px;
   box-sizing: border-box;
-  background: var(--k-ink, #0a0c0f);
+  background: var(--k-ink, #0d0c10);
   color: var(--k-paper);
   font-family: var(--k-font);
 }
@@ -991,20 +1002,9 @@
   position: absolute;
   inset-inline: 0;
   bottom: calc(var(--sab) + 40px);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--k-paper-2);
 }
-@media (prefers-reduced-motion: no-preference) {
-  [data-theme='kaach'] .k-splash__tap {
-    animation: k-splash-breathe 2.4s ease-in-out 1s infinite;
-  }
-}
-@keyframes k-splash-breathe {
-  50% {
-    opacity: 0.5;
-  }
-}
-
 /* Intro: slides scroll sideways under the top row; chips, dots and the buttons stay pinned */
 [data-theme='kaach'] .scr-kaach-Intro .k-app__body {
   padding-bottom: 0;
@@ -1096,7 +1096,7 @@
   height: 6px;
   border-radius: 8px;
   background: var(--k-paper-3);
-  transition: width 0.2s ease;
+  transition: width var(--k-dur-short) var(--k-ease-out);
 }
 [data-theme='kaach'] .k-intro__dots button[aria-current]::before {
   width: 22px;
@@ -1290,7 +1290,7 @@
   display: flex;
   align-items: center;
   font-size: var(--k-t-s);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--k-paper);
   text-decoration: none;
 }
@@ -1348,7 +1348,7 @@
   display: grid;
   place-items: center;
   font-size: var(--k-t-2xl);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--k-paper);
 }
 [data-theme='kaach'] .k-otp__cell.is-next {
@@ -1381,7 +1381,7 @@
   border: 0;
   background: none;
   font: inherit;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--k-paper);
   cursor: pointer;
 }
@@ -1439,7 +1439,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  font-weight: 700;
+  font-weight: 500;
 }
 [data-theme='kaach'] .k-safe__name {
   display: flex;
@@ -1474,7 +1474,7 @@
   cursor: default;
 }
 [data-theme='kaach'] .k-safe__add {
-  border-style: dashed;
+  border: 1px dashed var(--k-paper-3);
 }
 [data-theme='kaach'] .k-safe__test {
   margin-inline-start: auto;
@@ -1518,7 +1518,7 @@
   border: 0;
   background: none;
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--k-sos-soft);
   cursor: pointer;
 }
@@ -1570,6 +1570,9 @@
   transform: translateX(-20px);
 }
 
+[data-theme='kaach'] .k-safe__add::after {
+  display: none;
+}
 /* ── SOS (references 4-1 and 4-2): flat red from the app's own SOS red, no photo, no blur, no motion ── */
 [data-theme='kaach'] .scr-kaach-SOS {
   width: 100%;
@@ -1582,6 +1585,10 @@
   --k-help-soft: #ffede8;
   --k-help-pane: rgba(255, 255, 255, 0.06);
   --k-help-edge: rgba(255, 255, 255, 0.34);
+}
+/* Bolder than the rest of Kaach: read in a hurry */
+[data-theme='kaach'] .scr-kaach-SOS .k-btn {
+  font-weight: 700;
 }
 [data-theme='kaach'] .k-help__body {
   flex: 1;
@@ -1801,7 +1808,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 600;
+  font-weight: 500;
 }
 [data-theme='kaach'] .k-track__state::before {
   content: '';
@@ -1848,7 +1855,7 @@
   inset: -28px -18px calc(-20px - var(--sab));
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgba(10, 14, 20, 0.9) 44%);
+  background: linear-gradient(180deg, transparent, rgba(13, 12, 16, 0.9) 44%);
 }
 /* Small links and round buttons can be tapped 44 px high without looking bigger */
 [data-theme='kaach'] :is(.k-start__links .k-link, .k-intro__login) {

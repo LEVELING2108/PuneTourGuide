@@ -57,7 +57,7 @@ export default function KaachHomeView({ v }: ViewProps) {
         status.safety && (
           <Link to={status.safety.href} className="k-row k-glass k-done" style={{ minHeight: 44 }}>
             <Icon name="shield" size={18} />
-            <span className="k-row__text k-small" style={{ fontWeight: 600 }}>
+            <span className="k-row__text k-small" style={{ fontWeight: 500 }}>
               {t('home.safetyReady')}
               {status.safety.detail ? `: ${status.safety.detail}` : ''}
             </span>

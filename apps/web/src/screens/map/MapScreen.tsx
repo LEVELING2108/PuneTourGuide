@@ -182,7 +182,7 @@ export default function MapScreen() {
           lat: h.lat,
           lng: h.lng,
           // Kaach: police in white so it shows on the dark map; hospitals stay SOS red
-          html: helpPin(isMedical(h) ? 'medical' : 'police', kaach ? '#F7F8FA' : p.shield),
+          html: helpPin(isMedical(h) ? 'medical' : 'police', kaach ? '#F8F5F0' : p.shield),
           title: h.name,
           z: 250,
           onClick: () => {

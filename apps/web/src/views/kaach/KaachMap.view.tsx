@@ -102,7 +102,7 @@ export default function KaachMapView({ v }: ViewProps) {
               {v.routeReady && (
                 <>
                   <div className="k-row k-row--plain" style={{ alignItems: 'flex-start' }}>
-                    <span className="k-icon" style={{ fontWeight: 800 }} aria-hidden="true">
+                    <span className="k-icon" style={{ fontWeight: 500 }} aria-hidden="true">
                       {v.nextNo}
                     </span>
                     <span className="k-row__text">
