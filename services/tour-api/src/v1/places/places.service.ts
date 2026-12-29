@@ -52,6 +52,8 @@ function toDto(row: PlaceRow) {
     lat: row.latitude,
     lng: row.longitude,
     curated: row.curated,
+    /** Its name in our catalogue, which stays the same when an admin renames it (the app's own photos go by this). */
+    catalogueName: row.catalogueName ?? null,
     isSaved: false,
     planStopId: null as number | null,
     /** When the user collected this place's stamp (ISO), or null. */

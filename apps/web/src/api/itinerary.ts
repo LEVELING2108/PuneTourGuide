@@ -17,6 +17,8 @@ export type StopPlace = {
   opensAt: number | null;
   closesAt: number | null;
   hospital: { name: string; km: number | null } | null;
+  /** Its name in our catalogue; stays the same when an admin renames the place. Missing in data kept from an older version. */
+  catalogueName?: string | null;
 };
 
 export type Stop = { id: number; time: string; order: number; done: boolean; place: StopPlace };
@@ -65,6 +67,7 @@ export type TripVisit = {
   area: string | null;
   at: string;
   xp: number;
+  catalogueName?: string | null;
 };
 
 /** A past trip in the history: an ended run plus the places it visited. */

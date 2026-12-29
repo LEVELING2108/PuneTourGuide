@@ -43,7 +43,7 @@ export const usersRepo = {
       prisma.stamp.findMany({
         where: { userId },
         orderBy: { collectedAt: 'desc' },
-        select: { collectedAt: true, place: { select: { id: true, name: true, name_mr: true, category: true, kind: true, area: true, xp: true, estYear: true } } },
+        select: { collectedAt: true, place: { select: { id: true, name: true, name_mr: true, category: true, kind: true, area: true, xp: true, estYear: true, catalogueName: true } } },
       }),
       prisma.place.count({ where: { curated: true, status: 'PUBLISHED' } }),
       prisma.stamp.count({ where: { userId, place: { category: 'Fort' } } }),

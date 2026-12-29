@@ -267,6 +267,18 @@ describe('the seed leaves admin edits alone', () => {
     const res = await as(admins.OWNER).patch(`/places/${lal.id}`, { name: 'Lal Mahal (renamed)', entryFee: '₹99', expectedUpdatedAt: updatedAt });
     expect(res.status).toBe(200);
 
+    // The app finds a place's own photo by its catalogue name, so every response keeps it after a rename
+    const renamed = { name: 'Lal Mahal (renamed)', catalogueName: 'Lal Mahal' };
+    const u = auth((await signUp()).token);
+    expect((await api().get(`/api/v1/places/${lal.id}`)).body.data).toMatchObject(renamed);
+    const { stop, day } = (await api().post('/api/v1/itinerary/stops').set(u).send({ placeId: lal.id })).body.data;
+    expect(stop.place).toMatchObject(renamed);
+    const run = (await api().post(`/api/v1/itinerary/days/${day.id}/start`).set(u)).body.data;
+    await api().patch(`/api/v1/itinerary/stops/${stop.id}`).set(u).send({ done: true });
+    await api().post(`/api/v1/itinerary/runs/${run.id}/end`).set(u).send({ reason: 'user' });
+    expect((await api().get(`/api/v1/itinerary/runs/${run.id}`).set(u)).body.data.visits).toEqual([expect.objectContaining(renamed)]);
+    expect((await api().get('/api/v1/users/me/stamps').set(u)).body.data.stamps).toEqual([expect.objectContaining(renamed)]);
+
     await seedCatalogue();
     const now = await prisma.place.findUniqueOrThrow({ where: { id: lal.id } });
     expect(now).toMatchObject({ name: 'Lal Mahal (renamed)', entryFee: '₹99' });
