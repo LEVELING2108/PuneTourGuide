@@ -46,6 +46,7 @@
   --k-pin: #E8A23A;
   --k-xp: #FFD48A;
   --k-route: #F0C36A; /* the line that joins the day's stops, on Plan and Trip only */
+  --k-route-2: rgba(240, 195, 106, 0.45); /* the part still ahead */
   --k-stamp-2: #BFE8FF;
   --k-stamp-3: #FFC2D9;
   --k-font: 'Mukta',system-ui,sans-serif;

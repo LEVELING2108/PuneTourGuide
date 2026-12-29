@@ -22,6 +22,8 @@ export type PlaceSummary = {
   lat: number | null;
   lng: number | null;
   curated: boolean;
+  /** Its name in our catalogue; stays the same when an admin renames the place. Missing in data kept from an older version. */
+  catalogueName?: string | null;
   isSaved: boolean;
   planStopId: number | null;
   /** When you collected this place's stamp (ISO), or null. */

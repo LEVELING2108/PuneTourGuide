@@ -28,12 +28,13 @@ export type PlaceRow = {
   longitude: number | null;
   curated: boolean;
   popularity: number;
+  catalogueName: string | null;
   km: number | null;
 };
 
 const COLUMNS = Prisma.sql`p.id, p.name, p.name_mr, p.category, p.kind, p.area, p.address, p.description, p.description_mr,
   p.hours, p."opensAt", p."closesAt", p."entryFee", p.free, p.accessible, p."visitMinutes", p."weakSignal", p.xp,
-  p."estYear", p."nearestHospitalName", p."nearestHospitalKm", p.latitude, p.longitude, p.curated, p.popularity`;
+  p."estYear", p."nearestHospitalName", p."nearestHospitalKm", p.latitude, p.longitude, p.curated, p.popularity, p."catalogueName"`;
 
 /** Minutes after midnight in Pune right now (for "Open now"). */
 export const puneMinutesNow = (date = new Date()) => {

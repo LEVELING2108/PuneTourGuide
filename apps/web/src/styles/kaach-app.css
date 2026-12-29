@@ -347,26 +347,38 @@
   display: grid;
   gap: var(--k-2);
 }
-/* The day's line: gold, from stop to stop behind the pictures. Solid once you've been, fainter for what is left */
+/* The day's line: gold, from stop to stop behind the pictures. Solid once you've been, fainter for what is left.
+   Each row draws its own two halves, so the line meets the next stop however tall either row is */
 [data-theme='kaach'] .k-day {
   --line-at: 38px; /* the middle of a 46 px picture, 16 px in */
 }
 [data-theme='kaach'] .k-day--trip {
   --line-at: 31px;
 }
-[data-theme='kaach'] .k-day > li:not(:last-child)::after {
+[data-theme='kaach'] .k-day > li {
+  --line-in: var(--k-route-2);
+  --line-out: var(--k-route-2);
+}
+[data-theme='kaach'] .k-day > .k-plan__stop--done {
+  --line-out: var(--k-route);
+}
+[data-theme='kaach'] .k-day > .k-plan__stop--done + li {
+  --line-in: var(--k-route);
+}
+[data-theme='kaach'] .k-day > li:first-child {
+  --line-in: transparent;
+}
+[data-theme='kaach'] .k-day > li:last-child {
+  --line-out: transparent;
+}
+[data-theme='kaach'] .k-day > li::after {
   content: '';
   position: absolute;
   z-index: 0;
+  inset-block: 0;
   inset-inline-start: var(--line-at);
-  top: 50%;
-  height: 100%;
   width: 2px;
-  background: var(--k-route);
-  opacity: 0.45;
-}
-[data-theme='kaach'] .k-day > .k-plan__stop--done:not(:last-child)::after {
-  opacity: 1;
+  background: linear-gradient(var(--line-in) 50%, var(--line-out) 50%);
 }
 [data-theme='kaach'] .k-day :is(.k-thumb, .k-day__no) {
   position: relative;
