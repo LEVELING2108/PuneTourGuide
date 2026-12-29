@@ -2,6 +2,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { kmText } from '../features/places';
 import { sosText } from '../features/phoneSms';
 import { mb } from '../features/offline';
+import { durText } from '../lib/geo';
 import i18n, { loadLanguage, ltrUnits, RTL_LANGUAGES } from './index';
 import { isolateUnits } from './units';
 
@@ -34,6 +35,16 @@ describe('numbers with units', () => {
     expect(show(kmText(2.4))).toBe('[2.4 km]');
     expect(show(i18n.t('offline.used', { size: mb(72 * 1024) }))).toContain('[72 KB]');
     expect(show(i18n.t('visited.xpFrom', { xp: 60 }))).toContain('[60 XP]');
+  });
+
+  // A translated unit is right to left itself, so "8 منٹ" already reads in order; wrapping it would put the number last
+  it.each(RTL_LANGUAGES)('%s: durations in words are not wrapped', async (lang) => {
+    await loadLanguage(lang);
+    await i18n.changeLanguage(lang);
+    for (const text of [durText(480), durText(3900), i18n.t('common.walk', { n: 8 })]) {
+      expect(text).toMatch(/\d/);
+      expect(text).not.toMatch(/[\u2066-\u2069]/);
+    }
   });
 
   it.each(['en', 'mr', 'ml'])('%s is left alone', async (lang) => {

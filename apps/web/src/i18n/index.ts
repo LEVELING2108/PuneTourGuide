@@ -37,7 +37,7 @@ export const ltrUnits = (s: string) => (isRtl() ? isolateUnits(s) : s);
 i18n
   .use(initReactI18next)
   // Every translated string gets the same treatment, so new strings need nothing extra
-  .use({ type: 'postProcessor', name: 'ltrUnits', process: (value: unknown) => (typeof value === 'string' ? ltrUnits(value) : value) })
+  .use({ type: 'postProcessor', name: 'ltrUnits', process: (value: string) => ltrUnits(value) })
   .init({
     resources: { en: { translation: en } },
     partialBundledLanguages: true,

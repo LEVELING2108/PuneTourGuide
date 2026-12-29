@@ -550,7 +550,7 @@ export default function TripScreen() {
                 {s.done ? <Icon d={ICON.check} size={14} /> : i + 1}
               </span>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: '14.5px', fontWeight: 600, color: s.done || isSkipped ? 'var(--muted)' : 'var(--ink)', textDecoration: isSkipped ? 'line-through' : 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.place.name}</div>
+                <div style={{ fontSize: '14.5px', fontWeight: 600, textDecoration: isSkipped ? 'line-through' : 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.place.name}</div>
                 <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{s.done ? t('trip.visited') : isSkipped ? t('trip.skipped') : isNext ? t('trip.next') : ltrUnits(s.time)}</div>
               </div>
               {isSkipped && (
