@@ -32,6 +32,8 @@ export type Visit = {
   area: string | null;
   at: string;
   xp: number;
+  /** Null on trips that ended before this was kept. */
+  catalogueName: string | null;
 };
 
 const HISTORY_PAGE = 20;
@@ -53,6 +55,7 @@ export function visitsOf(r: DayRun): Visit[] {
         area: str(o.area),
         at: o.at,
         xp: typeof o.xp === 'number' ? o.xp : 0,
+        catalogueName: str(o.catalogueName),
       },
     ];
   });
@@ -106,6 +109,7 @@ async function finish(userId: number, run: DayRun, reason: EndReason, now = new 
     area: s.place?.area ?? null,
     at: (s.doneAt ?? endedAt).toISOString(),
     xp: s.xpAwarded,
+    catalogueName: s.place?.catalogueName ?? null,
   }));
   await itineraryRepo.endRun(run.id, {
     endedAt,

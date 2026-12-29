@@ -73,6 +73,7 @@ export const usersService = {
         area: r.place.area,
         xp: r.place.xp,
         estYear: r.place.estYear || null,
+        catalogueName: r.place.catalogueName,
         collectedAt: r.collectedAt.toISOString(),
       })),
     };

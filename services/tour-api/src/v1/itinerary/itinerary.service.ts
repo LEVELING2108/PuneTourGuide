@@ -35,9 +35,10 @@ export function toStopDto(s: StopWithPlace) {
           opensAt: p.opensAt,
           closesAt: p.closesAt,
           hospital: p.nearestHospitalName ? { name: p.nearestHospitalName, km: round1(p.nearestHospitalKm) } : null,
+          catalogueName: p.catalogueName,
         }
       : // Legacy stop that never matched a catalogue place
-        { id: null, name: s.name, nameMr: s.name_mr, category: null, kind: null, area: null, lat: null, lng: null, weakSignal: false, xp: 30, visitMinutes: null, hours: null, opensAt: null, closesAt: null, hospital: null },
+        { id: null, name: s.name, nameMr: s.name_mr, category: null, kind: null, area: null, lat: null, lng: null, weakSignal: false, xp: 30, visitMinutes: null, hours: null, opensAt: null, closesAt: null, hospital: null, catalogueName: null },
   };
 }
 

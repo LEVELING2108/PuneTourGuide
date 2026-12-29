@@ -18,6 +18,7 @@ const placeSelect = {
   closesAt: true,
   nearestHospitalName: true,
   nearestHospitalKm: true,
+  catalogueName: true,
 } satisfies Prisma.PlaceSelect;
 
 export const dayInclude = {
@@ -124,7 +125,7 @@ export const itineraryRepo = {
         doneAt: true,
         xpAwarded: true,
         placeId: true,
-        place: { select: { name: true, name_mr: true, category: true, area: true, latitude: true, longitude: true } },
+        place: { select: { name: true, name_mr: true, category: true, area: true, latitude: true, longitude: true, catalogueName: true } },
       },
     }),
 

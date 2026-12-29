@@ -7,6 +7,12 @@ describe('Kaach photos', () => {
     expect(placeBackdrop({ name: 'Lal Mahal', kind: 'Wada', category: 'Heritage' })).toBe('lal');
   });
 
+  it('keeps its photo when an admin renames it, and a namesake does not take it', () => {
+    expect(placePicture({ name: 'Lal Mahal Museum', catalogueName: 'Lal Mahal', category: 'Heritage' }).photo).toBe('lal');
+    expect(placeBackdrop({ name: 'Lal Mahal Museum', catalogueName: 'Lal Mahal', category: 'Heritage' })).toBe('lal');
+    expect(placePicture({ name: 'Lal Mahal', catalogueName: 'Aga Khan Palace', category: 'Heritage' }).photo).toBeNull();
+  });
+
   it("never another place's photo: an icon for its kind in lists, a general one of Pune behind the page", () => {
     expect(placePicture({ name: 'Dagdusheth Halwai Ganpati', category: 'Temple' })).toEqual({ photo: null, icon: 'temple' });
     expect(placePicture({ name: 'Rajgad Fort', category: 'Fort' })).toEqual({ photo: null, icon: 'fort' });

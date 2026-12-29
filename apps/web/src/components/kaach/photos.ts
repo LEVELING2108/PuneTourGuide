@@ -39,7 +39,7 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
   caves: p('11-pataleshwar', 'Pataleshwar rock-cut caves'),
 };
 
-/** The kit photos that really show one of our places, by its English name in the catalogue. */
+/** The kit photos that really show one of our places, by its name in the catalogue (seed/catalogue.ts), which an admin rename leaves alone. */
 const OWN_PHOTO: Record<string, PhotoKey> = {
   'Shaniwar Wada': 'wada',
   'Lal Mahal': 'lal',
@@ -66,12 +66,13 @@ const ICON_BY_KIND: Record<string, IconName> = {
 };
 const OUTDOORS = ['Fort', 'Nature'];
 
-export type PlaceLike = { name?: string | null; kind?: string | null; category?: string | null } | null | undefined;
+export type PlaceLike = { name?: string | null; catalogueName?: string | null; kind?: string | null; category?: string | null } | null | undefined;
 
 /** For a list: the place's own photo, or null and an icon for its kind. Never another place's photo. */
 export function placePicture(place: PlaceLike): { photo: PhotoKey | null; icon: IconName } {
+  const name = place?.catalogueName ?? place?.name;
   return {
-    photo: (place?.name && OWN_PHOTO[place.name]) || null,
+    photo: (name && OWN_PHOTO[name]) || null,
     icon: (place?.kind && ICON_BY_KIND[place.kind]) || (place?.category && ICON_BY_KIND[place.category]) || 'heritage',
   };
 }
