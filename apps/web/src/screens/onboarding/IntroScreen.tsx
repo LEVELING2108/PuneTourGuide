@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { photoForKind } from '../../components/kaach';
+import { placePicture } from '../../components/kaach';
 import { Themed } from '../../components/Themed';
 import { savePrefs } from '../../features/preferences';
 import { placeLabel, usePlaces } from '../../features/places';
@@ -60,7 +60,7 @@ export default function IntroScreen() {
     places: [heritage, temple, fort]
       .map((q) => q.data?.data[0])
       .filter((pl) => !!pl)
-      .map((pl) => ({ id: pl.id, name: pl.name, nameMr: pl.nameMr, label: placeLabel(pl), photo: photoForKind(pl.kind, pl.category), href: `/place/${pl.id}` })),
+      .map((pl) => ({ id: pl.id, name: pl.name, nameMr: pl.nameMr, label: placeLabel(pl), ...placePicture(pl), href: `/place/${pl.id}` })),
     langs: [...INTRO_LANGS, ...(INTRO_LANGS.includes(language) ? [] : [language])].map((id) => ({
       id,
       label: nativeName(id),

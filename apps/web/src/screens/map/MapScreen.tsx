@@ -9,7 +9,7 @@ import { routingApi } from '../../api/routing';
 import type { MapLine, MapMarker, MapView } from '../../components/map/MapCanvas';
 import { declutter, dotBox, labelBox } from '../../components/map/declutter';
 import { helpPin, kaachPlacePin, legPin, mePin, placePin, stopPin, type StopPinKind } from '../../components/map/pins';
-import { photoForKind } from '../../components/kaach';
+import { placePicture } from '../../components/kaach';
 import { Themed } from '../../components/Themed';
 import { driveMinutes, isMedical, useHelpNearby, type Help } from '../../features/help';
 import { useLiveStore } from '../../features/live';
@@ -182,7 +182,7 @@ export default function MapScreen() {
           lat: h.lat,
           lng: h.lng,
           // Kaach: police in white so it shows on the dark map; hospitals stay SOS red
-          html: helpPin(isMedical(h) ? 'medical' : 'police', kaach ? '#F7F8FA' : p.shield),
+          html: helpPin(isMedical(h) ? 'medical' : 'police', kaach ? '#F8F5F0' : p.shield),
           title: h.name,
           z: 250,
           onClick: () => {
@@ -231,7 +231,7 @@ export default function MapScreen() {
     href: `/place/${x.id}`,
     meta: [placeLabel(x), kmText(x.km), x.planStopId ? t('map.inPlan') : null].filter(Boolean).join(' · '),
     tone: placeTone(x.category, theme),
-    photo: photoForKind(x.kind, x.category),
+    ...placePicture(x),
     last: i === all.length - 1,
   }));
 

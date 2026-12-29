@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { ButtonLink, Facts, GlassPanel, Icon, Title, photoBackground, type PhotoKey } from '../../components/kaach';
+import { ButtonLink, Facts, GlassPanel, Icon, PlaceThumb, Title, type IconName, type PhotoKey } from '../../components/kaach';
 import type { HomeStatus, RouteDots } from '../../screens/home/HomeParts';
 import type { ViewProps } from '../types';
 import { useMarathiLine } from './marathiLine';
@@ -27,7 +27,7 @@ export default function KaachHomeView({ v }: ViewProps) {
             type="search"
             enterKeyHint="search"
             aria-label={t('home.searchLabel')}
-            placeholder={t('home.searchPlaceholder')}
+            placeholder={t('explore.search')}
             value={v.q}
             onChange={v.onQuery}
             onKeyDown={v.onSearch}
@@ -57,7 +57,7 @@ export default function KaachHomeView({ v }: ViewProps) {
         status.safety && (
           <Link to={status.safety.href} className="k-row k-glass k-done" style={{ minHeight: 44 }}>
             <Icon name="shield" size={18} />
-            <span className="k-row__text k-small" style={{ fontWeight: 600 }}>
+            <span className="k-row__text k-small" style={{ fontWeight: 500 }}>
               {t('home.safetyReady')}
               {status.safety.detail ? `: ${status.safety.detail}` : ''}
             </span>
@@ -76,7 +76,7 @@ export default function KaachHomeView({ v }: ViewProps) {
           {stopOf && <span className="k-small k-muted">{stopOf}</span>}
         </div>
         <div style={{ display: 'flex', gap: 'var(--k-3)', alignItems: 'center', marginTop: 'var(--k-2)' }}>
-          <div className="k-thumb" style={{ width: 56, height: 56, backgroundImage: photoBackground(v.nextPhoto) }} aria-hidden="true" />
+          <PlaceThumb {...(v.nextPicture as { photo: PhotoKey | null; icon?: IconName })} size={56} />
           <div style={{ minWidth: 0 }}>
             <b style={{ display: 'block', fontSize: 'var(--k-t-l)', lineHeight: 1.15, overflowWrap: 'anywhere' }}>{v.nextName}</b>
             {v.nextMeta.length > 0 && <Facts items={v.nextMeta} />}
@@ -95,42 +95,43 @@ export default function KaachHomeView({ v }: ViewProps) {
           </b>
           <Link to="/explore">{t('home.seeAll')}</Link>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--k-2)', marginTop: 'var(--k-1)' }}>
-          {collections.map((c) => {
-            const line = mr.title(c.label);
-            return (
-              <Link key={c.label} to="/explore" onClick={c.open} className="k-row k-glass" style={{ padding: 'var(--k-2)', alignItems: 'center' }}>
-                <div className="k-thumb" style={{ width: 42, height: 42, backgroundImage: photoBackground(c.photo) }} aria-hidden="true" />
-                <span className="k-row__text">
-                  <b>{t(c.label)}</b>
-                  {line && (
-                    <span className="k-small k-muted" lang="mr" style={{ display: 'block' }}>
-                      {line}
-                    </span>
-                  )}
-                  <span className="k-small k-muted">{c.progressText ?? c.countText}</span>
-                  {c.collected !== undefined && (
-                    <span className="k-bar" aria-hidden="true" style={{ display: 'block' }}>
-                      <i style={{ width: `${c.pct}%` }} />
-                    </span>
-                  )}
-                </span>
-              </Link>
-            );
-          })}
+        <div className="k-glass k-rows" style={{ marginTop: 'var(--k-1)', paddingBlock: 0 }}>
+          <div className="k-cells">
+            {collections.map((c) => {
+              const line = mr.title(c.label);
+              return (
+                <Link key={c.label} to="/explore" onClick={c.open} className="k-row">
+                  <PlaceThumb photo={c.photo} size={42} />
+                  <span className="k-row__text">
+                    <b>{t(c.label)}</b>
+                    {line && (
+                      <span className="k-small k-muted" lang="mr" style={{ display: 'block' }}>
+                        {line}
+                      </span>
+                    )}
+                    <span className="k-small k-muted">{c.progressText ?? c.countText}</span>
+                    {c.collected !== undefined && (
+                      <span className="k-bar" aria-hidden="true" style={{ display: 'block' }}>
+                        <i style={{ width: `${c.pct}%` }} />
+                      </span>
+                    )}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+          {status.progress && (
+            <Link to="/profile" className="k-row k-cells__foot">
+              <Icon name="star" size={20} />
+              <span className="k-row__text">
+                <b>{status.progress.title}</b>
+                <span className="k-small k-muted">{status.progress.detail}</span>
+              </span>
+              <Icon name="chev" size={18} />
+            </Link>
+          )}
         </div>
       </section>
-
-      {status.progress && (
-        <Link to="/profile" className="k-row k-glass">
-          <Icon name="star" size={20} />
-          <span className="k-row__text">
-            <b>{status.progress.title}</b>
-            <span className="k-small k-muted">{status.progress.detail}</span>
-          </span>
-          <Icon name="chev" size={18} />
-        </Link>
-      )}
     </KaachScreen>
   );
 }

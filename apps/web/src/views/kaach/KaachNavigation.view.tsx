@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { Chip, Icon, photoBackground, type PhotoKey } from '../../components/kaach';
+import { Chip, Icon, PlaceThumb, type IconName, type PhotoKey } from '../../components/kaach';
 import type { ViewProps } from '../types';
 import { KaachSos } from './shell';
 
@@ -38,7 +38,7 @@ export default function KaachNavigationView({ v }: ViewProps) {
             <Icon name="pin" size={20} />
           </button>
           <div className="k-nav__dest">
-            <div className="k-thumb" aria-hidden="true" style={{ width: 52, height: 52, backgroundImage: photoBackground(v.destPhoto as PhotoKey) }} />
+            <PlaceThumb {...(v.destPicture as { photo: PhotoKey | null; icon: IconName })} size={52} />
             <span className="k-row__text">
               <b>{v.destName || v.instruction}</b>
               <span className="k-small k-muted">{facts.length ? facts.join(' · ') : v.meta}</span>

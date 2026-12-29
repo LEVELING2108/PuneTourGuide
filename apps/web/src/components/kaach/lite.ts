@@ -1,6 +1,6 @@
 /* Slow-phone fallback (SPEC §7).
- * Blur over moving photos is the most expensive thing in Kaach. On weak devices we swap every glass surface for
- * solid smoke (#141A22 at 92%) and stop the photo drift, by setting <html data-kaach-lite>. The design stays the same.
+ * Blur over photos is the most expensive thing in Kaach. On weak devices we swap every glass surface for
+ * solid smoke (#1A1820 at 92%) by setting <html data-kaach-lite>. The design stays the same.
  */
 import { useEffect } from 'react';
 

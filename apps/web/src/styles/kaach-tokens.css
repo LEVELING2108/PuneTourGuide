@@ -3,23 +3,23 @@
  * The app sets <html data-theme="…"> in stores/theme.ts; add 'kaach' there.
  */
 :root[data-theme="kaach"] {
-  --k-night: #0A0C0F;
-  --k-ink: #10151C;
-  --k-paper: #F7F8FA;
-  --k-paper-2: rgba(247,248,250,.88);
-  --k-paper-3: rgba(247,248,250,.58);
-  --k-glass: rgba(247,248,250,.14);
-  --k-glass-2: rgba(247,248,250,.22);
-  --k-glass-edge: rgba(247,248,250,.3);
-  --k-glass-hi: rgba(247,248,250,.55);
-  --k-glass-sheen: rgba(247,248,250,.07);
-  /* K7: glass is tinted dark, not white as in the kit. A white tint over a bright sky left small text at about 2:1;
-     with these, the darker scrims and the deeper red and green, text keeps the 4.5:1 the kit asks for. */
-  --k-pane: rgba(14,18,24,.52);
-  --k-pane-2: rgba(14,18,24,.58);
-  --k-glass-clear: rgba(247,248,250,0);
-  --k-smoke: rgba(12,16,22,.42);
-  --k-smoke-2: rgba(10,14,20,.68);
+  --k-night: #0D0C10;
+  --k-ink: #16141A;
+  --k-paper: #F8F5F0;
+  --k-paper-2: rgba(248,245,240,.88);
+  --k-paper-3: rgba(248,245,240,.72);
+  --k-glass: rgba(248,245,240,.12);
+  --k-glass-2: rgba(248,245,240,.2);
+  --k-glass-edge: rgba(248,245,240,.16);
+  /* The glass is clear: a faint light tint, and the blur behind it (--k-glass-blur) darkens the photo so text keeps
+     the 4.5:1 the kit asks for. The edge catches light at the top left (--k-edge). */
+  --k-glass-blur: blur(28px) saturate(185%) brightness(.56);
+  --k-edge: linear-gradient(160deg, rgba(255,255,255,.5), rgba(255,255,255,.1) 32%, rgba(255,255,255,.06) 68%, rgba(255,255,255,.24));
+  --k-field-edge: rgba(248,245,240,.42); /* fields, tick boxes and switches keep an outline you can see (3:1) */
+  --k-pane: linear-gradient(150deg, rgba(255,255,255,.13), rgba(255,255,255,.04) 38%, rgba(255,255,255,.07));
+  --k-pane-2: linear-gradient(150deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 38%, rgba(255,255,255,.06));
+  --k-smoke: rgba(13,12,16,.3);
+  --k-smoke-2: rgba(20,17,24,.88);
   --k-shadow: rgba(0,0,0,.42);
   --k-tag: rgba(0,0,0,.4);
   --k-scrim-top: rgba(6,9,14,.62);
@@ -30,27 +30,22 @@
   --k-act: #3F78F5;
   --k-act-1: rgba(72,128,255,.9);
   --k-act-2: rgba(38,92,235,.88);
-  --k-act-edge: rgba(247,248,250,.85);
-  --k-act-tint: rgba(247,248,250,.26);
+  --k-act-edge: rgba(248,245,240,.85);
+  --k-act-tint: rgba(248,245,240,.26);
   --k-act-soft: #DCE3EE;
   --k-act-halo: rgba(72,128,255,.25);
   --k-sos: #C8321C; /* the app's own SOS red, never themed */
-  --k-sos-1: #C8321C;
-  --k-sos-2: #A3281A;
-  --k-sos-edge: rgba(255,170,170,.6);
   --k-sos-soft: #FFB8B8;
   --k-sos-scrim-1: rgba(150,10,14,.6);
   --k-sos-scrim-2: rgba(80,4,8,.78);
   --k-sos-top: #C62828;
   --k-sos-deep: #8E1519;
   --k-ok: #34C76E;
-  --k-ok-1: rgba(22,122,66,.96);
-  --k-ok-2: rgba(16,102,54,.96);
-  --k-ok-edge: rgba(160,240,190,.6);
+  --k-ok-1: #167A42;
   --k-ok-soft: #86E5AC;
-  --k-ok-tint: rgba(30,160,85,.42);
   --k-pin: #E8A23A;
   --k-xp: #FFD48A;
+  --k-route: #F0C36A; /* the line that joins the day's stops, on Plan and Trip only */
   --k-stamp-2: #BFE8FF;
   --k-stamp-3: #FFC2D9;
   --k-font: 'Mukta',system-ui,sans-serif;
@@ -63,15 +58,15 @@
   --k-t-4xl: 40px;
   --k-r-surface: 24px;
   --k-r-control: 12px;
-  --k-ease-out: cubic-bezier(.16,1,.3,1);
+  --k-ease-out: cubic-bezier(.22,1,.36,1);
   --k-dur-micro: 120ms;
   --k-dur-short: 220ms;
   /* Slow-phone fallback: solid smoke replaces blurred glass (see SPEC §7) */
-  --k-solid: rgba(20, 26, 34, 0.92);   /* #141A22 at 92% */
-  --k-solid-2: rgba(28, 35, 46, 0.94);
+  --k-solid: rgba(26, 24, 32, 0.92);   /* #1A1820 at 92% */
+  --k-solid-2: rgba(32, 29, 39, 0.94);
   /* Spacing: 4 px grid */
   --k-1: 4px; --k-2: 8px; --k-3: 12px; --k-4: 16px; --k-5: 20px; --k-6: 24px; --k-8: 32px; --k-10: 40px;
   /* Motion */
-  --k-dur-sheet: 460ms; --k-dur-photo: 560ms; --k-dur-drift: 32s;
+  --k-dur-sheet: 460ms; --k-dur-photo: 560ms;
   color-scheme: dark;
 }

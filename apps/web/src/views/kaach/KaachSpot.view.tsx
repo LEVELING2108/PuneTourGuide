@@ -66,7 +66,7 @@ export default function KaachSpotView({ v }: { v: KaachSpotValues }) {
                   {s.name}
                 </h1>
                 {(v.rating || v.status) && (
-                  <p className="k-small" style={{ fontWeight: 600 }}>
+                  <p className="k-small" style={{ fontWeight: 500 }}>
                     {v.rating && <span className="k-warn">{v.rating}</span>}
                     {v.rating && v.status && <i className="k-sep" aria-hidden="true" />}
                     {v.status && <span style={{ color: v.closed ? 'var(--k-paper-2)' : 'var(--k-ok-soft)' }}>{v.status}</span>}
@@ -80,7 +80,7 @@ export default function KaachSpotView({ v }: { v: KaachSpotValues }) {
                       <Icon name="clock" size={18} />
                     </span>
                     <span className="k-row__text">
-                      <b>{t('spot.hours')}</b>
+                      <b>{sentence(t('spot.hours'))}</b>
                       {s.hours.map((h) => (
                         <span key={h} className="k-small k-muted" style={{ display: 'block' }}>
                           {h}

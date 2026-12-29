@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { ButtonLink, Icon, Title, photoBackground, type IconName, type PhotoKey } from '../../components/kaach';
+import { ButtonLink, Icon, Title, PlaceThumb, type IconName, type PhotoKey } from '../../components/kaach';
 import { KaachStateCard } from './KaachState';
 import { useMarathiLine } from './marathiLine';
 import { KaachScreen } from './shell';
@@ -14,7 +14,9 @@ export type KaachRow = {
   placeId?: number;
   /** A ready thumbnail (e.g. the place's Google photo), else the kit photo, else `lead` */
   thumb?: ReactNode;
-  photo?: PhotoKey;
+  photo?: PhotoKey | null;
+  /** Shown when the place has no kit photo of its own (`photo: null`) */
+  icon?: IconName;
   lead?: ReactNode;
   name: string;
   lines: string[];
@@ -80,11 +82,11 @@ export default function KaachListView({ v }: { v: KaachListValues }) {
         return (
           <section key={g.key} aria-label={g.heading} style={{ display: 'grid', gap: 'var(--k-2)' }}>
             {g.heading && <h2 className="k-small k-on-photo k-list__head">{g.heading}</h2>}
-            <List className="k-plan k-list">
+            <List className="k-glass k-rows k-list">
               {g.rows.map((r) => {
                 const body = (
                   <>
-                    {r.thumb ?? (r.photo ? <div className="k-thumb" aria-hidden="true" style={{ width: 46, height: 46, backgroundImage: photoBackground(r.photo) }} /> : r.lead)}
+                    {r.thumb ?? (r.photo !== undefined ? <PlaceThumb photo={r.photo} icon={r.icon} /> : r.lead)}
                     <span className="k-row__text">
                       <b>{r.name}</b>
                       {r.lines.filter(Boolean).map((l, i) => (
@@ -101,7 +103,7 @@ export default function KaachListView({ v }: { v: KaachListValues }) {
                   </>
                 );
                 return (
-                  <li key={r.key} className="k-row k-glass k-plan__stop">
+                  <li key={r.key} className={`k-row${r.action ? ' k-list__act' : ''}`}>
                     {r.href ? (
                       <Link to={r.href} viewTransition={!!r.placeId} onClick={r.placeId ? growFrom(r.placeId) : undefined} className="k-plan__main">
                         {body}

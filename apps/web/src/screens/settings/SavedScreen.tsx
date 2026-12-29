@@ -12,8 +12,7 @@ import { useFlash } from '../../lib/useFlash';
 import { useSeen } from '../../lib/useSeen';
 import { useTheme } from '../../stores/theme';
 import KaachListView from '../../views/kaach/KaachList.view';
-import { photoForKind } from '../../components/kaach';
-import { Icon, Toast, photoBackground } from '../../components/kaach';
+import { Icon, PlaceThumb, Toast, placePicture } from '../../components/kaach';
 
 const css = `
 @keyframes saved-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -50,15 +49,17 @@ function Thumb({ place, tone }: { place: PlaceSummary; tone: string }) {
   );
 }
 
-/** Kaach: the place's Google photo once on screen, else the kit photo for its kind. */
+/** Kaach: the place's Google photo once on screen, else its kit photo or an icon for its kind. */
 function KaachThumb({ place }: { place: PlaceSummary }) {
   const [ref, seen] = useSeen<HTMLDivElement>(true);
   const [failed, setFailed] = useState(false);
   const g = useGooglePlace(seen ? place.id : null).data;
   const photo = g?.available && g.photo && !failed ? googlePhotoUrl(g.photo, 112) : null;
   return (
-    <div ref={ref} className="k-thumb" aria-hidden="true" style={{ width: 46, height: 46, backgroundImage: photoBackground(photoForKind(place.kind, place.category)) }}>
-      {photo && <img src={photo} alt="" decoding="async" onError={() => setFailed(true)} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit' }} />}
+    <div ref={ref}>
+      <PlaceThumb {...placePicture(place)}>
+        {photo && <img src={photo} alt="" decoding="async" onError={() => setFailed(true)} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit' }} />}
+      </PlaceThumb>
     </div>
   );
 }
