@@ -1,4 +1,4 @@
-import i18n from '../i18n';
+import i18n, { ltrUnits } from '../i18n';
 export type LatLng = { lat: number; lng: number };
 export type Pair = [number, number];
 
@@ -49,9 +49,9 @@ export function splitLegs(line: Pair[], waypoints: LatLng[]): Pair[][] {
 
 /** "650 m", "1.2 km", "12 km" */
 export function distText(m: number): string {
-  if (m < 50) return `${Math.max(5, Math.round(m / 5) * 5)} m`;
-  if (m < 1000) return `${Math.round(m / 10) * 10} m`;
-  return m < 10000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m / 1000)} km`;
+  if (m < 50) return ltrUnits(`${Math.max(5, Math.round(m / 5) * 5)} m`);
+  if (m < 1000) return ltrUnits(`${Math.round(m / 10) * 10} m`);
+  return ltrUnits(m < 10000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m / 1000)} km`);
 }
 
 /** "8 min", "1 hr 5 min" */

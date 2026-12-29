@@ -8,7 +8,7 @@ import { useConfirm } from '../../components/Confirm';
 import { useAccountRequired } from '../../features/account';
 import { kindText, placeTone } from '../../features/places';
 import { tripLongDate, visitTime } from '../../features/trips';
-import { dateLocale } from '../../i18n';
+import { dateLocale, ltrUnits } from '../../i18n';
 import { durText } from '../../lib/geo';
 import { useFlash } from '../../lib/useFlash';
 import { useTheme } from '../../stores/theme';
@@ -123,7 +123,7 @@ export default function TripDetailScreen() {
                       ...placePicture(v),
                       name: v.name,
                       lines: [[visitTime(v.at), v.category ? kindText(v.category) : '', v.area].filter(Boolean).join(' · ')],
-                      end: v.xp > 0 ? `+${v.xp} XP` : undefined,
+                      end: v.xp > 0 ? ltrUnits(`+${v.xp} XP`) : undefined,
                     })),
                   },
                 ]

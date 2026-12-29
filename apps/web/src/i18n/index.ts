@@ -1,6 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './locales/en.json';
+import { isolateUnits } from './units';
 
 /**
  * English ships with the app; every other language is a file in ./locales and loads when chosen.
@@ -30,13 +31,21 @@ export async function loadLanguage(lang: string) {
   i18n.addResourceBundle(ui, 'translation', mod.default, true, true);
 }
 
-i18n.use(initReactI18next).init({
-  resources: { en: { translation: en } },
-  partialBundledLanguages: true,
-  lng: 'en',
-  fallbackLng: 'en',
-  interpolation: { escapeValue: false },
-});
+/** For text shown on screen that isn't a translated string: leaves it alone unless the app is right to left. Never for SMS. */
+export const ltrUnits = (s: string) => (isRtl() ? isolateUnits(s) : s);
+
+i18n
+  .use(initReactI18next)
+  // Every translated string gets the same treatment, so new strings need nothing extra
+  .use({ type: 'postProcessor', name: 'ltrUnits', process: (value: unknown) => (typeof value === 'string' ? ltrUnits(value) : value) })
+  .init({
+    resources: { en: { translation: en } },
+    partialBundledLanguages: true,
+    lng: 'en',
+    fallbackLng: 'en',
+    interpolation: { escapeValue: false },
+    postProcess: ['ltrUnits'],
+  });
 
 /** Languages written right to left (the layout mirrors for them). */
 export const RTL_LANGUAGES: readonly string[] = ['ur', 'sd', 'ks'];

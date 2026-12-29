@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { dateLocale } from '../i18n';
+import { dateLocale, ltrUnits } from '../i18n';
 import { usersApi } from '../api/auth';
 import { useContacts } from './contacts';
 import { namesText } from './live';
@@ -42,7 +42,7 @@ export function useProfileSummary() {
     /** The level's key in levels.* (for the Marathi line in Kaach) */
     levelKey: user?.levelName ?? 'Newcomer',
     xp: user?.xp ?? 0,
-    xpText: `${(user?.xp ?? 0).toLocaleString(dateLocale())} XP`,
+    xpText: ltrUnits(`${(user?.xp ?? 0).toLocaleString(dateLocale())} XP`),
     levelPct: `${Math.round((user?.progress ?? 0) * 100)}%`,
     toNextText: user?.nextLevelName ? t('profile.toNext', { xp: user.xpToNext, name: level(user.nextLevelName) }) : t(user ? 'profile.topLevel' : 'profile.collectToLevel'),
     statsText: stats

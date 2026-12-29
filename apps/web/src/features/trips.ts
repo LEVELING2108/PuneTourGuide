@@ -1,4 +1,4 @@
-import i18n, { dateLocale } from '../i18n';
+import i18n, { dateLocale, ltrUnits } from '../i18n';
 import type { Trip } from '../api/itinerary';
 import { durText } from '../lib/geo';
 
@@ -26,7 +26,8 @@ export const tripLongDate = (iso: string) =>
   new Date(iso).toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: PUNE });
 
 /** "10:42 am" in Pune time. */
-export const visitTime = (iso: string) => new Date(iso).toLocaleTimeString(dateLocale(), { hour: 'numeric', minute: '2-digit', timeZone: PUNE });
+export const visitTime = (iso: string) =>
+  ltrUnits(new Date(iso).toLocaleTimeString(dateLocale(), { hour: 'numeric', minute: '2-digit', timeZone: PUNE }));
 
 /** Wraps text in a first-strong isolate, so "3.4 km" stays whole inside right-to-left text. */
 const iso = (s: string) => `\u2068${s}\u2069`;
@@ -36,7 +37,7 @@ export function tripStats(t: Trip) {
   const s = t.summary;
   return [
     i18n.t('trips.places', { count: s.placesVisited }),
-    s.km ? `${s.km.toLocaleString(dateLocale())} km` : '',
+    s.km ? ltrUnits(`${s.km.toLocaleString(dateLocale())} km`) : '',
     s.minutes ? durText(s.minutes * 60) : '',
   ]
     .filter(Boolean)
