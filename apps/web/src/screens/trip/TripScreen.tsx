@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import i18n from '../../i18n';
+import i18n, { ltrUnits } from '../../i18n';
 import { sosApi } from '../../api/sos';
 import type { Stop } from '../../api/itinerary';
 import { ArrivalSheet } from '../../components/TripArrival';
@@ -394,7 +394,7 @@ export default function TripScreen() {
         ? { sub: next.place.hospital?.km != null ? t('home.hospital', { km: kmText(next.place.hospital.km) }) : t('map.weakOnWay') }
         : null,
       progressText: [t('plan.visitedOf', { done: prog.done, total: prog.total }), prog.skipped ? t('trip.skippedN', { n: prog.skipped }) : ''].filter(Boolean).join(' · '),
-      xpText: `+${xpToday} XP`,
+      xpText: ltrUnits(`+${xpToday} XP`),
       pct,
       directionsHref: hasPin ? `/directions/${next!.id}?trip=1` : null,
       googleHref: hasPin ? googleDirectionsUrl({ lat: next!.place.lat!, lng: next!.place.lng! }, away != null && away < 1500 ? 'walk' : 'auto') : null,
@@ -419,7 +419,7 @@ export default function TripScreen() {
         return {
           key: s.id,
           name: s.place.name,
-          sub: s.done ? t('trip.visited') : isSkipped ? t('trip.skipped') : next?.id === s.id ? t('trip.next') : s.time,
+          sub: s.done ? t('trip.visited') : isSkipped ? t('trip.skipped') : next?.id === s.id ? t('trip.next') : ltrUnits(s.time),
           done: s.done,
           skipped: isSkipped,
           next: next?.id === s.id,
@@ -440,7 +440,7 @@ export default function TripScreen() {
       <div className="rise" style={{ background: 'var(--ink)', color: 'var(--bg)', borderRadius: '22px', padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', fontSize: '13px' }}>
           <span>{[t('plan.visitedOf', { done: prog.done, total: prog.total }), prog.skipped ? t('trip.skippedN', { n: prog.skipped }) : ''].filter(Boolean).join(' · ')}</span>
-          <span style={{ fontWeight: 600, color: 'var(--gold)' }}>{`+${xpToday} XP`}</span>
+          <span style={{ fontWeight: 600, color: 'var(--gold)' }}>{ltrUnits(`+${xpToday} XP`)}</span>
         </div>
         <div style={{ height: '6px', borderRadius: '3px', background: 'color-mix(in srgb, var(--bg) 18%, transparent)', overflow: 'hidden' }}>
           <div style={{ width: `${pct}%`, height: '6px', borderRadius: '3px', background: 'var(--gold)', transition: 'width .4s' }} />
@@ -545,13 +545,13 @@ export default function TripScreen() {
           const isSkipped = !s.done && skipped.includes(s.id);
           const isNext = next?.id === s.id;
           return (
-            <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 0', borderBottom: i === stops.length - 1 ? 'none' : '1px solid var(--line)', opacity: s.done || isSkipped ? 0.6 : 1 }}>
+            <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 0', borderBottom: i === stops.length - 1 ? 'none' : '1px solid var(--line)' }}>
               <span aria-hidden="true" style={{ width: '28px', height: '28px', flexShrink: 0, borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 600, background: s.done ? 'var(--primary)' : isNext ? 'var(--ink)' : 'transparent', color: s.done || isNext ? 'var(--surface)' : 'var(--muted)', border: s.done || isNext ? 'none' : '1px solid var(--line)' }}>
                 {s.done ? <Icon d={ICON.check} size={14} /> : i + 1}
               </span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: '14.5px', fontWeight: 600, textDecoration: isSkipped ? 'line-through' : 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.place.name}</div>
-                <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{s.done ? t('trip.visited') : isSkipped ? t('trip.skipped') : isNext ? t('trip.next') : s.time}</div>
+                <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{s.done ? t('trip.visited') : isSkipped ? t('trip.skipped') : isNext ? t('trip.next') : ltrUnits(s.time)}</div>
               </div>
               {isSkipped && (
                 <button onClick={() => void skip(s, true)} style={textBtn}>

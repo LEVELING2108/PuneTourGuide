@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { itineraryApi } from '../../api/itinerary';
 import { useAccountRequired } from '../../features/account';
 import { tripDate, tripRoute, tripsByMonth, tripStats } from '../../features/trips';
-import { dateLocale } from '../../i18n';
+import { dateLocale, ltrUnits } from '../../i18n';
 import { useFlash } from '../../lib/useFlash';
 import { useTheme } from '../../stores/theme';
 import KaachListView from '../../views/kaach/KaachList.view';
@@ -72,7 +72,7 @@ export default function TripsScreen() {
               ),
               name: tripDate(trip.startedAt),
               lines: [tripStats(trip), tripRoute(trip)],
-              end: `+${trip.summary.xpEarned} XP`,
+              end: ltrUnits(`+${trip.summary.xpEarned} XP`),
             })),
           })),
           after: q.hasNextPage ? (

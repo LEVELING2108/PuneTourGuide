@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { api } from '../api/client';
 import { metres, type LatLng } from '../lib/geo';
+import { ltrUnits } from '../i18n';
 
 export type PackSummary = {
   id: string;
@@ -188,7 +189,8 @@ export async function offlineHelpNear(at: LatLng, maxKm = 20) {
     .sort((a, b) => a.km - b.km);
 }
 
-export const mb = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(bytes < 10 * 1024 * 1024 ? 1 : 0)} MB`);
+export const mb = (bytes: number) =>
+  ltrUnits(bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(bytes < 10 * 1024 * 1024 ? 1 : 0)} MB`);
 
 /** What a pack costs to download here: data, plus map tiles where the tile provider allows saving them. */
 export const packBytes = (s: Pick<PackSummary, 'tileBytes' | 'dataBytes'>) => (tilesAllowed() ? s.tileBytes : 0) + s.dataBytes;

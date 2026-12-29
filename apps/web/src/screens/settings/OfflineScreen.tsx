@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
-import i18n from '../../i18n';
+import i18n, { ltrUnits } from '../../i18n';
 import { Themed } from '../../components/Themed';
 import { mb, offlineApi, packBytes, tilesAllowed, useOffline, type PackSummary, type SavedPack } from '../../features/offline';
 import { toggleColors, usePalette } from '../../lib/palette';
@@ -137,7 +137,7 @@ export default function OfflineScreen() {
 
   const v = {
     usedText: t('offline.used', { size: mb(used) }),
-    quotaText: quota ? t('offline.of', { size: quota >= 1024 ** 3 ? `${Math.round(quota / 1024 ** 3)} GB` : mb(quota) }) : '',
+    quotaText: quota ? t('offline.of', { size: quota >= 1024 ** 3 ? ltrUnits(`${Math.round(quota / 1024 ** 3)} GB`) : mb(quota) }) : '',
     usedPct: quota ? `${Math.min(100, Math.max(0.5, (used / quota) * 100)).toFixed(1)}%` : '0.5%',
     saved: savedRows,
     noneSaved: loaded && savedRows.length === 0,

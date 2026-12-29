@@ -5,7 +5,7 @@ import { placesApi, type PlaceDetail, type PlaceQuery, type PlaceSummary, type R
 import { useAuthStore, useIsLoggedIn } from '../stores/auth';
 import { usersApi } from '../api/auth';
 import type { ThemeName } from '../stores/theme';
-import i18n, { weekdayText } from '../i18n';
+import i18n, { ltrUnits, weekdayText } from '../i18n';
 
 /** Chip label → API filter, per theme (Deccan chips use Wadas / Food lanes / Hills). */
 export const CHIP_FILTERS: Record<string, Pick<PlaceQuery, 'category' | 'kind'>> = {
@@ -58,10 +58,10 @@ const DECCAN_TONE: Record<string, string> = {
 export const placeTone = (category: string | null | undefined, theme: ThemeName) =>
   (theme === 'deccan' ? DECCAN_TONE : CLASSIC_TONE)[category ?? ''] ?? (theme === 'deccan' ? '#7A1F4E' : '#26303B');
 
-export const kmText = (km: number | null | undefined) => (km === null || km === undefined ? null : km < 10 ? `${km} km` : `${Math.round(km)} km`);
+export const kmText = (km: number | null | undefined) => (km === null || km === undefined ? null : ltrUnits(km < 10 ? `${km} km` : `${Math.round(km)} km`));
 
 /** Distance between two places: metres under 1 km ("650 m"), else km. */
-export const shortKmText = (km: number) => (km < 1 ? `${Math.max(50, Math.round((km * 1000) / 50) * 50)} m` : `${km} km`);
+export const shortKmText = (km: number) => ltrUnits(km < 1 ? `${Math.max(50, Math.round((km * 1000) / 50) * 50)} m` : `${km} km`);
 
 /**
  * Rough door-to-door time from straight-line km, marked "~": walking up to 1.5 km
