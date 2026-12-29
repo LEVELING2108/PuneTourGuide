@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { itineraryApi } from '../../api/itinerary';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import i18n, { isRtl, weekdayText } from '../../i18n';
+import i18n, { isRtl, ltrUnits, weekdayText } from '../../i18n';
 import type { Stop } from '../../api/itinerary';
 import { useConfirm } from '../../components/Confirm';
 import { Themed } from '../../components/Themed';
@@ -82,15 +82,15 @@ export default function PlanScreen() {
       key: s.id,
       name: s.place.name,
       href: s.place.id ? `/place/${s.place.id}` : undefined,
-      xp: deccan ? String(s.place.xp) : `+${s.place.xp} XP`,
-      time: deccan ? clock : s.time,
+      xp: deccan ? String(s.place.xp) : ltrUnits(`+${s.place.xp} XP`),
+      time: deccan ? clock : ltrUnits(s.time),
       ampm,
       no: String(i + 1).padStart(2, '0'),
       // Kaach card: its own photo or an icon for its kind, "Stop 2", the next stop highlighted
       placeId: s.place.id,
       ...placePicture(s.place),
       stopText: `${sentence(t('plan.stop'))} ${i + 1}`,
-      kLine: d ? `${t('common.done')} · +${s.place.xp} XP` : helpLine(s),
+      kLine: d ? `${t('common.done')} · ${ltrUnits(`+${s.place.xp} XP`)}` : helpLine(s),
       next: i === nextIdx,
       help: helpLine(s),
       tone: placeTone(s.place.category, theme),
@@ -101,7 +101,8 @@ export default function PlanScreen() {
       ring: d ? p.primary : p.stopRingOff,
       fill: d ? p.primary : p.surface,
       tick: d ? p.surface : p.stopRingOff,
-      opacity: d ? 0.62 : 1,
+      // Classic: a visited stop sits on a softer card; its text keeps full strength so it stays readable
+      cardBg: d ? 'var(--bg)' : 'var(--surface)',
       line: i === list.length - 1 ? 'none' : 'block',
       moveLabel: otherDay ? t('plan.moveTo', { n: otherDay.day }) : '',
       moveAria: otherDay ? t('plan.moveAria', { name: s.place.name, n: otherDay.day }) : '',

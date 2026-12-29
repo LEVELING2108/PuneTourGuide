@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { dateLocale } from '../../i18n';
+import { dateLocale, ltrUnits } from '../../i18n';
 import { googlePhotoUrl, type Spot } from '../../api/google';
 import { photoCredit, ratingText, useGoogleNearby, useGooglePlace } from '../../features/googlePlaces';
 import { useConfirm } from '../../components/Confirm';
@@ -183,7 +183,7 @@ export default function PlaceScreen() {
     titleB: words[words.length - 1] ?? '',
     nameMr: d?.nameMr ?? '',
     description: (i18n.language === 'mr' && d?.descriptionMr) || (d?.description ?? (place.isError ? t('place.removedText') : '')),
-    hours: d?.hours ? compactHours(d.hours) : t('common.checkLocally'),
+    hours: d?.hours ? ltrUnits(compactHours(d.hours)) : t('common.checkLocally'),
     fee: d?.entryFee ?? t(d?.free ? 'common.free' : 'common.checkLocally'),
     visit: visitText(d?.visitMinutes ?? null, t),
     stampTop: d?.estYear && /^\d{4}$/.test(d.estYear) ? d.estYear : `+${d?.xp ?? 30}`,
@@ -197,7 +197,7 @@ export default function PlaceScreen() {
     ctaLabel: t(inPlan ? 'place.inPlan' : 'place.addToPlan'),
     ctaLabelDeccan: t(inPlan ? 'place.inJourney' : 'place.addToJourney'),
     // XP comes once per place: no promise of it after the stamp is collected
-    xpLabel: inPlan ? t('place.view') : visitedOn ? '' : `+${d?.xp ?? 30} XP`,
+    xpLabel: inPlan ? t('place.view') : visitedOn ? '' : ltrUnits(`+${d?.xp ?? 30} XP`),
     addToPlan: async (e: React.MouseEvent) => {
       if (inPlan || !d) return; // "In your plan" just opens the Plan tab
       e.preventDefault();

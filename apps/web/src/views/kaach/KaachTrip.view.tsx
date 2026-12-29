@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { ltrUnits } from '../../i18n';
 import { Button, ButtonLink, Icon, Title, Toast, type PhotoKey } from '../../components/kaach';
 import { useMarathiLine } from './marathiLine';
 import { KaachScreen } from './shell';
@@ -89,7 +90,7 @@ export default function KaachTripView({ v }: { v: KaachTripValues }) {
             {v.endedAuto && <p className="k-small k-muted k-on-photo">{t('trip.endedAutoNote')}</p>}
           </div>
           <section className="k-glass k-done-day__xp" aria-label={t('trip.xpEarned')}>
-            <b className="k-done-day__amount">{`+${v.xpEarned ?? 0} XP`}</b>
+            <b className="k-done-day__amount">{ltrUnits(`+${v.xpEarned ?? 0} XP`)}</b>
             {v.rankLine && <span className="k-small">{v.rankLine}</span>}
             {!!v.stamps?.length && (
               <ul className="k-stamps">

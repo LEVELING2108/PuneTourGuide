@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { dateLocale } from '../../i18n';
+import { dateLocale, ltrUnits } from '../../i18n';
 import { usersApi } from '../../api/auth';
 import { useAccountRequired } from '../../features/account';
 import { placeLabel, placeTone } from '../../features/places';
@@ -71,7 +71,7 @@ export default function VisitedScreen() {
               ...placePicture(s),
               name: s.name,
               lines: [[placeLabel(s), s.area, visitDate(s.collectedAt)].filter(Boolean).join(' · ')],
-              end: `+${s.xp} XP`,
+              end: ltrUnits(`+${s.xp} XP`),
             })),
           })),
         }}
@@ -97,7 +97,7 @@ export default function VisitedScreen() {
 
           {q.data && (
             <div className="rise" style={{ background: 'var(--ink)', color: 'var(--bg)', borderRadius: '24px', padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '4px 12px' }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
                   <span style={{ fontFamily: 'var(--font-display)', fontSize: '44px', lineHeight: 1 }}>{q.data.collected}</span>
                   <span style={{ fontSize: '13px', opacity: 0.75 }}>{t('visited.ofStamps', { total: q.data.total })}</span>
@@ -146,7 +146,7 @@ export default function VisitedScreen() {
                           {[placeLabel(s), s.area, visitDate(s.collectedAt)].filter(Boolean).join(' · ')}
                         </span>
                       </span>
-                      <span style={{ fontSize: '12.5px', fontWeight: 600, color: '#86611F', flexShrink: 0 }}>{`+${s.xp} XP`}</span>
+                      <span style={{ fontSize: '12.5px', fontWeight: 600, color: '#86611F', flexShrink: 0 }}>{ltrUnits(`+${s.xp} XP`)}</span>
                     </Link>
                   </li>
                 ))}

@@ -22,7 +22,7 @@ const css = `
 .scr-classic-Plan .segtxt{transition:color .35s}
 .scr-classic-Plan .knob{transition:left .35s cubic-bezier(.3,.8,.2,1)}
 .scr-classic-Plan .track{transition:background-color .35s}
-.scr-classic-Plan .card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,opacity .35s}
+.scr-classic-Plan .card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background-color .35s}
 .scr-classic-Plan .card:hover{transform:translateY(-2px);box-shadow:0 16px 30px -20px rgba(17,22,20,.45)}
 .scr-classic-Plan .check{transition:background-color .3s,border-color .3s}
 .scr-classic-Plan .navi:hover{color:var(--bg)}
@@ -38,8 +38,8 @@ export default function PlanView({ v }: ViewProps) {
       <style href="scr-classic-Plan" precedence="screens">{css}</style>
       <div data-scroll="" style={{ position: "absolute", inset: "0", overflowY: "auto", overflowX: "hidden", paddingBottom: "calc(var(--sab) + 112px)" }}>
         <div style={{ padding: "calc(var(--sb) + 16px) 24px 0", display: "flex", flexDirection: "column", gap: "20px" }}>
-          <div className="rise d1" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="rise d1" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "12px" }}>
+            <div style={{ flex: "1 1 130px", display: "flex", flexDirection: "column", gap: "6px" }}>
               <div style={{ fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.16em", color: "var(--muted)" }}>{`${t('plan.yourPlan')} · `}{v.xpLabel}</div>
               <h1 style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "44px", fontWeight: "400", lineHeight: "0.98" }}>{v.dayName}</h1>
             </div>
@@ -70,13 +70,13 @@ export default function PlanView({ v }: ViewProps) {
                   </div>
                   <div style={{ flex: "1", paddingBottom: "16px", display: "flex", flexDirection: "column", gap: "8px" }}>
                     <div style={{ fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--muted)" }}>{s.time}</div>
-                    <div className="card" style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "20px", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "6px", opacity: s.opacity }}>
+                    <div className="card" style={{ background: s.cardBg, border: "1px solid var(--line)", borderRadius: "20px", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "6px" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                         <div style={{ fontFamily: "var(--font-display)", fontSize: "22px", lineHeight: "1.05" }}>{s.name}</div>
                         <div style={{ fontSize: "12px", fontWeight: "600", color: "#86611F" }}>{s.xp}</div>
                       </div>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
-                        <div style={{ fontSize: "12.5px", color: s.helpColor }}>{s.help}</div>
+                      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px 10px" }}>
+                        <div style={{ flex: "1 1 70px", fontSize: "12.5px", color: s.helpColor }}>{s.help}</div>
                         {s.moveLabel && (
                           <button className="tap" onClick={s.move} aria-label={s.moveAria} style={{ flexShrink: "0", height: "32px", padding: "0 12px", borderRadius: "16px", border: "1px solid var(--line)", background: "var(--bg)", fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: "600", color: "var(--primary)", cursor: "pointer" }}>{s.moveLabel}</button>
                         )}
